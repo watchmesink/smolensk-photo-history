@@ -4,6 +4,8 @@
 
 ## Starting points
 
+For #19–22 use the [museum index](base/README.md#museum-series). Run `python3 tools/catalog.py --series 30089/111` to see which publications, sites and inventory numbers need comparison.
+
 Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/issues) for the current status and comments. The table gives a starting point for each scope.
 
 | Issue | First records to check |

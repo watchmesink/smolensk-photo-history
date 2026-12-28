@@ -6,8 +6,8 @@ import unittest
 from copy import deepcopy
 from pathlib import Path
 
-from check import ROOT, check, unique, validate
-from catalog import inventory, search, export, streets, album_topics, select, period_of
+from check import ROOT, check, unique, validate, read_csv, inside
+from catalog import museum_items, inventory, search, export, streets, album_topics, select, period_of
 
 
 def example(name):
@@ -149,6 +149,39 @@ class TestCatalog(unittest.TestCase):
                 self.assertIn(r["entry_linked_from_pastvu"], (r["som_12862"], r["som_12863"]))
             if r["parallel_ok_publication"] or r["entry_linked_from_pastvu"]:
                 self.assertTrue(r["compare_pastvu"].startswith("https://pastvu.com/p/"))
+
+    def test_museum_index(self):
+        for series, total in [("30089", 115), ("37196", 45), ("5661", 89), ("14533", 74)]:
+            self.assertEqual(len(museum_items(series)), total)
+        self.assertEqual(museum_items("СОМ 14533/41")[0]["cited_by_pastvu"], "https://pastvu.com/p/787951")
+        self.assertEqual(museum_items("ГНИМА ОФ-5661/175")[0]["compare_pastvu"], "https://pastvu.com/p/784271")
+        self.assertEqual(museum_items("30089/111")[0]["catalog_id"], "21951146")
+        self.assertIn("30089/133", museum_items("21951026")[0]["related_items"].split())
+        self.assertEqual(len(museum_items("5661/245–256")), 12)
+        self.assertEqual(len(museum_items("SMZ KP 30089/114-132")), 19)
+        self.assertEqual(len(museum_items("30089/1")), 0)
+        self.assertEqual(len(museum_items("30089/11")), 1)
+        self.assertEqual(len(museum_items("5661/210-208")), 0)
+        self.assertEqual(len(museum_items("Rogachev")), 28)
+        self.assertTrue(museum_items("Rossiya"))
+        self.assertEqual(museum_items(" "), [])
+
+    def test_museum_sites(self):
+        rows = read_csv("museum-index.csv")
+        keys = {r["series"] + "/" + r["item"]: r for r in rows}
+        self.assertEqual(len(rows), len(keys))
+        self.assertEqual(len(rows), len({r["catalog_id"] for r in rows}))
+        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 32)
+        for key, r in keys.items():
+            self.assertTrue(r["url"].endswith("?id=" + r["catalog_id"]))
+            self.assertEqual(bool(r["lat"]), r["location_status"] == "scene")
+            self.assertEqual(bool(r["lat"]), bool(r["lon"]))
+            if r["lat"]:
+                self.assertTrue(inside(float(r["lon"]), float(r["lat"])))
+                self.assertTrue(r["location_sources"] and r["location_basis"] and r["place"])
+            for other in r["related_items"].split():
+                self.assertNotEqual(other, key)
+                self.assertIn(key, keys[other]["related_items"].split())
 
     def test_roundtrip(self):
         rows = list(inventory(*check()))

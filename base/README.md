@@ -8,6 +8,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [publications.csv](publications.csv) | One row per publication or panel. Join `photo_id` to `photos.id`. A single exposure can have many publications. A single URL can host several exposures. |
 | [sources.csv](sources.csv) | Collections contributing at least one exposure. Counts overlap across sources. The search volume includes repeats and may omit items found by hand. |
 | [smolensk-archive.csv](smolensk-archive.csv) | A research guide to 26 collections at the State Archive of Smolensk Region (GASO). Inventory links are counts of references on each collection page. The descriptions do not establish how many usable photos there are. |
+| [museum-index.csv](museum-index.csv) | Provisional sites and publication checks for four [museum series](#museum-series). |
 | [construction-index.csv](construction-index.csv) | A subject index linking two museum albums from 1929–1935. It is separate from the photo count. |
 | [streets-1941.csv](streets-1941.csv) | A transcription of street and place names in the municipal order of 13 December 1941, with separate German search hints. |
 | [periods.csv](periods.csv) | The four mutually exclusive groups are through 1940, 1941–1945, 1946–1979 and ranges crossing those boundaries. |
@@ -24,6 +25,30 @@ Search the [index](construction-index.csv) with `python3 tools/catalog.py --albu
 - `relationship` groups 75 pairs by subject. Twelve more pairs have possible discrepancies or differ in the detail given. Thirteen topics appear only in the second inventory in this comparison. Check the original captions. `identified_as_design` flags 13 items described as reproductions of designs. Exclude these from any count of camera views of the city.
 - `compare_pastvu` suggests 73 views to check by subject. In 11 cases `entry_linked_from_pastvu` records a link to the specific museum record in the PastVu source field. For 70 comparisons, we also identified the same view **on OK and PastVu**. The `parallel_ok_publication` field links that second print. We could not visually check the corresponding image in the museum catalog itself. One [gas station record](https://pastvu.com/p/1653583) is already on PastVu without a map pin.
 - A blank field means the index has no comparison for that entry. It says nothing about whether other copies exist. The two inventories sometimes use different street names or describe different stages of a building.
+
+## Museum series
+
+The [museum index](museum-index.csv) lists 323 catalog objects from four series. Search with `python3 tools/catalog.py --series 5661/173-192`, `--series 30089/111` or `--series Rossiya`. Use the first two columns to locate a run. A single negative may have prints in several series.
+
+| Issue | Series | Records | Possible scene identified | Direct PastVu citations |
+|---|---|---:|---:|---:|
+| [#19](https://github.com/watchmesink/smolensk-photo-history/issues/19) | СМЗ КП 30089, postcard sets | 115 | 73 | 0 |
+| [#20](https://github.com/watchmesink/smolensk-photo-history/issues/20) | СМЗ КП 37196, linen mill and housing | 45 | 19 | 0 |
+| [#21](https://github.com/watchmesink/smolensk-photo-history/issues/21) | ГНИМА ОФ-5661, M. Kaverznev, September 1952 | 89 | 88 | 31 |
+| [#22](https://github.com/watchmesink/smolensk-photo-history/issues/22) | СОМ 14533, N. Granovsky, 1963 | 74 | 40 | 1 |
+
+The [2021 State Catalog snapshot](https://github.com/infoculture/goscatalogru/tree/b5098b2dabda9e5e81b63eed6ba8606294166e1e) provides the inventory numbers, dates of objects, titles, dimensions and author fields. The rows cover records dated to the 1940s through 1979 in this extract. The live catalog can change. A publication date only bounds the original photograph.
+
+- `location_status=scene` gives a provisional subject location and the evidence to test. These are **research leads**. They never enter the exposure count or the main map export. Other records need a closer look at the medium, boundary or location. An entire street without a known segment has no pin.
+- `cited_by_pastvu` identifies PastVu pages linking the exact catalog ID in the source field. Check caption conflicts such as [Kaverznev 229](https://goskatalog.ru/portal/#/collections?id=10459769) and [the west facade](https://pastvu.com/p/784257).
+- `compare_pastvu` lists views to check by subject, series or author. Of 188 site leads without a direct citation, 147 have at least one such comparison. A blank comparison still requires a PastVu search.
+- `related_items` links groups with overlapping subjects within and across the series. `check_edition` suggests a possible bibliographic match. Confirm the original, attribution and printing details. Names and order can repeat across editions.
+
+### Three checks that prevent duplicate counts
+
+1. **Questionable dates.** The metadata labels 28 items in 30089/2–16 and /18–32 as 1961. Both opening cards, /1 and /17, are dated 1981. The subjects and their order match [V. Rogachev’s illustrated set from 1981](https://www.prlib.ru/node/366117). Keep these 28 items on hold pending evidence for the medium and date.
+2. **Repeated print runs.** Compare 30089/114–132 with /133–151 using an offset of 19. The edition of 27 November 1973 has 19 cards. The edition of 3 April 1970 has 16 and the same subjects as /152–167. See [L. Stepchenkov’s list, entries 13–15](https://www.bipost.org/page.php?id=319). The 1970 views appear on PastVu under [the set’s publisher](https://pastvu.com/p/1097266) without links to these museum records.
+3. **Photograph versus publication date.** Granovsky’s 1963 views in СОМ 14533 may recur in the 1965 set 30089/33–47. Compare [the Trade Unions club](https://pastvu.com/p/360327) across the two inventories. Check foreground detail, crop and shadows where material is already available.
 
 ## Street names in 1941
 

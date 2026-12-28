@@ -54,10 +54,11 @@ python3 tools/catalog.py --pin scene
 python3 tools/catalog.py --directed --max-radius 50 --count
 python3 tools/catalog.py --street Hauptstrasse
 python3 tools/catalog.py --album 12862/8
+python3 tools/catalog.py --series 5661/173-192
 python3 tools/catalog.py --export
 ```
 
-The street lookup searches the [1941 street index](base/streets-1941.csv) by old name, occupation-era name or German search term. The album lookup pairs descriptions in the [1929–1935 construction albums](base/construction-index.csv). The last command builds a CSV and a GeoJSON file in `dist/`. See the [field guide](CONTRIBUTING.md#search-near-a-camera-position) for details.
+The street lookup searches the [1941 street index](base/streets-1941.csv) by old name, occupation-era name or German search term. The album lookup pairs descriptions in the [1929–1935 construction albums](base/construction-index.csv). The series lookup checks [323 museum records](base/README.md#museum-series) for overlapping sources. The last command builds a CSV and a GeoJSON file in `dist/`. See the [field guide](CONTRIBUTING.md#search-near-a-camera-position) for details.
 
 ## What is in the catalog?
 

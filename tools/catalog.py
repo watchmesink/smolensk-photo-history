@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 import math
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -130,6 +131,49 @@ def print_topics(query):
     print("Topics", len(rows), "· A shared subject alone cannot establish a shared exposure.")
 
 
+def museum_items(query):
+    """Match the four series, exact inventory numbers, inclusive ranges or search terms."""
+    q = normalized(" ".join(query.split()))
+    if not q:
+        return []
+    q = re.sub(r"^(?:(?:smz kp|смз кп|som|сом) |(?:гнима оф|gnima of)[ -])", "", q)
+    code = re.fullmatch(r"(\d+)(?:\s*/\s*(\d+)(?:\s*[-–]\s*(\d+))?)?", q)
+    rows = read_csv("museum-index.csv")
+    if code and (code.group(2) or code.group(1) in {r["series"] for r in rows}):
+        series, start, end = code.groups()
+        return [r for r in rows if r["series"] == series and
+                (not start or int(start) <= int(r["item"]) <= int(end or start))]
+    if code:
+        return [r for r in rows if q in (r["catalog_id"], r["register_id"])]
+    result = []
+    for row in rows:
+        terms = normalized(" ".join([row[k] for k in (
+            "series", "inventory", "topic", "place", "place_original", "title_original",
+            "author_original", "date_original", "location_status", "check_edition", "url",
+            "cited_by_pastvu", "compare_pastvu")]))
+        if all(t in terms for t in q.split()):
+            result.append(row)
+    return result
+
+
+def print_museum(query, count=False):
+    items = museum_items(query)
+    if not count:
+        for r in items:
+            print(f'#{r["issue"]} · {r["inventory"]} · {r["date_original"]} · {r["topic"]}', r["url"])
+            if r["lat"]:
+                print("  Possible scene ·", r["place"], r["lat"], r["lon"])
+            else:
+                print(" ", r["location_status"])
+            for key, label in (("cited_by_pastvu", "Cited by PastVu"), ("compare_pastvu", "Compare"),
+                               ("related_items", "Related"), ("check_edition", "Check edition"),
+                               ("note", "Note")):
+                if r[key]:
+                    print(" ", label, "·", r[key])
+    print("Museum records", len(items), "· Direct PastVu citations",
+          sum(bool(r["cited_by_pastvu"]) for r in items), "· Separate from exposure totals")
+
+
 def search(rows, query="", near=None, years=None):
     aliases = defaultdict(list)
     for s in read_csv("photos.csv"):
@@ -194,12 +238,19 @@ def main():
     parser.add_argument("--directed", action="store_true", help="only cameras with a bearing")
     parser.add_argument("--count", action="store_true", help="show the number of matches only")
     parser.add_argument("--years", nargs=2, type=int, metavar=("FROM", "TO"))
+    parser.add_argument("--series", metavar="ITEM", help="find a museum number, range, place, title or URL")
     parser.add_argument("--album", metavar="TOPIC", help="look up the two 1929–1935 construction albums")
     parser.add_argument("--street", metavar="NAME", help="look up names in the December 1941 street index")
     parser.add_argument("--export", action="store_true", help="export the selection to dist/")
     args = parser.parse_args()
     if args.max_radius is not None and (not math.isfinite(args.max_radius) or args.max_radius <= 0):
         parser.error("Use a positive radius in meters")
+    if args.series is not None:
+        if (not args.series.strip() or args.query or args.album is not None or args.street is not None
+                or args.period or args.pin or args.directed or args.max_radius or args.near or args.years or args.export):
+            parser.error("Use --series ITEM on its own or with --count")
+        print_museum(args.series, args.count)
+        return
     filters = args.query or args.period or args.pin or args.directed or args.count or args.max_radius
     if args.album is not None:
         if filters or args.street is not None or args.near or args.years or args.export or not args.album.strip():
