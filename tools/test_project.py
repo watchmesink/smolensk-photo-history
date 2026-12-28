@@ -151,7 +151,8 @@ class TestCatalog(unittest.TestCase):
                 self.assertTrue(r["compare_pastvu"].startswith("https://pastvu.com/p/"))
 
     def test_museum_index(self):
-        for series, total in [("30089", 115), ("37196", 45), ("5661", 89), ("14533", 74)]:
+        for series, total in [("30089", 115), ("37196", 45), ("5661", 89), ("14533", 74),
+                              ("22564", 45), ("38050", 21)]:
             self.assertEqual(len(museum_items(series)), total)
         self.assertEqual(museum_items("СОМ 14533/41")[0]["cited_by_pastvu"], "https://pastvu.com/p/787951")
         self.assertEqual(museum_items("ГНИМА ОФ-5661/175")[0]["compare_pastvu"], "https://pastvu.com/p/784271")
@@ -163,6 +164,11 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(len(museum_items("30089/11")), 1)
         self.assertEqual(len(museum_items("5661/210-208")), 0)
         self.assertEqual(len(museum_items("Rogachev")), 28)
+        self.assertEqual(len(museum_items("Dorokhov")), 45)
+        self.assertEqual(len(museum_items("22564/12-22")), 11)
+        self.assertEqual(museum_items("38050/11"), [])
+        self.assertEqual(museum_items("38050/17")[0]["compare_pastvu"], "https://pastvu.com/p/402576")
+        self.assertEqual(museum_items("22564/4")[0]["cited_by_pastvu"], "")
         self.assertTrue(museum_items("Rossiya"))
         self.assertEqual(museum_items(" "), [])
 

@@ -132,7 +132,7 @@ def print_topics(query):
 
 
 def museum_items(query):
-    """Match the four series, exact inventory numbers, inclusive ranges or search terms."""
+    """Match museum series, exact inventory numbers, inclusive ranges or search terms."""
     q = normalized(" ".join(query.split()))
     if not q:
         return []
@@ -145,12 +145,13 @@ def museum_items(query):
                 (not start or int(start) <= int(r["item"]) <= int(end or start))]
     if code:
         return [r for r in rows if q in (r["catalog_id"], r["register_id"])]
+    q = re.sub(r"\bdorokhov\b", "дорохов", q)
     result = []
     for row in rows:
         terms = normalized(" ".join([row[k] for k in (
             "series", "inventory", "topic", "place", "place_original", "title_original",
             "author_original", "date_original", "location_status", "check_edition", "url",
-            "cited_by_pastvu", "compare_pastvu")]))
+            "cited_by_pastvu", "compare_pastvu", "related_items", "note")]))
         if all(t in terms for t in q.split()):
             result.append(row)
     return result
