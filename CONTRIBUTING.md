@@ -1,21 +1,21 @@
-# Как добавить результат
+# Contribute one research result
 
-Подойдёт один новый ракурс, доказанный дубль, уточнение адреса, найденный первоисточник или воспроизводимый отрицательный результат, который поможет другим не повторять поиск.
+A single new exposure, a confirmed duplicate, a corrected position, an original source or a reproducible negative result can all save other researchers time. Write your report and PR in English. Use the original language for names, source titles and archive identifiers as needed.
 
-## 1. Займите участок
+## 1. Claim a task
 
-Проверьте [задачи](https://github.com/watchmesink/smolensk-photo-history/issues), комментарии, [открытые PR](https://github.com/watchmesink/smolensk-photo-history/pulls) и [журнал](contributions/). Выберите свободную задачу и напишите, например, «Беру СОМ 12862, номера 1–15. Проверю корпуса на Университетской». Перечитайте ленту. Если два человека пришли одновременно, первым считается более ранний комментарий. При отказе напишите «Освобождаю» и укажите, где остановились. Для своего материала предложите отдельную задачу с коллекцией, диапазоном и улицей.
+Read the [issues](https://github.com/watchmesink/smolensk-photo-history/issues), comments, [open pull requests](https://github.com/watchmesink/smolensk-photo-history/pulls) and [accepted reports](contributions/). Comment on one free issue, for example “Claiming СОМ 12862, entries 1–15. I’ll check the buildings on Universitetskaya Street.” Read the discussion again. The earliest active claim takes priority. If you stop, comment “Releasing” with the last record you checked. For a different collection, propose a separate issue with the range, location and period.
 
-## 2. Проверьте снимок
+## 2. Verify each exposure
 
-- В [первом срезе](base/photos.csv) ищите по названию улицы, ориентиру, времени и ближайшим координатам. Проверьте [другие издания](base/publications.csv) и новые работы. Ищите также на [карте PastVu](https://pastvu.com/ps?f=r!380_geo!1_s!5_t!1_y!1826!1969) и [среди снимков без места](https://pastvu.com/ps?f=r!380_geo!0_s!5_t!1_y!1826!1969).
-- Найдите оригинальную карточку или публикацию, её шифр, номер снимка или страницу. Разделите дату съёмки, дату печати и год публикации. Верхняя граница съёмки — 1969. Метки базового среза I, S, U означают индивидуальную датировку, датировку по серии и интервал в нескольких десятилетиях.
-- Установите положение камеры в пределах города по двум независимым ориентирам либо узкому проходу или площадке. Объясните, почему с точки на 10–20 м в стороне изображение выглядело бы иначе. Запишите азимут от истинного севера по часовой стрелке. Восток — 90°, юг — 180°, запад — 270°. Центр изображённого собора не подходит для вида на него с другого берега.
-- Обрезка, ретушь, зеркальное отображение и новая печать одного негатива сохраняют один ID. На составной открытке может быть несколько кадров. Для каждого укажите фрагмент. Опишите отличия от самого похожего известного кадра. Если опереться можно лишь на подпись, укажите это в отчёте. Не скачивайте изображения и не загружайте их на GitHub.
+- Search the [seed catalog](base/photos.csv) by street, landmark, year and nearby coordinates. Check [other publications](base/publications.csv) and new reports. Search both [mapped PastVu records](https://pastvu.com/ps?f=r!380_geo!1_s!5_t!1_y!1826!1969) and [records without coordinates](https://pastvu.com/ps?f=r!380_geo!0_s!5_t!1_y!1826!1969).
+- Locate the original catalog record or publication, its inventory number and page or panel. Distinguish the exposure date from printing and publication dates. The latest possible exposure year is 1969. The seed codes are I for individually dated views, S for dates based on series or context and U for ranges spanning multiple decades.
+- Find the camera position within Smolensk using two independent landmarks or a physical constraint such as a small landing. Explain what changes if the photographer moves 10–20 m away. Give the bearing clockwise from true north. East is 90°, south 180° and west 270°. A cathedral across the river can help establish a bearing, but the point belongs on the photographer’s bank.
+- Crops, retouched prints, mirrored versions and reprints share an exposure ID. A single postcard may show several exposures. Give each one a panel locator. Explain how each differs from its nearest match. Label caption-only comparisons. Never download images or attach them to GitHub.
 
-### Поиск рядом с точкой
+### Search near a camera position
 
-Из корня клона выполните одну из команд. Поиск работает без сети, проходит по базовому срезу, связанным публикациям и принятым отчётам с новыми кадрами. Для сравнения с актуальным PastVu дополнительно проверьте сам сайт.
+Run the following from the repository root with Python 3.10 or later. These commands search the seed, linked publications and new exposures in local reports without network access. Check the live PastVu site separately.
 
 ```sh
 python3 tools/catalog.py "Городянк"
@@ -24,31 +24,33 @@ python3 tools/catalog.py --near 54.788536 32.053498 10 --years 1941 1941
 python3 tools/catalog.py --export
 ```
 
-В `--near` порядок такой — широта, долгота, радиус поиска в метрах. Поиск по годам учитывает пересечение диапазонов. В примере со ступенями в базовом срезе 14 возможных совпадений по месту и времени. Разные ракурсы остаются самостоятельными кадрами.
+The `--near` arguments are latitude, longitude and radius in meters. The years filter includes overlapping intervals. In the initial survey, the staircase query finds 14 candidates by time and place. Several shots can come from the same spot.
 
-Последняя команда собирает `dist/catalog.csv` и `dist/cameras.geojson` для локального просмотра, в том числе в QGIS. В геометрии GeoJSON первой идёт долгота. В базовом срезе численная погрешность неизвестна, поэтому radius_m при экспорте пусто. В добавляемых карточках это обоснованная оценка автора. Изменения, предложенные в findings, проверяет и применяет владелец, сборка не меняет чужие данные.
+The last command builds `dist/catalog.csv` and `dist/cameras.geojson` for local use, including QGIS. GeoJSON stores longitude first. The seed lacks measured numerical errors, so `radius_m` is empty there. For new submissions, give a defensible estimate. The maintainer reviews corrections in `findings` separately. Export leaves existing records untouched.
 
-## 3. Оформите один файл
+## 3. Prepare one report
 
-Скопируйте [пример отчёта](examples/report.json) или [пример с кадром](examples/photo.json) в `contributions/Номер.json`, например `contributions/4.json`. Учебный кадр уже в базе, замените данные своими.
+Copy [the report example](examples/report.json) or [the photo example](examples/photo.json) to `contributions/<issue-number>.json`, such as `contributions/4.json`. Replace all sample data. The example photo is already in the seed, so resubmitting it should fail.
 
-| Поле | Что записать |
+| Field | What to provide |
 |---|---|
-| issue, owner, scope | Номер задачи числом, логин GitHub без @, просмотренный диапазон |
-| checked | Для каждого источника постоянная ссылка url и конкретный результат проверки result |
-| findings | Вывод, шифры, повторы с ID и ссылками, ограничения, что осталось проверить |
-| photos | Массив только новых экспозиций. Для исправления или отрицательного результата оставьте [] |
-| id, title, url, locator | Например s4-01, описание, публичная карточка, номер или страница с положением на листе |
-| year_from, year_to, dating | Границы и аргумент. Для одного года повторите его дважды |
-| place, lat, lon, azimuth | Точка камеры, широта и долгота в WGS 84, азимут 0 ≤ α < 360 |
-| location_class, radius_m, interior | A для узкой физической опоры, B для реконструкции. Оценка радиуса в метрах до 10 включительно. Для интерьера true |
-| evidence, controls, comparison | Как проверяли геометрию, минимум две контрольные ссылки, с чем сравнили кадр и в чём отличие |
+| issue, owner, scope | Issue number as an integer, GitHub username without @ and exact range checked |
+| checked | For each source, a stable public `url` and a specific `result` |
+| findings | Conclusion, catalog IDs, duplicates with links, limits and remaining questions |
+| photos | Only new, verified exposures. Use `[]` for corrections and negative results |
+| id, title, url, locator | An ID such as `s4-01`, caption, public record and inventory number, page or panel |
+| year_from, year_to, dating | Earliest and latest possible years and the reasoning behind them. Repeat a single year twice |
+| place, lat, lon, azimuth | Camera location, WGS 84 latitude and longitude and bearing in degrees, 0 ≤ α < 360 |
+| location_class, radius_m, interior | A for a tight physical constraint or B for reconstruction. Estimate a radius greater than zero and at most 10 m. Use `true` for interiors |
+| evidence, controls, comparison | How you verified the position, at least two distinct reference links and the closest comparison with a reason the exposure differs |
 
-При сомнении в дате, положении, направлении или уникальности укажите материал только в findings и checked. Для опровержения привязки предложите проверку, укажите ID базовой записи и приведите ссылки. Не меняйте общий CSV. В других отчётах можно искать совпадения обычным поиском по проекту.
+If the date, position, direction or uniqueness is uncertain, use only `findings` and `checked` for that candidate. To challenge a position, cite its ID, link the evidence and describe a test. Keep the seed CSVs and other reports unchanged.
 
-## 4. Отправьте PR
+## 4. Submit a pull request
 
-Через браузер создайте [форк](https://github.com/watchmesink/smolensk-photo-history/fork), отдельную ветку и свой JSON. Откройте Compare & pull request в `watchmesink/smolensk-photo-history:main`. Для CLI ниже пример для задачи № 4. Подставьте свой номер. Выполняйте из свежего клона репозитория.
+In the browser, [fork the project](https://github.com/watchmesink/smolensk-photo-history/fork), make a new branch and add the JSON file. Use **Compare & pull request** to target `watchmesink/smolensk-photo-history:main`.
+
+For the CLI, start from a fresh clone of the upstream repository. The example uses issue 4. Replace it with your number. Skip `gh repo fork` if you already have a fork.
 
 ```sh
 n=4
@@ -57,16 +59,20 @@ me=$(gh api user --jq .login)
 gh repo fork "$repo" --clone=false
 git switch -c "research/$n"
 cp examples/report.json "contributions/$n.json"
-# Заполните файл своими результатами до выполнения следующих команд.
+```
+
+Fill in your report, then run the checks and review the diff before pushing.
+
+```sh
 python3 tools/check.py
 git add "contributions/$n.json"
 git diff --cached
-git commit -m "Исследование #$n"
+git commit -m "Research findings for #$n"
 git push "https://github.com/$me/smolensk-photo-history.git" "HEAD:refs/heads/research/$n"
 gh pr create --repo "$repo" --base main --head "$me:research/$n" --template pull_request_template.md
 ```
 
-Агенту для работы без интерактивного меню следует подготовить описание по шаблону вне репозитория и заменить `--template pull_request_template.md` на `--title "Короткий результат #$n" --body-file ПУТЬ_К_ОПИСАНИЮ`. Перед повторной попыткой проверьте, не создан ли PR. Обновляйте его той же веткой.
+For a noninteractive agent, fill in the [PR template](.github/pull_request_template.md) outside the checkout and replace `--template pull_request_template.md` with `--title "Short finding for #$n" --body-file PATH_TO_BODY`. Check for an existing PR before retrying. Update the same branch if a PR exists.
 
-Если форк уже существует, используйте его. Убедитесь, что ветка создана от текущего main исходного проекта. В заголовке укажите номер и короткий итог. В описании заполните [шаблон](.github/pull_request_template.md) и замените многоточие в `Closes #…` номером задачи. Для частичной работы используйте `Refs #…`. Проверка работает без сети и сторонних пакетов с Python 3.10+. Она проверяет формат и географические границы. Геометрию и отсутствие дублей проверяет рецензент. Слияние оставьте владельцу.
+Use `Closes #4` for a completed issue or `Refs #4` for partial work, with your actual issue number. The offline checks verify structure and geographic limits. A reviewer evaluates the geometry and duplicate comparisons. Leave merging to the maintainer.
 

@@ -1,56 +1,58 @@
-# Смоленск на старых фотографиях
+# Smolensk in historical photographs
 
-Собираем карту города до 1970 года. У каждого снимка будет точка, где стоял фотограф, стрелка направления и ссылка на публикацию. В первую очередь ищем **довоенные и военные виды, которых пока нет на PastVu**.
+Help map **where photographers stood and which way they looked** in Smolensk before 1970. Our first priority is finding prewar and World War II photographs missing from [PastVu](https://pastvu.com/). We keep links and metadata only.
 
-**[Выбрать задачу](https://github.com/watchmesink/smolensk-photo-history/issues) · [Посмотреть 547 кадров](base/photos.csv) · [Изучить источники](SOURCES.md) · [Проверить открытые PR](https://github.com/watchmesink/smolensk-photo-history/pulls)**
+**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 547 photographs](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
 
-## Помочь с агентом
+## Contribute with an agent
 
-Скопируйте запрос целиком в Codex, Claude Code или другого агента с доступом к GitHub. Чтобы выбрать конкретную задачу, добавьте в конце её номер. Для автоматической отправки PR агенту понадобится доступ к вашему GitHub.
+Paste this into Codex, Claude Code or another coding agent with access to your GitHub account. Add an issue number at the end if you have a particular assignment in mind.
 
 ```text
-Помоги пополнить базу исторических фотографий Смоленска.
-Клонируй https://github.com/watchmesink/smolensk-photo-history
-Прочитай AGENTS.md и .agents/skills/smolensk-research/SKILL.md.
-Проверь открытые задачи, их комментарии, PR и уже выполненные работы.
-Выбери один свободный участок, в первую очередь до войны или 1941–1945.
-Займи его комментарием и проверь, что тебя никто не опередил.
-Исследуй первоисточники, проверь дубли в базе и на PastVu.
-Не скачивай фотографии, превью или сканы. Сохраняй только ссылки и метаданные.
-Нужны место фотографа с ориентиром на 10 м и азимут. Не выдумывай точность.
-Ищи опровержения своей версии. Задокументируй и проверяемые отрицательные результаты.
-Сам принимай исследовательские решения и прогони проверку из репозитория.
-Разрешаю комментировать выбранную задачу, создать или использовать мой форк,
-отправить в него отдельную ветку и открыть или обновить один PR в основной репозиторий.
-Не сливай PR. Если проверяемого результата нет, освободи задачу и сообщи причину.
-В конце дай мне ссылку на PR и короткую сводку.
+Clone https://github.com/watchmesink/smolensk-photo-history
+Read AGENTS.md and follow the repo’s $smolensk-research skill in
+.agents/skills/smolensk-research/SKILL.md.
+
+Choose one unclaimed issue. Check its comments and open PRs, then claim it.
+Research photographs of Smolensk taken before 1970, prioritizing prewar
+and WWII views. Check the catalog and PastVu for duplicates. Keep only
+links and metadata. Do not download photos, previews or scans.
+Add a photo only if you can justify the camera position to within about
+10 m and establish its bearing. Try to disprove your findings.
+Make research decisions without asking me.
+
+I authorize you to comment on the issue, create or reuse my fork, push
+a branch to my fork and open or update one PR in English with reproducible
+evidence. A useful negative result is welcome. Run the repo checks.
+Leave merging to the maintainer. Return the PR link and a short summary.
+If there is no verifiable result, release the issue and explain why.
 ```
 
-Можно [помочь самостоятельно](CONTRIBUTING.md). Особенно полезны люди с бумажными альбомами, знанием старых улиц и семейными архивами. Условие для участия одно — результат должен поддаваться проверке. Даже обнаруженный дубль помогает.
+You can also [contribute directly](CONTRIBUTING.md). If you have a printed album, know the old street names or can trace a photo to a family collection, even a single confirmed match helps. Write issues, reports and pull requests in English. Keep original spellings, catalog numbers and titles where they help others find the source.
 
-## Как выглядит находка
+## What counts as evidence?
 
-В [«Военном альбоме»](https://waralbum.ru/244798/) видны крыши двух танков у Соборной лестницы. Промежуток между ними продолжается проходом вниз. Значит, фотограф был [на верхней площадке](https://www.openstreetmap.org/?mlat=54.788536&mlon=32.053498#map=20/54.788536/32.053498) и смотрел на запад-юго-запад, примерно 245°. [Другой ракурс](https://pastvu.com/p/1539956) помогает проверить лестницу. В базе это **W244798**, один кадр в пяти публикациях.
+[This 1941 photograph](https://waralbum.ru/244798/) shows the tops of two tanks by the cathedral steps. The gap between them lines up with the staircase below. That places the photographer on the [upper landing](https://www.openstreetmap.org/?mlat=54.788536&mlon=32.053498#map=20/54.788536/32.053498), looking west-southwest at roughly 245°. [Another view](https://pastvu.com/p/1539956) helps check the shape of the stairs. The catalog counts **W244798** as one exposure across five publications.
 
-## Поиск по снимкам
+## Search offline
 
-После клонирования проекта можно найти виды поблизости и собрать весь каталог в CSV и GeoJSON. Нужен Python 3.10 или новее. Команды работают без сети.
+Use Python 3.10 or later from the repository root. No packages, network access or image files are required. The search also recognizes original Russian names.
 
 ```sh
-python3 tools/catalog.py "Городянк"
+python3 tools/catalog.py W244798
 python3 tools/catalog.py --near 54.788536 32.053498 10 --years 1941 1941
 python3 tools/catalog.py --export
 ```
 
-[Что означают поля и как проверять повторы](CONTRIBUTING.md#поиск-рядом-с-точкой)
+The last command builds a CSV and a GeoJSON file in `dist/`. See the [field guide](CONTRIBUTING.md#search-near-a-camera-position) for details.
 
-## Что уже собрано
+## What is in the catalog?
 
-В [первой выборке](base/) 547 кадров, для которых не нашли совпадений при сверке с PastVu. Из них 399 отнесены к 1940-м. 510 видов сняты снаружи, 37 внутри зданий. [1 005 записей о публикациях](base/publications.csv) включают переиздания и отдельные кадры на одной странице. [Сводка по десятилетиям](base/decades.csv) отдельно показывает интервалы, пересекающие границу десятилетий.
+Our [initial survey](base/) found **547 distinct exposures** without an identified PastVu match. Of these, 399 date to the 1940s. There are 510 outdoor views and 37 interiors. The [1,005 publication records](base/publications.csv) include reprints and multiple exposures on a single page. [Decade totals](base/decades.csv) keep date ranges spanning multiple decades separate.
 
-**10 метров — цель исследования.** У 21 кадра позиция ограничена небольшой площадкой или проёмом (A). У 526 это реконструкция по ориентирам (B). Погрешность инструментально не измерялась. Присылайте обоснованные поправки. В данных только ссылки и описания, права на снимки остаются у их владельцев.
+**Ten meters is a research target.** A small physical feature, such as a landing or doorway, constrains 21 camera positions (A). The other 526 positions are estimates from landmarks (B). Actual errors have not been independently measured. Both positions and duplicate decisions are open to correction.
 
-[Методика и формат](CONTRIBUTING.md) · [Правила для агента](AGENTS.md) · [Журнал проверок](contributions/) · [С чего начинать поиск](SOURCES.md)
+[How to contribute](CONTRIBUTING.md) · [Agent instructions](AGENTS.md) · [Research reports](contributions/) · [Where to look](SOURCES.md)
 
-Координатные ориентиры и граница города © [участники OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL 1.0. Сопоставление с [PastVu](https://pastvu.com/) выполнено на 27 декабря 2026 года. Идея приглашать участников через готовый запрос агенту заимствована у [whales2human](https://github.com/DenisSergeevitch/whales2human).
+Photographs remain with their respective rights holders. Reference geometry and city boundary © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The comparison uses a [PastVu](https://pastvu.com/) snapshot from 27 December 2026. The invitation to contribute via an agent was inspired by [whales2human](https://github.com/DenisSergeevitch/whales2human).
 

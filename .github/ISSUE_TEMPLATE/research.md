@@ -1,24 +1,24 @@
 ---
-name: Предложить участок исследования
-about: Отдельная серия, часть архива или проверка положения камеры
+name: Propose a research task
+about: Investigate one photo series, catalog range or camera position
 title: ''
 ---
 
-## Границы
+## Scope
 
-Какой период, место, номера карточек или страницы стоит проверить? Укажите один участок, который можно закончить в одном PR.
+Which years, place, catalog numbers or pages should we check? Choose a range that fits in one PR.
 
-## Источники
+## Sources
 
-Добавьте публичные ссылки на карточки или описание книги и страницу. Не прикладывайте изображения, сканы и закрытые ссылки.
+Link to public records or give a book title, edition and page number. Please keep images, scans and private URLs out of this issue.
 
-## С чем сравнивать
+## Comparison
 
-Какой кадр в базе или на PastVu ближе всего? Не пересекается ли поиск с другой задачей?
+Which catalog entry or PastVu view is the closest match? Has another issue already covered this scope?
 
-## Что считать результатом
+## Useful result
 
-Новая привязка, найденный дубль, уточнение первоисточника или проверяемое опровержение.
+What evidence could establish a new camera position, confirm a duplicate, trace an original source or rule out a hypothesis?
 
-Чтобы взять свободный участок, оставьте комментарий «Беру» с границами работы. Для передачи другому участнику напишите «Освобождаю» и укажите, где остановились.
+To claim an available issue, comment **Claiming** with your scope. If you stop, comment **Releasing** and say where you left off.
 

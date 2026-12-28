@@ -1,20 +1,20 @@
-## Участок
+## Scope
 
 Closes #…
 
-Какие шифры, годы, улицы и страницы удалось проверить? Что осталось за рамками?
+Which catalog numbers, years, streets and pages did you check? What remains outside the scope?
 
-## Результат
+## Findings
 
-Сколько новых экспозиций, повторов и спорных случаев? Что изменилось по сравнению с ближайшей известной публикацией? Для исправления укажите ID записи.
+How many new exposures, duplicates and unresolved cases did you find? What distinguishes each new exposure from its closest match? For corrections, give the existing ID.
 
-## Как проверить
+## How to verify
 
-- Первичный источник и точное место в нём
-- Контрольные виды в базе и на PastVu
-- Положение камеры, направление, аргументы в пользу точности и альтернатива
-- Что проверено визуально, что только по тексту, что сделал агент
-- Результат `python3 tools/check.py`
+- Primary source and exact location within it
+- Comparison views from the catalog and PastVu
+- Camera position, bearing, uncertainty and an alternative position you tested
+- What you checked visually, what you checked by text and which decisions an agent made
+- Result of `python3 tools/check.py`
 
-Подтверждаю, что в PR только текстовые данные без фотографий, сканов и частных ссылок.
+- [ ] This PR contains only text metadata and public links. It includes no images, scans or private URLs.
 

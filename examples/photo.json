@@ -1,36 +1,36 @@
 {
   "issue": 99999,
   "owner": "example",
-  "scope": "Учебная проверка лестницы перед Успенским собором в 1941 году",
+  "scope": "Example check of the steps below the Dormition Cathedral in 1941",
   "checked": [
     {
       "url": "https://waralbum.ru/244798/",
-      "result": "Верхний вид с лестницы. Фотография уже есть в первом срезе как W244798."
+      "result": "A view from the top of the steps. This exposure already appears in the seed as W244798."
     }
   ],
-  "findings": "Только образец структуры. Повторно добавлять этот кадр нельзя.",
+  "findings": "Example only. Replace this entry with your own research before submitting.",
   "photos": [
     {
       "id": "s99999-01",
-      "title": "Два Mark V у Соборной лестницы",
+      "title": "Two Mark V tanks at the cathedral steps",
       "year_from": 1941,
       "year_to": 1941,
-      "dating": "Датировка карточки «Военного альбома», 1941 год.",
+      "dating": "The War Album catalog record dates this photograph to 1941.",
       "url": "https://waralbum.ru/244798/",
-      "locator": "Карточка 244798",
-      "place": "Верхняя площадка лестницы перед Успенским собором",
+      "locator": "Record 244798",
+      "place": "Upper landing of the steps below the Dormition Cathedral",
       "lat": 54.788536,
       "lon": 32.053498,
       "azimuth": 245,
       "location_class": "A",
       "radius_m": 10,
       "interior": false,
-      "evidence": "Видны крыши обоих танков. Проход между ними продолжает ось верхнего марша. С нижней площадки крыши не были бы видны под этим углом.",
+      "evidence": "The roofs of both tanks are visible. The gap between them lines up with the upper flight. The lower landing would give a shallower view of their roofs.",
       "controls": [
         "https://www.openstreetmap.org/way/114517927",
         "https://pastvu.com/p/1539956"
       ],
-      "comparison": "Другой вид лестницы на PastVu. Проверка по расположению танков и ступеням. В действующей базе есть дубль W244798, это учебный пример."
+      "comparison": "The comparison shows the stairs from a different position. The example duplicates W244798 in the seed and is provided solely to illustrate the format."
     }
   ]
 }

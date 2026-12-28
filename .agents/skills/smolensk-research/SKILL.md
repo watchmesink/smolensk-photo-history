@@ -1,27 +1,27 @@
 ---
 name: smolensk-research
-description: Выбрать свободную задачу по старым видам Смоленска, проверить дату, точку камеры и повторы, оформить проверяемое исследование для одного PR. Использовать для работы над фотобазой этого репозитория.
+description: Use for a single Smolensk historical photo research task. Claim an issue, trace sources, test the date and camera position, check for duplicates and prepare one reproducible pull request.
 ---
 
-# Исследование одного участка
+# Research one set of photographs
 
-Работай из корня клона. Прочитай AGENTS.md, CONTRIBUTING.md и SOURCES.md. Канонический репозиторий — `watchmesink/smolensk-photo-history`. Сохраняй только текстовые метаданные.
+Work from the root of a clone of `watchmesink/smolensk-photo-history`. Read AGENTS.md, CONTRIBUTING.md and SOURCES.md. Keep only links and text metadata. Write in English and retain searchable original names and inventory codes.
 
-## Взять задачу
+## Choose a scope
 
-- Проверь issues, комментарии, действующие PR и `contributions/`. Учитывай захваты участков комментарием, не только назначенных исполнителей. Выбирай по идентификатору коллекции, диапазону и конкретному месту. Старые названия улиц могут дублировать сегодняшние.
-- Если участник разрешил работу на GitHub, оставь «Беру» с границами и перечитай ленту. Если опередили, уступи и выбери другой свободный участок. Когда свободных задач нет, опиши новый непересекающийся участок локально. Не открывай посторонних задач без разрешения.
-- Создай отдельную ветку от свежего upstream/main в личном форке. Точные команды и вариант без CLI даны в CONTRIBUTING.md.
+- Inspect issues, assignments, comments, open pull requests and `contributions/`. Match the collection, inventory range and location. A street may have had several names. Follow the requested issue number when available.
+- With permission to comment, write **Claiming** and give the precise range you will cover. Read the thread again. If someone got there first, defer to the earlier claim. Choose another available task unless the contributor specified a particular issue. If there are no open scopes, describe a new one locally. Only create issues if explicitly authorized.
+- Start a separate branch from the latest upstream `main`. See CONTRIBUTING.md for browser and CLI instructions. Do not write to the upstream repository.
 
-## Проверить
+## Test your findings
 
-1. Сформулируй, чем находка будет отличаться от ближайшей известной фотографии. Зафиксируй границы поиска, шифр, ссылку и страницу. Найди первичную публикацию. Сохрани, что именно проверялось и где доступ ограничен.
-2. Проверь разные написания Smolensk, Smolensk Russland, Szmolenszk, Смоленскъ, Smoleńsk. Для адресов сопоставь старые и новые топонимы. Отделяй город от области и копии от разных негативов.
-3. Ищи совпадения в base/photos.csv, base/publications.csv, contributions и на PastVu по соседним точкам, объектам и тексту. Для локального поиска используй `python3 tools/catalog.py --near ШИРОТА ДОЛГОТА 100 --years ОТ ДО` и поиск по старым названиям. Сравни минимум с ближайшим реальным аналогом. Смена формата или раскраски не доказывает различие. Смотри на перекрытие предметов, силуэты, свет, положение людей и транспорта.
-4. Проверь минимум две независимые опоры или физически узкое место. Оцени, что произойдёт при переносе на 10–20 м и при смене одного спорного ориентира. Для вычислений возле центра города 0,000090° широты или 0,000155° долготы приблизительно равны 10 м. Погрешность указывай честно. Подпись с названием церкви не задаёт точку камеры.
-5. Если дату, направление, отсутствие дубля или позицию не удалось подтвердить, не заполняй photos. Обоснованная связь между двумя изданиями, исправление или воспроизводимый отрицательный результат могут составить самостоятельный PR. Не отправляй отчёт, состоящий только из ошибок доступа.
+1. Decide what would distinguish a candidate from the closest known exposure. Record the collection, identifiers, pages, search boundaries and links to original records. State where access was limited. Do not download images, previews, scans or map tiles.
+2. Try historical and foreign spellings such as Смоленскъ, Smolensk Russland, Szmolenszk and Smoleńsk. Compare old and modern place names. Check that the view is inside Smolensk itself.
+3. Search `base/photos.csv`, `base/publications.csv`, `contributions/` and PastVu, including unplaced photographs. Use `python3 tools/catalog.py --near LAT LON 100 --years FROM TO`. Inspect the closest credible alternative. When visual material is already available, compare overlaps, silhouettes, shadows, people and vehicles. A change of format or tint alone proves little. Label text-only comparisons.
+4. Use two independent landmarks or a tight physical constraint. Test positions 10–20 m away and repeat the calculation without a disputed landmark. Near central Smolensk, 10 m is roughly 0.000090° of latitude or 0.000155° of longitude. State assumptions and uncertainties. A caption naming a church does not locate the photographer.
+5. Include only well-supported new exposures in `photos`. For an unresolved date, direction, position or duplicate, document the case in `findings`. A confirmed match, a correction or a reproducible negative result can stand alone. Access failures alone do not justify a PR.
 
-## Сдать
+## Return the result
 
-Создай один файл по примеру. Проверь его `python3 tools/check.py`, проверь diff и новые комментарии к задаче. Отправь только свою ветку в форк, если это разрешено. Используй шаблон PR, укажи номер задачи, какие решения принял агент и как их проверить. Не меняй чужие записи. Оставь слияние владельцу. Верни участнику ссылку и количества новых кадров, повторов и спорных случаев. Если исследование остановлено без PR, освободи занятую задачу с краткой причиной, когда комментарии разрешены.
+Create one report from an example. Run `python3 tools/check.py`, inspect the diff and recheck the issue discussion and open PRs. If authorized, push only your research branch to the contributor’s fork. Open or update one PR using the template. Explain what you decided, how to check it and which issue it covers. Leave merging to the maintainer. Return the PR link, counts of new exposures, duplicates and unresolved cases. If stopping without a PR, release your claim with a brief explanation when comments are authorized.
 

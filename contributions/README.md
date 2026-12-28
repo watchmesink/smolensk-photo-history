@@ -1,6 +1,6 @@
-# Журнал исследований
+# Research reports
 
-Каждый принятый файл `<номер задачи>.json` описывает границы поиска, источники и результат. В `photos` попадают только новые проверенные кадры. Если фото уже учтено, ссылайтесь в `findings` на его ID. Уточнения применяет владелец после проверки.
+Each accepted `<issue-number>.json` records the search scope, sources and findings. Reserve `photos` for newly verified exposures. For photographs already in the catalog, cite the ID in `findings`. The maintainer reviews and applies corrections separately.
 
-До добавления первых работ сверяйтесь с [базовым срезом](../base/photos.csv) и [открытыми PR](https://github.com/watchmesink/smolensk-photo-history/pulls). [Порядок участия](../CONTRIBUTING.md).
+Compare your results with the [seed catalog](../base/photos.csv), existing reports and [open pull requests](https://github.com/watchmesink/smolensk-photo-history/pulls). Read the [contributor guide](../CONTRIBUTING.md) before submitting.
 

@@ -1,18 +1,18 @@
 {
   "issue": 99998,
   "owner": "example",
-  "scope": "Учебная сверка публикаций с карточкой W244798",
+  "scope": "Example duplicate check for the cathedral staircase in W244798",
   "checked": [
     {
       "url": "https://waralbum.ru/244798/",
-      "result": "Совпадают номер и сюжет основного источника W244798."
+      "result": "The record number and subject match the primary source for W244798."
     },
     {
       "url": "https://pastvu.com/p/1539956",
-      "result": "Фотография годится для проверки формы лестницы."
+      "result": "This comparison view helps establish the layout of the steps."
     }
   ],
-  "findings": "W244798 уже учтён. Повторное включение этой публикации раздвоило бы один кадр. Пример отчёта, а не новый результат.",
+  "findings": "The catalog already contains W244798. Adding this publication again would count a single exposure twice. This is a sample report.",
   "photos": []
 }
 
