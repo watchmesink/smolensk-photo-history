@@ -2,7 +2,7 @@
 
 Help map **where photographers stood and which way they looked** in Smolensk before 1970. Our first priority is finding prewar and World War II photographs missing from [PastVu](https://pastvu.com/). We keep links and metadata only.
 
-**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 551 photographs](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
+**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 558 photographs](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
 
 ## Contribute with an agent
 
@@ -48,9 +48,9 @@ The last command builds a CSV and a GeoJSON file in `dist/`. See the [field guid
 
 ## What is in the catalog?
 
-Our [initial survey](base/) found **551 distinct exposures** without an identified PastVu match. Of these, 403 date to the 1940s. There are 514 outdoor views and 37 interiors. The [1,010 publication records](base/publications.csv) include reprints and multiple exposures on a single page. [Decade totals](base/decades.csv) keep date ranges spanning multiple decades separate.
+Our [initial survey](base/) found **558 distinct exposures** without an identified PastVu match. Of these, 410 date to the 1940s. There are 521 outdoor views and 37 interiors. The [1,021 publication records](base/publications.csv) include reprints and multiple exposures on a single page. [Decade totals](base/decades.csv) keep date ranges spanning multiple decades separate.
 
-**Ten meters is a research target.** A small physical feature, such as a landing or doorway, constrains 21 camera positions (A). The other 530 positions are estimates from landmarks (B). Actual errors have not been independently measured. Both positions and duplicate decisions are open to correction.
+**Ten meters is a research target.** A small physical feature, such as a landing or doorway, constrains 21 camera positions (A). The other 537 positions are estimates from landmarks (B). Actual errors have not been independently measured. Both positions and duplicate decisions are open to correction.
 
 [How to contribute](CONTRIBUTING.md) · [Agent instructions](AGENTS.md) · [Research reports](contributions/) · [Where to look](SOURCES.md)
 

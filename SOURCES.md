@@ -20,12 +20,16 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#10. Forced labor in album 261](https://github.com/watchmesink/smolensk-photo-history/issues/10) | [Snow clearance](https://photo.rgakfd.ru/photo/229450038) and rail work in [no. 48](https://photo.rgakfd.ru/photo/230094161) and [no. 49](https://photo.rgakfd.ru/photo/229444695) |
 | [#11. Two Dnieper crossings](https://github.com/watchmesink/smolensk-photo-history/issues/11) | [Smolensk regional archive, PDF page 7](https://gaso-smolensk.ru/wp-content/uploads/2025/05/3.-vozrozhdenie-iz-pepla.pdf#page=7) and [Savin’s 1943 view](https://nat.museum-digital.de/object/935276) |
 | [#12. Bubleika Tower](https://github.com/watchmesink/smolensk-photo-history/issues/12) | [October 1943, 0-154718](https://photo.rgakfd.ru/photo/264316) and [a similar view](https://pastvu.com/p/1418407) across the same ruins |
+| [#13. Cinema entrance](https://github.com/watchmesink/smolensk-photo-history/issues/13) | [Children at a cinema in 1943](https://photo.rgakfd.ru/photo/256780), [prewar entrance](https://pastvu.com/p/2247770) and local cinema listings |
+| [#14. A gap in a Romanov album](https://github.com/watchmesink/smolensk-photo-history/issues/14) | Identify [0314](https://www.flickr.com/photos/193005003@N06/52442812232/in/album-72177720303064757/) and [0315](https://www.flickr.com/photos/193005003@N06/52443813905/in/album-72177720303064757/) between two known Smolensk views, 1912 |
 
 ## Russian state archives
 
 - The [Russian State Film and Photo Archive](https://photo.rgakfd.ru/) records photographers, dates and inventory numbers. Search both city and region descriptions. Check each catalog date independently.
 - The [State Archive of Contemporary History of Smolensk Region](https://archive-n.admin-smolensk.ru/deyatelnost/vystavki/album-1941-god-nachalo-vo/) identifies **Р-2736** as its photo collection. For a known match, compare [file 654, leaf 82, published as item 276](https://militera.org/books/pdf/docs/sb_bsd-smolenskaya-oblast.pdf#page=188) with [RGAKFD 0-153086](https://photo.rgakfd.ru/photo/264586), catalog ID `R264586`.
 - The [State Archive of Smolensk Region](https://gaso-smolensk.ru/ob-arhive/fondy/) also holds negatives, including wartime destruction and reconstruction. Look for photographer A. G. Liepinsh (А. Г. Лиепиньш). These are separate archives. Always give the archive name along with the collection number.
+- The [State Archive of the Russian Federation](https://statearchive.ru/434) has published Romanov albums. Look for visits in 1912 and 1914. The reference **ГА РФ, ф. 651, оп. 1, д. 261** on [PastVu 2065028](https://pastvu.com/p/2065028) corresponds to the title of [an album from 1912–1913](https://statearchive.ru/907). The archive gallery may group prints by page. Check folio numbers independently.
+- The [Institute for the History of Material Culture, Russian Academy of Sciences](https://www.archeo.ru/institute/scientific-departments/scientific-archive/funds/photo-department/numcasesdeadlinedates-f1-a55b7) holds early architectural surveys. Check [Pokryshkin’s Smolensk album pages](https://smolkrepost.ru/pokryshkin) against [PastVu](https://pastvu.com/p/469160) before counting a print.
 
 ## What we have verified in Amelin’s book
 
