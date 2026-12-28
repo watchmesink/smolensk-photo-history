@@ -27,7 +27,7 @@ class TestCatalog(unittest.TestCase):
         for k, value in (("lat", 54.0), ("lat", 32.05), ("year_to", 1970),
                          ("year_from", 1950), ("radius_m", 10.1), ("radius_m", False),
                          ("azimuth", 360), ("azimuth", -1), ("lon", float("nan")),
-                         ("location_class", "C"), ("interior", "да")):
+                         ("location_class", "C"), ("interior", "true")):
             with self.subTest(field=k), self.assertRaises(ValueError):
                 data = deepcopy(self.photo)
                 data["photos"][0][k] = value

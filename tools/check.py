@@ -21,15 +21,15 @@ def need(condition, reason):
 
 
 def fields(obj, names):
-    need(type(obj) is dict, "ожидался объект JSON")
+    need(type(obj) is dict, "Expected a JSON object")
     diff = set(names.split()) ^ set(obj)
-    need(not diff, "отсутствуют или лишние поля " + ", ".join(sorted(diff)))
+    need(not diff, "Missing or unexpected fields — " + ", ".join(sorted(diff)))
 
 
 def wording(value):
-    need(isinstance(value, str) and value.strip(), "нужен непустой текст")
+    need(isinstance(value, str) and value.strip(), "Expected nonempty text")
     need(not re.search(r"^\s*[=+@]|/Users/|data:image/|file://|BEGIN .*PRIVATE KEY", value, re.I),
-         "проверьте текст на локальные пути, формулы и приватные данные")
+         "Remove local paths, spreadsheet formulas and private data")
 
 
 def link(url):
@@ -37,10 +37,10 @@ def link(url):
     u = urlsplit(url)
     need(u.scheme in {"http", "https"} and u.hostname and "." in u.hostname
          and not u.username and not u.password and not re.search(r"\s", url),
-         "нужна публичная ссылка на источник")
+         "Expected a public source URL")
     need(not set(k.lower() for k in parse_qs(u.query)) &
          {"token", "key", "sig", "auth", "password", "session", "access_token"},
-         "замените ссылку с ключом постоянной ссылкой на публичный источник")
+         "Replace URL with a stable public link without access keys")
 
 
 def inside(x, y):
@@ -52,41 +52,41 @@ def inside(x, y):
 
 def validate(r, number, ids, sources):
     fields(r, REPORT)
-    need(type(r["issue"]) is int and r["issue"] == number > 0, "не совпадает номер задачи")
+    need(type(r["issue"]) is int and r["issue"] == number > 0, "Issue number must match the filename")
     for k in ("owner", "scope", "findings"):
         wording(r[k])
-    need(re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9-]{0,38}", r["owner"]), "нужен логин GitHub")
-    need(type(r["checked"]) is list and r["checked"], "нет проверенных источников")
+    need(re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9-]{0,38}", r["owner"]), "Enter a GitHub username without @")
+    need(type(r["checked"]) is list and r["checked"], "List the sources you checked")
     for c in r["checked"]:
         fields(c, "url result")
         link(c["url"])
         wording(c["result"])
-    need(type(r["photos"]) is list, "photos должен быть массивом")
+    need(type(r["photos"]) is list, "photos must be an array")
     for p in r["photos"]:
         fields(p, PHOTO)
         for k in "id title dating locator place evidence comparison".split():
             wording(p[k])
         key = p["id"]
-        need(re.fullmatch(f"s{number}-[0-9]{{2,}}", key) and key not in ids, "проверьте ID " + key)
+        need(re.fullmatch(f"s{number}-[0-9]{{2,}}", key) and key not in ids, "Check ID " + key)
         ids.add(key)
         link(p["url"])
         host = urlsplit(p["url"]).hostname.lower()
-        need(host != "pastvu.com" and not host.endswith(".pastvu.com"), "PastVu служит для сверки")
+        need(host != "pastvu.com" and not host.endswith(".pastvu.com"), "Use PastVu only as a comparison source")
         src = (p["url"], p["locator"].strip().casefold())
-        need(src not in sources, "такая публикация с этим указателем уже учтена")
+        need(src not in sources, "This publication and locator are already in the catalog")
         sources.add(src)
         need(type(p["year_from"]) is int and type(p["year_to"]) is int and
-             1800 <= p["year_from"] <= p["year_to"] < 1970, "проверьте годы съёмки")
+             1800 <= p["year_from"] <= p["year_to"] < 1970, "Check exposure years")
         for k in ("lat", "lon", "radius_m", "azimuth"):
-            need(type(p[k]) in (int, float) and math.isfinite(p[k]), "нужно число в " + k)
-        need(inside(p["lon"], p["lat"]), "точка вне границ Смоленска")
-        need(0 <= p["azimuth"] < 360, "азимут от 0 до 360 без 360")
-        need(0 < p["radius_m"] <= 10, "положение камеры недостаточно точно для photos")
-        need(p["location_class"] in ("A", "B") and type(p["interior"]) is bool, "класс или интерьер")
-        need(type(p["controls"]) is list, "нужны ссылки на ориентиры")
+            need(type(p[k]) in (int, float) and math.isfinite(p[k]), "Expected a finite number in " + k)
+        need(inside(p["lon"], p["lat"]), "The camera position is outside Smolensk")
+        need(0 <= p["azimuth"] < 360, "The bearing must be at least 0 and less than 360 degrees")
+        need(0 < p["radius_m"] <= 10, "The camera radius must be positive and at most 10 m")
+        need(p["location_class"] in ("A", "B") and type(p["interior"]) is bool, "Check location_class and interior")
+        need(type(p["controls"]) is list, "Provide an array of control URLs")
         for url in p["controls"]:
             link(url)
-        need(len(set(p["controls"]) - {p["url"]}) >= 2, "укажите две разные контрольные ссылки")
+        need(len(set(p["controls"]) - {p["url"]}) >= 2, "Provide two distinct control URLs besides the source")
 
 
 def read_csv(name):
@@ -96,28 +96,28 @@ def read_csv(name):
 
 def unique(pairs):
     obj = dict(pairs)
-    need(len(pairs) == len(obj), "повторяющиеся поля JSON")
+    need(len(pairs) == len(obj), "Duplicate JSON keys")
     return obj
 
 
 def check():
     rows = read_csv("photos.csv")
-    ids = {x["ID"] for x in rows}
-    need(len(rows) == len(ids) and all(ids), "повтор ID в базовом срезе")
+    ids = {x["id"] for x in rows}
+    need(len(rows) == len(ids) and all(ids), "Duplicate or empty ID in seed")
     publications = read_csv("publications.csv")
     grouped = {}
     for item in publications:
-        key = item["ID кадра"]
-        need(key in ids, "публикация с неизвестным ID " + key)
+        key = item["photo_id"]
+        need(key in ids, "Publication points to unknown ID " + key)
         grouped.setdefault(key, []).append(item)
     for x in rows:
-        pubs = grouped.get(x["ID"], [])
-        need(len(pubs) == int(x["Публикаций"]) and sum(s["Основная"] == "да" for s in pubs) == 1,
-             "расхождение с публикациями " + x["ID"])
-        need(1800 <= int(x["С года"]) <= int(x["По год"]) < 1970, "неверный год " + x["ID"])
-        need(0 <= int(x["Азимут от севера, °"]) < 360, "неверный азимут " + x["ID"])
-        need(inside(float(x["Долгота"]), float(x["Широта"])), "вне города " + x["ID"])
-    sources = {(x["Ссылка"], x["Где искать"].strip().casefold())
+        pubs = grouped.get(x["id"], [])
+        need(len(pubs) == int(x["publication_count"]) and sum(s["primary"] == "true" for s in pubs) == 1,
+             "Publication count or primary record mismatch for " + x["id"])
+        need(1800 <= int(x["year_from"]) <= int(x["year_to"]) < 1970, "Invalid year for " + x["id"])
+        need(0 <= int(x["azimuth"]) < 360, "Invalid bearing for " + x["id"])
+        need(inside(float(x["lon"]), float(x["lat"])), "Outside the city boundary — " + x["id"])
+    sources = {(x["url"], x["locator"].strip().casefold())
                for x in publications}
     reports = []
     for path in sorted(FOLDER.iterdir()):
@@ -125,7 +125,7 @@ def check():
             continue
         try:
             need(path.is_file() and not path.is_symlink() and re.fullmatch(r"[1-9][0-9]*\.json", path.name),
-                 "разрешены только файлы <номер>.json")
+                 "Expected a regular file named <issue-number>.json")
             report = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
             validate(report, int(path.stem), ids, sources)
             reports.append(report)
@@ -138,7 +138,7 @@ if __name__ == "__main__":
     try:
         base, entries = check()
     except (ValueError, TypeError, OSError) as exc:
-        sys.exit("Ошибка — " + str(exc))
-    print("OK. Базовых кадров", len(base), "· отчётов", len(entries),
-          "· новых кадров", sum(len(r["photos"]) for r in entries))
+        sys.exit("Error — " + str(exc))
+    print("OK. Seed exposures", len(base), "· reports", len(entries),
+          "· new exposures", sum(len(r["photos"]) for r in entries))
 

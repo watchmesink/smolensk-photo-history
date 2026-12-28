@@ -16,6 +16,13 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#6. Multi-image postcards](https://github.com/watchmesink/smolensk-photo-history/issues/6) | [Petrovsky](https://commons.wikimedia.org/wiki/File:Smolensk_by_Petrovsky_%26_R.T.K._-_Cathedral_%26_Fortress_Tower.jpg), [Fisher](https://commons.wikimedia.org/wiki/File:Smolensk_by_K._Fisher_-_001._Fortress_wall.jpg) |
 | [#7. The Hagen market series](https://github.com/watchmesink/smolensk-photo-history/issues/7) | [СМЗ КП 36357](https://goskatalog.ru/portal/#/collections?id=9039145) |
 | [#8. Liberation in 1943](https://github.com/watchmesink/smolensk-photo-history/issues/8) | [СОМ 20280](https://goskatalog.ru/portal/#/collections?id=12533796), Lenin Square and the theater |
+| [#9. Kalinin plant in 1943](https://github.com/watchmesink/smolensk-photo-history/issues/9) | Compare [October](https://photo.rgakfd.ru/photo/298628), [November](https://photo.rgakfd.ru/photo/267398) and regional archive print Р-2736/1/654/71 |
+
+## Russian state archives
+
+- The [Russian State Film and Photo Archive](https://photo.rgakfd.ru/) records photographers, dates and inventory numbers. Search both city and region descriptions. Check each catalog date independently.
+- The [State Archive of Contemporary History of Smolensk Region](https://archive-n.admin-smolensk.ru/deyatelnost/vystavki/album-1941-god-nachalo-vo/) identifies **Р-2736** as its photo collection. For a known match, compare [file 654, leaf 82, published as item 276](https://militera.org/books/pdf/docs/sb_bsd-smolenskaya-oblast.pdf#page=188) with [RGAKFD 0-153086](https://photo.rgakfd.ru/photo/264586), catalog ID `R264586`.
+- The [State Archive of Smolensk Region](https://gaso-smolensk.ru/ob-arhive/fondy/) also holds negatives, including wartime destruction and reconstruction. Look for photographer A. G. Liepinsh (А. Г. Лиепиньш). These are separate archives. Always give the archive name along with the collection number.
 
 ## What we have verified in Amelin’s book
 
