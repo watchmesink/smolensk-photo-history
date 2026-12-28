@@ -103,14 +103,25 @@ def unique(pairs):
 def check():
     rows = read_csv("photos.csv")
     ids = {x["ID"] for x in rows}
-    need(len(rows) == len(ids), "повтор ID в базовом срезе")
+    need(len(rows) == len(ids) and all(ids), "повтор ID в базовом срезе")
+    publications = read_csv("publications.csv")
+    grouped = {}
+    for item in publications:
+        key = item["ID кадра"]
+        need(key in ids, "публикация с неизвестным ID " + key)
+        grouped.setdefault(key, []).append(item)
     for x in rows:
+        pubs = grouped.get(x["ID"], [])
+        need(len(pubs) == int(x["Публикаций"]) and sum(s["Основная"] == "да" for s in pubs) == 1,
+             "расхождение с публикациями " + x["ID"])
+        need(1800 <= int(x["С года"]) <= int(x["По год"]) < 1970, "неверный год " + x["ID"])
+        need(0 <= int(x["Азимут от севера, °"]) < 360, "неверный азимут " + x["ID"])
         need(inside(float(x["Долгота"]), float(x["Широта"])), "вне города " + x["ID"])
     sources = {(x["Ссылка"], x["Где искать"].strip().casefold())
-               for x in read_csv("publications.csv")}
+               for x in publications}
     reports = []
     for path in sorted(FOLDER.iterdir()):
-        if path.name == "README.md":
+        if path.name in ("README.md", ".DS_Store"):
             continue
         try:
             need(path.is_file() and not path.is_symlink() and re.fullmatch(r"[1-9][0-9]*\.json", path.name),
