@@ -26,6 +26,10 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#16. The bishops’ burial chamber](https://github.com/watchmesink/smolensk-photo-history/issues/16) | Check [RGAKFD П-2930](https://photo.rgakfd.ru/photo/1200488) against the historical descriptions of the two cathedrals and the portraits behind the monuments |
 | [#17. Two station buildings](https://github.com/watchmesink/smolensk-photo-history/issues/17) | Find a measurement of the Riga–Oryol building for [four exposures from 1943](base/methods/station/) |
 | [#18. Excavations at Smyadin](https://github.com/watchmesink/smolensk-photo-history/issues/18) | Five views from 1908, including the [south wall](https://commons.wikimedia.org/wiki/File:Cathedral_of_Saints_Boris_and_Gleb_on_Smyadin_03.jpg) and [west gallery](https://commons.wikimedia.org/wiki/File:Cathedral_of_Saints_Boris_and_Gleb_on_Smyadin_10.jpg) |
+| [#19. Postcard sets, 1960s and 1970s](https://github.com/watchmesink/smolensk-photo-history/issues/19) | [СМЗ КП 30089/113](https://goskatalog.ru/portal/#/collections?id=21951543) and [/140](https://goskatalog.ru/portal/#/collections?id=21951054) |
+| [#20. The linen mill and workers’ housing](https://github.com/watchmesink/smolensk-photo-history/issues/20) | [Reconstruction in 1945](https://goskatalog.ru/portal/#/collections?id=9070628) and [housing in 1947](https://goskatalog.ru/portal/#/collections?id=9073387) |
+| [#21. Kaverznev’s 1952 survey](https://github.com/watchmesink/smolensk-photo-history/issues/21) | [ГНИМА ОФ-5661/175](https://goskatalog.ru/portal/#/collections?id=10459636) and [/176](https://goskatalog.ru/portal/#/collections?id=10459656) |
+| [#22. Granovsky’s 1963 album](https://github.com/watchmesink/smolensk-photo-history/issues/22) | [Smirnov Square](https://goskatalog.ru/portal/#/collections?id=12534020) and [Rossiya hotel](https://goskatalog.ru/portal/#/collections?id=12533926) |
 
 ## Russian state archives
 
