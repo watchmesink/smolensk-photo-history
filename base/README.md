@@ -19,7 +19,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 
 ## Sources
 
-Each primary publication links to a catalog entry, album, forum post or book. Use `locator` for the record number, panel, page or original caption. `source_original` and `collection_original` preserve names in the source language. English names are search aids. The seed retains original Russian field notes and historical spellings. Please write new research in English.
+Each primary publication links to a catalog entry, album, forum post or book. Use `locator` for the record number, panel, page or original caption. `source_original`, `place_original` and `collection_original` preserve names in the source language. English names are search aids. The seed retains original Russian field notes and historical spellings. Please write new research in English.
 
 The source of the picture may differ from the publisher of a reproduction. Trace the photographer or archive separately where possible. Do not copy image files, private links or credentials into a report.
 

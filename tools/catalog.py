@@ -41,6 +41,8 @@ def normalized(text):
 
 def search(rows, query="", near=None, years=None):
     aliases = defaultdict(list)
+    for s in read_csv("photos.csv"):
+        aliases[s["id"]].append(s["place_original"])
     for s in read_csv("publications.csv"):
         aliases[s["photo_id"]].append(" ".join((s["url"], s["source"],
                                                s["locator"], s["publication_id"],

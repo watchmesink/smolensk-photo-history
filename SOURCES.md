@@ -17,6 +17,9 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#7. The Hagen market series](https://github.com/watchmesink/smolensk-photo-history/issues/7) | [СМЗ КП 36357](https://goskatalog.ru/portal/#/collections?id=9039145) |
 | [#8. Liberation in 1943](https://github.com/watchmesink/smolensk-photo-history/issues/8) | [СОМ 20280](https://goskatalog.ru/portal/#/collections?id=12533796), Lenin Square and the theater |
 | [#9. Kalinin plant in 1943](https://github.com/watchmesink/smolensk-photo-history/issues/9) | Compare [October](https://photo.rgakfd.ru/photo/298628), [November](https://photo.rgakfd.ru/photo/267398) and regional archive print Р-2736/1/654/71 |
+| [#10. Forced labor in album 261](https://github.com/watchmesink/smolensk-photo-history/issues/10) | [Snow clearance](https://photo.rgakfd.ru/photo/229450038) and rail work in [no. 48](https://photo.rgakfd.ru/photo/230094161) and [no. 49](https://photo.rgakfd.ru/photo/229444695) |
+| [#11. Two Dnieper crossings](https://github.com/watchmesink/smolensk-photo-history/issues/11) | [Smolensk regional archive, PDF page 7](https://gaso-smolensk.ru/wp-content/uploads/2025/05/3.-vozrozhdenie-iz-pepla.pdf#page=7) and [Savin’s 1943 view](https://nat.museum-digital.de/object/935276) |
+| [#12. Bubleika Tower](https://github.com/watchmesink/smolensk-photo-history/issues/12) | [October 1943, 0-154718](https://photo.rgakfd.ru/photo/264316) and [a similar view](https://pastvu.com/p/1418407) across the same ruins |
 
 ## Russian state archives
 
