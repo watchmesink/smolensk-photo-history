@@ -3,11 +3,12 @@ import csv
 import json
 import tempfile
 import unittest
+from collections import Counter
 from copy import deepcopy
 from pathlib import Path
 
-from check import ROOT, check, unique, validate, read_csv, inside
-from catalog import museum_items, inventory, search, export, streets, album_topics, select, period_of
+from check import link, ROOT, check, unique, validate, read_csv, inside
+from catalog import reference_rows, museum_items, inventory, search, export, streets, album_topics, select, period_of
 
 
 def example(name):
@@ -149,6 +150,44 @@ class TestCatalog(unittest.TestCase):
                 self.assertIn(r["entry_linked_from_pastvu"], (r["som_12862"], r["som_12863"]))
             if r["parallel_ok_publication"] or r["entry_linked_from_pastvu"]:
                 self.assertTrue(r["compare_pastvu"].startswith("https://pastvu.com/p/"))
+
+    def test_reference_search(self):
+        self.assertEqual(len(reference_rows("Amelin", books=True)), 122)
+        self.assertEqual(len(reference_rows("Смоленск освобождённый", books=True)), 46)
+        self.assertEqual(reference_rows("  "), [])
+        self.assertEqual(reference_rows("1148142"), reference_rows("P1148142"))
+        target = "https://pastvu.com/p/1148142"
+        for q in ["O870670133272", "870670133272",
+                  "https://ok.ru/smolenskgu/album/55711652970520/870670133272"]:
+            self.assertIn(target, {r["pastvu"] for r in reference_rows(q)})
+        self.assertEqual(reference_rows("246720", books=True)[0]["first_year"], "1948")
+
+    def test_reference_tables(self):
+        books = read_csv("book-index.csv")
+        cited = Counter(r["book"] for r in books)
+        self.assertEqual(cited, {"occupation": 122, "liberation": 46, "ethnography": 75,
+                                 "return": 271, "greetings": 366, "photographers": 30,
+                                 "anniversary": 51, "provincial": 53})
+        seen = set()
+        counts = Counter()
+        seed = {r["publication_id"] for r in read_csv("publications.csv")}
+        for r in read_csv("overlap.csv"):
+            k = (r["pastvu"], r["external_id"])
+            self.assertNotIn(k, seen)
+            seen.add(k)
+            self.assertNotIn(r["external_id"], seed)
+            self.assertIn(r["check"], {"close", "reviewed", "possible"})
+            self.assertTrue(r["locator"] and r["collection"])
+            self.assertTrue(r["pastvu"].startswith("https://pastvu.com/p/"))
+            self.assertNotIn("photos.google.com", r["url"])
+            link(r["url"])
+            counts[r["pastvu"]] += 1
+        for r in books:
+            self.assertTrue(r["topics"] and r["book_original"])
+            self.assertEqual(counts[r["pastvu"]], int(r["overlap_links"]))
+            self.assertLessEqual(int(r["first_year"]), int(r["last_year"]))
+            for u in r["catalog_urls"].split():
+                link(u)
 
     def test_museum_index(self):
         for series, total in [("30089", 115), ("37196", 45), ("5661", 89), ("14533", 74),

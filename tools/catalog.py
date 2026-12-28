@@ -227,6 +227,44 @@ def select(rows, *, period=None, pin=None, max_radius=None, directed=False):
         yield p
 
 
+def reference_rows(query, books=False):
+    """Look for a book credit or a potentially shared image without querying the web."""
+    terms = normalized(query).split()
+    if not terms:
+        return []
+    items = read_csv("book-index.csv" if books else "overlap.csv")
+    results = []
+    for r in items:
+        words = normalized(" ".join(r.values()))
+        number = r["pastvu"].rsplit("/", 1)[-1]
+        keys = {number, "p" + number, normalized(r.get("external_id", ""))}
+        if not books:
+            keys.add(normalized(r["locator"]))
+            keys.update(re.findall(r"\b[0-9]{5,}\b", r["url"]))
+        if all((t in keys if re.fullmatch(r"p?[0-9]{5,}", t) else t in words) for t in terms):
+            results.append(r)
+    return results
+
+
+def print_references(query, count=False, books=False):
+    items = reference_rows(query, books)
+    if not count:
+        for r in items:
+            if books:
+                print(r["book"], r["edition_year"], "·", r["pastvu"], "·",
+                      r["first_year"], r["last_year"], "·", r["topics"],
+                      "· Other links to check", r["overlap_links"])
+                if r["catalog_urls"]:
+                    print("  Museum citations ·", r["catalog_urls"])
+                if r["pokryshkin_in_description"] == "true":
+                    print("  Description mentions Pokryshkin albums")
+            else:
+                print(r["pastvu"], "·", r["check"], "·", r["external_id"], r["collection"],
+                      r["locator"], "·", r["url"])
+    print("Book citations" if books else "Pairs to check", len(items), "· PastVu records",
+          len({r["pastvu"] for r in items}), "· Separate from exposure totals")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Search or export the historical photo catalog of Smolensk.")
     parser.add_argument("query", nargs="?", default="", help="name, ID or URL")
@@ -239,6 +277,8 @@ def main():
     parser.add_argument("--directed", action="store_true", help="only cameras with a bearing")
     parser.add_argument("--count", action="store_true", help="show the number of matches only")
     parser.add_argument("--years", nargs=2, type=int, metavar=("FROM", "TO"))
+    parser.add_argument("--book", metavar="TERMS", help="search eight book credits on PastVu")
+    parser.add_argument("--overlap", metavar="TERMS", help="find candidate reprints by external ID, URL or PastVu ID")
     parser.add_argument("--series", metavar="ITEM", help="find a museum number, range, place, title or URL")
     parser.add_argument("--album", metavar="TOPIC", help="look up the two 1929–1935 construction albums")
     parser.add_argument("--street", metavar="NAME", help="look up names in the December 1941 street index")
@@ -246,6 +286,14 @@ def main():
     args = parser.parse_args()
     if args.max_radius is not None and (not math.isfinite(args.max_radius) or args.max_radius <= 0):
         parser.error("Use a positive radius in meters")
+    if args.book is not None or args.overlap is not None:
+        terms = args.book if args.book is not None else args.overlap
+        if ((args.book is not None and args.overlap is not None) or not terms.strip() or args.query
+                or args.series is not None or args.album is not None or args.street is not None
+                or args.period or args.pin or args.directed or args.max_radius or args.near or args.years or args.export):
+            parser.error("Choose --book TERMS or --overlap TERMS on its own or with --count")
+        print_references(terms, args.count, args.book is not None)
+        return
     if args.series is not None:
         if (not args.series.strip() or args.query or args.album is not None or args.street is not None
                 or args.period or args.pin or args.directed or args.max_radius or args.near or args.years or args.export):

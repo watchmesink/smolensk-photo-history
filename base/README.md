@@ -8,6 +8,8 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [publications.csv](publications.csv) | One row per publication or panel. Join `photo_id` to `photos.id`. A single exposure can have many publications. A single URL can host several exposures. |
 | [sources.csv](sources.csv) | Collections contributing at least one exposure. Counts overlap across sources. The search volume includes repeats and may omit items found by hand. |
 | [smolensk-archive.csv](smolensk-archive.csv) | A research guide to 26 collections at the State Archive of Smolensk Region (GASO). Inventory links are counts of references on each collection page. The descriptions do not establish how many usable photos there are. |
+| [book-index.csv](book-index.csv) | Source credits for [eight books](#book-credits) found on PastVu. |
+| [overlap.csv](overlap.csv) | [Possible reprints](#pair-checks) indexed by publication and PastVu ID. |
 | [museum-index.csv](museum-index.csv) | Provisional sites and publication checks for seven [museum series](#museum-series). |
 | [construction-index.csv](construction-index.csv) | A subject index linking two museum albums from 1929–1935. It is separate from the photo count. |
 | [streets-1941.csv](streets-1941.csv) | A transcription of street and place names in the municipal order of 13 December 1941, with separate German search hints. |
@@ -16,6 +18,47 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [city.geojson](city.geojson) | City boundary for the local validator. Geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/relation/3339993), [ODbL 1.0](https://www.openstreetmap.org/copyright). |
 
 A [worked example at the station](methods/station/) shows how scale affects the four approximate camera locations from 1943. It includes a reproducible test and numerical observations.
+
+## Books and possible reprints
+
+Use these two lookups **before** proposing a new exposure. They contain references to records on [PastVu](https://pastvu.com/). They contribute zero photographs to the additional count.
+
+```sh
+python3 tools/catalog.py --book 'occupation cathedral'
+python3 tools/catalog.py --book 'liberation railway'
+python3 tools/catalog.py --book 'Смоленск 1100'
+python3 tools/catalog.py --overlap P1148142
+python3 tools/catalog.py --overlap https://ok.ru/smolenskgu/album/55711652970520/870670133272
+```
+
+### Book credits
+
+[book-index.csv](book-index.csv) contains 1,014 citations in the **source** field of the city snapshot, including its unplaced records. Search by the key below, the book title, a name, an English subject or a PastVu number.
+
+| Key | Publication as identified from the source | Citations | With an external comparison |
+|---|---|---:|---:|
+| `occupation` | S. Amelin, D. Ivochkin and I. Trapeznikov, [Смоленск в оккупации, 2015](https://search.rsl.ru/ru/record/01008164060) | 122 | 57 |
+| `liberation` | Smolensk Museum Reserve, [В Смоленске освобожденном…, 2008](https://www.smolensk-museum.ru/kiosk/cd-izdaniya/velikaya_otechestvennaya_voyna_na_smolenschine_v_smolenske_osvobozhdennom/) | 46 | 46 |
+| `greetings` | D. Ivochkin and I. Trapeznikov, Привет из Смоленска, 2013 | 366 | 332 |
+| `return` | D. Ivochkin and I. Trapeznikov, Возвращение в Смоленск, 2015 | 271 | 269 |
+| `ethnography` | F. Modestov, Смоленский этнографический альбом, 2000 | 75 | 70 |
+| `provincial` | Губернский город Смоленск, 2008 and 2009 | 53 | 51 |
+| `anniversary` | Смоленск 1100. Виды города, 1963 | 51 | 51 |
+| `photographers` | Yu. Balbyshkin and L. Stepchenkov, Фотографы Смоленщины 1858–1918 гг., 2012 | 30 | 24 |
+
+A credit identifies a source named on the record. We have not verified every edition against the printed pages. Keep the [expanded 2020 edition](https://search.rsl.ru/ru/record/01010795490) separate. The `liberation` label follows the shortened form «Смоленск освобожденный» in the credits. The 46 dates include [1948](https://pastvu.com/p/246720) and [1960–1975](https://pastvu.com/p/246702). Check them against the original publication. The two dates in each row are the limits of the PastVu estimate.
+
+The English `topics` are search hints derived from words in the record title. They can miss a landmark, include an incidental reference or conflate names. For instance, a bridge can be an overpass or a river crossing. `catalog_urls` lists Russian State Catalog references in the same source field. The Pokryshkin flag comes from a separate search in the **description**. It does not identify the photographer.
+
+### Pair checks
+
+[overlap.csv](overlap.csv) indexes comparisons between external publications and PastVu. Each line connects **one publication or panel** with **one PastVu page**. The same item may have multiple comparisons. A gallery URL can cover dozens of items. Check its `locator`. For the Aml compilation the link points to the [public forum post](https://forum.smolensk.ws/viewtopic.php?p=10094095#p10094095). Use the item identifier alongside its number in the survey. The album order can change. These numbers have no relationship to page numbers in the book.
+
+- `reviewed` means we recorded a positive comparison by hand. One example is the [staircase postcard on OK](https://ok.ru/smolenskgu/album/55711652970520/870670133272) and a [closer crop on PastVu](https://pastvu.com/p/1148142). Align the belfry and the windows before checking shadows.
+- `close` and `possible` are two levels of visual similarity in an earlier survey. The closer level required at least 32 matched grid cells spanning 12% of either frame. It also required a median position error of at most 0.7 pixels at comparison size, a greyscale correlation of at least 0.94 and a fine-detail correlation of at least 0.84. Similar buildings, a fixed watermark or neighboring exposures can cause false matches. Recheck before making any claim.
+- The survey includes comparison material outside the exact city and year filters. The index omits weaker suggestions, known false positives and indirect links. A missing match here says nothing conclusive about novelty. Check PastVu directly, including [photographs without coordinates](https://pastvu.com/ps?f=r!380_geo!0_s!5_t!1_y!1826!1979).
+
+Keep all contributions text-only. Use descriptions, source and inventory numbers, or observations from material already available to you. Do not download or attach images.
 
 ## Construction albums of 1929–1935
 
