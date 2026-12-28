@@ -35,6 +35,7 @@ The document gives German names in Cyrillic. A **?** and `reading_uncertain=true
 ## Camera and dates
 
 - `lat`, `lon` give the camera position in WGS 84. `azimuth` is the clockwise bearing in degrees from true north. `direction` gives the nearest of 16 compass points. Six decimal places preserve calculation results. They imply no survey-grade precision.
+- `radius_band_m` groups estimates by radius from the proposed camera position. **10** covers estimates up to 10 m. **20** covers estimates above 10 m and up to 20 m inclusive. These are research estimates. No independent survey has verified the errors. `band_10m` and `band_20m` in the decade table are mutually exclusive. Their sum gives `additional_photos`.
 - Use `location_class=A` for the strongest physical constraints. B means a reconstruction from landmarks. Open `map_url`, check the reasoning in `evidence` and compare `comparison_urls` and `osm_references`. These last two fields contain space-separated links. Filter `interior=false` for outdoor views.
 - `year_from` and `year_to` are inclusive. `date_basis` distinguishes individual dates (I), dates based on series or historical context (S) and intervals spanning multiple decades (U). Read `dating` before using a lower bound as evidence. Some early bounds simply delimit an uncertain historical period.
 - A missing PastVu match is provisional. The scope and date of the comparison are in the [source guide](../SOURCES.md).

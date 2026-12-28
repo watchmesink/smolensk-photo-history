@@ -25,13 +25,38 @@ class TestCatalog(unittest.TestCase):
 
     def test_numeric_fields(self):
         for k, value in (("lat", 54.0), ("lat", 32.05), ("year_to", 1970),
-                         ("year_from", 1950), ("radius_m", 10.1), ("radius_m", False),
+                         ("year_from", 1950), ("radius_m", 20.1), ("radius_m", 0),
+                         ("radius_m", -1), ("radius_m", False), ("radius_m", float("inf")),
                          ("azimuth", 360), ("azimuth", -1), ("lon", float("nan")),
                          ("location_class", "C"), ("interior", "true")):
             with self.subTest(field=k), self.assertRaises(ValueError):
                 data = deepcopy(self.photo)
                 data["photos"][0][k] = value
                 validate(data, data["issue"], set(), set())
+
+    def test_radius_bands(self):
+        for value, expected in ((4.5, 10), (10, 10), (10.01, 20), (17, 20), (20, 20)):
+            with self.subTest(radius=value):
+                data = deepcopy(self.photo)
+                data["photos"][0]["radius_m"] = value
+                validate(data, data["issue"], set(), set())
+                record, = inventory([], [data])
+                self.assertEqual(record["radius_band_m"], expected)
+                self.assertEqual(record["radius_m"], value)
+
+    def test_radius_totals(self):
+        base, _ = check()
+        with (ROOT / "base" / "decades.csv").open(encoding="utf-8") as f:
+            totals = list(csv.DictReader(f))
+        self.assertEqual(int(totals[-1]["additional_photos"]), len(base))
+        for t in totals:
+            period = t["period"]
+            rows = [p for p in base if period == "Total" or
+                    (p["decade"] or "Multiple decades") == period]
+            self.assertEqual(len(rows), int(t["additional_photos"]))
+            for b in ("10", "20"):
+                self.assertEqual(sum(p["radius_band_m"] == b for p in rows),
+                                 int(t["band_" + b + "m"]))
 
     def test_fields(self):
         for k, value in (("url", "file:///test"), ("controls", []),
@@ -96,6 +121,7 @@ class TestCatalog(unittest.TestCase):
             self.assertEqual(len(data["features"]), len(rows))
             point = next(x for x in data["features"] if x["id"] == "W244798")
             self.assertEqual(point["geometry"]["coordinates"], [32.053498, 54.788536])
+            self.assertEqual(point["properties"]["radius_band_m"], 10)
             with (Path(tmp) / "catalog.csv").open(encoding="utf-8-sig") as f:
                 self.assertEqual(len(list(csv.DictReader(f))), len(rows))
 

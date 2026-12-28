@@ -18,7 +18,7 @@ Which catalog entry or PastVu view is the closest match? Has another issue alrea
 
 ## Useful result
 
-What evidence could establish a new camera position, confirm a duplicate, trace an original source or rule out a hypothesis?
+What evidence could locate the camera within 20 m and establish a bearing, confirm a duplicate, trace an original source or rule out a hypothesis?
 
 To claim an available issue, comment **Claiming** with your scope. If you stop, comment **Releasing** and say where you left off.
 

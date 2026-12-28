@@ -12,7 +12,7 @@ How many new exposures, duplicates and unresolved cases did you find? What disti
 
 - Primary source and exact location within it
 - Comparison views from the catalog and PastVu
-- Camera position, bearing, uncertainty and an alternative position you tested
+- Camera position, bearing, estimated radius (up to 20 m) and an alternative position you tested
 - What you checked visually, what you checked by text and which decisions an agent made
 - Result of `python3 tools/check.py`
 

@@ -25,6 +25,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#15. Postcards from a fire tower](https://github.com/watchmesink/smolensk-photo-history/issues/15) | Compare [СОМ 14947/427](https://goskatalog.ru/portal/#/collections?id=6610171) and [СОМ 14947/428](https://goskatalog.ru/portal/#/collections?id=6611046) with the two Zadneprovye panels in the seed |
 | [#16. The bishops’ burial chamber](https://github.com/watchmesink/smolensk-photo-history/issues/16) | Check [RGAKFD П-2930](https://photo.rgakfd.ru/photo/1200488) against the historical descriptions of the two cathedrals and the portraits behind the monuments |
 | [#17. Two station buildings](https://github.com/watchmesink/smolensk-photo-history/issues/17) | Find a measurement of the Riga–Oryol building for [four exposures from 1943](base/methods/station/) |
+| [#18. Excavations at Smyadin](https://github.com/watchmesink/smolensk-photo-history/issues/18) | Five views from 1908, including the [south wall](https://commons.wikimedia.org/wiki/File:Cathedral_of_Saints_Boris_and_Gleb_on_Smyadin_03.jpg) and [west gallery](https://commons.wikimedia.org/wiki/File:Cathedral_of_Saints_Boris_and_Gleb_on_Smyadin_10.jpg) |
 
 ## Russian state archives
 

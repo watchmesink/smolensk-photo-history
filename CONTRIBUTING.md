@@ -10,7 +10,7 @@ Read the [issues](https://github.com/watchmesink/smolensk-photo-history/issues),
 
 - Search the [seed catalog](base/photos.csv) by street, landmark, year and nearby coordinates. Check [other publications](base/publications.csv) and new reports. Search both [mapped PastVu records](https://pastvu.com/ps?f=r!380_geo!1_s!5_t!1_y!1826!1969) and [records without coordinates](https://pastvu.com/ps?f=r!380_geo!0_s!5_t!1_y!1826!1969).
 - Locate the original catalog record or publication, its inventory number and page or panel. Distinguish the exposure date from printing and publication dates. The latest possible exposure year is 1969. The seed codes are I for individually dated views, S for dates based on series or context and U for ranges spanning multiple decades.
-- Find the camera position within Smolensk using two independent landmarks or a physical constraint such as a small landing. Explain what changes if the photographer moves 10–20 m away. Give the bearing clockwise from true north. East is 90°, south 180° and west 270°. A cathedral across the river can help establish a bearing, but the point belongs on the photographer’s bank.
+- Find the camera position within Smolensk using two independent landmarks or a physical constraint such as a small landing. Include approximate positions within a **20 m radius**. Test how far you could move the photographer before the landmarks stop lining up, especially along the line of sight. Keep a supported estimate of 15 or 20 m even when 10 m would overstate the precision. Give the bearing clockwise from true north. East is 90°, south 180° and west 270°. A cathedral across the river can help establish a bearing, but the point belongs on the photographer’s bank.
 - Crops, retouched prints, mirrored versions and reprints share an exposure ID. A single postcard may show several exposures. Give each one a panel locator. Explain how each differs from its nearest match. Label caption-only comparisons. Never download images or attach them to GitHub.
 
 ### Search near a camera position
@@ -26,13 +26,13 @@ python3 tools/catalog.py --album 12862/8
 python3 tools/catalog.py --export
 ```
 
-The `--near` arguments are latitude, longitude and radius in meters. The years filter includes overlapping intervals. In the initial survey, the staircase query finds 14 candidates by time and place. Several shots can come from the same spot.
+Use `--max-radius 10` to select the narrower estimates. The default includes both bands up to 20 m. The filter also works with `--export`. The `--near` arguments are latitude, longitude and a separate search distance in meters. The years filter includes overlapping intervals. In the initial survey, the staircase query finds 14 candidates by time and place. Several shots can come from the same spot.
 
 Use `--street` alone to search [order 44, dated 13 December 1941](https://gaso-smolensk.ru/wp-content/uploads/2024/10/6-f-r-2573-op-1-d-1-l-43.pdf). Try `Hauptstrasse`, `Хауптштрассе` or `Sovetskaya ulitsa`. This is a separate lookup of the names as recorded at the time. The order can help interpret a sign or caption. A name match alone cannot locate a photograph. See [the transcription notes](base/README.md#street-names-in-1941) for limitations.
 
 Use `--album` alone to compare the two [construction albums of 1929–1935](base/README.md#construction-albums-of-19291935) by code or English subject. A topic can have several records even when the images differ.
 
-The last command builds `dist/catalog.csv` and `dist/cameras.geojson` for local use, including QGIS. GeoJSON stores longitude first. The seed lacks measured numerical errors, so `radius_m` is empty there. For new submissions, give a defensible estimate. The maintainer reviews corrections in `findings` separately. Export leaves existing records untouched.
+The last command builds `dist/catalog.csv` and `dist/cameras.geojson` for local use, including QGIS. GeoJSON stores longitude first. The seed and export include `radius_band_m` for each camera. Values of 10 and 20 mark the upper end of each estimate band. Seed entries have no finer `radius_m` value. Give an estimate for each new submission. Describe what constrains it and which assumptions affect it. The maintainer reviews corrections in `findings` separately. Export leaves existing records untouched.
 
 ## 3. Prepare one report
 
@@ -47,10 +47,10 @@ Copy [the report example](examples/report.json) or [the photo example](examples/
 | id, title, url, locator | An ID such as `s4-01`, caption, public record and inventory number, page or panel |
 | year_from, year_to, dating | Earliest and latest possible years and the reasoning behind them. Repeat a single year twice |
 | place, lat, lon, azimuth | Camera location, WGS 84 latitude and longitude and bearing in degrees, 0 ≤ α < 360 |
-| location_class, radius_m, interior | A for a tight physical constraint or B for reconstruction. Estimate a radius greater than zero and at most 10 m. Use `true` for interiors |
+| location_class, radius_m, interior | A for a tight physical constraint or B for reconstruction. Estimate a radius greater than zero and at most 20 m. Use `true` for interiors |
 | evidence, controls, comparison | How you verified the position, at least two distinct reference links and the closest comparison with a reason the exposure differs |
 
-If the date, position, direction or uniqueness is uncertain, use only `findings` and `checked` for that candidate. To challenge a position, cite its ID, link the evidence and describe a test. Keep the seed CSVs and other reports unchanged.
+If the date might fall after 1969, the camera cannot be placed within 20 m, the direction is unknown or a possible duplicate remains unresolved, keep that candidate in `findings` and `checked` for follow-up. To challenge a position, cite its ID, link the evidence and describe a test. Keep the seed CSVs and other reports unchanged.
 
 ## 4. Submit a pull request
 

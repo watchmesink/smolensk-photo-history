@@ -81,7 +81,7 @@ def validate(r, number, ids, sources):
             need(type(p[k]) in (int, float) and math.isfinite(p[k]), "Expected a finite number in " + k)
         need(inside(p["lon"], p["lat"]), "The camera position is outside Smolensk")
         need(0 <= p["azimuth"] < 360, "The bearing must be at least 0 and less than 360 degrees")
-        need(0 < p["radius_m"] <= 10, "The camera radius must be positive and at most 10 m")
+        need(0 < p["radius_m"] <= 20, "The camera radius must be positive and at most 20 m")
         need(p["location_class"] in ("A", "B") and type(p["interior"]) is bool, "Check location_class and interior")
         need(type(p["controls"]) is list, "Provide an array of control URLs")
         for url in p["controls"]:
@@ -111,7 +111,10 @@ def check():
         need(key in ids, "Publication points to unknown ID " + key)
         grouped.setdefault(key, []).append(item)
     for x in rows:
+        need(x["radius_band_m"] in ("10", "20"), "Invalid camera radius band for " + x["id"])
         pubs = grouped.get(x["id"], [])
+        need(all(p["radius_band_m"] == x["radius_band_m"] for p in pubs),
+             "Inconsistent radius bands for " + x["id"])
         need(len(pubs) == int(x["publication_count"]) and sum(s["primary"] == "true" for s in pubs) == 1,
              "Publication count or primary record mismatch for " + x["id"])
         need(1800 <= int(x["year_from"]) <= int(x["year_to"]) < 1970, "Invalid year for " + x["id"])

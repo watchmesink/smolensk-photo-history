@@ -16,13 +16,15 @@ def inventory(base, reports):
                    url=p["url"], locator=p["locator"], place=p["place"],
                    lat=float(p["lat"]), lon=float(p["lon"]),
                    azimuth=int(p["azimuth"]), location_class=p["location_class"],
-                   radius_m=None, interior=p["interior"] == "true",
+                   radius_m=None, radius_band_m=int(p["radius_band_m"]),
+                   interior=p["interior"] == "true",
                    evidence=p["evidence"],
                    controls=(p["comparison_urls"] + " " + p["osm_references"]).split(),
                    comparison=p["comparison"], issue=None, owner=None)
     for r in reports:
         for p in r["photos"]:
-            yield dict(p, issue=r["issue"], owner=r["owner"])
+            yield dict(p, radius_band_m=10 if p["radius_m"] <= 10 else 20,
+                       issue=r["issue"], owner=r["owner"])
 
 
 def feature(p):
@@ -150,25 +152,27 @@ def main():
     parser = argparse.ArgumentParser(description="Search or export the historical photo catalog of Smolensk.")
     parser.add_argument("query", nargs="?", default="", help="name, ID or URL")
     parser.add_argument("--near", nargs=3, type=float, metavar=("LAT", "LON", "METERS"))
+    parser.add_argument("--max-radius", choices=[10, 20], type=int, metavar="{10,20}",
+                        help="include camera estimates up to this radius in meters (default 20)")
     parser.add_argument("--years", nargs=2, type=int, metavar=("FROM", "TO"))
     parser.add_argument("--album", metavar="TOPIC", help="look up the two 1929–1935 construction albums")
     parser.add_argument("--street", metavar="NAME", help="look up names in the December 1941 street index")
-    parser.add_argument("--export", action="store_true", help="write the full catalog to dist/")
+    parser.add_argument("--export", action="store_true", help="write the catalog to dist/, respecting --max-radius")
     args = parser.parse_args()
     if args.album is not None:
-        if args.query or args.street is not None or args.near or args.years or args.export or not args.album.strip():
+        if args.query or args.max_radius or args.street is not None or args.near or args.years or args.export or not args.album.strip():
             parser.error("Use --album TOPIC on its own")
         print_topics(args.album)
         return
     if args.street is not None:
-        if args.query or args.near or args.years or args.export or not street_key(args.street):
+        if args.query or args.max_radius or args.near or args.years or args.export or not street_key(args.street):
             parser.error("Use --street NAME on its own")
         print_streets(args.street)
         return
-    rows = list(inventory(*check()))
+    rows = [p for p in inventory(*check()) if p["radius_band_m"] <= (args.max_radius or 20)]
     if args.export:
         if args.query or args.near or args.years:
-            parser.error("Use --export without filters")
+            parser.error("Only --max-radius can be combined with --export")
         export(rows, ROOT / "dist")
         print(len(rows), "camera positions · dist/catalog.csv · dist/cameras.geojson")
         return
@@ -179,7 +183,8 @@ def main():
     result = search(rows, args.query, args.near, args.years)
     for d, p in result:
         print(p["id"], f'{d:.0f} m' if args.near else "", p["year_from"], p["year_to"],
-              p["title"], f'{p["lat"]}, {p["lon"]}', str(p["azimuth"]) + "°", p["url"])
+              p["title"], f'{p["lat"]}, {p["lon"]}', str(p["azimuth"]) + "°",
+              f'radius ≤{p["radius_band_m"]} m', p["url"])
     print("Exposures", len(result))
 
 
