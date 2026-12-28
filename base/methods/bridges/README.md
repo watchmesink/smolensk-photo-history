@@ -1,0 +1,46 @@
+# Which bridge did the two archives photograph in 1943?
+
+Both records probably show **Dzerzhinsky Bridge**, known today as Peter and Paul Bridge. Each pin denotes the crossing. Neither pin gives a camera location. The photographs have different viewpoints.
+
+- [GASO, exhibition page 7](https://gaso-smolensk.ru/wp-content/uploads/2025/05/3.-vozrozhdenie-iz-pepla.pdf#page=7) dates the photograph to **1943**. The date of the newspaper on the same sheet is 29 March 1944. In the photograph, a broken through truss stands in front of a low crossing. Another projection rises from the water farther back. The table below tests the first two crossings.
+- [RGAKFD, 0-257387](https://photo.rgakfd.ru/photo/264326) gives **September 1943**. The camera was low. Overhead bracing and exposed triangular frames are visible. The skyline cannot identify the bank. Only the structural comparison below applies.
+- [Berlin-Karlshorst, Savin 201305](https://nat.museum-digital.de/object/935281) shows the remains of a **different** crossing. Align the trees, bent railing and ruined buildings below the ridge with [Savin’s gun crew on the same day](https://pastvu.com/p/165690) and [the view from Iron Bridge](https://pastvu.com/p/875150). The camera on the north bank looked southwest at the surviving timberwork of the Pyatnitsky crossing. Compare [the repair from downstream](https://pastvu.com/p/246686).
+
+## Structural checks
+
+| Hypothesis for the broken metal bridge | Test |
+|---|---|
+| Dzerzhinsky | [The earlier reinforced concrete bridge](https://pastvu.com/p/311986) was destroyed in 1941. [A 1942 reconstruction](https://pastvu.com/p/302115) used metal trusses rising [above the roadway](https://pastvu.com/p/378085). [The bridge was blown up again in September 1943](https://pastvu.com/p/378084). This fits both frames. |
+| Iron | On [the reconstructed bridge](https://pastvu.com/p/768048) the deck was on top of the trusses. Check the surviving pieces [in late September](https://pastvu.com/p/1171397) and [the side view from downstream](https://pastvu.com/p/246687). |
+| Pyatnitsky | [Diagonal bracing beneath the deck](https://pastvu.com/p/267457), with [a temporary replacement in the autumn](https://pastvu.com/p/246719). This could be the lower crossing in the distance. |
+| Western | [This timber bridge](https://pastvu.com/p/521603) is reported lost in the spring 1942 flood. A 1943 identification requires evidence of a later crossing or remaining piles. |
+| Railway near Sortirovka | [The long low route across the floodplain](https://pastvu.com/p/332478) differs from the short urban crossings. A [local account](https://ok.ru/group/57096162705457/topic/158420158749489) describes wood in winter 1942–43. Seek a detailed structural drawing or earlier source before ruling it out for RGAKFD. |
+
+## A test using the river bend
+
+Run the optional [offline calculation](reproduce.py) from the repository root. It requires NumPy and SciPy. No images, network connection or external map files are needed.
+
+```sh
+python3 base/methods/bridges/reproduce.py
+python3 base/methods/bridges/reproduce.py DZ_E DZ_W --half-width 42
+python3 base/methods/bridges/reproduce.py DZ_E DZ_W --max-height 16
+python3 base/methods/bridges/reproduce.py DZ_E --shift -20 --debug
+```
+
+Eleven points follow the left edge of the water in a 339 × 500 working copy, starting from the upper left of the print. We use a central projection onto a flat water surface. The fitted parameters are camera position east and north of 54.79° N, 32.05° E in metres, bearing clockwise from north, height above water in metres, focal length and horizon in pixels, and a small slope correction. The aim is to compare orientations.
+
+Each projected edge point should lie about one half-width from the [modern river centreline](https://www.openstreetmap.org/way/173016321). Other terms check approximate crossing positions, the far span endpoints, the right bank and two points expected to remain on water in the distance. The fitting penalties and bounds are assumptions, including the assumed half-width of 53 m. The solver tries three initial headings. A smaller loss means this model fits better. The losses do not measure statistical confidence.
+
+| Test | East from Dzerzhinsky toward Pyatnitsky | West from Dzerzhinsky toward Western |
+|---|---:|---:|
+| Default loss | 1.53 | 15.20 |
+| Half-width 42 m | 1.34 | 15.32 |
+| Half-width 65 m | 2.27 | 15.71 |
+| Shift the near observation 20 pixels up the print | 1.61 | 17.03 |
+| Camera at most 16 m above water | 7.97 | 24.75 |
+
+The default eastward fit gives **94° and 48 m above water**. The western fit hits the horizon limit. In the other runs, `IR_W` and `IR_DZ` start at Iron Bridge looking toward Pyatnitsky or Dzerzhinsky. `PY_DZ` and `PY_E` start at Pyatnitsky looking toward Dzerzhinsky or Iron. These controls illustrate why the construction of the near span matters even when the curve alone appears plausible.
+
+The best fit would put the camera high above the mouth of the Churilovka. [Modern terrain samples](https://api.open-meteo.com/v1/elevation?latitude=54.792309,54.792192,54.792093,54.793575,54.791734,54.792300,54.792075,54.791806,54.792156,54.792066,54.791653,54.791347,54.791374,54.790332,54.790943,54.792300,54.791833&longitude=32.032962,32.038745,32.036476,32.032978,32.030568,32.030568,32.029325,32.032278,32.031579,32.033677,32.033833,32.033833,32.030413,32.033211,32.031656,32.026060,32.035232) from [Open-Meteo](https://open-meteo.com/en/docs/elevation-api) show little height difference between the fitted site and the river. We have no independent evidence of such a vantage point. A cropped print, different bank outlines or a different identification of the distant low structure could bias the result. Look for an uncropped print, a dated view of this stretch, or a survey of the banks in [issue 11](https://github.com/watchmesink/smolensk-photo-history/issues/11).
+
+River coordinates © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Terrain values are used only as a coarse cross-check.

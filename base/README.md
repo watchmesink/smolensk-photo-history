@@ -17,7 +17,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [decades.csv](decades.csv) | Comparison with mapped PastVu records. An interval crossing a decade boundary appears once in “Multiple decades”. |
 | [city.geojson](city.geojson) | City boundary for the local validator. Geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/relation/3339993), [ODbL 1.0](https://www.openstreetmap.org/copyright). |
 
-A [worked example at the station](methods/station/) shows how scale affects the four approximate camera locations from 1943. It includes a reproducible test and numerical observations.
+A [worked example at the station](methods/station/) shows how scale affects the four approximate camera locations from 1943. It includes a reproducible test and numerical observations. A second example [uses the Dnieper bend](methods/bridges/) to test a bridge identification and explains why the camera position remains open.
 
 ## Books and possible reprints
 
