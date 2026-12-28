@@ -39,6 +39,40 @@ def normalized(text):
     return text.casefold().replace("ё", "е")
 
 
+def street_key(text):
+    """Fold German variants and provide a simple Latin lookup of Cyrillic place names."""
+    text = normalized(text).replace("ä", "ae").replace("ö", "oe").replace("ü", "ue")
+    table = dict(zip("абвгдежзийклмнопрстуфхцчшщыэюя",
+                     "a b v g d e zh z i y k l m n o p r s t u f kh ts ch sh shch y e yu ya".split()))
+    return "".join(table.get(c, c) for c in text if c.isalnum() and c not in "ъь")
+
+
+def streets(query):
+    tokens = [k for k in map(street_key, query.split()) if k]
+    if not tokens:
+        return []
+    matches = []
+    for r in read_csv("streets-1941.csv"):
+        terms = [street_key(r[key]) for key in ("old_name_original", "ordered_name_original",
+                                                "german_in_cyrillic", "german_search_hint", "district")]
+        if all(any(token in term for term in terms) for token in tokens):
+            matches.append(r)
+    return matches
+
+
+def print_streets(query):
+    items = streets(query)
+    for r in items:
+        print(f'{r["row"]} · {r["section"]} {r["district"]} · '
+              f'{r["old_name_original"]} → {r["ordered_name_original"]} · '
+              f'{r["german_in_cyrillic"]} · search hint {r["german_search_hint"]}')
+    unit = "row" if len(items) == 1 else "rows"
+    print(f"{len(items)} {unit} · GASO Р-2573/1/1, leaf 43, order 44 of 13 December 1941")
+    if items:
+        print("German search hints are reconstructions. A question mark flags an uncertain reading.")
+        print("https://gaso-smolensk.ru/wp-content/uploads/2024/10/6-f-r-2573-op-1-d-1-l-43.pdf")
+
+
 def search(rows, query="", near=None, years=None):
     aliases = defaultdict(list)
     for s in read_csv("photos.csv"):
@@ -82,8 +116,14 @@ def main():
     parser.add_argument("query", nargs="?", default="", help="name, ID or URL")
     parser.add_argument("--near", nargs=3, type=float, metavar=("LAT", "LON", "METERS"))
     parser.add_argument("--years", nargs=2, type=int, metavar=("FROM", "TO"))
+    parser.add_argument("--street", metavar="NAME", help="look up names in the December 1941 street index")
     parser.add_argument("--export", action="store_true", help="write the full catalog to dist/")
     args = parser.parse_args()
+    if args.street is not None:
+        if args.query or args.near or args.years or args.export or not street_key(args.street):
+            parser.error("Use --street NAME on its own")
+        print_streets(args.street)
+        return
     rows = list(inventory(*check()))
     if args.export:
         if args.query or args.near or args.years:

@@ -7,7 +7,7 @@ from copy import deepcopy
 from pathlib import Path
 
 from check import ROOT, check, unique, validate
-from catalog import inventory, search, export
+from catalog import inventory, search, export, streets
 
 
 def example(name):
@@ -52,6 +52,16 @@ class TestCatalog(unittest.TestCase):
             validate(self.photo, 99999, set(), {(p["url"], p["locator"].casefold())})
         with self.assertRaises(ValueError):
             validate(self.photo, 99999, {p["id"]}, set())
+
+    def test_streets(self):
+        for name in ("Хауптштрассе", "Hauptstrasse", "Hauptstraße", "Haupt-Strasse",
+                     "Sovetskaya ulitsa", "Советская улица"):
+            self.assertIn("2", [r["row"] for r in streets(name)], name)
+        self.assertEqual(streets("Brueckenstrasse"), streets("Brückenstraße"))
+        self.assertIn("144", [r["row"] for r in streets("Brückenstraße")])
+        self.assertEqual(len(streets("Kommandanturplatz")), 4)
+        self.assertEqual(streets(""), [])
+        self.assertTrue(any(x["reading_uncertain"] == "true" for x in streets("Rathausstrasse")))
 
     def test_roundtrip(self):
         rows = list(inventory(*check()))

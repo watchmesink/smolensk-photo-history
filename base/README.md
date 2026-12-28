@@ -8,8 +8,17 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [publications.csv](publications.csv) | One row per publication or panel. Join `photo_id` to `photos.id`. A single exposure can have many publications. A single URL can host several exposures. |
 | [sources.csv](sources.csv) | Collections contributing at least one exposure. Counts overlap across sources. The search volume includes repeats and may omit items found by hand. |
 | [smolensk-archive.csv](smolensk-archive.csv) | A research guide to 21 collections at the State Archive of Smolensk Region (GASO). Inventory links are counts of references on each collection page. The descriptions do not establish how many usable photos there are. |
+| [streets-1941.csv](streets-1941.csv) | A transcription of street and place names in the municipal order of 13 December 1941, with separate German search hints. |
 | [decades.csv](decades.csv) | Comparison with mapped PastVu records. An interval crossing a decade boundary appears once in “Multiple decades”. |
 | [city.geojson](city.geojson) | City boundary for the local validator. Geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/relation/3339993), [ODbL 1.0](https://www.openstreetmap.org/copyright). |
+
+## Street names in 1941
+
+The [regional archive copy](https://gaso-smolensk.ru/wp-content/uploads/2024/10/6-f-r-2573-op-1-d-1-l-43.pdf) is **GASO Р-2573, inventory 1, file 1, leaf 43**. Order 44 lists 224 entries in nine sections, with 212 distinct ordered names in this transcription. Some streets and squares appear under more than one section. A row number in this table is a lookup aid.
+
+The first two name fields preserve Russian names with expanded abbreviations and minor spelling normalization. `old_name_original` is the earlier name given in the order. The order does not establish a modern address or whether a change was implemented. The historical names include discriminatory terminology imposed during the occupation.
+
+The document gives German names in Cyrillic. A **?** and `reading_uncertain=true` flag ten difficult readings. Every Latin-script value in `german_search_hint` is a proposed search term reconstructed from the Cyrillic and the meaning of the Russian name. Verify any German spelling against an independent contemporary source before citing it. Search from a checkout with `python3 tools/catalog.py --street "Roter Bach"`.
 
 ## Camera and dates
 

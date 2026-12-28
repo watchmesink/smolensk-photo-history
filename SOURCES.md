@@ -36,6 +36,8 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 
 [This guide to 21 GASO collections](base/smolensk-archive.csv) distinguishes photographs from other records that can help test a location or date. It links to each official description. Some links to inventories on the archive’s separate portal failed during the survey. A collection’s date range alone cannot establish the date of an exposure.
 
+[Look up wartime street names](base/streets-1941.csv) across the nine districts. See the [reading guide](base/README.md#street-names-in-1941) for uncertain names and reconstructed spellings.
+
 **Always include the archive name.** At GANISO, Р-2736 is the photographic collection. At GASO, [Р-2736](https://gaso-smolensk.ru/f-r-2736-tipografija-izdatelstva-gazety-novyj-put-perioda-nemecko-fashistskoj-okkupacii-g-smolensk-1941-1943/) holds the printing office’s wartime bulletins and leaflets. These numbers are easy to confuse.
 
 - Check **GASO Р-2573** for house registration during the occupation, including [order 44 on street names](https://gaso-smolensk.ru/wp-content/uploads/2024/10/6-f-r-2573-op-1-d-1-l-43.pdf). **Р-455** mentions a comparison of old and later street names, the museum’s prewar inventory and losses during the war.

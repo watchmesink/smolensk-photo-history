@@ -41,10 +41,11 @@ Use Python 3.10 or later from the repository root. No packages, network access o
 ```sh
 python3 tools/catalog.py W244798
 python3 tools/catalog.py --near 54.788536 32.053498 10 --years 1941 1941
+python3 tools/catalog.py --street Hauptstrasse
 python3 tools/catalog.py --export
 ```
 
-The last command builds a CSV and a GeoJSON file in `dist/`. See the [field guide](CONTRIBUTING.md#search-near-a-camera-position) for details.
+The street lookup searches the [1941 street index](base/streets-1941.csv) by old name, occupation-era name or German search term. The last command builds a CSV and a GeoJSON file in `dist/`. See the [field guide](CONTRIBUTING.md#search-near-a-camera-position) for details.
 
 ## What is in the catalog?
 

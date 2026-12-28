@@ -1,0 +1,225 @@
+row,section,district,old_name_original,ordered_name_original,german_in_cyrillic,reading_uncertain,german_search_hint
+1,I,"Kremlin, east",Площадь Смирнова,Комендантская площадь,Командантурплац,false,Kommandanturplatz
+2,I,"Kremlin, east",Советская улица,Главная улица,Хауптштрассе,false,Hauptstraße
+3,I,"Kremlin, east",Улица Соболева и улица 1 Мая до Духовской церкви,Башенная улица,Турмштрассе,false,Turmstraße
+4,I,"Kremlin, east",Улица Металлистов,Большая Школьная улица,Гроссе шульштрассе,false,Große Schulstraße
+5,I,"Kremlin, east",Школьная улица,Малая Школьная улица,Клейне шульштрассе,false,Kleine Schulstraße
+6,I,"Kremlin, east",Красный Ручей,Красный Ручей,Ротер бах,false,Roter Bach
+7,I,"Kremlin, east",Переулок Реввоенсовета,Спасский переулок,Эрлейзергассе,false,Erlösergasse
+8,I,"Kremlin, east",Улица Реввоенсовета,Поперечная улица,Кверштрассе?,true,Querstraße
+9,I,"Kremlin, east",Магнитогорская улица,Горная улица,Бергштрассе,false,Bergstraße
+10,I,"Kremlin, east",Улица Декабристов,Годуновская улица,Годуновштрассе,false,Godunowstraße
+11,I,"Kremlin, east",Социалистическая улица,Банковая улица,Шпаркассенштрассе,false,Sparkassenstraße
+12,I,"Kremlin, east",Красногвардейская улица,Крепостная улица,Штадтмауэрштрассе,false,Stadtmauerstraße
+13,I,"Kremlin, east",Улица Тимирязева,Монастырская улица,Клостерштрассе,false,Klosterstraße
+14,I,"Kremlin, east",1-й переулок Тимирязева,Армянский переулок,Арменишегассе,false,Armenische Gasse
+15,I,"Kremlin, east",2-й переулок Тимирязева,Графский переулок,Графенгассе,false,Grafengasse
+16,I,"Kremlin, east",Зелёный Ручей,Зелёный Ручей,Грюнер бах,false,Grüner Bach
+17,I,"Kremlin, east",Зелёный переулок,Зелёный переулок,Грюнгассе,false,Grüngasse
+18,I,"Kremlin, east",Улица Фурманова,Большая Георгиевская улица,Гроссегеоргштрассе,false,Große Georgstraße
+19,I,"Kremlin, east",Верхний Зелёный Ручей,Малая Георгиевская улица,Клейнгеоргштрассе,false,Kleine Georgstraße
+20,I,"Kremlin, east",Интернациональная улица,Крестовая улица,Крейцштрассе,false,Kreuzstraße
+21,I,"Kremlin, east",Советская гора,Соборная гора,Катедральберг,false,Kathedralberg
+22,I,"Kremlin, east",Советский переулок,Соборный переулок,Катедральгассе,false,Kathedralgasse
+23,I,"Kremlin, east",Нижне-Фурмановский переулок,Митропольский переулок,Митрополитенгассе,false,Metropolitengasse
+24,I,"Kremlin, east",Средне-Фурмановский переулок,Епископский переулок,Бишофгассе,false,Bischofgasse
+25,I,"Kremlin, east",Верхне-Фурмановский переулок,Поповский переулок,Пристергассе,false,Priestergasse
+26,I,"Kremlin, east",Магнитогорский переулок,Козловский переулок,Цигенбергштрассе,false,Ziegenbergstraße
+27,I,"Kremlin, east",Рабочий переулок,Рабочий переулок,Арбайтергассе?,true,Arbeitergasse
+28,I,"Kremlin, east",Красногвардейский переулок,Крепостной переулок,Штадтмауэргассе?,true,Stadtmauergasse
+29,I,"Kremlin, east",Большой Штабной переулок,Большой Штабной переулок,Гроссештабгассе,false,Große Stabgasse
+30,I,"Kremlin, east",Малый Штабной переулок,Малый Штабной переулок,Клейнештабгассе,false,Kleine Stabgasse
+31,II,"Kremlin, west",Площадь Смирнова,Комендантская площадь,Командантурплац,false,Kommandanturplatz
+32,II,"Kremlin, west",Большая Краснофлотская улица,Большая Казарменная улица,Гроссеказерненштрассе?,true,Große Kasernenstraße
+33,II,"Kremlin, west",Студенческая улица,Большая Студенческая улица,Гроссештудентенштрассе?,true,Große Studentenstraße
+34,II,"Kremlin, west",Переулок Ногина,Малая Студенческая улица,Клейнештудентенштрассе?,true,Kleine Studentenstraße
+35,II,"Kremlin, west",Улица Дзержинского,Западная Кольцевая улица,Вестлихеррингштрассе?,true,Westliche Ringstraße
+36,II,"Kremlin, west",Большая Пролетарская улица,Ратушная улица,Ратхаусштрассе?,true,Rathausstraße
+37,II,"Kremlin, west",Социалистическая улица,Банковая улица,Шпаркассенштрассе,false,Sparkassenstraße
+38,II,"Kremlin, west",Проезд между садом им. Глинки и зданием горуправления,Улица Глинки,Глинкаштрассе,false,Glinkastraße
+39,II,"Kremlin, west",Улица Маяковского,Магистратская улица,Магистратштрассе,false,Magistratstraße
+40,II,"Kremlin, west",Ленинская улица от Главной улицы до сада им. Глинки,Кирочная улица,Кирхенштрассе,false,Kirchenstraße
+41,II,"Kremlin, west",Улица Карла Маркса,Театральная площадь,Театрплац,false,Theaterplatz
+42,II,"Kremlin, west",Ленинская улица от сада им. Глинки до Наполеоновского сада,Парковая улица,Паркштрассе,false,Parkstraße
+43,II,"Kremlin, west",Улица Октябрьской Революции,Большая Пушкинская улица,Гроссепушкинштрассе,false,Große Puschkinstraße
+44,II,"Kremlin, west",Нижне-Университетская улица,Малая Пушкинская улица,Клейнепушкинштрассе,false,Kleine Puschkinstraße
+45,II,"Kremlin, west",Улица Воровского,Большая Спортивная улица,Гроссешпортштрассе,false,Große Sportstraße
+46,II,"Kremlin, west","Переулок Воровского, Ручей Воровского",Малая Спортивная улица,Клейнешпортштрассе,false,Kleine Sportstraße
+47,II,"Kremlin, west",Улица Бакунина,Большая Долинная улица,Гроссетальштрассе,false,Große Talstraße
+48,II,"Kremlin, west",Переулок Бакунина,Малая Долинная улица,Клейнетальштрассе,false,Kleine Talstraße
+49,II,"Kremlin, west",Улица Ногина,Воскресенская улица,Андерауферштеунгскирхе,false,An der Auferstehungskirche
+50,II,"Kremlin, west",Улица Войкова,Большая Педагогическая улица,Гроссепедагогэнштрассе,false,Große Pädagogenstraße
+51,II,"Kremlin, west",Мало-Ногинская улица,Малая Педагогическая улица,Клейнепедагогэнштрассе,false,Kleine Pädagogenstraße
+52,II,"Kremlin, west",Почтамтская улица и улица Коммуны,Большая Театральная улица,Гроссетеатрштрассе,false,Große Theaterstraße
+53,II,"Kremlin, west",Мало-Ногинский переулок,Малая Театральная улица,Клейнетеатрштрассе,false,Kleine Theaterstraße
+54,II,"Kremlin, west",Улица Парижской Коммуны,Резницкая улица,Шляхтенштрассе,false,Schlachtenstraße
+55,II,"Kremlin, west",Большая Университетская улица,Университетская улица,Универзитетштрассе,false,Universitätsstraße
+56,II,"Kremlin, west",Малая Университетская улица,Строительная улица,Бауштрассе,false,Baustraße
+57,II,"Kremlin, west",Улица Перовской,Казанская улица,Казаньштрассе,false,Kasanstraße
+58,II,"Kremlin, west",Верхний Перовский переулок,Верхне-Казанский переулок,Оберэказаньгассе,false,Obere Kasangasse
+59,II,"Kremlin, west",Средний Перовский переулок,Средне-Казанский переулок,Митлереказаньгассе,false,Mittlere Kasangasse
+60,II,"Kremlin, west",Нижне-Перовский переулок,Нижне-Казанский переулок,Унтереказаньгассе,false,Untere Kasangasse
+61,II,"Kremlin, west",Улица Красина и улица Чапаева,Энгельгардтовская улица,Энгельгардтштрассе,false,Engelhardtstraße
+62,II,"Kremlin, west",1-й переулок Красина,Большой Богословский переулок,Гроссеапостельгассе,false,Große Apostelgasse
+63,II,"Kremlin, west",2-й переулок Красина,Мало-Богословский переулок,Клейнеапостельгассе,false,Kleine Apostelgasse
+64,II,"Kremlin, west",Сад Серафимовича,Сад им. Глинки,Глинкагартен,false,Glinkagarten
+65,II,"Kremlin, west",Парк Культуры и отдыха и физкультурный стадион,Наполеоновский сад,Наполеонсшанце,false,Napoleonsschanze
+66,II,"Kremlin, west",Сад Динамо,Кутузовский бульвар,Кутузованлаге,false,Kutusowanlage
+67,III,Nikolskaya,Площадь им. Смирнова,Комендантская площадь,Командантурплац,false,Kommandanturplatz
+68,III,Nikolskaya,Улица Смирнова,Магазинная улица,Магазинштрассе,false,Magazinstraße
+69,III,Nikolskaya,Киевское шоссе,Киевская улица,Киеверштрассе,false,Kiewer Straße
+70,III,Nikolskaya,Краснознамённая улица,Музейная улица,Музеумштрассе,false,Museumstraße
+71,III,Nikolskaya,Доменная улица,Константиновская улица,Константинштрассе,false,Konstantinstraße
+72,III,Nikolskaya,Энгельсовская улица,Большая Никольская улица,Гроссениколайштрассе,false,Große Nikolaistraße
+73,III,Nikolskaya,Мало-Энгельсовская улица,Малая Никольская улица,Клейнениколайштрассе,false,Kleine Nikolaistraße
+74,III,Nikolskaya,Улица 8 Марта,Офицерская улица,Официрштрассе,false,Offizierstraße
+75,III,Nikolskaya,Запольная улица,Восточно-Запольная улица,Остлихерандштрассе,false,Östliche Randstraße
+76,III,Nikolskaya,Кронштадтская улица,Большая Кронштадтская улица,Гроссекронштадтштрассе,false,Große Kronstadtstraße
+77,III,Nikolskaya,Кронштадтский переулок,Малая Кронштадтская улица,Клейнекронштадтштрассе,false,Kleine Kronstadtstraße
+78,III,Nikolskaya,Улица Нахимсона,Лесопильная улица,Вегеверкиштрассе?,true,Sägewerkstraße
+79,III,Nikolskaya,Улица Герцена,Восточная улица,Остштрассе,false,Oststraße
+80,III,Nikolskaya,Переулок Володарского,Техническая улица,Тэхникумштрассе,false,Technikumstraße
+81,III,Nikolskaya,Улица Крупской,Улица Красного Креста,Штрассеамротенкрейц,false,Straße am Roten Kreuz
+82,III,Nikolskaya,Рославльское шоссе,Рославльская улица,Рославлерштрассе,false,Roslawler Straße
+83,III,Nikolskaya,Старая Рославльская улица,Старо-Рославльская улица,Альтерославлерштрассе,false,Alte Roslawler Straße
+84,III,Nikolskaya,Переулок Будённого,Пекарная улица,Беккерейштрассе,false,Bäckereistraße
+85,III,Nikolskaya,Улица Урицкого,Католическая улица,Католишештрассе,false,Katholische Straße
+86,III,Nikolskaya,Коммунальная улица,Кладбищенская улица,Фридхофштрассе,false,Friedhofstraße
+87,III,Nikolskaya,1-й переулок Урицкого,Заборная улица,Цаунштрассе,false,Zaunstraße
+88,III,Nikolskaya,2-й переулок Урицкого,Тополевая улица,Папельштрассе,false,Pappelstraße
+89,III,Nikolskaya,3-й переулок Урицкого,Берёзовая улица,Биркенштрассе,false,Birkenstraße
+90,III,Nikolskaya,Выгонная улица,Полевая улица,Фельдштрассе,false,Feldstraße
+91,III,Nikolskaya,Улица Шевченко,Большая Украинская улица,Гросеукраинерштрассе,false,Große Ukrainerstraße
+92,III,Nikolskaya,Ново-Рославльская улица,Малая Украинская улица,Клейнеукраинерштрассе,false,Kleine Ukrainerstraße
+93,III,Nikolskaya,Пионерский сад,Крепостной сад Сосновского,Вальгартен,false,Wallgarten
+94,IV,Krasninskaya,Площадь Смирнова,Комендантская площадь,Командантурплац,false,Kommandanturplatz
+95,IV,Krasninskaya,Улица Смирнова,Магазинная улица,Магазинштрассе,false,Magazinstraße
+96,IV,Krasninskaya,Киевское шоссе,Киевская улица,Киеверштрассе,false,Kiewer Straße
+97,IV,Krasninskaya,Улица Дзержинского,Западная Кольцевая улица,Вестлихерингштрассе,false,Westliche Ringstraße
+98,IV,Krasninskaya,2-я линия Красноармейской слободы,Солдатская улица,Зольдатенштрассе,false,Soldatenstraße
+99,IV,Krasninskaya,3-я линия Красноармейской слободы,Всесвятская улица,Аллерхейлигерштрассе,false,Allerheiligenstraße
+100,IV,Krasninskaya,Коннозаводская улица,Коннозаводская улица,Гештютштрассе,false,Gestütstraße
+101,IV,Krasninskaya,Коннозаводский переулок и переулок Смирнова,Блоковая улица,Блокштрассе,false,Blockstraße
+102,IV,Krasninskaya,Выгонный переулок,Выгонная улица,Вайденштрассе,false,Weidenstraße
+103,IV,Krasninskaya,Кропоткинский переулок,Глухой переулок,Штуммегассе,false,Stumme Gasse
+104,IV,Krasninskaya,Водяной переулок,Пушечная улица,Каноненштрассе,false,Kanonenstraße
+105,IV,Krasninskaya,Чуриловский переулок,Оружейная улица,Вафенштрассе,false,Waffenstraße
+106,IV,Krasninskaya,Ульяновский переулок,Трёхбратский переулок,Дрейбрюдергассе,false,Drei-Brüder-Gasse
+107,IV,Krasninskaya,Переулок Бебеля,Короткий переулок,Курцегассе,false,Kurze Gasse
+108,IV,Krasninskaya,Каляевский переулок,Всесвятский переулок,Аллерхейлигенгассе,false,Allerheiligengasse
+109,IV,Krasninskaya,1-я Краснинская улица,Краснинская улица,Красныерштрассе,false,Krasnyer Straße
+110,IV,Krasninskaya,2-я Краснинская улица,Интернатная улица,Штудентенхеймштрассе,false,Studentenheimstraße
+111,IV,Krasninskaya,3-я Краснинская улица,Тюремная улица,Гроссегефенгнисштрассе,false,Große Gefängnisstraße
+112,IV,Krasninskaya,4-я Краснинская улица,Малая Тюремная улица,Клейнегефенгнисштрассе,false,Kleine Gefängnisstraße
+113,IV,Krasninskaya,Улица Шевченко,Большая Украинская улица,Гроссерукраинерштрассе,false,Große Ukrainerstraße
+114,IV,Krasninskaya,Переулок Шевченко,Семинарская улица,Семинарштрассе,false,Seminarstraße
+115,IV,Krasninskaya,Колхозная улица,Сельская улица,Дорфштрассе,false,Dorfstraße
+116,IV,Krasninskaya,1-й Краснинский переулок,Южная улица,Зюдштрассе,false,Südstraße
+117,IV,Krasninskaya,Большая Чернушенская улица,Нарвская улица,Нарваштрассе,false,Narwastraße
+118,V,Svirskaya,Большая Краснофлотская улица,Большая Казарменная улица,Гроссеказерненштрассе,false,Große Kasernenstraße
+119,V,Svirskaya,Малая Краснофлотская улица,Малая Казарменная улица,Клейнеказерненштрассе,false,Kleine Kasernenstraße
+120,V,Svirskaya,Большая Чернушенская улица,Нарвская улица,Нарваштрассе,false,Narwastraße
+121,V,Svirskaya,Пионерская улица,Ковальская улица,Шмидештрассе,false,Schmiedestraße
+122,V,Svirskaya,Малая Пушкинская улица,Боярская улица,Бояренштрассе,false,Bojarenstraße
+123,V,Svirskaya,Пушкинский переулок,Крутая улица,Штайлервег,false,Steiler Weg
+124,V,Svirskaya,1-й Краснофлотский переулок,Полковая улица,Региментштрассе,false,Regimentstraße
+125,V,Svirskaya,2-й Краснофлотский переулок,Батальонная улица,Батальонштрассе,false,Bataillonstraße
+126,V,Svirskaya,3-й Краснофлотский переулок,Ротная улица,Компаништрассе,false,Kompaniestraße
+127,VI,Rachevka,Улица Горького и улица 1 Мая от Духовской церкви,Огородничья улица,Гертнерейштрассе,false,Gärtnereistraße
+128,VI,Rachevka,Улица Степана Разина,Рачевская улица,Рачевкаштрассе,false,Ratschewkastraße
+129,VI,Rachevka,Набережная Горького,Рачевская набережная,Рачевкауфер,false,Ratschewkaufer
+130,VI,Rachevka,Улица Демьяна Бедного,Речная улица,Флюссштрассе,false,Flussstraße
+131,VI,Rachevka,Песочная улица,Песочная улица,Зандштрассе,false,Sandstraße
+132,VI,Rachevka,1-й Первомайский переулок,Глиняный переулок,Леймгассе,false,Lehmgasse
+133,VI,Rachevka,2-й Первомайский переулок,Торфяной переулок,Торфгассе,false,Torfgasse
+134,VI,Rachevka,3-й Первомайский переулок,Молочный переулок,Молькерайгассе,false,Molkereigasse
+135,VI,Rachevka,1-й переулок Горького,1-й Окопный переулок,1 Шанцгассе,false,1 Schanzgasse
+136,VI,Rachevka,2-й переулок Горького,2-й Окопный переулок,2 Шанцгассе,false,2 Schanzgasse
+137,VI,Rachevka,3-й переулок Горького,3-й Окопный переулок,3 Шанцгассе,false,3 Schanzgasse
+138,VI,Rachevka,Перекопная улица,Перекопная улица,Шютцеграбенштрассе,false,Schützengrabenstraße
+139,VI,Rachevka,Перекопный переулок,Перекопный переулок,Шютценграбенгассе,false,Schützengrabengasse
+140,VI,Rachevka,Улица Покровского,Озерищенская улица,Зеештрассе,false,Seestraße
+141,VI,Rachevka,Загорная улица,Чортовровная улица,Тейфельсграбенштрассе,false,Teufelsgrabenstraße
+142,VI,Rachevka,Загорный переулок,Чортов переулок,Тейфельсгассе,false,Teufelsgasse
+143,VI,Rachevka,Парк им. Горького,Рачевский парк,Рачевкапарк,false,Ratschewkapark
+144,VII,Station,Старая Ленинградская улица,Мостовая улица,Брюкенштрассе,false,Brückenstraße
+145,VII,Station,Улица Кашена,Скотобойная улица,Шляхтхофштрассе,false,Schlachthofstraße
+146,VII,Station,Улица Желябова,Виадучная улица,Виадукштрассе,false,Viaduktstraße
+147,VII,Station,Ново-Ленинградская улица,Петербургская улица,Петербургерштрассе,false,Petersburger Straße
+148,VII,Station,Базарная площадь,Базарная площадь,Марктплац,false,Marktplatz
+149,VII,Station,Московское шоссе,Московская улица,Москауэрштрассе,false,Moskauer Straße
+150,VII,Station,Комсомольская улица,Базарная улица,Марктштрассе,false,Marktstraße
+151,VII,Station,2-я Садовая улица,Купеческая улица,Кауфштрассе,false,Kaufstraße
+152,VII,Station,1-я Садовая улица,Пароходная пристань,Дамферанлегеплац,false,Dampferanlegeplatz
+153,VII,Station,Улица Дзержинского начиная от Днепра и переулок Кашена,Петропавловская улица,Петерпаульштрассе,false,Peter-Paul-Straße
+154,VII,Station,Переулок Дарвина,Петропавловский переулок,Петерпаульгассе,false,Peter-Paul-Gasse
+155,VII,Station,Днепровский переулок,Днепровский переулок,Днепргассе,false,Dnjeprgasse
+156,VII,Station,Балмашевский переулок,Товарный переулок,Гютергассе,false,Gütergasse
+157,VII,Station,Мопровский переулок,Западная улица,Вестштрассе,false,Weststraße
+158,VII,Station,Карачевский переулок,Спиртозаводская улица,Бренерейштрассе,false,Brennereistraße
+159,VII,Station,Набережная Кашена,Петропавловская набережная,Петерпаульуфер,false,Peter-Paul-Ufer
+160,VII,Station,1-й Смоленский Ручей,Смоленский Ручей,Смоленскер бах,false,Smolensker Bach
+161,VII,Station,Смоленский переулок,Ткацкая улица,Веберайштрассе,false,Webereistraße
+162,VII,Station,Переулок 1905 года,Льняная улица,Фляксштрассе,false,Flachsstraße
+163,VII,Station,Некрасовский переулок,Прядильная улица,Шпинерайштрассе,false,Spinnereistraße
+164,VII,Station,Железнодорожный переулок,Жидовская улица,Юденштрассе,false,Judenstraße
+165,VII,Station,Н. Московская улица,Старо-Московская улица,Альтемоскауэрштрассе,false,Alte Moskauer Straße
+166,VII,Station,Заднепровская набережная и проезд перед конторой льнокомбината до Н. Московской улицы,Фабричная улица,Фабрикштрассе,false,Fabrikstraße
+167,VII,Station,Парк им. Смирнова,Заднепровский сад,Днепргартен,false,Dnjeprgarten
+168,VII,Station,Вокзальная улица,Вокзальная улица,Банхофштрассе,false,Bahnhofstraße
+169,VIII,Vitebskaya,Витебское шоссе,Витебская улица,Витебскерштрассе,false,Witebsker Straße
+170,VIII,Vitebskaya,Улица 12 лет Октября,Лазаретная улица,Лазаретштрассе,false,Lazarettstraße
+171,VIII,Vitebskaya,Улица Фрунзе,Аэродромная улица,Флюгплацштрассе,false,Flugplatzstraße
+172,VIII,Vitebskaya,Лермонтовская улица,Малая Лазаретная улица,Клейнелазаретштрассе,false,Kleine Lazarettstraße
+173,VIII,Vitebskaya,Средне-Лермонтовская улица,Госпитальная улица,Госпитальштрассе,false,Hospitalstraße
+174,VIII,Vitebskaya,Нижне-Лермонтовская улица,Большая Лермонтовская улица,Гросселермонтовштрассе,false,Große Lermontowstraße
+175,VIII,Vitebskaya,Поперечная Лермонтовская улица,Малая Лермонтовская улица,Клейнелермонтовштрассе,false,Kleine Lermontowstraße
+176,VIII,Vitebskaya,Красная улица,Детская улица,Киндерхеймштрассе,false,Kinderheimstraße
+177,VIII,Vitebskaya,Улица Рошаля,Пчелиная улица,Биненштрассе,false,Bienenstraße
+178,VIII,Vitebskaya,Улица Толмачёва,Цветочная улица,Блюменштрассе,false,Blumenstraße
+179,VIII,Vitebskaya,Улица Скворцова,Медовая улица,Хонигштрассе,false,Honigstraße
+180,VIII,Vitebskaya,Нижне-Профинтерновская улица,Большая Казачья улица,Козакенштрассе,false,Kosakenstraße
+181,VIII,Vitebskaya,Нижне-Профинтерновский переулок,Малая Казачья улица,Клейнекозакенштрассе,false,Kleine Kosakenstraße
+182,VIII,Vitebskaya,Улица Профинтерна,Гетманская улица,Гетманштрассе,false,Hetmanstraße
+183,VIII,Vitebskaya,Средне-Профинтерновская улица,Большая Донская улица,Донштрассе,false,Donstraße
+184,VIII,Vitebskaya,Верхне-Профинтерновская улица,Малая Донская улица,Клейнедонштрассе,false,Kleine Donstraße
+185,VIII,Vitebskaya,Переулок 9 Января,Тихий переулок,Штилегассе?,true,Stille Gasse
+186,VIII,Vitebskaya,Улица Ударников,Арсенальная улица,Арсеналштрассе,false,Arsenalstraße
+187,VIII,Vitebskaya,Улица Толстого,Большая Толстовская улица,Гроссетолстойштрассе,false,Große Tolstoistraße
+188,VIII,Vitebskaya,Улица КИМ,Мало-Толстовская улица,Клейнетолстойштрассе,false,Kleine Tolstoistraße
+189,VIII,Vitebskaya,Улица МОПР,Шклянная гора,Гласбергштрассе,false,Glasbergstraße
+190,VIII,Vitebskaya,Ново-Мопровская улица,Новая Шклянная гора,Ноегласбергштрассе,false,Neue Glasbergstraße
+191,VIII,Vitebskaya,1-й Мопровский переулок,Ольгинская улица,Ольгаштрассе,false,Olgastraße
+192,VIII,Vitebskaya,2-й Мопровский переулок,Аннинская улица,Аннаштрассе,false,Annastraße
+193,VIII,Vitebskaya,3-й Мопровский переулок,Мариинская улица,Мариэштрассе,false,Mariestraße
+194,VIII,Vitebskaya,4-й Мопровский переулок,Марфинская улица,Марташтрассе,false,Marthastraße
+195,VIII,Vitebskaya,5-й Мопровский переулок,Елизаветинская улица,Элизабетштрассе,false,Elisabethstraße
+196,IX,Moskovskaya,Улица Фрунзе,Аэродромная улица,Флугпляцштрассе,false,Flugplatzstraße
+197,IX,Moskovskaya,Заводская улица,Заводская улица,Брауэрайштрассе,false,Brauereistraße
+198,IX,Moskovskaya,1-й Смоленский Ручей,Смоленский Ручей,Смоленскер бах,false,Smolensker Bach
+199,IX,Moskovskaya,2-й Смоленский Ручей,Санная улица,Шлиттенштрассе,false,Schlittenstraße
+200,IX,Moskovskaya,Ново-Комендантская улица,Конная улица,Пфердештрассе,false,Pferdestraße
+201,IX,Moskovskaya,Старо-Комендантская улица,Тележная улица,Вагенштрассе,false,Wagenstraße
+202,IX,Moskovskaya,Улица Свердлова,Ямская улица,Постхальтерштрассе,false,Posthalterstraße
+203,IX,Moskovskaya,Ново-Свердловская улица,Кучерская улица,Кучерштрассе,false,Kutscherstraße
+204,IX,Moskovskaya,1-й Свердловский переулок,Ивановская улица,Иванштрассе,false,Iwanstraße
+205,IX,Moskovskaya,2-й Свердловский переулок,Петровская улица,Петерштрассе,false,Peterstraße
+206,IX,Moskovskaya,3-й Свердловский переулок,Фёдоровская улица,Теодорштрассе,false,Theodorstraße
+207,IX,Moskovskaya,4-й Свердловский переулок,Фоминская улица,Томасштрассе,false,Thomasstraße
+208,IX,Moskovskaya,5-й Свердловский переулок,Михайловская улица,Михаельштрассе,false,Michaelstraße
+209,IX,Moskovskaya,2-я Восточная улица,Северная улица,Нордштрассе,false,Nordstraße
+210,IX,Moskovskaya,3-я Восточная улица,Медвежья улица,Беренштрассе,false,Bärenstraße
+211,IX,Moskovskaya,4-я Восточная улица,Волчья улица,Вольфштрассе,false,Wolfstraße
+212,IX,Moskovskaya,1-я Восточная улица,Лисья улица,Фуксштрассе,false,Fuchsstraße
+213,IX,Moskovskaya,2-й Северный переулок,Беличья улица,Ейххорнштрассе,false,Eichhornstraße
+214,IX,Moskovskaya,1-й Северный переулок,Заячья улица,Хазенштрассе,false,Hasenstraße
+215,IX,Moskovskaya,2-я Западная улица,Кротовая улица,Маульвурфштрассе,false,Maulwurfstraße
+216,IX,Moskovskaya,4-я Северная улица,Лесная улица,Вальдштрассе,false,Waldstraße
+217,IX,Moskovskaya,3-й Северный переулок,Синичная улица,Майзенштрассе,false,Meisenstraße
+218,IX,Moskovskaya,4-й Северный переулок,Ястребиная улица,Хабихтштрассе,false,Habichtstraße
+219,IX,Moskovskaya,3-я Северная улица,Соколья улица,Фалькенштрассе,false,Falkenstraße
+220,IX,Moskovskaya,5-й Северный переулок,Дятлова улица,Шпехтштрассе,false,Spechtstraße
+221,IX,Moskovskaya,6-й Северный переулок,Сорочья улица,Креенштрассе,false,Krähenstraße
+222,IX,Moskovskaya,2-я Северная улица (восток),Воронья улица,Рабенштрассе,false,Rabenstraße
+223,IX,Moskovskaya,2-я Северная улица (запад),Воробьиная улица,Шперлингштрассе,false,Sperlingstraße
+224,IX,Moskovskaya,1-я Северная улица,Совиная улица,Ойленштрассе,false,Eulenstraße
