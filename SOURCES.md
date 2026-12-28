@@ -30,6 +30,8 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#20. The linen mill and workers’ housing](https://github.com/watchmesink/smolensk-photo-history/issues/20) | [Reconstruction in 1945](https://goskatalog.ru/portal/#/collections?id=9070628) and [housing in 1947](https://goskatalog.ru/portal/#/collections?id=9073387) |
 | [#21. Kaverznev’s 1952 survey](https://github.com/watchmesink/smolensk-photo-history/issues/21) | [ГНИМА ОФ-5661/175](https://goskatalog.ru/portal/#/collections?id=10459636) and [/176](https://goskatalog.ru/portal/#/collections?id=10459656) |
 | [#22. Granovsky’s 1963 album](https://github.com/watchmesink/smolensk-photo-history/issues/22) | [Smirnov Square](https://goskatalog.ru/portal/#/collections?id=12534020) and [Rossiya hotel](https://goskatalog.ru/portal/#/collections?id=12533926) |
+| [#23. Floods and the river port](https://github.com/watchmesink/smolensk-photo-history/issues/23) | Compare [СОМ 14948/178](https://goskatalog.ru/portal/#/collections?id=6611087) and the [local flood album](https://ok.ru/smolenskgu/album/916298729240) |
+| [#24. Sports venues](https://github.com/watchmesink/smolensk-photo-history/issues/24) | The university museum’s [college](https://sgus.ru/universitet/muzey/tekhnikum-fizicheskoy-kultury-1930-1950/) and [institute](https://sgus.ru/universitet/muzey/institut-nachalo-deyatelnosti/) sections |
 
 ## Russian state archives
 
