@@ -2,7 +2,7 @@
 
 Help map **where photographers stood and which way they looked** in Smolensk before 1970. Our first priority is finding prewar and World War II photographs missing from [PastVu](https://pastvu.com/). We keep links and metadata only.
 
-**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 558 photographs](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
+**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 560 photographs](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
 
 ## Contribute with an agent
 
@@ -34,6 +34,8 @@ You can also [contribute directly](CONTRIBUTING.md). If you have a printed album
 
 [This 1941 photograph](https://waralbum.ru/244798/) shows the tops of two tanks by the cathedral steps. The gap between them lines up with the staircase below. That places the photographer on the [upper landing](https://www.openstreetmap.org/?mlat=54.788536&mlon=32.053498#map=20/54.788536/32.053498), looking west-southwest at roughly 245°. [Another view](https://pastvu.com/p/1539956) helps check the shape of the stairs. The catalog counts **W244798** as one exposure across five publications.
 
+For an example of a negative result, see [four views of the old station in 1943](base/methods/station/). Changing one assumption about the building moves the cameras by 14–16 m. The calculations use only text and numbers.
+
 ## Search offline
 
 Use Python 3.10 or later from the repository root. No packages, network access or image files are required. The search recognizes English and Russian place names.
@@ -49,9 +51,9 @@ The street lookup searches the [1941 street index](base/streets-1941.csv) by old
 
 ## What is in the catalog?
 
-Our [initial survey](base/) found **558 distinct exposures** without an identified PastVu match. Of these, 410 date to the 1940s. There are 521 outdoor views and 37 interiors. The [1,021 publication records](base/publications.csv) include reprints and multiple exposures on a single page. [Decade totals](base/decades.csv) keep date ranges spanning multiple decades separate.
+Our [initial survey](base/) found **560 distinct exposures** without an identified PastVu match. Of these, 412 date to the 1940s. There are 523 outdoor views and 37 interiors. The [1,025 publication records](base/publications.csv) include reprints and multiple exposures on a single page. [Decade totals](base/decades.csv) keep date ranges spanning multiple decades separate.
 
-**Ten meters is a research target.** A small physical feature, such as a landing or doorway, constrains 21 camera positions (A). The other 537 positions are estimates from landmarks (B). Actual errors have not been independently measured. Both positions and duplicate decisions are open to correction.
+**Ten meters is a research target.** A small physical feature, such as a landing or doorway, constrains 21 camera positions (A). The other 539 positions are estimates from landmarks (B). Actual errors have not been independently measured. Both positions and duplicate decisions are open to correction.
 
 [How to contribute](CONTRIBUTING.md) · [Agent instructions](AGENTS.md) · [Research reports](contributions/) · [Where to look](SOURCES.md)
 

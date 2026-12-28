@@ -12,6 +12,8 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [decades.csv](decades.csv) | Comparison with mapped PastVu records. An interval crossing a decade boundary appears once in “Multiple decades”. |
 | [city.geojson](city.geojson) | City boundary for the local validator. Geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/relation/3339993), [ODbL 1.0](https://www.openstreetmap.org/copyright). |
 
+A [worked example at the station](methods/station/) shows why four 1943 views are still outside the seed. It includes a reproducible test and numerical observations.
+
 ## Street names in 1941
 
 The [regional archive copy](https://gaso-smolensk.ru/wp-content/uploads/2024/10/6-f-r-2573-op-1-d-1-l-43.pdf) is **GASO Р-2573, inventory 1, file 1, leaf 43**. Order 44 lists 224 entries in nine sections, with 212 distinct ordered names in this transcription. Some streets and squares appear under more than one section. A row number in this table is a lookup aid.

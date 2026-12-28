@@ -23,6 +23,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#13. Cinema entrance](https://github.com/watchmesink/smolensk-photo-history/issues/13) | [Children at a cinema in 1943](https://photo.rgakfd.ru/photo/256780), [prewar entrance](https://pastvu.com/p/2247770) and local cinema listings |
 | [#14. A gap in a Romanov album](https://github.com/watchmesink/smolensk-photo-history/issues/14) | Identify [0314](https://www.flickr.com/photos/193005003@N06/52442812232/in/album-72177720303064757/) and [0315](https://www.flickr.com/photos/193005003@N06/52443813905/in/album-72177720303064757/) between two known Smolensk views, 1912 |
 | [#15. Postcards from a fire tower](https://github.com/watchmesink/smolensk-photo-history/issues/15) | Compare [СОМ 14947/427](https://goskatalog.ru/portal/#/collections?id=6610171) and [СОМ 14947/428](https://goskatalog.ru/portal/#/collections?id=6611046) with the two Zadneprovye panels in the seed |
+| [#16. The bishops’ burial chamber](https://github.com/watchmesink/smolensk-photo-history/issues/16) | Check [RGAKFD П-2930](https://photo.rgakfd.ru/photo/1200488) against the historical descriptions of the two cathedrals and the portraits behind the monuments |
 
 ## Russian state archives
 
