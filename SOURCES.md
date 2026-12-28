@@ -22,6 +22,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#12. Bubleika Tower](https://github.com/watchmesink/smolensk-photo-history/issues/12) | [October 1943, 0-154718](https://photo.rgakfd.ru/photo/264316) and [a similar view](https://pastvu.com/p/1418407) across the same ruins |
 | [#13. Cinema entrance](https://github.com/watchmesink/smolensk-photo-history/issues/13) | [Children at a cinema in 1943](https://photo.rgakfd.ru/photo/256780), [prewar entrance](https://pastvu.com/p/2247770) and local cinema listings |
 | [#14. A gap in a Romanov album](https://github.com/watchmesink/smolensk-photo-history/issues/14) | Identify [0314](https://www.flickr.com/photos/193005003@N06/52442812232/in/album-72177720303064757/) and [0315](https://www.flickr.com/photos/193005003@N06/52443813905/in/album-72177720303064757/) between two known Smolensk views, 1912 |
+| [#15. Postcards from a fire tower](https://github.com/watchmesink/smolensk-photo-history/issues/15) | Compare [СОМ 14947/427](https://goskatalog.ru/portal/#/collections?id=6610171) and [СОМ 14947/428](https://goskatalog.ru/portal/#/collections?id=6611046) with the two Zadneprovye panels in the seed |
 
 ## Russian state archives
 
@@ -30,6 +31,16 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 - The [State Archive of Smolensk Region](https://gaso-smolensk.ru/ob-arhive/fondy/) also holds negatives, including wartime destruction and reconstruction. Look for photographer A. G. Liepinsh (А. Г. Лиепиньш). These are separate archives. Always give the archive name along with the collection number.
 - The [State Archive of the Russian Federation](https://statearchive.ru/434) has published Romanov albums. Look for visits in 1912 and 1914. The reference **ГА РФ, ф. 651, оп. 1, д. 261** on [PastVu 2065028](https://pastvu.com/p/2065028) corresponds to the title of [an album from 1912–1913](https://statearchive.ru/907). The archive gallery may group prints by page. Check folio numbers independently.
 - The [Institute for the History of Material Culture, Russian Academy of Sciences](https://www.archeo.ru/institute/scientific-departments/scientific-archive/funds/photo-department/numcasesdeadlinedates-f1-a55b7) holds early architectural surveys. Check [Pokryshkin’s Smolensk album pages](https://smolkrepost.ru/pokryshkin) against [PastVu](https://pastvu.com/p/469160) before counting a print.
+
+### Using the Smolensk archives
+
+[This guide to 21 GASO collections](base/smolensk-archive.csv) distinguishes photographs from other records that can help test a location or date. It links to each official description. Some links to inventories on the archive’s separate portal failed during the survey. A collection’s date range alone cannot establish the date of an exposure.
+
+**Always include the archive name.** At GANISO, Р-2736 is the photographic collection. At GASO, [Р-2736](https://gaso-smolensk.ru/f-r-2736-tipografija-izdatelstva-gazety-novyj-put-perioda-nemecko-fashistskoj-okkupacii-g-smolensk-1941-1943/) holds the printing office’s wartime bulletins and leaflets. These numbers are easy to confuse.
+
+- Check **GASO Р-2573** for house registration during the occupation, including [order 44 on street names](https://gaso-smolensk.ru/wp-content/uploads/2024/10/6-f-r-2573-op-1-d-1-l-43.pdf). **Р-455** mentions a comparison of old and later street names, the museum’s prewar inventory and losses during the war.
+- [Old Houses of Smolensk](https://gaso-smolensk.ru/doma-starogo-smolenska-konec-xviii-nachalo-xx-vv-i-n-lyshkovskaja-s-l-solodovnikova/) covers 54 buildings. It draws on plans and photographs from the region’s state archive, the museum and private collections. **Fond 65, inventory 1, file 1964** concerns [the tram in 1901](https://gaso-smolensk.ru/31684-2/). Here 1964 is a file number.
+- [An example from the archive](https://gaso-smolensk.ru/dvorec-tvorchestva-detej-i-molodezhi/) pairs a 1964 photograph by Aleksandr Stukalov with a 1963 illustration of the same building. Check the medium before identifying the earlier item as a photograph.
 
 ## What we have verified in Amelin’s book
 
