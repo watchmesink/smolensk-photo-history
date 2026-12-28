@@ -4,7 +4,7 @@
 
 ## Starting points
 
-For #19–22 and #25–26 use the [museum index](base/README.md#museum-series). Run `python3 tools/catalog.py --series 30089/111` to see which publications, sites and inventory numbers need comparison.
+For #19–22 and #25–27 use the [museum index](base/README.md#museum-series). Run `python3 tools/catalog.py --series 30089/111` to see which publications, sites and inventory numbers need comparison.
 
 Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/issues) for the current status and comments. The table gives a starting point for each scope.
 
@@ -36,6 +36,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#24. Sports venues](https://github.com/watchmesink/smolensk-photo-history/issues/24) | The university museum’s [college](https://sgus.ru/universitet/muzey/tekhnikum-fizicheskoy-kultury-1930-1950/) and [institute](https://sgus.ru/universitet/muzey/institut-nachalo-deyatelnosti/) sections |
 | [#25. Dorokhov’s early city views](https://github.com/watchmesink/smolensk-photo-history/issues/25) | [Viaduct in 1907](https://goskatalog.ru/portal/#/collections?id=10257876) and [tram derailment in 1910](https://goskatalog.ru/portal/#/collections?id=10257953) |
 | [#26. Rebuilt streets](https://github.com/watchmesink/smolensk-photo-history/issues/26) | [Artists’ House](https://goskatalog.ru/portal/#/collections?id=9645037) and [the same building in the 1940s](https://goskatalog.ru/portal/#/collections?id=9645204) |
+| [#27. СОМ 14948, postcards and reprints](https://github.com/watchmesink/smolensk-photo-history/issues/27) | [A wartime view of Smirnov Square](https://goskatalog.ru/portal/#/collections?id=6611066) and [the first of three 1959 runs](https://goskatalog.ru/portal/#/collections?id=6610877) |
 
 ## Russian state archives
 

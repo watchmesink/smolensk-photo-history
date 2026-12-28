@@ -8,7 +8,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [publications.csv](publications.csv) | One row per publication or panel. Join `photo_id` to `photos.id`. A single exposure can have many publications. A single URL can host several exposures. |
 | [sources.csv](sources.csv) | Collections contributing at least one exposure. Counts overlap across sources. The search volume includes repeats and may omit items found by hand. |
 | [smolensk-archive.csv](smolensk-archive.csv) | A research guide to 26 collections at the State Archive of Smolensk Region (GASO). Inventory links are counts of references on each collection page. The descriptions do not establish how many usable photos there are. |
-| [museum-index.csv](museum-index.csv) | Provisional sites and publication checks for six [museum series](#museum-series). |
+| [museum-index.csv](museum-index.csv) | Provisional sites and publication checks for seven [museum series](#museum-series). |
 | [construction-index.csv](construction-index.csv) | A subject index linking two museum albums from 1929–1935. It is separate from the photo count. |
 | [streets-1941.csv](streets-1941.csv) | A transcription of street and place names in the municipal order of 13 December 1941, with separate German search hints. |
 | [periods.csv](periods.csv) | The four mutually exclusive groups are through 1940, 1941–1945, 1946–1979 and ranges crossing those boundaries. |
@@ -28,7 +28,7 @@ Search the [index](construction-index.csv) with `python3 tools/catalog.py --albu
 
 ## Museum series
 
-The [museum index](museum-index.csv) lists 389 catalog objects from six series. Search with `python3 tools/catalog.py --series 5661/173-192`, `--series 30089/111` or `--series Rossiya`. Use the first two columns to locate a run. A single negative may have prints in several series.
+The [museum index](museum-index.csv) lists 682 catalog objects from seven series. Search with `python3 tools/catalog.py --series 5661/173-192`, `--series 30089/111` or `--series Rossiya`. Use the first two columns to locate a run. A single negative may have prints in several series.
 
 | Issue | Series | Records | Possible scene identified | Direct PastVu citations |
 |---|---|---:|---:|---:|
@@ -38,12 +38,13 @@ The [museum index](museum-index.csv) lists 389 catalog objects from six series. 
 | [#22](https://github.com/watchmesink/smolensk-photo-history/issues/22) | СОМ 14533, N. Granovsky, 1963 | 74 | 40 | 1 |
 | [#25](https://github.com/watchmesink/smolensk-photo-history/issues/25) | СМЗ КП 22564, G. D. Dorokhov | 45 | 35 | 0 |
 | [#26](https://github.com/watchmesink/smolensk-photo-history/issues/26) | СМЗ КП 38050, city streets | 21 | 17 | 0 |
+| [#27](https://github.com/watchmesink/smolensk-photo-history/issues/27) | СОМ 14948, early views, occupation postcards and reconstruction | 293 | 233 | 1 |
 
-The [2021 State Catalog snapshot](https://github.com/infoculture/goscatalogru/tree/b5098b2dabda9e5e81b63eed6ba8606294166e1e) provides the inventory numbers, dates of objects, titles, dimensions and author fields. The first four series cover items dated from the 1940s through 1979. The index includes all 45 early views in 22564 and all of 38050 except no. 11 from the late 1980s. The live catalog can change. A publication date only bounds the original photograph.
+The [2021 State Catalog snapshot](https://github.com/infoculture/goscatalogru/tree/b5098b2dabda9e5e81b63eed6ba8606294166e1e) provides the inventory numbers, dates of objects, titles, dimensions and author fields. The first four series cover items dated from the 1940s through 1979. The index includes all 45 early views in 22564 and all of 38050 except no. 11 from the late 1980s. All 293 objects in 14948 are included for comparison. In this series a later print may bear a much earlier image. The live catalog can change. A publication date only bounds the original photograph.
 
 - `location_status=scene` gives a provisional subject location and the evidence to test. These are **research leads**. They never enter the exposure count or the main map export. Other records need a closer look at the medium, boundary or location. An entire street without a known segment has no pin.
 - `cited_by_pastvu` identifies PastVu pages linking the exact catalog ID in the source field. Check caption conflicts such as [Kaverznev 229](https://goskatalog.ru/portal/#/collections?id=10459769) and [the west facade](https://pastvu.com/p/784257).
-- `compare_pastvu` lists views to check by subject, series or author. Of 240 site leads without a direct citation, 198 have at least one such comparison. A blank comparison still requires a PastVu search.
+- `compare_pastvu` lists views to check by subject, series or author. Of 472 site leads without a direct citation, 426 have at least one such comparison. A blank comparison still requires a PastVu search.
 - `related_items` links groups with overlapping subjects within and across the series. `check_edition` suggests a possible bibliographic match. Confirm the original, attribution and printing details. Names and order can repeat across editions.
 
 ### Checks that prevent duplicate counts
@@ -53,6 +54,9 @@ The [2021 State Catalog snapshot](https://github.com/infoculture/goscatalogru/tr
 3. **Photograph versus publication date.** Granovsky’s 1963 views in СОМ 14533 may recur in the 1965 set 30089/33–47. Compare [the Trade Unions club](https://pastvu.com/p/360327) across the two inventories. Check foreground detail, crop and shadows where material is already available.
 4. **Crops and different viewpoints.** The 1910 tram accident appears in two PastVu records, [1068083](https://pastvu.com/p/1068083) and [2374188](https://pastvu.com/p/2374188), from the same exposure. Compare [a different view from the side](https://transphoto.org/photo/2081218/) before classifying [22564/2](https://goskatalog.ru/portal/#/collections?id=10257953). Also check where a link occurs. The description on [748142](https://pastvu.com/p/748142) mentions [22564/4](https://goskatalog.ru/portal/#/collections?id=10257851) as a related image from the same day.
 5. **Overlapping albums.** [38050/17](https://goskatalog.ru/portal/#/collections?id=9645318) shows an addition to the former school no. 15. Compare the dates and framing with [12862/52](https://goskatalog.ru/portal/#/collections?id=6609051), [12863/70](https://goskatalog.ru/portal/#/collections?id=6609626) and [PastVu](https://pastvu.com/p/402576). The current school of the same number is elsewhere.
+6. **Wartime views copied later.** Search `--series 14948/85-114` and `--series 14948/286-293`. All 38 cards refer to copies of occupation postcards. Even this label needs checking. The title of /87 describes the cathedral after the occupation. Compare [the laundry scene at /106](https://goskatalog.ru/portal/#/collections?id=6610631) with [the German postcard on PastVu](https://pastvu.com/p/1283497). Check the order of the towers at /92–99 against /286–293.
+7. **Three runs of twelve.** The 1959 sets [starting at /190](https://goskatalog.ru/portal/#/collections?id=6610877), [/202](https://goskatalog.ru/portal/#/collections?id=6610446) and [/214](https://goskatalog.ru/portal/#/collections?id=6610587) list the same sequence of subjects. Check prints at offsets of 12 and 24 before counting any views.
+8. **Two hotels.** [The hotel named for the 13th anniversary of October](https://goskatalog.ru/portal/#/collections?id=6610141) occupied the [former provincial prison](https://pastvu.com/p/1300869) at 2, 12 Let Oktyabrya Street. The [hotel behind the road signs](https://goskatalog.ru/portal/#/collections?id=6611066) on Smirnov Square was [the Smolensk hotel](https://pastvu.com/p/248158).
 
 ## Street names in 1941
 

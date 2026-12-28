@@ -152,7 +152,7 @@ class TestCatalog(unittest.TestCase):
 
     def test_museum_index(self):
         for series, total in [("30089", 115), ("37196", 45), ("5661", 89), ("14533", 74),
-                              ("22564", 45), ("38050", 21)]:
+                              ("22564", 45), ("38050", 21), ("14948", 293)]:
             self.assertEqual(len(museum_items(series)), total)
         self.assertEqual(museum_items("СОМ 14533/41")[0]["cited_by_pastvu"], "https://pastvu.com/p/787951")
         self.assertEqual(museum_items("ГНИМА ОФ-5661/175")[0]["compare_pastvu"], "https://pastvu.com/p/784271")
@@ -169,6 +169,11 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(museum_items("38050/11"), [])
         self.assertEqual(museum_items("38050/17")[0]["compare_pastvu"], "https://pastvu.com/p/402576")
         self.assertEqual(museum_items("22564/4")[0]["cited_by_pastvu"], "")
+        self.assertEqual(museum_items("14948/74")[0]["cited_by_pastvu"], "https://pastvu.com/p/2662450")
+        self.assertEqual(len(museum_items("SOM 14948/85–114")), 30)
+        self.assertIn("https://pastvu.com/p/1283497", museum_items("14948/106")[0]["compare_pastvu"].split())
+        runs = museum_items("14948/190")[0]["related_items"].split()
+        self.assertTrue({"14948/202", "14948/214"}.issubset(runs))
         self.assertTrue(museum_items("Rossiya"))
         self.assertEqual(museum_items(" "), [])
 
@@ -177,7 +182,7 @@ class TestCatalog(unittest.TestCase):
         keys = {r["series"] + "/" + r["item"]: r for r in rows}
         self.assertEqual(len(rows), len(keys))
         self.assertEqual(len(rows), len({r["catalog_id"] for r in rows}))
-        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 32)
+        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 33)
         for key, r in keys.items():
             self.assertTrue(r["url"].endswith("?id=" + r["catalog_id"]))
             self.assertEqual(bool(r["lat"]), r["location_status"] == "scene")
