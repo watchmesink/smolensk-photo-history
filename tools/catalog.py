@@ -73,6 +73,41 @@ def print_streets(query):
         print("https://gaso-smolensk.ru/wp-content/uploads/2024/10/6-f-r-2573-op-1-d-1-l-43.pdf")
 
 
+def album_topics(query):
+    """Match the two museum albums by topic, museum code, or catalog URL."""
+    query = " ".join(normalized(query).replace("сом ", "som ").split())
+    if not query:
+        return []
+    entries = []
+    for row in read_csv("construction-index.csv"):
+        values = [normalized(v).replace("сом ", "som ") for v in row.values()]
+        codes = [normalized(row["som_" + x]).replace("сом ", "") for x in ("12862", "12863")]
+        if query.removeprefix("som ").startswith(("12862/", "12863/")):
+            matches = query.removeprefix("som ") in codes
+        else:
+            matches = all(any(t in value for value in values) for t in query.split())
+        if matches:
+            entries.append(row)
+    return entries
+
+
+def print_topics(query):
+    rows = album_topics(query)
+    for row in rows:
+        print(row["subject"], "·", row["relationship"])
+        for album in ("12862", "12863"):
+            if row["som_" + album]:
+                print(" ", row["som_" + album], row["entry_" + album])
+        for key, label in (("identified_as_design", "Design"),
+                           ("compare_pastvu", "Compare"),
+                           ("entry_linked_from_pastvu", "Cited by PastVu"),
+                           ("parallel_ok_publication", "Same view as PastVu"),
+                           ("note", "Note")):
+            if row[key]:
+                print(" ", label, "·", row[key])
+    print("Topics", len(rows), "· A shared subject alone cannot establish a shared exposure.")
+
+
 def search(rows, query="", near=None, years=None):
     aliases = defaultdict(list)
     for s in read_csv("photos.csv"):
@@ -116,9 +151,15 @@ def main():
     parser.add_argument("query", nargs="?", default="", help="name, ID or URL")
     parser.add_argument("--near", nargs=3, type=float, metavar=("LAT", "LON", "METERS"))
     parser.add_argument("--years", nargs=2, type=int, metavar=("FROM", "TO"))
+    parser.add_argument("--album", metavar="TOPIC", help="look up the two 1929–1935 construction albums")
     parser.add_argument("--street", metavar="NAME", help="look up names in the December 1941 street index")
     parser.add_argument("--export", action="store_true", help="write the full catalog to dist/")
     args = parser.parse_args()
+    if args.album is not None:
+        if args.query or args.street is not None or args.near or args.years or args.export or not args.album.strip():
+            parser.error("Use --album TOPIC on its own")
+        print_topics(args.album)
+        return
     if args.street is not None:
         if args.query or args.near or args.years or args.export or not street_key(args.street):
             parser.error("Use --street NAME on its own")

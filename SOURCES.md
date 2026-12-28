@@ -11,11 +11,11 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#1. Amelin’s book](https://github.com/watchmesink/smolensk-photo-history/issues/1) | Station and railway, pp. 369–383 of the first edition |
 | [#2. Imperial visit in 1912](https://github.com/watchmesink/smolensk-photo-history/issues/2) | [Novo-Peterburgskaya Street](https://photo.rgakfd.ru/photo/1084070) and neighboring archive records |
 | [#3. Trains by Gorodyanka](https://github.com/watchmesink/smolensk-photo-history/issues/3) | [Fortepan](https://fortepan.hu/hu/photos/?id=257793), [Sobory](https://sobory.ru/photo/374795) |
-| [#4. Construction in 1929–1935](https://github.com/watchmesink/smolensk-photo-history/issues/4) | [СОМ 12862](https://goskatalog.ru/portal/#/collections?id=6609035), numbers 1 through 15 |
+| [#4. Construction in 1929–1935](https://github.com/watchmesink/smolensk-photo-history/issues/4) | [СОМ 12862/1](https://goskatalog.ru/portal/#/collections?id=6609965) through [15](https://goskatalog.ru/portal/#/collections?id=6609979), [index of both albums](base/construction-index.csv) |
 | [#5. Cathedral Hill](https://github.com/watchmesink/smolensk-photo-history/issues/5) | [Four exposures from May 1943](https://photo.rgakfd.ru/photo/1200496). Look for a building plan on the Krasny Ruchey side |
 | [#6. Multi-image postcards](https://github.com/watchmesink/smolensk-photo-history/issues/6) | [Petrovsky](https://commons.wikimedia.org/wiki/File:Smolensk_by_Petrovsky_%26_R.T.K._-_Cathedral_%26_Fortress_Tower.jpg), [Fisher](https://commons.wikimedia.org/wiki/File:Smolensk_by_K._Fisher_-_001._Fortress_wall.jpg) |
-| [#7. The Hagen market series](https://github.com/watchmesink/smolensk-photo-history/issues/7) | [СМЗ КП 36357](https://goskatalog.ru/portal/#/collections?id=9039145) |
-| [#8. Liberation in 1943](https://github.com/watchmesink/smolensk-photo-history/issues/8) | [СОМ 20280](https://goskatalog.ru/portal/#/collections?id=12533796), Lenin Square and the theater |
+| [#7. The Hagen market series](https://github.com/watchmesink/smolensk-photo-history/issues/7) | [СМЗ КП 36357/144–146](https://goskatalog.ru/portal/#/collections?id=9039482) and [265–271](https://goskatalog.ru/portal/#/collections?id=9039543) |
+| [#8. Liberation in 1943](https://github.com/watchmesink/smolensk-photo-history/issues/8) | [СОМ 20280/18](https://goskatalog.ru/portal/#/collections?id=12533796), Lenin Square and the theater, M. I. Savin, 25 September |
 | [#9. Kalinin plant in 1943](https://github.com/watchmesink/smolensk-photo-history/issues/9) | Compare [October](https://photo.rgakfd.ru/photo/298628), [November](https://photo.rgakfd.ru/photo/267398) and regional archive print Р-2736/1/654/71 |
 | [#10. Forced labor in album 261](https://github.com/watchmesink/smolensk-photo-history/issues/10) | [Snow clearance](https://photo.rgakfd.ru/photo/229450038) and rail work in [no. 48](https://photo.rgakfd.ru/photo/230094161) and [no. 49](https://photo.rgakfd.ru/photo/229444695) |
 | [#11. Two Dnieper crossings](https://github.com/watchmesink/smolensk-photo-history/issues/11) | [Smolensk regional archive, PDF page 7](https://gaso-smolensk.ru/wp-content/uploads/2025/05/3.-vozrozhdenie-iz-pepla.pdf#page=7) and [Savin’s 1943 view](https://nat.museum-digital.de/object/935276) |
@@ -24,6 +24,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#14. A gap in a Romanov album](https://github.com/watchmesink/smolensk-photo-history/issues/14) | Identify [0314](https://www.flickr.com/photos/193005003@N06/52442812232/in/album-72177720303064757/) and [0315](https://www.flickr.com/photos/193005003@N06/52443813905/in/album-72177720303064757/) between two known Smolensk views, 1912 |
 | [#15. Postcards from a fire tower](https://github.com/watchmesink/smolensk-photo-history/issues/15) | Compare [СОМ 14947/427](https://goskatalog.ru/portal/#/collections?id=6610171) and [СОМ 14947/428](https://goskatalog.ru/portal/#/collections?id=6611046) with the two Zadneprovye panels in the seed |
 | [#16. The bishops’ burial chamber](https://github.com/watchmesink/smolensk-photo-history/issues/16) | Check [RGAKFD П-2930](https://photo.rgakfd.ru/photo/1200488) against the historical descriptions of the two cathedrals and the portraits behind the monuments |
+| [#17. Two station buildings](https://github.com/watchmesink/smolensk-photo-history/issues/17) | Find a measurement of the Riga–Oryol building for [four exposures from 1943](base/methods/station/) |
 
 ## Russian state archives
 
@@ -35,7 +36,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 
 ### Using the Smolensk archives
 
-[This guide to 21 GASO collections](base/smolensk-archive.csv) distinguishes photographs from other records that can help test a location or date. It links to each official description. Some links to inventories on the archive’s separate portal failed during the survey. A collection’s date range alone cannot establish the date of an exposure.
+[This guide to 26 GASO collections](base/smolensk-archive.csv) distinguishes photographs from other records that can help test a location or date. It links to each official description. Some links to inventories on the archive’s separate portal failed during the survey. A collection’s date range alone cannot establish the date of an exposure.
 
 [Look up wartime street names](base/streets-1941.csv) across the nine districts. See the [reading guide](base/README.md#street-names-in-1941) for uncertain names and reconstructed spellings.
 
@@ -45,11 +46,17 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 - [Old Houses of Smolensk](https://gaso-smolensk.ru/doma-starogo-smolenska-konec-xviii-nachalo-xx-vv-i-n-lyshkovskaja-s-l-solodovnikova/) covers 54 buildings. It draws on plans and photographs from the region’s state archive, the museum and private collections. **Fond 65, inventory 1, file 1964** concerns [the tram in 1901](https://gaso-smolensk.ru/31684-2/). Here 1964 is a file number.
 - [An example from the archive](https://gaso-smolensk.ru/dvorec-tvorchestva-detej-i-molodezhi/) pairs a 1964 photograph by Aleksandr Stukalov with a 1963 illustration of the same building. Check the medium before identifying the earlier item as a photograph.
 
+### Prewar buildings and wartime damage
+
+[Compare the two construction albums](base/README.md#construction-albums-of-19291935) by subject. Start with `python3 tools/catalog.py --album 12862/8`. For the Kalinin plant, match that entry with **СОМ 12863/10** and follow [GASO Р-146](https://gaso-smolensk.ru/f-r-146-otkrytoe-akcionernoe-obshhestvo-kompleksnye-dorozhnye-mashiny-g-smolensk-1918-1941-1945-14-11-2003/) back to Viliya. The archive describes industrial and residential construction separately. Check the [city architect’s office, Р-2186](https://gaso-smolensk.ru/f-r-2186-upravlenie-glavnogo-arhitektora-g-smolenska-ispolnitelnogo-komiteta-smolenskogo-gorodskogo-soveta-deputatov-trudjashhihsja-g-smolensk-1938-1941-1943-1954-1956-1972/) for acceptance records of restored buildings from 1943 on.
+
+The [tire repair plant](https://gaso-smolensk.ru/f-r-3453-smolenskij-shinoremontnyj-zavod-smolenskogo-oblastnogo-avtomobilnogo-upravlenija-g-smolensk-1935-1941-1943-hhhh/) was established in 1935 and the [veterinary supply office](https://gaso-smolensk.ru/f-r-1451-otkrytoe-akcionernoe-obshhestvo-smolzoovetsnab-g-smolensk-pos-tihvinka-1934-1941-1943-17-08-2015/) in 1934. The record ranges given on their archive pages start in 1943. Do not assign a modern address to a prewar warehouse without evidence of continuity.
+
 ## What we have verified in Amelin’s book
 
 S. A. Amelin, D. A. Ivochkin and I. A. Trapeznikov, *Smolensk under Occupation* (Смоленск в оккупации, 2015). Page 4 of the [available selection](https://web.archive.org/web/20180823144222/http://old-smolensk.ru/?p=25487) credits Igor Trapeznikov’s collection and photographs by Grigory Pernavsky. [Amelin’s interview](https://web.archive.org/web/20180828062516/http://smolnarod.ru/sn/avtor-rasskazal-o-novoj-knige-smolensk-v-okkupacii/) gives 831 photographs for the book. Several also appear elsewhere. Only selected pages have been checked. The full source index, expanded 2020 edition and other books by Amelin still need investigation.
 
-Other promising collections include the [second construction album](https://goskatalog.ru/portal/#/collections?id=6609038), [railway views СОМ 18696](https://goskatalog.ru/portal/#/collections?id=6612039), [color series СМЗ КП 36519](https://goskatalog.ru/portal/#/collections?id=9040456), [postcard collection](https://goskatalog.ru/portal/#/collections?id=6610115) and [late 19th-century photographs](https://goskatalog.ru/portal/#/collections?id=12533847). An inventory code often works better than a translated caption.
+Other promising collections include the [second construction album](https://goskatalog.ru/portal/#/collections?id=6609707), [railway views СОМ 18696](https://goskatalog.ru/portal/#/collections?id=6612039), [color series СМЗ КП 36519](https://goskatalog.ru/portal/#/collections?id=9040456), [postcard collection](https://goskatalog.ru/portal/#/collections?id=6610115) and [late 19th-century photographs](https://goskatalog.ru/portal/#/collections?id=12533847). An inventory code often works better than a translated caption.
 
 ## How to check duplicates
 

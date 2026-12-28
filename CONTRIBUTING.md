@@ -22,12 +22,15 @@ python3 tools/catalog.py "Городянк"
 python3 tools/catalog.py W244798
 python3 tools/catalog.py --near 54.788536 32.053498 10 --years 1941 1941
 python3 tools/catalog.py --street Hauptstrasse
+python3 tools/catalog.py --album 12862/8
 python3 tools/catalog.py --export
 ```
 
 The `--near` arguments are latitude, longitude and radius in meters. The years filter includes overlapping intervals. In the initial survey, the staircase query finds 14 candidates by time and place. Several shots can come from the same spot.
 
 Use `--street` alone to search [order 44, dated 13 December 1941](https://gaso-smolensk.ru/wp-content/uploads/2024/10/6-f-r-2573-op-1-d-1-l-43.pdf). Try `Hauptstrasse`, `Хауптштрассе` or `Sovetskaya ulitsa`. This is a separate lookup of the names as recorded at the time. The order can help interpret a sign or caption. A name match alone cannot locate a photograph. See [the transcription notes](base/README.md#street-names-in-1941) for limitations.
+
+Use `--album` alone to compare the two [construction albums of 1929–1935](base/README.md#construction-albums-of-19291935) by code or English subject. A topic can have several records even when the images differ.
 
 The last command builds `dist/catalog.csv` and `dist/cameras.geojson` for local use, including QGIS. GeoJSON stores longitude first. The seed lacks measured numerical errors, so `radius_m` is empty there. For new submissions, give a defensible estimate. The maintainer reviews corrections in `findings` separately. Export leaves existing records untouched.
 

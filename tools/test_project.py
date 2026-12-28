@@ -7,7 +7,7 @@ from copy import deepcopy
 from pathlib import Path
 
 from check import ROOT, check, unique, validate
-from catalog import inventory, search, export, streets
+from catalog import inventory, search, export, streets, album_topics
 
 
 def example(name):
@@ -62,6 +62,29 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(len(streets("Kommandanturplatz")), 4)
         self.assertEqual(streets(""), [])
         self.assertTrue(any(x["reading_uncertain"] == "true" for x in streets("Rathausstrasse")))
+
+    def test_albums(self):
+        for term in ("12862/1", "som 12862/1", "СОМ 12863/1", "Press House", "6609965"):
+            with self.subTest(term=term):
+                result = album_topics(term)
+                self.assertEqual(len(result), 1)
+                self.assertEqual(result[0]["som_12863"], "СОМ 12863/1")
+        self.assertEqual(album_topics("12862/8")[0]["som_12863"], "СОМ 12863/10")
+        self.assertEqual(album_topics("12863/71")[0]["som_12862"], "")
+        self.assertIn("12862/12", album_topics("12863/16")[0]["identified_as_design"])
+        self.assertEqual(album_topics(""), [])
+        with (ROOT / "base" / "construction-index.csv").open(encoding="utf-8") as f:
+            entries = list(csv.DictReader(f))
+        for num, size in (("12862", 87), ("12863", 100)):
+            ids = [r["som_" + num] for r in entries if r["som_" + num]]
+            self.assertCountEqual(ids, [f"СОМ {num}/{n+1}" for n in range(size)])
+        links = [r[k] for r in entries for k in ("entry_12862", "entry_12863") if r[k]]
+        self.assertEqual(len(set(links)), 187)
+        for r in entries:
+            if r["entry_linked_from_pastvu"]:
+                self.assertIn(r["entry_linked_from_pastvu"], (r["som_12862"], r["som_12863"]))
+            if r["parallel_ok_publication"] or r["entry_linked_from_pastvu"]:
+                self.assertTrue(r["compare_pastvu"].startswith("https://pastvu.com/p/"))
 
     def test_roundtrip(self):
         rows = list(inventory(*check()))

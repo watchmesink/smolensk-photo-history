@@ -7,12 +7,22 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [photos.csv](photos.csv) | One row per exposure. Use `id` to trace the source and verify the camera position. |
 | [publications.csv](publications.csv) | One row per publication or panel. Join `photo_id` to `photos.id`. A single exposure can have many publications. A single URL can host several exposures. |
 | [sources.csv](sources.csv) | Collections contributing at least one exposure. Counts overlap across sources. The search volume includes repeats and may omit items found by hand. |
-| [smolensk-archive.csv](smolensk-archive.csv) | A research guide to 21 collections at the State Archive of Smolensk Region (GASO). Inventory links are counts of references on each collection page. The descriptions do not establish how many usable photos there are. |
+| [smolensk-archive.csv](smolensk-archive.csv) | A research guide to 26 collections at the State Archive of Smolensk Region (GASO). Inventory links are counts of references on each collection page. The descriptions do not establish how many usable photos there are. |
+| [construction-index.csv](construction-index.csv) | A subject index linking two museum albums from 1929–1935. It is separate from the photo count. |
 | [streets-1941.csv](streets-1941.csv) | A transcription of street and place names in the municipal order of 13 December 1941, with separate German search hints. |
 | [decades.csv](decades.csv) | Comparison with mapped PastVu records. An interval crossing a decade boundary appears once in “Multiple decades”. |
 | [city.geojson](city.geojson) | City boundary for the local validator. Geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/relation/3339993), [ODbL 1.0](https://www.openstreetmap.org/copyright). |
 
 A [worked example at the station](methods/station/) shows why four 1943 views are still outside the seed. It includes a reproducible test and numerical observations.
+
+## Construction albums of 1929–1935
+
+Search the [index](construction-index.csv) with `python3 tools/catalog.py --album 12862/8` or `python3 tools/catalog.py --album "Kalinin plant"`. The two inventories of **Новостройки города Смоленска** contain 87 and 100 entries. We grouped the descriptions into 100 topics for research. These are leads for comparison. Matching captions alone cannot establish that the prints show the same exposure.
+
+- `som_12862` and `som_12863` are Smolensk Museum Reserve inventory codes. Each `entry_` link points to a State Catalog of the Museum Fund record. The index covers all 187 entries. The metadata comes from [the open dataset maintained by Infoculture](https://github.com/infoculture/goscatalogru/tree/b5098b2dabda9e5e81b63eed6ba8606294166e1e). The links use catalog IDs, which differ from registration numbers.
+- `relationship` groups 75 pairs by subject. Twelve more pairs have possible discrepancies or differ in the detail given. Thirteen topics appear only in the second inventory in this comparison. Check the original captions. `identified_as_design` flags 13 items described as reproductions of designs. Exclude these from any count of camera views of the city.
+- `compare_pastvu` suggests 73 views to check by subject. In 11 cases `entry_linked_from_pastvu` records a link to the specific museum record in the PastVu source field. For 70 comparisons, we also identified the same view **on OK and PastVu**. The `parallel_ok_publication` field links that second print. We could not visually check the corresponding image in the museum catalog itself. One [gas station record](https://pastvu.com/p/1653583) is already on PastVu without a map pin.
+- A blank field means the index has no comparison for that entry. It says nothing about whether other copies exist. The two inventories sometimes use different street names or describe different stages of a building.
 
 ## Street names in 1941
 
