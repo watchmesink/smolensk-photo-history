@@ -1,6 +1,6 @@
 # Can we locate four exposures of the old station in 1943?
 
-**Result so far** — the station is identifiable. The four camera positions still depend too much on the historical length of the south building. None of the four appears in the seed.
+**Result so far** — the four views are mapped with approximate camera positions. Search the seed for `UFR267382a`, `UFR267382b`, `R339700` and `R339808`. The length of the south building is the largest unresolved assumption in this test.
 
 ## Sources and observations
 
@@ -39,5 +39,5 @@ The reference fit gives a south building length of 54.95 m. The alternate fit us
 | 0-120045 | 56.6° | 16.5 m |
 | 0-222766 | 56.6° | 16.2 m |
 
-The last column measures the difference between two reconstructions. It cannot tell us the true error. An independently dimensioned as-built plan of the **south, Riga–Oryol** station or a surveyed track layout tying both building corners to surviving landmarks would test the scale and the absolute location. Cite the archive, sheet, date, endpoints and units. Test a second plausible layout before proposing a location.
+The last column measures the difference between two reconstructions. It cannot tell us the true error. An independently dimensioned as-built plan of the **south, Riga–Oryol** station or a surveyed track layout tying both building corners to surviving landmarks would test the scale and the absolute location. Cite the archive, sheet, date, endpoints and units. Test a second plausible layout before proposing a correction.
 

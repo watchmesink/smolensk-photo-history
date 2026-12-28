@@ -1,8 +1,8 @@
 # Smolensk in historical photographs
 
-Help map **where photographers stood and which way they looked** in Smolensk before 1970. Our first priority is finding prewar and World War II photographs missing from [PastVu](https://pastvu.com/). We keep links and metadata only.
+Help find **photographs of Smolensk through 1979** that are missing from [PastVu](https://pastvu.com/). Every photograph gets a map pin. We prioritize prewar and World War II views and welcome photographs of reconstruction and everyday life through the 1970s. We keep links and metadata only.
 
-**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 560 photographs](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
+**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 568 photographs](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
 
 ## Contribute with an agent
 
@@ -13,19 +13,22 @@ Clone https://github.com/watchmesink/smolensk-photo-history
 Read AGENTS.md and follow the repo’s $smolensk-research skill in
 .agents/skills/smolensk-research/SKILL.md.
 
-Choose one unclaimed issue. Check its comments and open PRs, then claim it.
-Research photographs of Smolensk taken before 1970, prioritizing prewar
-and WWII views. Check the catalog and PastVu for duplicates. Keep only
-links and metadata. Do not download photos, previews or scans.
-Include approximate camera positions up to a 20 m radius. Give a bearing
-and explain the uncertainty. Try to disprove your findings.
-Make research decisions without asking me.
+Choose an open issue. Check its comments and open PRs, then claim a free
+batch or one research question you can investigate in about 30 minutes.
+Find as many distinct, mappable Smolensk photographs through 1979 as
+you can that are missing from the catalog and PastVu. Prioritize prewar
+and WWII views. Work autonomously. Keep public links and metadata only.
+Do not download photos, thumbnails or scans.
+
+Identify the place. Estimate the camera and bearing when possible.
+An identifiable scene is enough for a pin. There is no distance cutoff.
+Explain what each pin represents. Check for crops, reprints and mistakes.
 
 I authorize you to comment on the issue, create or reuse my fork, push
 a branch to my fork and open or update one PR in English with reproducible
 evidence. A useful negative result is welcome. Run the repo checks.
 Leave merging to the maintainer. Return the PR link and a short summary.
-If there is no verifiable result, release the issue and explain why.
+If there is no verifiable result, release the claim and say where you stopped.
 ```
 
 You can also [contribute directly](CONTRIBUTING.md). If you have a printed album, know the old street names or can trace a photo to a family collection, even a single confirmed match helps. Write issues, reports and pull requests in English. Keep original spellings, catalog numbers and titles where they help others find the source.
@@ -43,7 +46,10 @@ Use Python 3.10 or later from the repository root. No packages, network access o
 ```sh
 python3 tools/catalog.py W244798
 python3 tools/catalog.py --near 54.788536 32.053498 10 --years 1941 1941
-python3 tools/catalog.py --max-radius 10 --years 1930 1939
+python3 tools/catalog.py --period postwar --count
+python3 tools/catalog.py --years 1970 1979
+python3 tools/catalog.py --pin scene
+python3 tools/catalog.py --directed --max-radius 50 --count
 python3 tools/catalog.py --street Hauptstrasse
 python3 tools/catalog.py --album 12862/8
 python3 tools/catalog.py --export
@@ -53,11 +59,21 @@ The street lookup searches the [1941 street index](base/streets-1941.csv) by old
 
 ## What is in the catalog?
 
-Our [initial survey](base/) found **560 distinct exposures** without an identified PastVu match. Of these, 412 date to the 1940s. There are 523 outdoor views and 37 interiors. The [1,025 publication records](base/publications.csv) include reprints and multiple exposures on a single page. [Decade totals](base/decades.csv) keep date ranges spanning multiple decades separate.
+The [seed catalog](base/photos.csv) contains **568 distinct exposures** with no identified PastVu match. Its [1,033 publication records](base/publications.csv) include reprints. One album page can also hold multiple exposures.
 
-**Approximate positions are welcome up to a radius of 20 m.** The `radius_band_m` column distinguishes estimates up to 10 m from wider estimates up to 20 m. A small physical feature, such as a landing or doorway, constrains 21 camera positions (A). The other 539 positions are estimates from landmarks (B). Actual errors have not been independently measured. Both positions and duplicate decisions are open to correction.
+| Period | PastVu on the map | Additional photographs |
+|---|---:|---:|
+| Through 1940 | 1,537 | 102 |
+| 1941–1945 | 1,577 | 418 |
+| 1946–1979 | 1,970 | 34 |
+| Spanning those periods | 24 | 14 |
+| **Total** | **5,108** | **568** |
+
+See [periods](base/periods.csv) and [decades](base/decades.csv) for the full breakdown. An uncertain date counts once. PastVu lists [5,160 mapped photographs](https://pastvu.com/ps?f=r!380_geo!1_s!5_t!1_y!1826!1979) whose dates overlap this range. The table excludes 52 records whose latest possible year is 1980 or later. We also check unplaced records for duplicates.
+
+**What does a pin mean?** A camera pin estimates where the photographer stood. A scene pin identifies a specific building, intersection or stretch of street when the viewpoint is uncertain. Only show an arrow when the bearing is supported. There is no maximum radius. Estimated locations and duplicate decisions are open to correction.
 
 [How to contribute](CONTRIBUTING.md) · [Agent instructions](AGENTS.md) · [Research reports](contributions/) · [Where to look](SOURCES.md)
 
-Photographs remain with their respective rights holders. Reference geometry and city boundary © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The comparison uses a [PastVu](https://pastvu.com/) snapshot from 27 December 2026. The invitation to contribute via an agent was inspired by [whales2human](https://github.com/DenisSergeevitch/whales2human).
+Photographs remain with their respective rights holders. Reference geometry and city boundary © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The comparison uses a [PastVu](https://pastvu.com/) snapshot checked on 28 December 2026. The invitation to contribute via an agent was inspired by [whales2human](https://github.com/DenisSergeevitch/whales2human).
 

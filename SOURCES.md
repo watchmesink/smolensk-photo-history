@@ -61,7 +61,7 @@ Other promising collections include the [second construction album](https://gosk
 
 ## How to check duplicates
 
-Search [PastVu’s mapped photographs](https://pastvu.com/ps?f=r!380_geo!1_s!5_t!1_y!1826!1969), [unplaced records](https://pastvu.com/ps?f=r!380_geo!0_s!5_t!1_y!1826!1969) and nearby years. On 27 December 2026 the search returned 4,287 mapped records and 72 without coordinates. The [decade table](base/decades.csv) uses the 4,208 mapped records whose latest possible year is 1969 or earlier. The other 79 date ranges extend into 1970 or later. The broader comparison also covered nearby areas, later years and unplaced records. Some duplicates may remain.
+Search [PastVu’s mapped photographs](https://pastvu.com/ps?f=r!380_geo!1_s!5_t!1_y!1826!1979), [unplaced records](https://pastvu.com/ps?f=r!380_geo!0_s!5_t!1_y!1826!1979) and nearby years. On 28 December 2026 the search returned 5,160 mapped records and 78 without coordinates. The [decade table](base/decades.csv) uses the 5,108 mapped records whose latest possible year is 1979 or earlier. The other 52 date ranges extend into 1980 or later. The broader comparison also covered nearby areas, later years and unplaced records. Some duplicates may remain.
 
 [Sergey Batashov’s map](https://yandex.ru/maps/?um=constructor:-p1zJRWE-EMQ0EIhWwE1t1QkHzbtclU4&source=constructor) gives useful leads, though some links have expired. [Time Portal](https://timeportal.app/faq) draws on PastVu. [SmolBattle](https://smolbattle.ru/threads/г-Смоленск-и-Смоленская-область-1941-1943гг.259/) and the [Smolensk forum](https://forum.smolensk.ws/viewtopic.php?p=10094095#p10094095) often contain other prints of a familiar view.
 

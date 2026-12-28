@@ -6,7 +6,7 @@ title: ''
 
 ## Scope
 
-Which years, place, catalog numbers or pages should we check? Choose a range that fits in one PR.
+Which years, place, catalog numbers or pages should we check? Choose a whole source or a substantial question. Suggest a first pass that takes about 30 minutes and explain how to divide later work.
 
 ## Sources
 
@@ -18,7 +18,7 @@ Which catalog entry or PastVu view is the closest match? Has another issue alrea
 
 ## Useful result
 
-What evidence could locate the camera within 20 m and establish a bearing, confirm a duplicate, trace an original source or rule out a hypothesis?
+Which places might we map? How could a contributor verify or rule out a match and add distinct exposures beyond PastVu?
 
-To claim an available issue, comment **Claiming** with your scope. If you stop, comment **Releasing** and say where you left off.
+To claim a batch, comment **Claiming** with your scope. If you stop, comment **Releasing** and say where you left off.
 

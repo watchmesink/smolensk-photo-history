@@ -9,21 +9,41 @@ from pathlib import Path
 from check import ROOT, check, read_csv
 
 
+def radius_band(value):
+    """Report a conservative radius band without imposing a maximum."""
+    if value is None:
+        return None
+    return next((b for b in (10, 20, 50, 100, 250, 500, 1000) if value <= b),
+                math.ceil(value))
+
+
+def period_of(p):
+    if p["year_to"] < 1941:
+        return "prewar"
+    if 1941 <= p["year_from"] and p["year_to"] <= 1945:
+        return "wartime"
+    if p["year_from"] >= 1946:
+        return "postwar"
+    return "mixed"
+
+
 def inventory(base, reports):
     for p in base:
         yield dict(id=p["id"], title=p["title"], year_from=int(p["year_from"]),
                    year_to=int(p["year_to"]), dating=p["dating"],
                    url=p["url"], locator=p["locator"], place=p["place"],
                    lat=float(p["lat"]), lon=float(p["lon"]),
-                   azimuth=int(p["azimuth"]), location_class=p["location_class"],
-                   radius_m=None, radius_band_m=int(p["radius_band_m"]),
+                   azimuth=int(p["azimuth"]) if p["azimuth"] else None,
+                   location_class=p["location_class"], pin_type=p["pin_type"],
+                   radius_m=None, radius_band_m=int(p["radius_band_m"]) if p["radius_band_m"] else None,
                    interior=p["interior"] == "true",
                    evidence=p["evidence"],
                    controls=(p["comparison_urls"] + " " + p["osm_references"]).split(),
                    comparison=p["comparison"], issue=None, owner=None)
     for r in reports:
         for p in r["photos"]:
-            yield dict(p, radius_band_m=10 if p["radius_m"] <= 10 else 20,
+            yield dict(p, radius_band_m=radius_band(p["radius_m"]),
+                       pin_type="scene" if p["location_class"] == "C" else "camera",
                        issue=r["issue"], owner=r["owner"])
 
 
@@ -148,43 +168,68 @@ def export(rows, folder):
             out.writerow(dict(p, controls=" ".join(p["controls"])))
 
 
+def select(rows, *, period=None, pin=None, max_radius=None, directed=False):
+    for p in rows:
+        if period and period_of(p) != period:
+            continue
+        if pin and p["pin_type"] != pin:
+            continue
+        if directed and p["azimuth"] is None:
+            continue
+        radius = p["radius_m"] if p["radius_m"] is not None else p["radius_band_m"]
+        if max_radius is not None and (radius is None or radius > max_radius):
+            continue
+        yield p
+
+
 def main():
     parser = argparse.ArgumentParser(description="Search or export the historical photo catalog of Smolensk.")
     parser.add_argument("query", nargs="?", default="", help="name, ID or URL")
     parser.add_argument("--near", nargs=3, type=float, metavar=("LAT", "LON", "METERS"))
-    parser.add_argument("--max-radius", choices=[10, 20], type=int, metavar="{10,20}",
-                        help="include camera estimates up to this radius in meters (default 20)")
+    parser.add_argument("--max-radius", type=float, metavar="METERS",
+                        help="only cameras with a known estimate up to this radius")
+    parser.add_argument("--period", choices=("prewar", "wartime", "postwar", "mixed"),
+                        help="before 1941, 1941–1945, 1946–1979, or crossing those periods")
+    parser.add_argument("--pin", choices=("camera", "scene"), help="filter by what the pin represents")
+    parser.add_argument("--directed", action="store_true", help="only cameras with a bearing")
+    parser.add_argument("--count", action="store_true", help="show the number of matches only")
     parser.add_argument("--years", nargs=2, type=int, metavar=("FROM", "TO"))
     parser.add_argument("--album", metavar="TOPIC", help="look up the two 1929–1935 construction albums")
     parser.add_argument("--street", metavar="NAME", help="look up names in the December 1941 street index")
-    parser.add_argument("--export", action="store_true", help="write the catalog to dist/, respecting --max-radius")
+    parser.add_argument("--export", action="store_true", help="export the selection to dist/")
     args = parser.parse_args()
+    if args.max_radius is not None and (not math.isfinite(args.max_radius) or args.max_radius <= 0):
+        parser.error("Use a positive radius in meters")
+    filters = args.query or args.period or args.pin or args.directed or args.count or args.max_radius
     if args.album is not None:
-        if args.query or args.max_radius or args.street is not None or args.near or args.years or args.export or not args.album.strip():
+        if filters or args.street is not None or args.near or args.years or args.export or not args.album.strip():
             parser.error("Use --album TOPIC on its own")
         print_topics(args.album)
         return
     if args.street is not None:
-        if args.query or args.max_radius or args.near or args.years or args.export or not street_key(args.street):
+        if filters or args.near or args.years or args.export or not street_key(args.street):
             parser.error("Use --street NAME on its own")
         print_streets(args.street)
         return
-    rows = [p for p in inventory(*check()) if p["radius_band_m"] <= (args.max_radius or 20)]
-    if args.export:
-        if args.query or args.near or args.years:
-            parser.error("Only --max-radius can be combined with --export")
-        export(rows, ROOT / "dist")
-        print(len(rows), "camera positions · dist/catalog.csv · dist/cameras.geojson")
-        return
+    rows = select(inventory(*check()), period=args.period, pin=args.pin,
+                  max_radius=args.max_radius, directed=args.directed)
     if args.years and args.years[0] > args.years[1]:
         parser.error("The first year must precede or equal the last year")
     if args.near and (any(not math.isfinite(x) for x in args.near) or args.near[2] <= 0):
         parser.error("Check the coordinates and radius")
     result = search(rows, args.query, args.near, args.years)
-    for d, p in result:
-        print(p["id"], f'{d:.0f} m' if args.near else "", p["year_from"], p["year_to"],
-              p["title"], f'{p["lat"]}, {p["lon"]}', str(p["azimuth"]) + "°",
-              f'radius ≤{p["radius_band_m"]} m', p["url"])
+    if args.export:
+        if not result:
+            parser.error("Nothing to export. The previous files have been left untouched.")
+        export([p for _, p in result], ROOT / "dist")
+        print(len(result), "mapped photographs · dist/catalog.csv · dist/cameras.geojson")
+        return
+    if not args.count:
+        for d, p in result:
+            direction = str(p["azimuth"]) + "°" if p["azimuth"] is not None else ""
+            scale = f'≤{p["radius_band_m"]} m' if p["radius_band_m"] else ""
+            print(p["id"], f'{d:.0f} m' if args.near else "", p["year_from"], p["year_to"],
+                  p["title"], f'{p["lat"]}, {p["lon"]}', p["pin_type"], direction, scale, p["url"])
     print("Exposures", len(result))
 
 

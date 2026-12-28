@@ -67,7 +67,8 @@ def validate(r, number, ids, sources):
         for k in "id title dating locator place evidence comparison".split():
             wording(p[k])
         key = p["id"]
-        need(re.fullmatch(f"s{number}-[0-9]{{2,}}", key) and key not in ids, "Check ID " + key)
+        need(re.fullmatch(rf"s{number}-(?:[a-z0-9]+-)*[0-9]{{2,}}", key) and key not in ids,
+             "Check ID " + key)
         ids.add(key)
         link(p["url"])
         host = urlsplit(p["url"]).hostname.lower()
@@ -76,17 +77,23 @@ def validate(r, number, ids, sources):
         need(src not in sources, "This publication and locator are already in the catalog")
         sources.add(src)
         need(type(p["year_from"]) is int and type(p["year_to"]) is int and
-             1800 <= p["year_from"] <= p["year_to"] < 1970, "Check exposure years")
+             1800 <= p["year_from"] <= p["year_to"] < 1980, "Check exposure years")
         for k in ("lat", "lon", "radius_m", "azimuth"):
+            if k in ("radius_m", "azimuth") and p[k] is None:
+                continue
             need(type(p[k]) in (int, float) and math.isfinite(p[k]), "Expected a finite number in " + k)
-        need(inside(p["lon"], p["lat"]), "The camera position is outside Smolensk")
-        need(0 <= p["azimuth"] < 360, "The bearing must be at least 0 and less than 360 degrees")
-        need(0 < p["radius_m"] <= 20, "The camera radius must be positive and at most 20 m")
-        need(p["location_class"] in ("A", "B") and type(p["interior"]) is bool, "Check location_class and interior")
+        need(inside(p["lon"], p["lat"]), "The pin is outside Smolensk")
+        need(p["azimuth"] is None or 0 <= p["azimuth"] < 360, "Check the bearing or use null")
+        need(p["radius_m"] is None or p["radius_m"] > 0, "Enter a positive radius or null")
+        need(p["location_class"] in ("A", "B", "C") and type(p["interior"]) is bool,
+             "Check location_class and interior")
+        if p["location_class"] == "C":
+            need(p["radius_m"] is None and p["azimuth"] is None,
+                 "Use null for both camera fields on a scene pin")
         need(type(p["controls"]) is list, "Provide an array of control URLs")
         for url in p["controls"]:
             link(url)
-        need(len(set(p["controls"]) - {p["url"]}) >= 2, "Provide two distinct control URLs besides the source")
+        need(set(p["controls"]) - {p["url"]}, "Give at least one separate reference or map URL")
 
 
 def read_csv(name):
@@ -111,14 +118,20 @@ def check():
         need(key in ids, "Publication points to unknown ID " + key)
         grouped.setdefault(key, []).append(item)
     for x in rows:
-        need(x["radius_band_m"] in ("10", "20"), "Invalid camera radius band for " + x["id"])
+        need(x["location_class"] in ("A", "B", "C"), "Check location class for " + x["id"])
+        scene = x["location_class"] == "C"
+        need(x["pin_type"] == ("scene" if scene else "camera"), "Invalid pin type for " + x["id"])
+        need(not scene or not (x["azimuth"] or x["radius_band_m"]), "Camera data on a scene pin")
+        need(not x["radius_band_m"] or int(x["radius_band_m"]) > 0,
+             "Invalid camera radius band for " + x["id"])
         pubs = grouped.get(x["id"], [])
-        need(all(p["radius_band_m"] == x["radius_band_m"] for p in pubs),
+        need(all(p["radius_band_m"] == x["radius_band_m"] and p["pin_type"] == x["pin_type"]
+                 and p["azimuth"] == x["azimuth"] for p in pubs),
              "Inconsistent radius bands for " + x["id"])
         need(len(pubs) == int(x["publication_count"]) and sum(s["primary"] == "true" for s in pubs) == 1,
              "Publication count or primary record mismatch for " + x["id"])
-        need(1800 <= int(x["year_from"]) <= int(x["year_to"]) < 1970, "Invalid year for " + x["id"])
-        need(0 <= int(x["azimuth"]) < 360, "Invalid bearing for " + x["id"])
+        need(1800 <= int(x["year_from"]) <= int(x["year_to"]) < 1980, "Invalid year for " + x["id"])
+        need(not x["azimuth"] or 0 <= int(x["azimuth"]) < 360, "Invalid bearing for " + x["id"])
         need(inside(float(x["lon"]), float(x["lat"])), "Outside the city boundary — " + x["id"])
     sources = {(x["url"], x["locator"].strip().casefold())
                for x in publications}
@@ -127,10 +140,11 @@ def check():
         if path.name in ("README.md", ".DS_Store"):
             continue
         try:
-            need(path.is_file() and not path.is_symlink() and re.fullmatch(r"[1-9][0-9]*\.json", path.name),
-                 "Expected a regular file named <issue-number>.json")
+            need(path.is_file() and not path.is_symlink() and
+                 re.fullmatch(r"[1-9][0-9]*(?:-[a-z0-9]+)*\.json", path.name),
+                 "Use a name like 4-press-house.json")
             report = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
-            validate(report, int(path.stem), ids, sources)
+            validate(report, int(path.stem.split("-")[0]), ids, sources)
             reports.append(report)
         except (ValueError, TypeError, OSError) as exc:
             raise ValueError(path.name + " — " + str(exc)) from exc

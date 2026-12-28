@@ -7,7 +7,7 @@ from copy import deepcopy
 from pathlib import Path
 
 from check import ROOT, check, unique, validate
-from catalog import inventory, search, export, streets, album_topics
+from catalog import inventory, search, export, streets, album_topics, select, period_of
 
 
 def example(name):
@@ -24,18 +24,19 @@ class TestCatalog(unittest.TestCase):
         validate(self.report, 99998, set(), set())
 
     def test_numeric_fields(self):
-        for k, value in (("lat", 54.0), ("lat", 32.05), ("year_to", 1970),
-                         ("year_from", 1950), ("radius_m", 20.1), ("radius_m", 0),
+        for k, value in (("lat", 54.0), ("lat", 32.05), ("year_to", 1980),
+                         ("year_from", 1950), ("radius_m", 0),
                          ("radius_m", -1), ("radius_m", False), ("radius_m", float("inf")),
                          ("azimuth", 360), ("azimuth", -1), ("lon", float("nan")),
-                         ("location_class", "C"), ("interior", "true")):
+                         ("location_class", "D"), ("interior", "true")):
             with self.subTest(field=k), self.assertRaises(ValueError):
                 data = deepcopy(self.photo)
                 data["photos"][0][k] = value
                 validate(data, data["issue"], set(), set())
 
     def test_radius_bands(self):
-        for value, expected in ((4.5, 10), (10, 10), (10.01, 20), (17, 20), (20, 20)):
+        for value, expected in ((4.5, 10), (10, 10), (10.01, 20), (17, 20), (20, 20),
+                                (80, 100), (1800, 1800), (None, None)):
             with self.subTest(radius=value):
                 data = deepcopy(self.photo)
                 data["photos"][0]["radius_m"] = value
@@ -43,6 +44,42 @@ class TestCatalog(unittest.TestCase):
                 record, = inventory([], [data])
                 self.assertEqual(record["radius_band_m"], expected)
                 self.assertEqual(record["radius_m"], value)
+
+    def test_scene_and_1970s(self):
+        data = deepcopy(self.photo)
+        p = data["photos"][0]
+        p.update(location_class="C", radius_m=None, azimuth=None, year_from=1970, year_to=1979,
+                 id=f's{data["issue"]}-old-town-01')
+        validate(data, data["issue"], set(), set())
+        r, = inventory([], [data])
+        self.assertEqual(r["pin_type"], "scene")
+        self.assertEqual(period_of(r), "postwar")
+        self.assertFalse(list(select([r], directed=True)))
+        self.assertFalse(list(select([r], max_radius=200)))
+        self.assertEqual(list(select([r], pin="scene")), [r])
+        p["azimuth"] = 0
+        with self.assertRaises(ValueError):
+            validate(data, data["issue"], set(), set())
+        p.update(location_class="B", radius_m=135)
+        validate(data, data["issue"], set(), set())
+        c, = inventory([], [data])
+        self.assertEqual(list(select([c], directed=True, max_radius=135)), [c])
+        self.assertFalse(list(select([c], max_radius=134)))
+        for start, end, period in ((1930, 1940, "prewar"), (1940, 1941, "mixed"),
+                                   (1941, 1945, "wartime"), (1945, 1946, "mixed"),
+                                   (1946, 1979, "postwar")):
+            self.assertEqual(period_of(dict(year_from=start, year_to=end)), period)
+
+    def test_period_summary(self):
+        rows = list(inventory(check()[0], []))
+        with (ROOT / "base" / "periods.csv").open(encoding="utf-8") as f:
+            table = list(csv.DictReader(f))
+        self.assertEqual(len(table), 5)
+        for tag, t in zip(("prewar", "wartime", "postwar", "mixed", None), table):
+            sub = list(select(rows, period=tag))
+            self.assertEqual(len(sub), int(t["additional_photos"]))
+            self.assertEqual(len(list(select(sub, pin="scene"))), int(t["scene"]))
+            self.assertEqual(len(list(select(sub, directed=True))), int(t["with_bearing"]))
 
     def test_radius_totals(self):
         base, _ = check()
@@ -54,13 +91,15 @@ class TestCatalog(unittest.TestCase):
             rows = [p for p in base if period == "Total" or
                     (p["decade"] or "Multiple decades") == period]
             self.assertEqual(len(rows), int(t["additional_photos"]))
+            self.assertEqual(len(rows), sum(int(t[k]) for k in
+                             ("band_10m", "band_20m", "wider", "unmeasured", "scene")))
             for b in ("10", "20"):
                 self.assertEqual(sum(p["radius_band_m"] == b for p in rows),
                                  int(t["band_" + b + "m"]))
 
     def test_fields(self):
         for k, value in (("url", "file:///test"), ("controls", []),
-                         ("controls", ["https://example.org"] * 2),
+                         ("controls", [self.photo["photos"][0]["url"]]),
                          ("evidence", " "), ("id", "invalid"),
                          ("url", "https://example.org/?token=test"),
                          ("url", "https://pastvu.com/p/1539956")):

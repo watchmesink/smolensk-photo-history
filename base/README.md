@@ -4,16 +4,17 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 
 | File | Unit and use |
 |---|---|
-| [photos.csv](photos.csv) | One row per exposure. Use `id` to trace the source and verify the camera position. |
+| [photos.csv](photos.csv) | One row per exposure. Use `pin_type` to distinguish camera positions from scenes. |
 | [publications.csv](publications.csv) | One row per publication or panel. Join `photo_id` to `photos.id`. A single exposure can have many publications. A single URL can host several exposures. |
 | [sources.csv](sources.csv) | Collections contributing at least one exposure. Counts overlap across sources. The search volume includes repeats and may omit items found by hand. |
 | [smolensk-archive.csv](smolensk-archive.csv) | A research guide to 26 collections at the State Archive of Smolensk Region (GASO). Inventory links are counts of references on each collection page. The descriptions do not establish how many usable photos there are. |
 | [construction-index.csv](construction-index.csv) | A subject index linking two museum albums from 1929–1935. It is separate from the photo count. |
 | [streets-1941.csv](streets-1941.csv) | A transcription of street and place names in the municipal order of 13 December 1941, with separate German search hints. |
+| [periods.csv](periods.csv) | The four mutually exclusive groups are through 1940, 1941–1945, 1946–1979 and ranges crossing those boundaries. |
 | [decades.csv](decades.csv) | Comparison with mapped PastVu records. An interval crossing a decade boundary appears once in “Multiple decades”. |
 | [city.geojson](city.geojson) | City boundary for the local validator. Geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/relation/3339993), [ODbL 1.0](https://www.openstreetmap.org/copyright). |
 
-A [worked example at the station](methods/station/) shows why four 1943 views are still outside the seed. It includes a reproducible test and numerical observations.
+A [worked example at the station](methods/station/) shows how scale affects the four approximate camera locations from 1943. It includes a reproducible test and numerical observations.
 
 ## Construction albums of 1929–1935
 
@@ -34,15 +35,15 @@ The document gives German names in Cyrillic. A **?** and `reading_uncertain=true
 
 ## Camera and dates
 
-- `lat`, `lon` give the camera position in WGS 84. `azimuth` is the clockwise bearing in degrees from true north. `direction` gives the nearest of 16 compass points. Six decimal places preserve calculation results. They imply no survey-grade precision.
-- `radius_band_m` groups estimates by radius from the proposed camera position. **10** covers estimates up to 10 m. **20** covers estimates above 10 m and up to 20 m inclusive. These are research estimates. No independent survey has verified the errors. `band_10m` and `band_20m` in the decade table are mutually exclusive. Their sum gives `additional_photos`.
-- Use `location_class=A` for the strongest physical constraints. B means a reconstruction from landmarks. Open `map_url`, check the reasoning in `evidence` and compare `comparison_urls` and `osm_references`. These last two fields contain space-separated links. Filter `interior=false` for outdoor views.
+- `lat`, `lon` give the mapped position in WGS 84. `azimuth` is the clockwise bearing in degrees from true north. `direction` gives the nearest of 16 compass points. Six decimal places preserve calculation results. They imply no survey-grade precision.
+- `pin_type=camera` indicates a physically constrained camera (A) or an approximate position (B). `pin_type=scene` (C) indicates a specific place in the frame. Scene pins have no camera bearing or radius. A blank bearing is unknown. A value of zero means due north.
+- `radius_band_m` is the upper end of a rough camera estimate band, where available. There is no maximum radius. In the summaries `band_10m` and `band_20m` cover estimates up to 10 m and above 10 through 20 m. `wider` includes estimates above 20 m. `unmeasured` counts cameras without a radius. These four numbers plus `scene` sum to `additional_photos`. `with_bearing` is a separate count. No independent survey has verified the errors.
+- Open `map_url`, check `evidence` and compare `comparison_urls` and `osm_references`. These last two fields contain space-separated links. Filter `interior=false` for outdoor views.
 - `year_from` and `year_to` are inclusive. `date_basis` distinguishes individual dates (I), dates based on series or historical context (S) and intervals spanning multiple decades (U). Read `dating` before using a lower bound as evidence. Some early bounds simply delimit an uncertain historical period.
 - A missing PastVu match is provisional. The scope and date of the comparison are in the [source guide](../SOURCES.md).
 
 ## Sources
 
-Each primary publication links to a catalog entry, album, forum post or book. Use `locator` for the record number, panel, page or original caption. `source_original`, `place_original` and `collection_original` preserve names in the source language. English names are search aids. The seed retains original Russian field notes and historical spellings. Please write new research in English.
+Each primary publication links to a catalog entry, album, forum post or book. Use `locator` for the record number, panel, page or original caption. `source_original`, `place_original` and `collection_original` preserve names in the source language. English names are search aids. The seed preserves Russian field notes and historical spellings. Please write new research in English.
 
 The source of the picture may differ from the publisher of a reproduction. Trace the photographer or archive separately where possible. Do not copy image files, private links or credentials into a report.
-
