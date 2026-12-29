@@ -26,6 +26,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | Which structure is visible? | [Dnieper bridges](methods/bridges/), [lower market](methods/market/), [eastern wall from the air](methods/aerial/), [a cropped postcard of the same wall](methods/east-wall/) |
 | Which address fits the period? | [Labor exchange before and after the move in 1943](methods/blonye/), [dormitory and two schools](methods/institutions/) |
 | What if the caption is incomplete? | [Military hospital on Pokrovskaya Hill](methods/hospital/), [civilian hospital](methods/blonye/hospital.md), [October rally](methods/rally/), [city library and contact sheet](methods/err/) |
+| Can two plates share a source link? | [NAC references, the park ceremony and two Dnieper views](methods/nac/) |
 
 ## Repeated PastVu records
 
