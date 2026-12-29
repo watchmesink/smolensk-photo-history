@@ -78,7 +78,7 @@ python3 tools/catalog.py --overlap https://ok.ru/smolenskgu/album/55711652970520
 | `greetings` | D. Ivochkin and I. Trapeznikov, Привет из Смоленска, 2013 | 366 | 332 |
 | `return` | D. Ivochkin and I. Trapeznikov, Возвращение в Смоленск, 2015 | 271 | 269 |
 | `ethnography` | F. Modestov, Смоленский этнографический альбом, 2000 | 75 | 70 |
-| `provincial` | Губернский город Смоленск, 2008 and 2009 | 53 | 51 |
+| `provincial` | [Губернский город Смоленск, 2008 and 2009](methods/provincial/) | 53 | 51 |
 | `anniversary` | Смоленск 1100. Виды города, 1963 | 51 | 51 |
 | `photographers` | Yu. Balbyshkin and L. Stepchenkov, Фотографы Смоленщины 1858–1918 гг., 2012 | 30 | 24 |
 
