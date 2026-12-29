@@ -200,6 +200,32 @@ class TestCatalog(unittest.TestCase):
             if r["parallel_ok_publication"] or r["entry_linked_from_pastvu"]:
                 self.assertTrue(r["compare_pastvu"].startswith("https://pastvu.com/p/"))
 
+    def test_karta_accessions(self):
+        rows = read_csv("methods/karta/index.csv")
+        keys = {r["accession"] for r in rows}
+        self.assertEqual(len(keys), len(rows))
+        self.assertEqual(keys, {f"OK_0260_{n:03}" for n in range(27, 122)
+                                if n not in (38, 39, 40)})
+        self.assertEqual(len({r["source"] for r in rows}), len(rows))
+        pubs = {(r["publication_id"], r["url"]): r["photo_id"]
+                for r in read_csv("publications.csv")}
+        matches = {(r["external_id"], r["pastvu"]) for r in read_csv("overlap.csv")
+                   if r["check"] == "reviewed" and r["collection"] == "karta"}
+        checked = set()
+        for row in rows:
+            ref = row["source_id"]
+            link(row["source"])
+            self.assertIn(f',{ref[1:]},zdjecie.html', row["source"])
+            self.assertIn(row["status"], {"mapped", "pastvu", "unplaced", "other_city_likely"})
+            self.assertEqual(row["exposure_id"], pubs.get((ref, row["source"]), ""))
+            self.assertEqual(row["status"] == "mapped", bool(row["exposure_id"]))
+            self.assertEqual(row["status"] == "pastvu", bool(row["pastvu_urls"]))
+            for url in row["pastvu_urls"].split():
+                link(url)
+                checked.add((ref, url))
+        self.assertEqual(checked, matches)
+        self.assertIn(("F140131", "https://pastvu.com/p/714872"), checked)
+
     def test_reference_search(self):
         self.assertEqual(len(reference_rows("Amelin", books=True)), 122)
         self.assertEqual(len(reference_rows("Смоленск освобождённый", books=True)), 46)
