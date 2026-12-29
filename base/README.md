@@ -17,7 +17,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [decades.csv](decades.csv) | Comparison with mapped PastVu records. An interval crossing a decade boundary appears once in “Multiple decades”. |
 | [city.geojson](city.geojson) | City boundary for the local validator. Geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/relation/3339993), [ODbL 1.0](https://www.openstreetmap.org/copyright). |
 
-A [worked example at the station](methods/station/) shows how scale affects the four approximate camera locations from 1943. It includes a reproducible test and numerical observations. A second example [uses the Dnieper bend](methods/bridges/) to test a bridge identification and explains why the camera position remains open.
+A [worked example at the station](methods/station/) shows how scale affects the four approximate camera locations from 1943. It includes a reproducible test and numerical observations. A second example [uses the Dnieper bend](methods/bridges/) to test a bridge identification and explains why the camera position remains open. Try [two panoramic photographs](methods/panoramas/) to see how removing landmarks changes the estimate.
 
 ## Books and possible reprints
 
@@ -37,7 +37,7 @@ python3 tools/catalog.py --overlap https://ok.ru/smolenskgu/album/55711652970520
 
 | Key | Publication as identified from the source | Citations | With an external comparison |
 |---|---|---:|---:|
-| `occupation` | S. Amelin, D. Ivochkin and I. Trapeznikov, [Смоленск в оккупации, 2015](https://search.rsl.ru/ru/record/01008164060) | 122 | 57 |
+| `occupation` | S. Amelin, D. Ivochkin and I. Trapeznikov, [Смоленск в оккупации, 2015](https://search.rsl.ru/ru/record/01008164060) | 122 | 58 |
 | `liberation` | Smolensk Museum Reserve, [В Смоленске освобожденном…, 2008](https://www.smolensk-museum.ru/kiosk/cd-izdaniya/velikaya_otechestvennaya_voyna_na_smolenschine_v_smolenske_osvobozhdennom/) | 46 | 46 |
 | `greetings` | D. Ivochkin and I. Trapeznikov, Привет из Смоленска, 2013 | 366 | 332 |
 | `return` | D. Ivochkin and I. Trapeznikov, Возвращение в Смоленск, 2015 | 271 | 269 |

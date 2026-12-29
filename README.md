@@ -2,7 +2,7 @@
 
 Help find **photographs of Smolensk through 1979** that are missing from [PastVu](https://pastvu.com/). Every photograph gets a map pin. We prioritize prewar and World War II views and welcome photographs of reconstruction and everyday life through the 1970s. We keep links and metadata only.
 
-**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 1,002 photographs](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
+**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 1,018 photographs](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
 
 ## Contribute with an agent
 
@@ -39,7 +39,7 @@ You can also [contribute directly](CONTRIBUTING.md). If you have a printed album
 
 A known building can be enough. In [RGAKFD record 1199938](https://photo.rgakfd.ru/photo/1199938), the balconies, stairwell and annex match [another view of the Smolensk Hotel courtyard](https://pastvu.com/p/2012970). The layout of the surrounding buildings in 1943 is less certain. **R1199938** marks the courtyard as a scene and leaves the camera bearing blank.
 
-For an example of how to test a position, see [four views of the old station in 1943](base/methods/station/). Changing one assumption about the building moves the cameras by 14–16 m. The calculations use only text and numbers.
+For an example of how to test a position, see [four views of the old station in 1943](base/methods/station/). Changing one assumption about the building moves the cameras by 14–16 m. For a panorama, [try removing a landmark](base/methods/panoramas/) and compare how far the estimated camera moves. The calculations use only text and numbers.
 
 ## Search offline
 
@@ -64,15 +64,15 @@ The street lookup searches the [1941 street index](base/streets-1941.csv) by old
 
 ## What is in the catalog?
 
-The [seed catalog](base/photos.csv) contains **1,002 distinct exposures** with no identified PastVu match. Its [1,742 publication records](base/publications.csv) include reprints. One album page can also hold multiple exposures.
+The [seed catalog](base/photos.csv) contains **1,018 distinct exposures** with no identified PastVu match. Its [1,765 publication records](base/publications.csv) include reprints. One album page can also hold multiple exposures.
 
 | Period | PastVu on the map | Additional photographs |
 |---|---:|---:|
 | Through 1940 | 1,537 | 185 |
 | 1941–1945 | 1,577 | 697 |
-| 1946–1979 | 1,970 | 94 |
+| 1946–1979 | 1,970 | 110 |
 | Spanning those periods | 24 | 26 |
-| **Total** | **5,108** | **1,002** |
+| **Total** | **5,108** | **1,018** |
 
 See [periods](base/periods.csv) and [decades](base/decades.csv) for the full breakdown. An uncertain date counts once. PastVu lists [5,160 mapped photographs](https://pastvu.com/ps?f=r!380_geo!1_s!5_t!1_y!1826!1979) whose dates overlap this range. The table excludes 52 records whose latest possible year is 1980 or later. We also check unplaced records for duplicates.
 
@@ -80,5 +80,5 @@ See [periods](base/periods.csv) and [decades](base/decades.csv) for the full bre
 
 [How to contribute](CONTRIBUTING.md) · [Agent instructions](AGENTS.md) · [Research reports](contributions/) · [Where to look](SOURCES.md)
 
-Photographs remain with their respective rights holders. Reference geometry and city boundary © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The comparison uses a [PastVu](https://pastvu.com/) snapshot checked on 28 December 2026. The invitation to contribute via an agent was inspired by [whales2human](https://github.com/DenisSergeevitch/whales2human).
+Photographs remain with their respective rights holders. Reference geometry and city boundary © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The comparison uses a [PastVu](https://pastvu.com/) snapshot checked on 29 December 2026. The invitation to contribute via an agent was inspired by [whales2human](https://github.com/DenisSergeevitch/whales2human).
 
