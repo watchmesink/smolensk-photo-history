@@ -50,6 +50,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#36. Wartime aerial photographs](https://github.com/watchmesink/smolensk-photo-history/issues/36) | Compare [RGAKFD 2-102636](https://photo.rgakfd.ru/photo/264350) and aerial strips with the [fortress tower measurements](base/methods/aerial/). Test dates and alternative cities |
 | [#37. First tram routes](https://github.com/watchmesink/smolensk-photo-history/issues/37) | Locate [car no. 8](https://transphoto.org/photo/2325267/) or [the shelter](https://transphoto.org/photo/1895322/) using prewar rails, fences and buildings |
 | [#38. October 1943 rally](https://github.com/watchmesink/smolensk-photo-history/issues/38) | Check [five photographs](base/methods/rally/) against the ten related items in СОМ 9243. Resolve the day and test which 1812 monument is meant |
+| [#39. Wartime camp sites](https://github.com/watchmesink/smolensk-photo-history/issues/39) | Compare the [camp report](https://www.sgvavia.ru/_fr/8/_240.pdf#page=1) and the [account of the dormitory on Roslavl highway](https://www.rabochy-put.ru/news/198690-rekviem-po-tysyacham-pogibshikh.html). Check the city boundary near Pechersk |
 
 ## Russian state archives
 
