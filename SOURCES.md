@@ -62,6 +62,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#48. Russky Palomnik and the 1905 city plates](https://github.com/watchmesink/smolensk-photo-history/issues/48) | Follow [the twelve illustrations and journal cross-references](base/methods/upper-dnieper/) to identify original issues and distinguish wider prints from new views. |
 | [#49. Provincial Smolensk](https://github.com/watchmesink/smolensk-photo-history/issues/49) | Compare [222 panels from both volumes](base/methods/provincial/) with credited and uncredited prints. Check missing sheets, cropped captions and the date of the station tram loop. |
 | [#50. Wartime colour slides](https://github.com/watchmesink/smolensk-photo-history/issues/50) | Use [the 72-group index](base/methods/colour-slides/) to trace ruined streets, markets, river crossings and unidentified churches. Check Vitebsk and other towns where the seller’s location is doubtful. |
+| [#51. Infirmary and Red Cross photographs](https://github.com/watchmesink/smolensk-photo-history/issues/51) | Use [the two hospital sites](base/methods/infirmaries/) to compare ward numbers, institutions, classroom and dining room captions. Trace the original albums with GASO 1205 and the annual reports. |
 
 ## Russian state archives
 
@@ -73,7 +74,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 
 ### Using the Smolensk archives
 
-[This guide to 32 GASO collections](base/smolensk-archive.csv) distinguishes photographs from other records that can help test a location or date. It links to each official description. Some links to inventories on the archive’s separate portal failed during the survey. A collection’s date range alone cannot establish the date of an exposure.
+[This guide to 35 GASO collections](base/smolensk-archive.csv) distinguishes photographs from other records that can help test a location or date. It links to each official description. Some links to inventories on the archive’s separate portal failed during the survey. A collection’s date range alone cannot establish the date of an exposure.
 
 [Look up wartime street names](base/streets-1941.csv) across the nine districts. See the [reading guide](base/README.md#street-names-in-1941) for uncertain names and reconstructed spellings.
 
