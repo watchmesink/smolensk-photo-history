@@ -53,6 +53,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#39. Wartime camp sites](https://github.com/watchmesink/smolensk-photo-history/issues/39) | Compare the [camp report](https://www.sgvavia.ru/_fr/8/_240.pdf#page=1) and the [account of the dormitory on Roslavl highway](https://www.rabochy-put.ru/news/198690-rekviem-po-tysyacham-pogibshikh.html). Check the city boundary near Pechersk |
 | [#40. Markets in May 1943](https://github.com/watchmesink/smolensk-photo-history/issues/40) | Follow the same wooden kiosk in [П-2943](https://photo.rgakfd.ru/photo/1201316) and [П-2965](https://photo.rgakfd.ru/photo/1209780). Compare the slope in [П-2969](https://photo.rgakfd.ru/photo/1209960) |
 | [#41. Conflicting PastVu records](https://github.com/watchmesink/smolensk-photo-history/issues/41) | Pick one group of [matching prints](base/README.md#repeated-pastvu-records). Test different dates or locations against independent evidence |
+| [#42. Smolensk in December 1942](https://github.com/watchmesink/smolensk-photo-history/issues/42) | Check [the 33-frame sheet and the library address](base/methods/err/) against [ЦДАВО, 3676/1/139](https://err.tsdavo.gov.ua/files/149/) and the Bundesarchiv |
 
 ## Russian state archives
 
