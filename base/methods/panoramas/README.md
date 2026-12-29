@@ -37,7 +37,7 @@ The three leftmost landmarks are small. To test the result without them, try `py
 |---|---:|---|
 | [Oryol Tower](https://www.openstreetmap.org/way/99413083) | 52 | oryol |
 | [TV mast](https://www.openstreetmap.org/node/1137774559) | 104 | mast |
-| [Upper St George Church](https://www.openstreetmap.org/way/99250382) | 178 | george |
+| [St George’s Church on Furmanova Street](https://www.openstreetmap.org/way/99250382) | 178 | george |
 | [Pozdnyakova Tower](https://www.openstreetmap.org/way/78392602) | 197 | pozdnyakova |
 | [Dormition Cathedral](https://www.openstreetmap.org/way/114517932) | 280 | cathedral |
 | [Veselukha Tower](https://www.openstreetmap.org/way/99413191) | 353 | veselukha |
