@@ -240,9 +240,10 @@ class TestCatalog(unittest.TestCase):
 
     def test_museum_index(self):
         for series, total in [("5067", 7), ("5214", 6), ("5661", 89), ("6031", 21),
-                              ("9243", 70), ("9244", 34), ("13765", 49), ("14392", 84),
-                              ("14533", 74), ("14948", 293), ("18696", 42), ("20280", 34),
-                              ("21425", 40), ("22564", 45), ("30089", 115), ("36357", 367),
+                              ("9243", 70), ("9244", 34), ("13282", 23), ("13765", 49),
+                              ("14392", 84), ("14533", 74), ("14948", 293), ("17082", 27),
+                              ("18514", 11), ("18696", 42), ("20280", 34), ("21425", 40),
+                              ("22564", 45), ("30089", 115), ("35776", 18), ("36357", 367),
                               ("36519", 31), ("37196", 45), ("38050", 21)]:
             self.assertEqual(len(museum_items(series)), total)
         self.assertEqual(museum_items("СОМ 14533/41")[0]["cited_by_pastvu"], "https://pastvu.com/p/787951")
@@ -267,6 +268,20 @@ class TestCatalog(unittest.TestCase):
         self.assertTrue({"14948/202", "14948/214"}.issubset(runs))
         self.assertTrue(museum_items("Rossiya"))
         self.assertEqual(museum_items(" "), [])
+
+    def test_occupation_print_links(self):
+        rows = museum_items("13282") + museum_items("35776")
+        self.assertEqual(len(rows), 41)
+        self.assertEqual(len({r["catalog_id"] for r in rows}), 41)
+        self.assertTrue(all(r["issue"] == "27" for r in rows))
+        self.assertIn("35776/2", museum_items("13282/12")[0]["related_items"].split())
+        self.assertIn("13282/12", museum_items("35776/2")[0]["related_items"].split())
+        self.assertIn("St John", museum_items("13282/10")[0]["check_edition"])
+        self.assertEqual(museum_items("13282/3")[0]["lat"], "")
+        self.assertEqual(museum_items("17082/1")[0]["lat"], "")
+        self.assertEqual(len(museum_items("17082/24")[0]["cited_by_pastvu"].split()), 2)
+        self.assertIn("18514/29", museum_items("18514/41")[0]["related_items"].split())
+        self.assertIn("256682", museum_items("18514/19")[0]["bibliography"])
 
     def test_museum_provenance(self):
         self.assertEqual(museum_items("21951529")[0]["catalog_ids"], "C96147107")
@@ -308,7 +323,7 @@ class TestCatalog(unittest.TestCase):
         keys = {r["series"] + "/" + r["item"]: r for r in rows}
         self.assertEqual(len(rows), len(keys))
         self.assertEqual(len(rows), len({r["catalog_id"] for r in rows}))
-        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 51)
+        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 52)
         self.assertEqual(sum(bool(r["mentioned_by_pastvu"]) for r in rows), 16)
         for key, r in keys.items():
             self.assertTrue(r["url"].endswith("?id=" + r["catalog_id"]))

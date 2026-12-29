@@ -7,7 +7,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [photos.csv](photos.csv) | One row per exposure. Use `pin_type` to distinguish camera positions from scenes. |
 | [publications.csv](publications.csv) | One row per publication or panel. Join `photo_id` to `photos.id`. A single exposure can have many publications. A single URL can host several exposures. |
 | [sources.csv](sources.csv) | Collections contributing at least one exposure. Counts overlap across sources. The search volume includes repeats and may omit items found by hand. |
-| [smolensk-archive.csv](smolensk-archive.csv) | A research guide to 26 collections at the State Archive of Smolensk Region (GASO). Inventory links are counts of references on each collection page. The descriptions do not establish how many usable photos there are. |
+| [smolensk-archive.csv](smolensk-archive.csv) | A research guide to 27 collections at the State Archive of Smolensk Region (GASO). Inventory links are counts of references on each collection page. The descriptions do not establish how many usable photos there are. |
 | [book-index.csv](book-index.csv) | Source credits for [eight books](#book-credits) found on PastVu. |
 | [overlap.csv](overlap.csv) | [Possible reprints](#pair-checks) indexed by publication and PastVu ID. |
 | [pastvu-pairs.csv](pastvu-pairs.csv) | [Reviewed pairs of PastVu records](#repeated-pastvu-records) with differing editions, dates or locations. |
@@ -105,7 +105,7 @@ Search the [index](construction-index.csv) with `python3 tools/catalog.py --albu
 
 ## Museum series
 
-The [museum index](museum-index.csv) lists 1,467 objects from 19 series. Search with `python3 tools/catalog.py --series 14392/8-11`, `--series 21951529`, `--series C96147107`, `--series P785693` or `--series Savin`. Use the first two columns to locate a run. A single negative may have prints in several series.
+The [museum index](museum-index.csv) lists 1,546 objects from 23 series. Search with `python3 tools/catalog.py --series 14392/8-11`, `--series 21951529`, `--series C96147107`, `--series P785693` or `--series Savin`. Use the first two columns to locate a run. A single negative may have prints in several series.
 
 | Issue | Series | Records | Possible scene identified | Direct PastVu citations |
 |---|---|---:|---:|---:|
@@ -128,7 +128,11 @@ The [museum index](museum-index.csv) lists 1,467 objects from 19 series. Search 
 | [#43](https://github.com/watchmesink/smolensk-photo-history/issues/43) | СОМ 21425, prints supplied by V. I. Shchegolev | 40 | 39 | 6 |
 | [#43](https://github.com/watchmesink/smolensk-photo-history/issues/43) | ГНИМА ОФ-5214, Moscow–Smolensk Railway | 6 | 5 | 2 |
 | [#43](https://github.com/watchmesink/smolensk-photo-history/issues/43) | ГНИМА ОФ-5067, city views, houses and fortifications | 7 | 4 | 3 |
-| | **Total** | **1,467** | **723** | **51** |
+| [#27](https://github.com/watchmesink/smolensk-photo-history/issues/27) | СОМ 13282, numbered occupation postcard copies | 23 | 13 | 0 |
+| [#27](https://github.com/watchmesink/smolensk-photo-history/issues/27) | СМЗ КП 35776, wartime views and eastern wall | 18 | 16 | 0 |
+| [#34](https://github.com/watchmesink/smolensk-photo-history/issues/34) | СОМ 17082, wartime damage and liberation | 27 | 19 | 1 |
+| [#8](https://github.com/watchmesink/smolensk-photo-history/issues/8) | СОМ 18514, selected Smolensk records | 11 | 2 | 0 |
+| | **Total** | **1,546** | **773** | **52** |
 
 The [2021 State Catalog snapshot](https://github.com/infoculture/goscatalogru/tree/b5098b2dabda9e5e81b63eed6ba8606294166e1e) provides the inventory numbers, dates of objects, titles, dimensions and author fields. The first four series cover items dated from the 1940s through 1979. The index includes all 45 early views in 22564 and all of 38050 except no. 11 from the late 1980s. All 293 objects in 14948 are included for comparison. In this series a later print may bear a much earlier image. For 14392 we kept items 1–94 and 179–184 where available. For 13765 we used 1–37 and 170–181, for 20280 items 1–34 and for 6031 the 21 available records in 31–52. All records from 18696, 36357 and 36519 are included, even those showing artifacts or places beyond Smolensk. For 9243 and 9244 we included every available entry. Items 9243/25, 9243/26 and 36357/255 are absent from this snapshot. Series 21425, 5214 and 5067 include all available entries. The live catalog can change. A publication date only bounds the original photograph.
 
@@ -136,8 +140,10 @@ The [2021 State Catalog snapshot](https://github.com/infoculture/goscatalogru/tr
 - `cited_by_pastvu` identifies PastVu pages linking the exact catalog ID in the source field. Check caption conflicts such as [Kaverznev 229](https://goskatalog.ru/portal/#/collections?id=10459769) and [the west facade](https://pastvu.com/p/784257).
 - `mentioned_by_pastvu` identifies 16 objects linked in descriptions. A reference can point to a different photograph. For example, [a prewar Agricultural Institute view](https://pastvu.com/p/231185) links to [the burned building in 1943](https://goskatalog.ru/portal/#/collections?id=29591476).
 - `catalog_ids` links to exposures whose publication references already include the museum URL. The strength of each identification is recorded in [the publication locator](publications.csv). A reference based on the caption and series can still require a print comparison.
-- `compare_pastvu` lists views to check by subject, series or author. Of the 723 provisional sites, 51 have direct PastVu source links and 6 appear in the catalog’s references. Of the remaining **666 records to review**, 618 already have at least one suggested comparison. A blank comparison still requires a PastVu search.
+- `compare_pastvu` lists views to check by subject, series or author. Of the 773 provisional sites, 52 have direct PastVu source links and 6 appear in the catalog’s references. Of the remaining **715 records to review**, 667 already have at least one suggested comparison. A blank comparison still requires a PastVu search.
 - `related_items` links groups with overlapping subjects within and across the series. `check_edition` suggests a possible bibliographic match. Confirm the original, attribution and printing details. Names and order can repeat across editions.
+
+[Compare 79 wartime postcard records](methods/postcards/) across СОМ 13282, СМЗ КП 35776 and two runs of СОМ 14948. The guide links to numbered prints, flags church names to verify and separates views of different crossings.
 
 ### Checks that prevent duplicate counts
 
