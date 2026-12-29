@@ -10,14 +10,14 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [smolensk-archive.csv](smolensk-archive.csv) | A research guide to 26 collections at the State Archive of Smolensk Region (GASO). Inventory links are counts of references on each collection page. The descriptions do not establish how many usable photos there are. |
 | [book-index.csv](book-index.csv) | Source credits for [eight books](#book-credits) found on PastVu. |
 | [overlap.csv](overlap.csv) | [Possible reprints](#pair-checks) indexed by publication and PastVu ID. |
-| [museum-index.csv](museum-index.csv) | Provisional sites and publication checks for 14 [museum series](#museum-series). |
+| [museum-index.csv](museum-index.csv) | Provisional sites and publication checks for 16 [museum series](#museum-series). |
 | [construction-index.csv](construction-index.csv) | A subject index linking two museum albums from 1929–1935. It is separate from the photo count. |
 | [streets-1941.csv](streets-1941.csv) | A transcription of street and place names in the municipal order of 13 December 1941, with separate German search hints. |
 | [periods.csv](periods.csv) | The four mutually exclusive groups are through 1940, 1941–1945, 1946–1979 and ranges crossing those boundaries. |
 | [decades.csv](decades.csv) | Comparison with mapped PastVu records. An interval crossing a decade boundary appears once in “Multiple decades”. |
 | [city.geojson](city.geojson) | City boundary for the local validator. Geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/relation/3339993), [ODbL 1.0](https://www.openstreetmap.org/copyright). |
 
-A [worked example at the station](methods/station/) shows how scale affects the four approximate camera locations from 1943. It includes a reproducible test and numerical observations. A second example [uses the Dnieper bend](methods/bridges/) to test a bridge identification and explains why the camera position remains open. Try [two panoramic photographs](methods/panoramas/) to see how removing landmarks changes the estimate. The [Pokrovskaya Hill hospital](methods/hospital/) illustrates how to check a disputed archive caption against both sides of a building. See [the lower market](methods/market/) for a portrait placed by two towers and [the eastern wall](methods/aerial/) for four oblique views from above.
+A [worked example at the station](methods/station/) shows how scale affects the four approximate camera locations from 1943. It includes a reproducible test and numerical observations. A second example [uses the Dnieper bend](methods/bridges/) to test a bridge identification and explains why the camera position remains open. Try [two panoramic photographs](methods/panoramas/) to see how removing landmarks changes the estimate. The [Pokrovskaya Hill hospital](methods/hospital/) illustrates how to check a disputed archive caption against both sides of a building. See [the lower market](methods/market/) for a portrait placed by two towers and [the eastern wall](methods/aerial/) for four oblique views from above. Compare [two sculptures, an office and a skyline](methods/street-pairs/) to see why different photographs of the same subject need different uncertainty estimates. [The October rally](methods/rally/) has an event location but no direction.
 
 ## Books and possible reprints
 
