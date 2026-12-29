@@ -40,6 +40,10 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#26. Rebuilt streets](https://github.com/watchmesink/smolensk-photo-history/issues/26) | [Artists’ House](https://goskatalog.ru/portal/#/collections?id=9645037) and [the same building in the 1940s](https://goskatalog.ru/portal/#/collections?id=9645204) |
 | [#27. СОМ 14948, postcards and reprints](https://github.com/watchmesink/smolensk-photo-history/issues/27) | [A wartime view of Smirnov Square](https://goskatalog.ru/portal/#/collections?id=6611066) and [the first of three 1959 runs](https://goskatalog.ru/portal/#/collections?id=6610877) |
 | [#28. The 2008 liberation album](https://github.com/watchmesink/smolensk-photo-history/issues/28) | [Museum description](https://www.smolensk-museum.ru/kiosk/cd-izdaniya/velikaya_otechestvennaya_voyna_na_smolenschine_v_smolenske_osvobozhdennom/) and [tram restoration work dated 1948](https://pastvu.com/p/246720) |
+| [#29. Soldatskaya Sloboda](https://github.com/watchmesink/smolensk-photo-history/issues/29) | Trace the lost All Saints Church in the [local album](https://ok.ru/smolenskgu/album/916859836440) and [Sobory](https://sobory.ru/article/?object=35029) |
+| [#30. Recover photographs used in montages](https://github.com/watchmesink/smolensk-photo-history/issues/30) | Trace the historical parts of [Из пепла и руин](https://ok.ru/smolenskgu/album/55717926273048) to dated originals |
+| [#31. Krai Smolensky](https://github.com/watchmesink/smolensk-photo-history/issues/31) | Cross-reference the [periodical](https://nlr.ru/kraeved_periodika/edition/190) with its [editorial album](https://ok.ru/group/53984550125578/album/54616411537418) |
+| [#32. Smolensk 1941 by E. Drig and mefody](https://github.com/watchmesink/smolensk-photo-history/issues/32) | Separate [roadside views](https://web.archive.org/web/20130726180302/http://rkka.pskov.ru/Smolensk/smolensk_07.htm) and try the [Sadki panorama calculation](base/methods/panoramas/#sadki-in-1941) |
 
 ## Russian state archives
 

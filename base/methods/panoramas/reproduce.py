@@ -1,4 +1,4 @@
-"""Estimate a camera from horizontal positions in two Smolensk panoramas.
+"""Estimate a camera from horizontal positions in Smolensk panoramas.
 
 Only numbers are used. Each feature has a label, OpenStreetMap type/id, east,
 north in metres relative to (54.79 N, 32.05 E) and observed x in pixels.
@@ -12,6 +12,21 @@ import numpy as np
 from scipy.optimize import least_squares
 
 GROUPS = {
+    "sadki": {
+        "width": 491,
+        "points": [
+            ("zaaltarnaya", "w99413162", 987.8, -726.1, 67),
+            ("avraamievskaya", "w78392612", 973.8, -556.2, 93),
+            ("oryol", "w99413083", 987.8, -394.2, 111),
+            ("veselukha", "w99413191", 970.1, -16.5, 190),
+            ("cathedral", "w114517932", 282.2, -135.6, 405),
+            ("holy_cross", "w102962024", 1236.0, 792.0, 437),
+            ("belfry", "w102962024", 1213.0, 785.0, 454),
+        ],
+        "bounds": ([1350, 906, 185, 300], [2170, 1600, 245, 1500]),
+        "starts": ([1470, 1630, 1920], [1010, 1130, 1410], [212], [700]),
+        "centers": [245.5],
+    },
     "rachevka": {
         "width": 500,
         "points": [

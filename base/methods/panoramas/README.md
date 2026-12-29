@@ -1,12 +1,33 @@
 # Where did the photographers stand?
 
-Two wide views show why the direction of a photograph is sometimes easier to estimate than its exact location. The [offline calculation](reproduce.py) uses only the measurements below, with NumPy and SciPy. Run it from the repository root.
+Three wide views show why the direction of a photograph is sometimes easier to estimate than its exact location. The [offline calculation](reproduce.py) uses only the measurements below, with NumPy and SciPy. Run it from the repository root.
 
 ```sh
+python3 base/methods/panoramas/reproduce.py sadki --leave-one-out
 python3 base/methods/panoramas/reproduce.py rachevka --leave-one-out
 python3 base/methods/panoramas/reproduce.py kazanskaya --detail
 python3 base/methods/panoramas/reproduce.py kazanskaya --omit bakunina5 przhevalskogo6 bakunina10
 ```
+
+## Sadki in 1941
+
+The [railway series by E. Drig and mefody, episode 14](https://web.archive.org/web/20130726180302/http://rkka.pskov.ru/Smolensk/smolensk_14.htm) connects a freight train with the warehouses near the Church of the Exaltation of the Cross. The map in the article marks a train. Where did the photographer take the second picture, `smolensk14_02` (catalog A1397)?
+
+From the position of the train the church would be well to the left of the cathedral. In A1397 the two are close together, and the church is on the right. Compare the [church from the tracks](https://pastvu.com/p/1594443), [its location by the viaduct](https://pastvu.com/p/175227) and [the towers from the river](https://pastvu.com/p/1444996). Look for the warehouse roof and track alignment when checking other versions.
+
+| Proposed landmark from left to right | Horizontal position on a 491-unit copy | Solver label |
+|---|---:|---|
+| [Zaaltarnaya Tower](https://www.openstreetmap.org/way/99413162) | 67 | zaaltarnaya |
+| [Avraamievskaya Gate](https://www.openstreetmap.org/way/78392612) | 93 | avraamievskaya |
+| [Oryol Tower](https://www.openstreetmap.org/way/99413083) | 111 | oryol |
+| [Veselukha Tower](https://www.openstreetmap.org/way/99413191) | 190 | veselukha |
+| [Dormition Cathedral](https://www.openstreetmap.org/way/114517932) | 405 | cathedral |
+| [Church of the Exaltation of the Cross](https://www.openstreetmap.org/way/102962024), dome | 437 | holy_cross |
+| Bell tower at the west end of the same building | 454 | belfry |
+
+The angular model gives **212.5°** and the perspective model **212.4°**. Both put the camera close to the northern edge of the railway. The catalog pin is [on the slope by the Moscow road](https://www.openstreetmap.org/?mlat=54.799495&mlon=32.073815#map=17/54.799495/32.073815), about 30 m to the northeast of the raw estimates, to account for the elevated view over the tracks. The bearing is rounded to 213°. The 150 m radius allows for uncertain tower identifications and the position of the road on the slope.
+
+The three leftmost landmarks are small. To test the result without them, try `python3 base/methods/panoramas/reproduce.py sadki --omit zaaltarnaya avraamievskaya`. The estimates shift southwest by roughly 20–40 m. Omitting Oryol as well leaves four observations for four variables. Either model can then fit the points exactly, so a zero residual gives no independent check. The other two exposures A1396 and A0149 have different positions and are not part of this fit.
 
 ## Rachevka in the 1960s
 
