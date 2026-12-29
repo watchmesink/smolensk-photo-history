@@ -54,6 +54,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#40. Markets in May 1943](https://github.com/watchmesink/smolensk-photo-history/issues/40) | Follow the same wooden kiosk in [П-2943](https://photo.rgakfd.ru/photo/1201316) and [П-2965](https://photo.rgakfd.ru/photo/1209780). Compare the slope in [П-2969](https://photo.rgakfd.ru/photo/1209960) |
 | [#41. Conflicting PastVu records](https://github.com/watchmesink/smolensk-photo-history/issues/41) | Pick one group of [matching prints](base/README.md#repeated-pastvu-records). Test different dates or locations against independent evidence |
 | [#42. Smolensk in December 1942](https://github.com/watchmesink/smolensk-photo-history/issues/42) | Check [the 33-frame sheet and the library address](base/methods/err/) against [ЦДАВО, 3676/1/139](https://err.tsdavo.gov.ua/files/149/) and the Bundesarchiv |
+| [#43. Early railway, city and fortress prints](https://github.com/watchmesink/smolensk-photo-history/issues/43) | Compare [СОМ 21425](https://goskatalog.ru/portal/#/collections?id=12534080), [ГНИМА ОФ-5214](https://goskatalog.ru/portal/#/collections?id=9636438) and [ГНИМА ОФ-5067](https://goskatalog.ru/portal/#/collections?id=10991560). Check the sender, photographer and publication date separately |
 
 ## Russian state archives
 

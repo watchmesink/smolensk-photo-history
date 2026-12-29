@@ -239,10 +239,11 @@ class TestCatalog(unittest.TestCase):
                 link(u)
 
     def test_museum_index(self):
-        for series, total in [("30089", 115), ("37196", 45), ("5661", 89), ("14533", 74),
-                              ("22564", 45), ("38050", 21), ("14948", 293), ("14392", 84),
-                              ("13765", 49), ("18696", 42), ("20280", 34), ("6031", 21),
-                              ("36357", 367), ("36519", 31), ("9243", 70), ("9244", 34)]:
+        for series, total in [("5067", 7), ("5214", 6), ("5661", 89), ("6031", 21),
+                              ("9243", 70), ("9244", 34), ("13765", 49), ("14392", 84),
+                              ("14533", 74), ("14948", 293), ("18696", 42), ("20280", 34),
+                              ("21425", 40), ("22564", 45), ("30089", 115), ("36357", 367),
+                              ("36519", 31), ("37196", 45), ("38050", 21)]:
             self.assertEqual(len(museum_items(series)), total)
         self.assertEqual(museum_items("СОМ 14533/41")[0]["cited_by_pastvu"], "https://pastvu.com/p/787951")
         self.assertEqual(museum_items("ГНИМА ОФ-5661/175")[0]["compare_pastvu"], "https://pastvu.com/p/784271")
@@ -296,13 +297,19 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(museum_items("СОМ 9244/ 17")[0]["catalog_id"], "6611153")
         self.assertEqual(museum_items("9243/25-26"), [])
 
+        self.assertIn("V. I. Shchegolev", museum_items("21425/23")[0]["check_edition"])
+        self.assertEqual(museum_items("21425/5")[0]["catalog_ids"], "O5382341170712")
+        self.assertIn("46362830", museum_items("21425/37")[0]["bibliography"])
+        self.assertEqual(museum_items("ГНИМА ОФ-5214/39")[0]["mentioned_by_pastvu"], "https://pastvu.com/p/211410")
+        self.assertEqual(museum_items("GNIMA OF-5067/5")[0]["catalog_id"], "10991545")
+
     def test_museum_sites(self):
         rows = read_csv("museum-index.csv")
         keys = {r["series"] + "/" + r["item"]: r for r in rows}
         self.assertEqual(len(rows), len(keys))
         self.assertEqual(len(rows), len({r["catalog_id"] for r in rows}))
-        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 40)
-        self.assertEqual(sum(bool(r["mentioned_by_pastvu"]) for r in rows), 9)
+        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 51)
+        self.assertEqual(sum(bool(r["mentioned_by_pastvu"]) for r in rows), 16)
         for key, r in keys.items():
             self.assertTrue(r["url"].endswith("?id=" + r["catalog_id"]))
             self.assertEqual(bool(r["lat"]), r["location_status"] == "scene")
