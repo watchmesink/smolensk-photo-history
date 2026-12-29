@@ -17,7 +17,14 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [decades.csv](decades.csv) | Comparison with mapped PastVu records. An interval crossing a decade boundary appears once in “Multiple decades”. |
 | [city.geojson](city.geojson) | City boundary for the local validator. Geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/relation/3339993), [ODbL 1.0](https://www.openstreetmap.org/copyright). |
 
-A [worked example at the station](methods/station/) shows how scale affects the four approximate camera locations from 1943. It includes a reproducible test and numerical observations. A second example [uses the Dnieper bend](methods/bridges/) to test a bridge identification and explains why the camera position remains open. Try [two panoramic photographs](methods/panoramas/) to see how removing landmarks changes the estimate. The [Pokrovskaya Hill hospital](methods/hospital/) illustrates how to check a disputed archive caption against both sides of a building. See [the lower market](methods/market/) for a portrait placed by two towers and [the eastern wall](methods/aerial/) for four oblique views from above. Compare [two sculptures, an office and a skyline](methods/street-pairs/) to see why different photographs of the same subject need different uncertainty estimates. [The October rally](methods/rally/) has an event location but no direction.
+## Worked examples
+
+| Research question | Examples |
+| --- | --- |
+| Where did the photographer stand? | [Station](methods/station/), [two panoramas](methods/panoramas/), [three pairs of street views](methods/street-pairs/) |
+| Which structure is visible? | [Dnieper bridges](methods/bridges/), [lower market](methods/market/), [eastern wall from the air](methods/aerial/) |
+| Which address fits the period? | [Labor exchange before and after the move in 1943](methods/blonye/), [dormitory and two schools](methods/institutions/) |
+| What if the caption is incomplete? | [Military hospital on Pokrovskaya Hill](methods/hospital/), [civilian hospital](methods/blonye/hospital.md), [October rally](methods/rally/) |
 
 ## Books and possible reprints
 

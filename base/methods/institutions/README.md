@@ -1,0 +1,43 @@
+# From an institutional caption to a street address
+
+A cataloger can identify a building by its use and leave the street unknown. The 1943 photographs below have short captions in the Russian State Archive of Film and Photo Documents (РГАКФД). Treat each proposed address as a hypothesis. The [2018 Smolensk discussion](https://forum.smolensk.ws/viewtopic.php?p=9926621#p9926621) is especially useful because participants considered several addresses. We used the text, sequence of the discussion and attachment names. We have no direct visual comparison with the forum attachments. The measurements below are from archive and PastVu material already available for research.
+
+## Four estimated camera positions
+
+Run these scripts from the root with Python 3, NumPy and SciPy. They share the [station projection model](../station/geometry.py). All measurements are in the scripts. None of the commands retrieves any material.
+
+```sh
+python3 base/methods/institutions/school.py
+python3 base/methods/institutions/dormitory.py
+python3 base/methods/institutions/apartments.py
+```
+
+| Archive inventory and record | Proposed modern landmark | x, y (m) | Bearing | Search band |
+| --- | --- | ---: | ---: | ---: |
+| [П-2904](https://photo.rgakfd.ru/photo/1199620) | [16 Nikolaeva](https://www.openstreetmap.org/way/98882026), street side | −782, −1861 | 37° | 50 m |
+| [П-2905](https://photo.rgakfd.ru/photo/1199624) | Same building, courtyard | −744, −1743 | 172° | 50 m |
+| [П-2874](https://photo.rgakfd.ru/photo/1197382) | [7/2 2nd Krasninskaya](https://www.openstreetmap.org/way/98938906), probable site | −551, −2086 | 3° | 100 m |
+| [П-2911](https://photo.rgakfd.ru/photo/1199934) | [47 Nikolaeva](https://www.openstreetmap.org/way/100188044) | −1092, −1921 | 223° | 50 m |
+
+Coordinates are metres east and north from 54.79° N, 32.05° E. Bearings increase clockwise from true north. The bands allow for other plausible camera positions at each site. A wrong building identification could move the pin much further.
+
+### 1st Krasninskaya, today's Nikolaeva Street
+
+The archive describes П-2904–2905 as a former sergeant school. [Aml's two-image reply](https://forum.smolensk.ws/viewtopic.php?p=9926847#p9926847) separates the [Zvezdochka kindergarten](https://www.smoladmin.ru/gostyam-i-zhitelyam/obrazovanie/doshkolnoe-obrazovanie/municipalnoe-byudzhetnoe-doshkolnoe-obrazovatelnoe-uchrezhdenie-detskij-sad-10-zvezdochka-goroda-smolenska-mbdou-detskij-sad-10-zvezdochka/) from the orphanage under discussion. [The next reply](https://forum.smolensk.ws/viewtopic.php?p=9926858#p9926858) explicitly mentions the sergeant school. [The western corner](https://pastvu.com/p/2668031) and [the lower central section](https://pastvu.com/p/2671999) appear in a 1978–1979 street survey. The change in height, window spacing and dormers are useful controls. The long stair window belongs to a projection missing from the present outline.
+
+The two cameras are fitted together using 30 observations. The model uses wings of 29.6 and 39.2 m with a recessed two-storey link. Reversing their lengths moves the courtyard camera about 14 m and increases the loss from 10.87 to 21.69. Equal wings are also plausible. Omitting the window spacing rotates the street camera about 5°. A plan showing the old stairway could improve the test.
+
+The officers' apartment building further west is a separate identification. See the [local history of the block](https://journal.smolensk-i.ru/053/09/) and the [opposite view](https://pastvu.com/p/251090). The corner balconies, short upper storey and lantern are visible from both positions. The 1943 photograph includes more of the northern side. Removing the distant end of that wall shifts the estimate by about 27 m.
+
+### 2nd Krasninskaya
+
+[П-2873](https://photo.rgakfd.ru/photo/1197380) is at the medical institute. A dormitory follows it in the inventory. [Aml's correction](https://forum.smolensk.ws/viewtopic.php?p=9926889#p9926889) connects the dormitory to the street called Штудентенхеймштрассе in the [1941 street order, record 110 in the index](../../streets-1941.csv). The name alone gives no house number.
+
+At the eastern end of the street the L-shaped plan agrees with the projecting end wall and high corner in the archive view. Compare the other side in [PastVu 551111](https://pastvu.com/p/551111) and [1663881](https://pastvu.com/p/1663881). Removing the west end from the test moves the camera 24 m. There is a significant reservation. Listings for house 7 give postwar dates of [1945](https://ossdoc.ru/mkd/smolenskaya-oblast/smolensk/ul-krasninskaya-2-ya-7) and [1958](https://domscanner.ru/houses/smolenskaya-oblast/smolensk/ul-krasninskaya-2-ya-44045d5/). An original plan or repair record is needed to establish whether the same footprint and fabric survived. The street is more certain than the building number.
+
+## Five scene pins
+
+- **[П-2895](https://photo.rgakfd.ru/photo/1199522) and [П-2896](https://photo.rgakfd.ru/photo/1199524).** The orphanage has statues of young pioneers at the entrance. Follow the [1938 directory alternatives](https://forum.smolensk.ws/viewtopic.php?p=9926626#p9926626), [identification from a 1941 aerial photograph](https://forum.smolensk.ws/viewtopic.php?p=9927407#p9927407), [question about the canopies](https://forum.smolensk.ws/viewtopic.php?p=9927422#p9927422) and [site visit](https://forum.smolensk.ws/viewtopic.php?p=9927664#p9927664). The [proposed building at 40/4 Frunze](https://www.openstreetmap.org/way/98019661) has a long continuous west side and two courts on the east. Both courts could fit the second view. A [published wartime report](https://loveread.ec/read_book.php?id=68203&p=106) distinguishes the city's home from the earlier one at [Volkovo, outside the city](https://imwerden.de/pdf/menshagin_vospominaniya_pisma_dokumenty_2019__ocr.pdf#page=422). The address remains provisional.
+- **[П-2901](https://photo.rgakfd.ru/photo/1199602), [П-2902](https://photo.rgakfd.ru/photo/1199606) and [П-2903](https://photo.rgakfd.ru/photo/1199608).** The colonnade appears at opposite ends of two views. The [wartime courtyard scene](https://pastvu.com/p/1248368) shows the same arrangement of two rows of windows behind columns, with a much smaller row above. The comparison pin on PastVu is approximate. See the [2018 discussion](https://forum.smolensk.ws/viewtopic.php?p=9926894#p9926894) and [2020 account of Amelin's discovery of other views](https://drygoi-smolensk.ru/history/voennyiy-gorodok-smolenskogo-voenno-pehotnogo-uchilishha-unichtozhennyiy-vo-vremena-velikoy-otechestvennoy_18433/). Use the former infantry school grounds between Kotovskogo and Lavochkina. The street pattern and site identify the compound. The modern buildings cannot provide exact corners for the old ones. П-2902 relies most heavily on the grouping of the photographs.
+
+A useful follow-up would be a prewar plan or a second archive reference that tests one of these addresses. [Issue 35](https://github.com/watchmesink/smolensk-photo-history/issues/35) also lists other buildings yet to be placed.

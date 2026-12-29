@@ -2,7 +2,7 @@
 
 Help find **photographs of Smolensk through 1979** that are missing from [PastVu](https://pastvu.com/). Every photograph gets a map pin. We prioritize prewar and World War II views and welcome photographs of reconstruction and everyday life through the 1970s. We keep links and metadata only.
 
-**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 1,226 photographs](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
+**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 1,261 photographs](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
 
 ## Contribute with an agent
 
@@ -67,15 +67,15 @@ The street lookup searches the [1941 street index](base/streets-1941.csv) by old
 
 ## What is in the catalog?
 
-The [seed catalog](base/photos.csv) contains **1,226 distinct exposures** with no identified PastVu match. Its [2,108 publication records](base/publications.csv) include reprints. One album page can also hold multiple exposures.
+The [seed catalog](base/photos.csv) contains **1,261 distinct exposures** with no identified PastVu match. Its [2,149 publication records](base/publications.csv) include reprints. One album page can also hold multiple exposures.
 
 | Period | PastVu on the map | Additional photographs |
 |---|---:|---:|
-| Through 1940 | 1,537 | 203 |
-| 1941–1945 | 1,577 | 875 |
+| Through 1940 | 1,537 | 205 |
+| 1941–1945 | 1,577 | 908 |
 | 1946–1979 | 1,970 | 116 |
 | Spanning those periods | 24 | 32 |
-| **Total** | **5,108** | **1,226** |
+| **Total** | **5,108** | **1,261** |
 
 See [periods](base/periods.csv) and [decades](base/decades.csv) for the full breakdown. An uncertain date counts once. PastVu lists [5,160 mapped photographs](https://pastvu.com/ps?f=r!380_geo!1_s!5_t!1_y!1826!1979) whose dates overlap this range. The table excludes 52 records whose latest possible year is 1980 or later. We also check unplaced records for duplicates.
 
