@@ -22,7 +22,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 
 | Research question | Examples |
 | --- | --- |
-| Where did the photographer stand? | [Station](methods/station/), [Pyatnitsky viaduct](methods/viaduct/), [two panoramas](methods/panoramas/), [three pairs of street views](methods/street-pairs/) |
+| Where did the photographer stand? | [Station](methods/station/), [Pyatnitsky viaduct](methods/viaduct/), [freight yard and linen mill](methods/railway-views/), [two panoramas](methods/panoramas/), [three pairs of street views](methods/street-pairs/) |
 | Which structure is visible? | [Dnieper bridges](methods/bridges/), [lower market](methods/market/), [eastern wall from the air](methods/aerial/), [a cropped postcard of the same wall](methods/east-wall/) |
 | Which address fits the period? | [Labor exchange before and after the move in 1943](methods/blonye/), [dormitory and two schools](methods/institutions/) |
 | What if the caption is incomplete? | [Military hospital on Pokrovskaya Hill](methods/hospital/), [civilian hospital](methods/blonye/hospital.md), [October rally](methods/rally/), [city library and contact sheet](methods/err/) |
