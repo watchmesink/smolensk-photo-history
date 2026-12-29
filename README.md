@@ -69,7 +69,7 @@ The street lookup searches the [1941 street index](base/streets-1941.csv) by old
 
 The [seed catalog](base/photos.csv) contains **1,278 distinct exposures** with no identified PastVu match. Its [2,181 publication records](base/publications.csv) include reprints. One album page can also hold multiple exposures.
 
-| Period | PastVu on the map | Additional photographs |
+| Period | PastVu map records | Additional photographs |
 |---|---:|---:|
 | Through 1940 | 1,537 | 205 |
 | 1941–1945 | 1,577 | 925 |
@@ -78,6 +78,8 @@ The [seed catalog](base/photos.csv) contains **1,278 distinct exposures** with n
 | **Total** | **5,108** | **1,278** |
 
 See [periods](base/periods.csv) and [decades](base/decades.csv) for the full breakdown. An uncertain date counts once. PastVu lists [5,160 mapped photographs](https://pastvu.com/ps?f=r!380_geo!1_s!5_t!1_y!1826!1979) whose dates overlap this range. The table excludes 52 records whose latest possible year is 1980 or later. We also check unplaced records for duplicates.
+
+**How many are repeats?** Our [first review of PastVu records](base/README.md#repeated-pastvu-records) links 382 mapped records to 188 exposures. Grouping those copies leaves 4,914 records. Further copies and composite panoramas make the number of unique exposures uncertain. We keep the original map counts above so they can be checked against the gallery.
 
 **What does a pin mean?** A camera pin estimates where the photographer stood. A scene pin identifies a specific building, intersection or stretch of street when the viewpoint is uncertain. Only show an arrow when the bearing is supported. There is no maximum radius. Estimated locations and duplicate decisions are open to correction.
 

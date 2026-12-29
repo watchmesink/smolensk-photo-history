@@ -8,6 +8,7 @@ from copy import deepcopy
 from pathlib import Path
 
 from check import link, ROOT, check, unique, validate, read_csv, inside
+from pastvu_pairs import BASELINE, components, discrepancy, ends, read_pairs
 from catalog import reference_rows, museum_items, inventory, search, export, streets, album_topics, select, period_of
 
 
@@ -23,6 +24,33 @@ class TestCatalog(unittest.TestCase):
     def test_examples(self):
         validate(self.photo, 99999, set(), set())
         validate(self.report, 99998, set(), set())
+
+    def test_pastvu_reviews(self):
+        pairs = read_pairs()
+        reviewed = {}
+        for r in pairs:
+            a, b = ends(r)
+            self.assertNotEqual(a, b)
+            self.assertEqual(r["url_a"], f"https://pastvu.com/p/{a}")
+            self.assertEqual(r["url_b"], f"https://pastvu.com/p/{b}")
+            self.assertIn(r["scope"], {"mapped", "wider"})
+            self.assertIn(r["relation"], {"same", "composite", "open", "separate"})
+            self.assertTrue(r["review"].strip())
+            self.assertNotIn(frozenset({a, b}), reviewed)
+            reviewed[frozenset({a, b})] = r["relation"]
+        self.assertEqual(reviewed[frozenset({301294, 301295})], "separate")
+        for panel in [165511, 165512]:
+            self.assertEqual(reviewed[frozenset({panel, 707028})], "composite")
+        groups = components(pairs)
+        self.assertEqual(Counter(map(len, groups)), {2: 183, 3: 4, 4: 1})
+        self.assertEqual(len(set().union(*groups)), 382)
+        self.assertEqual(BASELINE - sum(len(g) - 1 for g in groups), 4914)
+        self.assertEqual(sum(map(discrepancy, pairs)), 16)
+        self.assertIn({2657654, 759038}, groups)
+        self.assertNotIn({1235410, 1235411}, groups)
+        for pair, relation in reviewed.items():
+            if relation in {"separate", "composite"}:
+                self.assertFalse(any(pair <= g for g in groups))
 
     def test_numeric_fields(self):
         for k, value in (("lat", 54.0), ("lat", 32.05), ("year_to", 1980),

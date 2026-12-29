@@ -10,6 +10,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [smolensk-archive.csv](smolensk-archive.csv) | A research guide to 26 collections at the State Archive of Smolensk Region (GASO). Inventory links are counts of references on each collection page. The descriptions do not establish how many usable photos there are. |
 | [book-index.csv](book-index.csv) | Source credits for [eight books](#book-credits) found on PastVu. |
 | [overlap.csv](overlap.csv) | [Possible reprints](#pair-checks) indexed by publication and PastVu ID. |
+| [pastvu-pairs.csv](pastvu-pairs.csv) | [Reviewed pairs of PastVu records](#repeated-pastvu-records) with differing editions, dates or locations. |
 | [museum-index.csv](museum-index.csv) | Provisional sites and publication checks for 16 [museum series](#museum-series). |
 | [construction-index.csv](construction-index.csv) | A subject index linking two museum albums from 1929–1935. It is separate from the photo count. |
 | [streets-1941.csv](streets-1941.csv) | A transcription of street and place names in the municipal order of 13 December 1941, with separate German search hints. |
@@ -25,6 +26,31 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | Which structure is visible? | [Dnieper bridges](methods/bridges/), [lower market](methods/market/), [eastern wall from the air](methods/aerial/) |
 | Which address fits the period? | [Labor exchange before and after the move in 1943](methods/blonye/), [dormitory and two schools](methods/institutions/) |
 | What if the caption is incomplete? | [Military hospital on Pokrovskaya Hill](methods/hospital/), [civilian hospital](methods/blonye/hospital.md), [October rally](methods/rally/) |
+
+## Repeated PastVu records
+
+The [first review](pastvu-pairs.csv) covers 294 selected pairs, including two pairs without pins. Use it to find other editions and check conflicting captions before adopting a location. Run from the repository root.
+
+```sh
+python3 tools/pastvu_pairs.py
+python3 tools/pastvu_pairs.py P759038
+python3 tools/pastvu_pairs.py --conflicts
+```
+
+In the mapped subset, 201 links marked `same` connect 382 records in 188 groups. Each group represents one exposure in our current interpretation. A group of three records removes two repeated entries no matter how many links connect them. This accounts for 194 repeats among the 5,108 mapped records. The remaining 4,914 records may contain further duplicates and panoramas assembled from several exposures. The period and decade tables retain the original card counts. We never assign a preferred date or location by averaging conflicting records.
+
+| Decision | Treatment | Example |
+|---|---|---|
+| `same` | Group copies of one exposure, including crops. | The man carrying a can appears in [759038](https://pastvu.com/p/759038) and [2657654](https://pastvu.com/p/2657654). The pins are 340 m apart. |
+| `separate` | Retain both exposures. | The truck moves between [301294](https://pastvu.com/p/301294) and [301295](https://pastvu.com/p/301295). |
+| `composite` | Keep each panel's identity. | [707028](https://pastvu.com/p/707028) combines [165511](https://pastvu.com/p/165511) and [165512](https://pastvu.com/p/165512). |
+| `open` | Leave unresolved pairs separate. | Additional evidence is needed, for example to distinguish a crop from a second shot. |
+
+We compared previously available material using SSCD and local features to find candidates, also checking mirrored prints. A visual review of selected pairs considered transient details such as figures, reflections and shadows along with caption references. A match in a wall or facade alone can connect different exposures. A missing pair simply means there is no recorded decision here.
+
+The numerical columns document the comparison used during review. A robust affine fit on RootSIFT correspondences uses grayscale copies with the long side scaled to 270 pixels. `flip` indicates a mirrored fit, `aligned_cells` counts occupied 5 × 5 pixel cells among inliers and `spread` gives the larger fractional area covered by their convex hull in either record. `median_error_px` is the median residual after alignment. `gray_corr` and `detail_corr` measure intensity and high-frequency agreement over the shared region. For detail we subtract a Gaussian blur with a standard deviation of three pixels. Scores help prioritize review. They do not determine the decision.
+
+Only `mapped` pairs enter the calculation. `wider` pairs come from the wider search. `years_disjoint` flags non-overlapping date intervals and `pin_gap_m` estimates distance between map markers, rounded to the nearest metre. Among mapped copies, 10 pairs have disjoint dates and 6 have pins more than 100 m apart. The distance is a review aid. The catalog accepts identifiable places at any radius.
 
 ## Books and possible reprints
 

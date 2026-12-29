@@ -52,6 +52,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#38. October 1943 rally](https://github.com/watchmesink/smolensk-photo-history/issues/38) | Check [five photographs](base/methods/rally/) against the ten related items in СОМ 9243. Resolve the day and test which 1812 monument is meant |
 | [#39. Wartime camp sites](https://github.com/watchmesink/smolensk-photo-history/issues/39) | Compare the [camp report](https://www.sgvavia.ru/_fr/8/_240.pdf#page=1) and the [account of the dormitory on Roslavl highway](https://www.rabochy-put.ru/news/198690-rekviem-po-tysyacham-pogibshikh.html). Check the city boundary near Pechersk |
 | [#40. Markets in May 1943](https://github.com/watchmesink/smolensk-photo-history/issues/40) | Follow the same wooden kiosk in [П-2943](https://photo.rgakfd.ru/photo/1201316) and [П-2965](https://photo.rgakfd.ru/photo/1209780). Compare the slope in [П-2969](https://photo.rgakfd.ru/photo/1209960) |
+| [#41. Conflicting PastVu records](https://github.com/watchmesink/smolensk-photo-history/issues/41) | Pick one group of [matching prints](base/README.md#repeated-pastvu-records). Test different dates or locations against independent evidence |
 
 ## Russian state archives
 
