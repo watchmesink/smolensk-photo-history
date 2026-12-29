@@ -11,7 +11,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [book-index.csv](book-index.csv) | Source credits for [eight books](#book-credits) found on PastVu. |
 | [overlap.csv](overlap.csv) | [Possible reprints](#pair-checks) indexed by publication and PastVu ID. |
 | [pastvu-pairs.csv](pastvu-pairs.csv) | [Reviewed pairs of PastVu records](#repeated-pastvu-records) with differing editions, dates or locations. |
-| [museum-index.csv](museum-index.csv) | Provisional sites and publication checks for 16 [museum series](#museum-series). |
+| [museum-index.csv](museum-index.csv) | Provisional sites and publication checks for [museum series](#museum-series). |
 | [construction-index.csv](construction-index.csv) | A subject index linking two museum albums from 1929–1935. It is separate from the photo count. |
 | [KARTA album](methods/karta/index.csv) | [Smolensk entries](methods/karta/) from the Piotr Kleeberg collection. Join the mapped rows by exposure ID and check the other place attributions. |
 | [streets-1941.csv](streets-1941.csv) | A transcription of street and place names in the municipal order of 13 December 1941, with separate German search hints. |

@@ -29,3 +29,10 @@ The [script](reproduce.py) uses the [station projection model](../station/geomet
 ## Check the whole print first
 
 A full view and four details in the compilation (A0947–A0951) match one [vertical survey already on PastVu](https://pastvu.com/p/2584869). North is down. Check the river bend, the bridges and the street pattern in the overlap before recording any crop. A1008 also appears as [P604748](https://pastvu.com/p/604748). These six publications contribute **zero** new photographs.
+## Reading the annotations on other aerial photographs
+
+A date alone is a poor way to identify an aerial photograph. The [KARTA album](../karta/) and the Smolensk I prints contain several views taken on 10 August 1941.
+
+- **A0209** has frame number 66 and an arrow marked SW. The catalog translates that to 225°. The aircraft position is a rough estimate with a 1 km uncertainty band. Compare the direction of the paths and the horizon in the [other view on PastVu](https://pastvu.com/p/1208223). They show different exposures of the same place.
+- **A0216** is a vertical view from 1943. The label Smolensk I and the number 10-300 agree with [Henry L. deZeng IV’s historical directory](https://ww2.dk/Airfields%20-%20Russia%20and%20Ukraine.pdf#page=656). The [local discussion](https://smolbattle.ru/threads/Аэродромы.6999/#post-155929) lists several dates. Use the site pin until a dated print establishes which view this is. A vertical view has no horizontal viewing direction.
+- **A0239** shares the view in [OK_0260_119](https://www.foto.karta.org.pl/nasze-zbiory/kolekcje/ok_0260_kleeberg_piotr,140131,zdjecie.html), [192679](https://pastvu.com/p/192679) and part of the composite [714872](https://pastvu.com/p/714872). The paths on either side of the curved wall and the breaks in the skyline align across all the versions. It is excluded from the count.
