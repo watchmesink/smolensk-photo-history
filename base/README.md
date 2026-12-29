@@ -23,9 +23,9 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | Research question | Examples |
 | --- | --- |
 | Where did the photographer stand? | [Station](methods/station/), [Pyatnitsky viaduct](methods/viaduct/), [two panoramas](methods/panoramas/), [three pairs of street views](methods/street-pairs/) |
-| Which structure is visible? | [Dnieper bridges](methods/bridges/), [lower market](methods/market/), [eastern wall from the air](methods/aerial/) |
+| Which structure is visible? | [Dnieper bridges](methods/bridges/), [lower market](methods/market/), [eastern wall from the air](methods/aerial/), [a cropped postcard of the same wall](methods/east-wall/) |
 | Which address fits the period? | [Labor exchange before and after the move in 1943](methods/blonye/), [dormitory and two schools](methods/institutions/) |
-| What if the caption is incomplete? | [Military hospital on Pokrovskaya Hill](methods/hospital/), [civilian hospital](methods/blonye/hospital.md), [October rally](methods/rally/) |
+| What if the caption is incomplete? | [Military hospital on Pokrovskaya Hill](methods/hospital/), [civilian hospital](methods/blonye/hospital.md), [October rally](methods/rally/), [city library and contact sheet](methods/err/) |
 
 ## Repeated PastVu records
 
@@ -122,7 +122,7 @@ The [museum index](museum-index.csv) lists 1,414 objects from 16 series. Search 
 | [#8](https://github.com/watchmesink/smolensk-photo-history/issues/8) | СОМ 6031, the city on 25 September 1943 | 21 | 4 | 0 |
 | [#7](https://github.com/watchmesink/smolensk-photo-history/issues/7) | СМЗ КП 36357, Hagen transfer, market, museum and city | 367 | 25 | 5 |
 | [#7](https://github.com/watchmesink/smolensk-photo-history/issues/7) | СМЗ КП 36519, color slides and contact prints | 31 | 3 | 0 |
-| [#8](https://github.com/watchmesink/smolensk-photo-history/issues/8) and [#38](https://github.com/watchmesink/smolensk-photo-history/issues/38) | СОМ 9243, Smolensk operation and the [October rally](methods/rally/) | 70 | 14 | 0 |
+| [#8](https://github.com/watchmesink/smolensk-photo-history/issues/8) and [#38](https://github.com/watchmesink/smolensk-photo-history/issues/38) | СОМ 9243, Smolensk operation and the [October rally](methods/rally/), [city library and contact sheet](methods/err/) | 70 | 14 | 0 |
 | [#28](https://github.com/watchmesink/smolensk-photo-history/issues/28) | СОМ 9244, destruction, with two views explicitly titled as pre-occupation | 34 | 16 | 0 |
 | | **Total** | **1,414** | **675** | **40** |
 
