@@ -57,6 +57,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#43. Early railway, city and fortress prints](https://github.com/watchmesink/smolensk-photo-history/issues/43) | Compare [СОМ 21425](https://goskatalog.ru/portal/#/collections?id=12534080), [ГНИМА ОФ-5214](https://goskatalog.ru/portal/#/collections?id=9636438) and [ГНИМА ОФ-5067](https://goskatalog.ru/portal/#/collections?id=10991560). Check the sender, photographer and publication date separately |
 | [#44. Polish National Digital Archives](https://github.com/watchmesink/smolensk-photo-history/issues/44) | Trace [26 NAC references](base/methods/nac/) through press prints and books. Find the ruined slopes in 2-1739, compare 1740 with 1742 or narrow down the 1943 river ceremony. |
 | [#45. KARTA forest quarters](https://github.com/watchmesink/smolensk-photo-history/issues/45) | Use [the 92-entry Bieneck index](base/methods/karta/) to compare the aerial view with the approach road, guard post and buildings. Separate the air district command from Army Group Centre. |
+| [#46. Shchusev Museum, early architectural surveys](https://github.com/watchmesink/smolensk-photo-history/issues/46) | Check the dates of [Nikolsky Gate](https://goskatalog.ru/portal/#/collections?id=9541375), [a water tank on the wall](https://goskatalog.ru/portal/#/collections?id=9541370) and the site of [St Anne’s](https://goskatalog.ru/portal/#/collections?id=9541586). Compare restoration work, old cards and the 1919 photographs. Search `--series 5071` or `--series 5073`. |
 
 ## Russian state archives
 
