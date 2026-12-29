@@ -71,6 +71,27 @@ class TestCatalog(unittest.TestCase):
                                    (1946, 1979, "postwar")):
             self.assertEqual(period_of(dict(year_from=start, year_to=end)), period)
 
+    def test_view_filters(self):
+        rows = list(inventory(check()[0], []))
+        groups = [list(select(rows, view=v)) for v in ("aerial", "ground", "interior")]
+        self.assertEqual(len(rows), sum(map(len, groups)))
+        self.assertTrue(all(groups))
+        self.assertTrue(all(p["aerial"] and not p["interior"] for p in groups[0]))
+        self.assertTrue(all(not p["interior"] and not p["aerial"] for p in groups[1]))
+        self.assertTrue(all(p["interior"] and not p["aerial"] for p in groups[2]))
+        data = deepcopy(self.photo)
+        photo = data["photos"][0]
+        record, = inventory([], [data])
+        self.assertFalse(record["aerial"])
+        photo.update(aerial=True, interior=False, location_class="C", radius_m=None, azimuth=None)
+        validate(data, data["issue"], set(), set())
+        record, = select(inventory([], [data]), view="aerial", pin="scene")
+        self.assertTrue(record["aerial"])
+        for aerial, interior in [(True, True), (1, False), ("false", False), (None, False)]:
+            photo.update(aerial=aerial, interior=interior)
+            with self.assertRaises(ValueError):
+                validate(data, data["issue"], set(), set())
+
     def test_period_summary(self):
         rows = list(inventory(check()[0], []))
         with (ROOT / "base" / "periods.csv").open(encoding="utf-8") as f:

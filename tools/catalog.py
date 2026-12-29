@@ -37,13 +37,13 @@ def inventory(base, reports):
                    azimuth=int(p["azimuth"]) if p["azimuth"] else None,
                    location_class=p["location_class"], pin_type=p["pin_type"],
                    radius_m=None, radius_band_m=int(p["radius_band_m"]) if p["radius_band_m"] else None,
-                   interior=p["interior"] == "true",
+                   interior=p["interior"] == "true", aerial=p["aerial"] == "true",
                    evidence=p["evidence"],
                    controls=(p["comparison_urls"] + " " + p["osm_references"]).split(),
                    comparison=p["comparison"], issue=None, owner=None)
     for r in reports:
         for p in r["photos"]:
-            yield dict(p, radius_band_m=radius_band(p["radius_m"]),
+            yield dict(p, aerial=p.get("aerial", False), radius_band_m=radius_band(p["radius_m"]),
                        pin_type="scene" if p["location_class"] == "C" else "camera",
                        issue=r["issue"], owner=r["owner"])
 
@@ -223,9 +223,17 @@ def export(rows, folder):
             out.writerow(dict(p, controls=" ".join(p["controls"])))
 
 
-def select(rows, *, period=None, pin=None, max_radius=None, directed=False):
+def view_type(p):
+    if p["aerial"]:
+        return "aerial"
+    return "interior" if p["interior"] else "ground"
+
+
+def select(rows, *, period=None, pin=None, view=None, max_radius=None, directed=False):
     for p in rows:
         if period and period_of(p) != period:
+            continue
+        if view and view_type(p) != view:
             continue
         if pin and p["pin_type"] != pin:
             continue
@@ -284,6 +292,8 @@ def main():
     parser.add_argument("--period", choices=("prewar", "wartime", "postwar", "mixed"),
                         help="before 1941, 1941–1945, 1946–1979, or crossing those periods")
     parser.add_argument("--pin", choices=("camera", "scene"), help="filter by what the pin represents")
+    parser.add_argument("--view", choices=("ground", "aerial", "interior"),
+                        help="ground includes outdoor views from buildings and towers")
     parser.add_argument("--directed", action="store_true", help="only cameras with a bearing")
     parser.add_argument("--count", action="store_true", help="show the number of matches only")
     parser.add_argument("--years", nargs=2, type=int, metavar=("FROM", "TO"))
@@ -300,17 +310,17 @@ def main():
         terms = args.book if args.book is not None else args.overlap
         if ((args.book is not None and args.overlap is not None) or not terms.strip() or args.query
                 or args.series is not None or args.album is not None or args.street is not None
-                or args.period or args.pin or args.directed or args.max_radius or args.near or args.years or args.export):
+                or args.period or args.pin or args.view or args.directed or args.max_radius or args.near or args.years or args.export):
             parser.error("Choose --book TERMS or --overlap TERMS on its own or with --count")
         print_references(terms, args.count, args.book is not None)
         return
     if args.series is not None:
         if (not args.series.strip() or args.query or args.album is not None or args.street is not None
-                or args.period or args.pin or args.directed or args.max_radius or args.near or args.years or args.export):
+                or args.period or args.pin or args.view or args.directed or args.max_radius or args.near or args.years or args.export):
             parser.error("Use --series ITEM on its own or with --count")
         print_museum(args.series, args.count)
         return
-    filters = args.query or args.period or args.pin or args.directed or args.count or args.max_radius
+    filters = args.query or args.period or args.pin or args.view or args.directed or args.count or args.max_radius
     if args.album is not None:
         if filters or args.street is not None or args.near or args.years or args.export or not args.album.strip():
             parser.error("Use --album TOPIC on its own")
@@ -321,7 +331,7 @@ def main():
             parser.error("Use --street NAME on its own")
         print_streets(args.street)
         return
-    rows = select(inventory(*check()), period=args.period, pin=args.pin,
+    rows = select(inventory(*check()), period=args.period, pin=args.pin, view=args.view,
                   max_radius=args.max_radius, directed=args.directed)
     if args.years and args.years[0] > args.years[1]:
         parser.error("The first year must precede or equal the last year")

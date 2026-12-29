@@ -54,6 +54,7 @@ Copy [the report example](examples/report.json) or [the photo example](examples/
 | id, title, url, locator | A unique ID such as `s4-sheets-01-15-01`, caption, public record and inventory number, page or panel |
 | year_from, year_to, dating | Earliest and latest possible years and the reasoning behind them. Repeat a single year twice |
 | place, lat, lon, azimuth | A specific place, latitude and longitude in WGS 84, and a camera bearing from 0 to less than 360 degrees or `null` |
+| aerial | Optional boolean. Use `true` for a photograph taken from an aircraft. Set `interior` to `false`. A view from a roof, tower or hill is a ground view |
 | location_class, radius_m, interior | A for a physically constrained camera, B for an estimated camera, C for a scene. A positive camera radius in meters or `null`. Use `true` for interiors |
 | evidence, controls, comparison | What the point represents, the clues you used, one or more independent source or map links and your closest comparison. Explain why the exposure is distinct |
 

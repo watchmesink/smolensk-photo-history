@@ -63,7 +63,9 @@ def validate(r, number, ids, sources):
         wording(c["result"])
     need(type(r["photos"]) is list, "photos must be an array")
     for p in r["photos"]:
-        fields(p, PHOTO)
+        fields(p, PHOTO + (" aerial" if isinstance(p, dict) and "aerial" in p else ""))
+        need(type(p.get("aerial", False)) is bool and not (p.get("aerial") and p["interior"]),
+             "Aerial must be a boolean. Mark only one of aerial or interior as true")
         for k in "id title dating locator place evidence comparison".split():
             wording(p[k])
         key = p["id"]
@@ -119,6 +121,8 @@ def check():
         grouped.setdefault(key, []).append(item)
     for x in rows:
         need(x["location_class"] in ("A", "B", "C"), "Check location class for " + x["id"])
+        need(x["aerial"] in ("true", "false") and x["interior"] in ("true", "false")
+             and not (x["aerial"] == x["interior"] == "true"), "Invalid view type for " + x["id"])
         scene = x["location_class"] == "C"
         need(x["pin_type"] == ("scene" if scene else "camera"), "Invalid pin type for " + x["id"])
         need(not scene or not (x["azimuth"] or x["radius_band_m"]), "Camera data on a scene pin")
