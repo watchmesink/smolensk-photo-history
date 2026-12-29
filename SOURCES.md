@@ -46,6 +46,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#32. Smolensk 1941 by E. Drig and mefody](https://github.com/watchmesink/smolensk-photo-history/issues/32) | Separate [roadside views](https://web.archive.org/web/20130726180302/http://rkka.pskov.ru/Smolensk/smolensk_07.htm) and try the [Sadki panorama calculation](base/methods/panoramas/#sadki-in-1941) |
 | [#33. Architectural survey and 1919 photographs](https://github.com/watchmesink/smolensk-photo-history/issues/33) | Start with [the house on Shklyanaya Hill](https://goskatalog.ru/portal/#/collections?id=21951529), then compare the cathedral, Sts Peter and Paul and the monastic buildings with 1919 views from the Institute for the History of Material Culture |
 | [#34. Damage surveys and railway buildings](https://github.com/watchmesink/smolensk-photo-history/issues/34) | Distinguish the [prewar telegraph building](https://goskatalog.ru/portal/#/collections?id=23355704) from [the ruins](https://goskatalog.ru/portal/#/collections?id=29590896). Check station views in СОМ 18696/16–28 against [the two old stations](base/methods/station/) |
+| [#35. Prewar institutions in the 1943 RGAKFD survey](https://github.com/watchmesink/smolensk-photo-history/issues/35) | Test the dates and addresses of [college buildings](https://photo.rgakfd.ru/photo/1197340), [military schools](https://photo.rgakfd.ru/photo/1199602) or an [orphanage](https://photo.rgakfd.ru/photo/1199522). Try the [two-sided hospital reconstruction](base/methods/hospital/) |
 
 ## Russian state archives
 
