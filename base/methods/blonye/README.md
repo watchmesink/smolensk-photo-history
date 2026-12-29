@@ -28,4 +28,4 @@ The tip of marker 10 lands in a yard about 29 m from the [north wing](https://ww
 
 ## Nearby institutions
 
-The same map helps place the [civilian hospital](hospital.md). One street view links nineteen other photographs to the block, including five interiors.
+The same map helps place the [civilian hospital](hospital.md). One street view links nineteen photographs to the block. A book caption independently places another interior at the same address.

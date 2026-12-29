@@ -247,3 +247,19 @@ def rays(c, us, vs):
     hh = np.sin(t) * f - np.cos(t) * ay
     zz = np.c_[np.cos(a) * ax + np.sin(a) * d, -np.sin(a) * ax + np.cos(a) * d, hh]
     return zz / np.maximum(np.linalg.norm(zz, axis=1)[:, None], 1.0)
+
+
+def sensitivity(run, tests, only=(), base=None):
+    """Print horizontal camera shifts in metres after each change in assumptions."""
+    base = base or run(show=False)
+    print(" " * 20, *[k.ljust(8) for k in base.data if not only or k in only])
+    for desc, test in tests:
+        r = run(show=False, **test)
+        print(
+            desc[:19].ljust(20),
+            *[
+                ("%4.1f" % np.linalg.norm(c[:2] - base.data[k][0][:2])).ljust(8)
+                for k, (c, sd, err) in r.data.items()
+                if not only or k in only
+            ],
+        )

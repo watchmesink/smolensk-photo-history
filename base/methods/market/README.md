@@ -35,3 +35,43 @@ The short tower fits near **(86, 525)**. The wide view fits near **(−7, 490)**
 There is a useful discrepancy. With both marks on the small object withheld from the elevated view, the model predicts the top at (141, 82), about seven pixels left of the proposed object. Omitting the pole, gable and facade ties as well moves the prediction to (149, 81). Both tests use the same approximate initial dimensions. The second fit has fewer constraints. A detailed site plan or a second view from the north could overturn this identification. Keep the portrait's position provisional.
 
 For related work on the [Hagen market series](https://github.com/watchmesink/smolensk-photo-history/issues/7), compare the [market on Tenishevoy Street](https://pastvu.com/p/400478) before assigning an uncaptioned scene. A crowded square and a German sign alone do not identify the market.
+## A third view of the white tower
+
+In [Waralbum 196714](https://waralbum.ru/196714/) the man with a mug stands under the same two rows of openings. The broad blank side is now on the **left** of the pierced wall. The ledge continues around the corner. In M468b we see the other side. Run `python3 base/methods/market/portrait.py` for the six extra observations on a 428 × 585 working copy and the alternative fits.
+
+The estimate is **(58, 542), facing 126°**, with a 50 m search band. A different assumption about the rotation of the tower gives 143°. Omitting the openings or the ledge moves the estimate by less than 4 m. Assigning the visible corners as in M468b increases the joint fit cost from 26.11 to 48.96. This supports a position north of the other portrait. A mirrored print or a second similar building would require a new test.
+## The north side of Sennaya Square
+
+Two rows of buildings allow a second check, independent of the white tower. Start with the two photographs on [PDF page 412](https://imwerden.de/pdf/menshagin_vospominaniya_pisma_dokumenty_2019__ocr.pdf#page=412). The top one, M412a, shows the long three-storey building and a two-storey neighbor. The bottom one, M412b, shows the neighbor, a line of blind arches, a notice in German and a large board. All nine additional views discussed below have publication links under their IDs in [publications.csv](../../publications.csv). The order of portraits in an album cannot locate a new picture by itself.
+
+### The table
+
+Three photographs show different moments around a table. **A1284** includes both the pair of men in **A1294** and the man with a fur collar in **A1307**. The first shows an open book. The second looks towards the middle of the long building. The third shows the two small triangular pediments on the western section. The [prewar postcard of the factory](https://pastvu.com/p/829408) looks the other way along the facade. A [close wartime view](https://pastvu.com/p/759042) shows the partly blocked windows below the cornice.
+
+Run `python3 base/methods/market/factory.py`. The modern [building outline](https://www.openstreetmap.org/way/236241768) gives an approximate frontage and orientation. The model uses five upper windows in the western part followed by seventeen along the rest of the front. It fits the spacing and heights to 164 observations. The link between the three cameras is a soft constraint of 4.5 m. Releasing it moves the estimated positions by 5.7, 3.1 and 2.6 m respectively. The estimate for the wider M412a view also moves east compared with our earlier reading of the square.
+
+### The wire and the kiosks
+
+Look for the low arches in [the accordion player's portrait](https://pastvu.com/p/793988) and [the view with reflections](https://pastvu.com/p/301030). In **A1228** a woman stands beside the wire. In **A1467** a barrow and two men are at the fence. The [account of the market's opening in November 1941](https://nm1925.ru/articles/2017/201712/vospominaniya-o-perezhitom-1941-1944-6780/) mentions barbed wire. The architecture locates the photographs. In **A1288** and **A1310**, compare the diagonal patch of damaged plaster under one arch and the edge of a dark kiosk. The people and the angles change.
+
+Run `python3 base/methods/market/arcade.py`. Its first fit uses 87 marks on the arcades in M412b and the four market views. A six-bay model gives about 4.5 m between openings. The notice boards hide part of the row. Giving the model a seventh opening moves the two fence views east by about 4 m. Moving the kiosk two bays to the east changes both estimates by about 7 m. The 50 m search bands allow for uncertainty in the entire row's position.
+
+| ID | Approximate x, y (m) | Bearing | Marks used in the main fit |
+| --- | ---: | ---: | ---: |
+| M412a | 41, 495 | 316° | 36 |
+| A1284 | 1, 509 | 309° | 22 |
+| A1294 | 2, 514 | 320° | 25 |
+| A1307 | 1, 510 | 300° | 23 |
+| M412b | 5, 487 | 31° | 16 |
+| A1228 | 1, 505 | 47° | 20 |
+| A1467 | 1, 508 | 46° | 23 |
+| A1288 | 43, 510 | 338° | 18 |
+| A1310 | 43, 509 | 355° | 10 |
+
+### One photograph in two places on PastVu
+
+The figure with a can, the small cart and the people behind it align in [759038](https://pastvu.com/p/759038) and [2657654](https://pastvu.com/p/2657654). The point on Sennaya Square is about 340 m from the one on Komsomolskaya Street. The taller print A1118 shows more of the three-storey block at the left and a blank gable behind the man's head. All three are excluded from additions. The last trial in `arcade.py` tests whether the block beyond the arches in A1228 and A1467 could be the same building. The alignment is plausible. Another wartime view showing the street junction would be valuable.
+
+[Waralbum 109085](https://waralbum.ru/109085/) shows a different man with glasses and a sack. Compare the blank gable, the band across the wall and the cornice on the right in A1118. The proposed link is weaker than the arch comparison. **MM52_71** has a provisional scene pin and no camera estimate. **A1471** looks towards the opposite side of the square, with a bright corner window and the scalloped outline of four shop fronts to its right. Compare [the winter crowd](https://pastvu.com/p/476584) and [the empty row](https://pastvu.com/p/502397).
+
+The [archive series of May 1943](https://github.com/watchmesink/smolensk-photo-history/issues/40) raises a separate question. The same kiosk appears in two inventory runs. The city contained several markets. A street-level identification still needs an independent control.
