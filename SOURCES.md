@@ -93,6 +93,8 @@ The [tire repair plant](https://gaso-smolensk.ru/f-r-3453-smolenskij-shinoremont
 
 S. A. Amelin, D. A. Ivochkin and I. A. Trapeznikov, *Smolensk under Occupation* (Смоленск в оккупации, 2015). Page 4 of the [available selection](https://web.archive.org/web/20180823144222/http://old-smolensk.ru/?p=25487) credits Igor Trapeznikov’s collection and photographs by Grigory Pernavsky. [Amelin’s interview](https://web.archive.org/web/20180828062516/http://smolnarod.ru/sn/avtor-rasskazal-o-novoj-knige-smolensk-v-okkupacii/) gives 831 photographs for the book. Several also appear elsewhere. Only selected pages have been checked. The full source index, expanded 2020 edition and other books by Amelin still need investigation.
 
+The [Smolensk Museum exhibition](https://www.smolensk-museum.ru/afisha/virtualnie-vistavki/skver-pamyati-geroev-v-1940-e-gody/) reproduces a cropped sheet headed «Смоленск в оккупации» in gallery item 2. Compare the upper photograph with [PastVu 287864](https://pastvu.com/p/287864) and the lower one with catalog entry `UH102b`. The spring 1942 date belongs to the upper view. The page number and edition remain unverified.
+
 Other promising collections include the [second construction album](https://goskatalog.ru/portal/#/collections?id=6609707), [railway views СОМ 18696](https://goskatalog.ru/portal/#/collections?id=6612039), [color series СМЗ КП 36519](https://goskatalog.ru/portal/#/collections?id=9040456), [postcard collection](https://goskatalog.ru/portal/#/collections?id=6610115) and [late 19th-century photographs](https://goskatalog.ru/portal/#/collections?id=12533847). An inventory code often works better than a translated caption.
 
 ## How to check duplicates
