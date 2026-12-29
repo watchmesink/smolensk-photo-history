@@ -67,7 +67,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 
 ### Using the Smolensk archives
 
-[This guide to 27 GASO collections](base/smolensk-archive.csv) distinguishes photographs from other records that can help test a location or date. It links to each official description. Some links to inventories on the archive’s separate portal failed during the survey. A collection’s date range alone cannot establish the date of an exposure.
+[This guide to 29 GASO collections](base/smolensk-archive.csv) distinguishes photographs from other records that can help test a location or date. It links to each official description. Some links to inventories on the archive’s separate portal failed during the survey. A collection’s date range alone cannot establish the date of an exposure.
 
 [Look up wartime street names](base/streets-1941.csv) across the nine districts. See the [reading guide](base/README.md#street-names-in-1941) for uncertain names and reconstructed spellings.
 
@@ -78,6 +78,8 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 - [An example from the archive](https://gaso-smolensk.ru/dvorec-tvorchestva-detej-i-molodezhi/) pairs a 1964 photograph by Aleksandr Stukalov with a 1963 illustration of the same building. Check the medium before identifying the earlier item as a photograph.
 
 ### Prewar buildings and wartime damage
+
+Two [RGAKFD exposures](https://photo.rgakfd.ru/photo/256608) from [30 December 1943](https://photo.rgakfd.ru/photo/256614) show dispatcher S. Ilyina weighing bread. The [regional museum](https://www.smolensk-museum.ru/afisha/virtualnie-vistavki/smolensk-75/noviy-razdel_1087/) records one industrial bakery and four smaller bakeries restored by late November. [GASO Р-470](https://gaso-smolensk.ru/f-r-470-smolenskij-hlebokombinat-2-upravlenija-pishhevoj-promyshlennosti-ispolnitelnogo-komiteta-smolenskogo-oblastnogo-soveta-deputatov-trudjashhihsja-g-smolensk-1934-1941-1943-hhhh/) connects Bakery No. 2 to the 1943 recovery. [GASO Р-250](https://gaso-smolensk.ru/f-r-250-smolenskij-hlebokombinat-1-smolenskogo-oblastnogo-tresta-hlebopekarnoj-promyshlennosti-g-smolensk-1945-hhhh/) also mentions No. 1 under the trust from 1943. Check employment records before treating the first identification as certain. Museum objects [12862/3](https://goskatalog.ru/portal/#/collections?id=6609787) and [12863/3](https://goskatalog.ru/portal/#/collections?id=6609488) put No. 2 on the old Roslavl highway, near [this exterior](https://pastvu.com/p/236111). Both scene pins refer to the proposed site.
 
 [Compare the two construction albums](base/README.md#construction-albums-of-19291935) by subject. Start with `python3 tools/catalog.py --album 12862/8`. For the Kalinin plant, match that entry with **СОМ 12863/10** and follow [GASO Р-146](https://gaso-smolensk.ru/f-r-146-otkrytoe-akcionernoe-obshhestvo-kompleksnye-dorozhnye-mashiny-g-smolensk-1918-1941-1945-14-11-2003/) back to Viliya. The archive describes industrial and residential construction separately. Check the [city architect’s office, Р-2186](https://gaso-smolensk.ru/f-r-2186-upravlenie-glavnogo-arhitektora-g-smolenska-ispolnitelnogo-komiteta-smolenskogo-gorodskogo-soveta-deputatov-trudjashhihsja-g-smolensk-1938-1941-1943-1954-1956-1972/) for acceptance records of restored buildings from 1943 on.
 
