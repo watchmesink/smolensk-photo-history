@@ -61,6 +61,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#47. Klepikov and Shimansky, reconstruction photographs](https://github.com/watchmesink/smolensk-photo-history/issues/47) | Compare the [Klepikov records](https://goskatalog.ru/portal/#/collections?id=10993061) with `--series 819`, then test [Shimansky’s two inventories](https://goskatalog.ru/portal/#/collections?id=29008487) using `--series 4834` and `--series 875`. Check the role of [each museum link on PastVu](base/museum-citations.csv). |
 | [#48. Russky Palomnik and the 1905 city plates](https://github.com/watchmesink/smolensk-photo-history/issues/48) | Follow [the twelve illustrations and journal cross-references](base/methods/upper-dnieper/) to identify original issues and distinguish wider prints from new views. |
 | [#49. Provincial Smolensk](https://github.com/watchmesink/smolensk-photo-history/issues/49) | Compare [222 panels from both volumes](base/methods/provincial/) with credited and uncredited prints. Check missing sheets, cropped captions and the date of the station tram loop. |
+| [#50. Wartime colour slides](https://github.com/watchmesink/smolensk-photo-history/issues/50) | Use [the 72-group index](base/methods/colour-slides/) to trace ruined streets, markets, river crossings and unidentified churches. Check Vitebsk and other towns where the seller’s location is doubtful. |
 
 ## Russian state archives
 

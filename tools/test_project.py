@@ -21,6 +21,31 @@ class TestCatalog(unittest.TestCase):
         self.photo = example("photo")
         self.report = example("report")
 
+    def test_slide_lists(self):
+        rows = read_csv("methods/colour-slides/slides.csv")
+        self.assertEqual(len(rows), 72)
+        self.assertEqual(Counter(r["status"] for r in rows),
+                         {"catalog": 38, "unplaced": 28, "pastvu": 3, "outside_lead": 3})
+        sources = {(p["photo_id"], p["url"]) for p in read_csv("publications.csv")}
+        for source, count in (("album", 64), ("forum", 21)):
+            position = source + "_position"
+            url = source + "_url"
+            self.assertEqual(sorted(int(r[position]) for r in rows if r[position]),
+                             list(range(1, count + 1)))
+            for r in rows:
+                self.assertEqual(bool(r[position]), bool(r[url]))
+                if r[url]:
+                    link(r[url])
+                    if r["catalog_id"]:
+                        self.assertIn((r["catalog_id"], r[url]), sources)
+        for r in rows:
+            self.assertTrue(r["album_position"] or r["forum_position"])
+            self.assertEqual(bool(r["forum_position"]), bool(r["attachment"]))
+            self.assertEqual(bool(r["catalog_id"]), r["status"] == "catalog")
+            self.assertEqual(bool(r["pastvu"]), r["status"] == "pastvu")
+            for url in r["other_album_urls"].split() + r["pastvu"].split():
+                link(url)
+
     def test_examples(self):
         validate(self.photo, 99999, set(), set())
         validate(self.report, 99998, set(), set())

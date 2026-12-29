@@ -15,6 +15,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [museum-citations.csv](museum-citations.csv) | Links in [PastVu sources and descriptions](#reading-pastvu-links-to-museum-records), including items outside the museum index. |
 | [construction-index.csv](construction-index.csv) | A subject index linking two museum albums from 1929–1935. It is separate from the photo count. |
 | [KARTA album](methods/karta/index.csv) | [Smolensk entries](methods/karta/) from the Piotr Kleeberg collection. Join the mapped rows by exposure ID and check the other place attributions. |
+| [Wartime colour slides](methods/colour-slides/slides.csv) | [Cross-checks for two lists](methods/colour-slides/) with 13 repeated views and links to the seed catalog. |
 | [streets-1941.csv](streets-1941.csv) | A transcription of street and place names in the municipal order of 13 December 1941, with separate German search hints. |
 | [periods.csv](periods.csv) | The four mutually exclusive groups are through 1940, 1941–1945, 1946–1979 and ranges crossing those boundaries. |
 | [decades.csv](decades.csv) | Comparison with mapped PastVu records. An interval crossing a decade boundary appears once in “Multiple decades”. |
