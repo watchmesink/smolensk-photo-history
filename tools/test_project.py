@@ -9,7 +9,7 @@ from pathlib import Path
 
 from check import link, ROOT, check, unique, validate, read_csv, inside
 from pastvu_pairs import BASELINE, components, discrepancy, ends, read_pairs
-from catalog import reference_rows, museum_items, inventory, search, export, streets, album_topics, select, period_of
+from catalog import museum_review, reference_rows, museum_items, inventory, search, export, streets, album_topics, select, period_of
 
 
 def example(name):
@@ -265,9 +265,11 @@ class TestCatalog(unittest.TestCase):
                 link(u)
 
     def test_museum_index(self):
-        for series, total in [("19", 11), ("94", 5), ("1544", 3), ("4111", 3),
-                              ("4995", 8), ("5020", 14), ("5067", 7), ("5071", 21),
-                              ("5073", 53), ("5214", 6), ("5661", 89), ("6031", 21),
+        for series, total in [("19", 11), ("79", 11), ("94", 5), ("668", 1),
+                              ("819", 33), ("875", 26), ("1478", 26), ("1544", 3),
+                              ("4111", 3), ("4834", 52), ("4995", 8), ("5020", 14),
+                              ("5067", 7), ("5071", 21), ("5073", 53), ("5214", 6),
+                              ("5661", 89), ("5871", 13), ("6031", 21), ("6163", 13),
                               ("6172", 6), ("9243", 70), ("9244", 34), ("13282", 23),
                               ("13765", 49), ("14392", 84), ("14533", 74), ("14948", 293),
                               ("17082", 27), ("18514", 11), ("18696", 42), ("20280", 34),
@@ -356,13 +358,48 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(museum_items("4995/636")[0]["location_status"], "check_medium")
         self.assertIn("1913", museum_items("1544/177")[0]["check_edition"])
 
+    def test_museum_citations(self):
+        links = read_csv("museum-citations.csv")
+        keys = {(r["catalog_id"], r["pastvu_id"], r["field"]): r["relation"] for r in links}
+        self.assertEqual(len(keys), len(links))
+        self.assertEqual(len({k[0] for k in keys}), 305)
+        self.assertEqual(len({k[1] for k in keys}), 300)
+        self.assertEqual(keys["33783989", "1527688", "source"], "source")
+        self.assertEqual(keys["33783991", "1527688", "description"], "other_panel")
+        self.assertFalse(museum_review(museum_items("21425/4")[0]))
+        self.assertTrue(museum_review(museum_items("6031/47")[0]))
+        for row in links:
+            self.assertTrue(row["url"].endswith("?id=" + row["catalog_id"]))
+            self.assertEqual(row["pastvu_url"], "https://pastvu.com/p/" + row["pastvu_id"])
+            self.assertEqual(row["field"] == "source", row["relation"] == "source")
+        for r in museum_items("*"):
+            for name, field, role in (("cited_by_pastvu", "source", "source"),
+                                      ("mentioned_by_pastvu", "description", r["description_role"])):
+                for url in r[name].split():
+                    self.assertEqual(keys[r["catalog_id"], url.rsplit("/", 1)[1], field], role)
+            self.assertEqual(bool(r["mentioned_by_pastvu"]), bool(r["description_role"]))
+
+    def test_restoration_series(self):
+        self.assertEqual(len(museum_items("ГНИМА НФ-ОФ-819/9781-9807")), 27)
+        self.assertEqual(museum_items("GNIMA NF-OF-875/4"), museum_items("875/4"))
+        self.assertEqual(len(museum_items("Shimansky")), 92)
+        self.assertEqual(museum_items("Klepikov"), museum_items("Клепиков"))
+        self.assertEqual(museum_items("79/49")[0]["description_role"], "original")
+        self.assertEqual(museum_items("4834/980")[0]["description_role"], "other_view")
+        self.assertFalse(museum_review(museum_items("79/49")[0]))
+        self.assertTrue(museum_review(museum_items("4834/980")[0]))
+        self.assertIn("875/4", museum_items("4834/988")[0]["related_items"].split())
+        self.assertIn("5661/174", museum_items("6163/73")[0]["related_items"].split())
+        self.assertFalse(museum_review(museum_items("875/12")[0]))
+        self.assertEqual(museum_items("1478/17219")[0]["location_status"], "check_medium")
+
     def test_museum_sites(self):
         rows = read_csv("museum-index.csv")
         keys = {r["series"] + "/" + r["item"]: r for r in rows}
         self.assertEqual(len(rows), len(keys))
         self.assertEqual(len(rows), len({r["catalog_id"] for r in rows}))
-        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 61)
-        self.assertEqual(sum(bool(r["mentioned_by_pastvu"]) for r in rows), 17)
+        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 89)
+        self.assertEqual(sum(bool(r["mentioned_by_pastvu"]) for r in rows), 19)
         for key, r in keys.items():
             self.assertTrue(r["url"].endswith("?id=" + r["catalog_id"]))
             self.assertEqual(bool(r["lat"]), r["location_status"] == "scene")

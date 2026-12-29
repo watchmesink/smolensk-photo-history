@@ -58,6 +58,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#44. Polish National Digital Archives](https://github.com/watchmesink/smolensk-photo-history/issues/44) | Trace [26 NAC references](base/methods/nac/) through press prints and books. Find the ruined slopes in 2-1739, compare 1740 with 1742 or narrow down the 1943 river ceremony. |
 | [#45. KARTA forest quarters](https://github.com/watchmesink/smolensk-photo-history/issues/45) | Use [the 92-entry Bieneck index](base/methods/karta/) to compare the aerial view with the approach road, guard post and buildings. Separate the air district command from Army Group Centre. |
 | [#46. Shchusev Museum, early architectural surveys](https://github.com/watchmesink/smolensk-photo-history/issues/46) | Check the dates of [Nikolsky Gate](https://goskatalog.ru/portal/#/collections?id=9541375), [a water tank on the wall](https://goskatalog.ru/portal/#/collections?id=9541370) and the site of [St Anne’s](https://goskatalog.ru/portal/#/collections?id=9541586). Compare restoration work, old cards and the 1919 photographs. Search `--series 5071` or `--series 5073`. |
+| [#47. Klepikov and Shimansky, reconstruction photographs](https://github.com/watchmesink/smolensk-photo-history/issues/47) | Compare the [Klepikov records](https://goskatalog.ru/portal/#/collections?id=10993061) with `--series 819`, then test [Shimansky’s two inventories](https://goskatalog.ru/portal/#/collections?id=29008487) using `--series 4834` and `--series 875`. Check the role of [each museum link on PastVu](base/museum-citations.csv). |
 
 ## Russian state archives
 
@@ -69,7 +70,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 
 ### Using the Smolensk archives
 
-[This guide to 29 GASO collections](base/smolensk-archive.csv) distinguishes photographs from other records that can help test a location or date. It links to each official description. Some links to inventories on the archive’s separate portal failed during the survey. A collection’s date range alone cannot establish the date of an exposure.
+[This guide to 30 GASO collections](base/smolensk-archive.csv) distinguishes photographs from other records that can help test a location or date. It links to each official description. Some links to inventories on the archive’s separate portal failed during the survey. A collection’s date range alone cannot establish the date of an exposure.
 
 [Look up wartime street names](base/streets-1941.csv) across the nine districts. See the [reading guide](base/README.md#street-names-in-1941) for uncertain names and reconstructed spellings.
 

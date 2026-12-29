@@ -136,9 +136,11 @@ def museum_items(query):
     q = normalized(" ".join(query.split()))
     if not q:
         return []
-    q = re.sub(r"^(?:(?:smz kp|смз кп|som|сом) |(?:гнима оф|gnima of)[ -])", "", q)
+    q = re.sub(r"^(?:(?:smz kp|смз кп|som|сом) |(?:гнима (?:нф[ -])?оф|gnima (?:nf[ -])?of)[ -])", "", q)
     code = re.fullmatch(r"(\d+)(?:\s*/\s*(\d+)(?:\s*[-–]\s*(\d+))?)?", q)
     rows = read_csv("museum-index.csv")
+    if q == "*":
+        return rows
     if code and (code.group(2) or code.group(1) in {r["series"] for r in rows}):
         series, start, end = code.groups()
         return [r for r in rows if r["series"] == series and
@@ -149,7 +151,9 @@ def museum_items(query):
         page = "https://pastvu.com/p/" + q[1:]
         return [r for r in rows if any(page in r[f].split() for f in
                 ("cited_by_pastvu", "mentioned_by_pastvu", "compare_pastvu"))]
-    for alias, original in (("dorokhov", "дорохов"), ("savin", "савин")):
+    for alias, original in (("dorokhov", "дорохов"), ("savin", "савин"),
+                            ("klepikov", "клепиков"), ("kletnova", "клетнова"),
+                            ("shimansky", "шиманский"), ("kaverznev", "каверзнев")):
         q = re.sub(r"\b" + alias + r"\b", original, q)
     result = []
     for row in rows:
@@ -157,14 +161,22 @@ def museum_items(query):
             "series", "inventory", "topic", "place", "place_original", "title_original",
             "author_original", "date_original", "location_status", "check_edition", "url",
             "cited_by_pastvu", "mentioned_by_pastvu", "compare_pastvu", "related_items", "note",
-            "catalog_ids", "bibliography", "location_basis")]))
+            "catalog_ids", "bibliography", "location_basis", "description_role")]))
         if all(t in terms for t in q.split()):
             result.append(row)
     return result
 
 
-def print_museum(query, count=False):
+def museum_review(row):
+    """Keep placeable leads without a publication credit in either collection."""
+    return bool(row["lat"] and not row["cited_by_pastvu"] and not row["catalog_ids"]
+                and row["description_role"] not in {"original", "reprint", "album", "attribution"})
+
+
+def print_museum(query, count=False, review=False):
     items = museum_items(query)
+    if review:
+        items = [r for r in items if museum_review(r)]
     if not count:
         for r in items:
             print(f'#{r["issue"]} · {r["inventory"]} · {r["date_original"]} · {r["topic"]}', r["url"])
@@ -175,6 +187,7 @@ def print_museum(query, count=False):
             for key, label in (("catalog_ids", "Catalog references"),
                                ("cited_by_pastvu", "PastVu source"),
                                ("mentioned_by_pastvu", "PastVu description"),
+                               ("description_role", "Role of the link"),
                                ("compare_pastvu", "Compare"),
                                ("related_items", "Related"), ("check_edition", "Check edition"),
                                ("note", "Note"), ("bibliography", "Reading")):
@@ -182,7 +195,8 @@ def print_museum(query, count=False):
                     print(" ", label, "·", r[key])
     print("Museum records", len(items), "· Direct PastVu citations",
           sum(bool(r["cited_by_pastvu"]) for r in items), "· Cited by our catalog",
-          sum(bool(r["catalog_ids"]) for r in items), "· Separate from exposure totals")
+          sum(bool(r["catalog_ids"]) for r in items), "· To review",
+          sum(map(museum_review, items)), "· Separate from exposure totals")
 
 
 def search(rows, query="", near=None, years=None):
@@ -300,10 +314,13 @@ def main():
     parser.add_argument("--book", metavar="TERMS", help="search eight book credits on PastVu")
     parser.add_argument("--overlap", metavar="TERMS", help="find candidate reprints by external ID, URL or PastVu ID")
     parser.add_argument("--series", metavar="ITEM", help="find a museum number, range, place, title or URL")
+    parser.add_argument("--review", action="store_true", help="with --series, only placed leads without a publication credit")
     parser.add_argument("--album", metavar="TOPIC", help="look up the two 1929–1935 construction albums")
     parser.add_argument("--street", metavar="NAME", help="look up names in the December 1941 street index")
     parser.add_argument("--export", action="store_true", help="export the selection to dist/")
     args = parser.parse_args()
+    if args.review and args.series is None:
+        parser.error("Use --review with --series ITEM")
     if args.max_radius is not None and (not math.isfinite(args.max_radius) or args.max_radius <= 0):
         parser.error("Use a positive radius in meters")
     if args.book is not None or args.overlap is not None:
@@ -317,8 +334,8 @@ def main():
     if args.series is not None:
         if (not args.series.strip() or args.query or args.album is not None or args.street is not None
                 or args.period or args.pin or args.view or args.directed or args.max_radius or args.near or args.years or args.export):
-            parser.error("Use --series ITEM on its own or with --count")
-        print_museum(args.series, args.count)
+            parser.error("Use --series ITEM on its own or with --count or --review")
+        print_museum(args.series, args.count, args.review)
         return
     filters = args.query or args.period or args.pin or args.view or args.directed or args.count or args.max_radius
     if args.album is not None:

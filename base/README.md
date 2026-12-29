@@ -7,11 +7,12 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [photos.csv](photos.csv) | One row per exposure. Use `pin_type` to distinguish camera positions from scenes. |
 | [publications.csv](publications.csv) | One row per publication or panel. Join `photo_id` to `photos.id`. A single exposure can have many publications. A single URL can host several exposures. |
 | [sources.csv](sources.csv) | Collections contributing at least one exposure. Counts overlap across sources. The search volume includes repeats and may omit items found by hand. |
-| [smolensk-archive.csv](smolensk-archive.csv) | A research guide to 29 collections at the State Archive of Smolensk Region (GASO). Inventory links are counts of references on each collection page. The descriptions do not establish how many usable photos there are. |
+| [smolensk-archive.csv](smolensk-archive.csv) | A research guide to 30 collections at the State Archive of Smolensk Region (GASO). Inventory links are counts of references on each collection page. The descriptions do not establish how many usable photos there are. |
 | [book-index.csv](book-index.csv) | Source credits for [eight books](#book-credits) found on PastVu. |
 | [overlap.csv](overlap.csv) | [Possible reprints](#pair-checks) indexed by publication and PastVu ID. |
 | [pastvu-pairs.csv](pastvu-pairs.csv) | [Reviewed pairs of PastVu records](#repeated-pastvu-records) with differing editions, dates or locations. |
 | [museum-index.csv](museum-index.csv) | Provisional sites and publication checks for [museum series](#museum-series). |
+| [museum-citations.csv](museum-citations.csv) | Links in [PastVu sources and descriptions](#reading-pastvu-links-to-museum-records), including items outside the museum index. |
 | [construction-index.csv](construction-index.csv) | A subject index linking two museum albums from 1929–1935. It is separate from the photo count. |
 | [KARTA album](methods/karta/index.csv) | [Smolensk entries](methods/karta/) from the Piotr Kleeberg collection. Join the mapped rows by exposure ID and check the other place attributions. |
 | [streets-1941.csv](streets-1941.csv) | A transcription of street and place names in the municipal order of 13 December 1941, with separate German search hints. |
@@ -106,7 +107,7 @@ Search the [index](construction-index.csv) with `python3 tools/catalog.py --albu
 
 ## Museum series
 
-The [museum index](museum-index.csv) lists 1,670 objects from 32 series. Search with `python3 tools/catalog.py --series 14392/8-11`, `--series 21951529`, `--series C96147107`, `--series P785693` or `--series Savin`. Use the first two columns to locate a run. A single negative may have prints in several series.
+The [museum index](museum-index.csv) lists 1,845 objects from 40 series. Search with `python3 tools/catalog.py --series 14392/8-11`, `--series 21951529`, `--series C96147107`, `--series P785693` or `--series Savin`. Use the first two columns to locate a run. A single negative may have prints in several series.
 
 | Issue | Series | Records | Possible scene identified | Direct PastVu citations |
 |---|---|---:|---:|---:|
@@ -142,18 +143,40 @@ The [museum index](museum-index.csv) lists 1,670 objects from 32 series. Search 
 | [#46](https://github.com/watchmesink/smolensk-photo-history/issues/46) | ГНИМА ОФ-19, photographs of architecture in the 1920s and 1930s | 11 | 3 | 0 |
 | [#46](https://github.com/watchmesink/smolensk-photo-history/issues/46) | ГНИМА ОФ-94, Svir Church and Smyadyn | 5 | 5 | 0 |
 | [#46](https://github.com/watchmesink/smolensk-photo-history/issues/46) | ГНИМА ОФ-6172, east wall and churches | 6 | 6 | 0 |
-| | **Total** | **1,670** | **874** | **61** |
+| [#47](https://github.com/watchmesink/smolensk-photo-history/issues/47) | ГНИМА НФ-ОФ-819, Klepikov prints and other architectural views | 33 | 20 | 0 |
+| [#23](https://github.com/watchmesink/smolensk-photo-history/issues/23) | ГНИМА НФ-ОФ-668, Rachevka during the 1908 flood | 1 | 1 | 0 |
+| [#47](https://github.com/watchmesink/smolensk-photo-history/issues/47) | ГНИМА ОФ-5871, Klepikov’s 1948 survey | 13 | 13 | 11 |
+| [#43](https://github.com/watchmesink/smolensk-photo-history/issues/43) | ГНИМА ОФ-6163, early wall photos and postwar surveys | 13 | 13 | 3 |
+| [#47](https://github.com/watchmesink/smolensk-photo-history/issues/47) | ГНИМА НФ-ОФ-79, reconstruction in the 1940s | 11 | 9 | 0 |
+| [#47](https://github.com/watchmesink/smolensk-photo-history/issues/47) | ГНИМА ОФ-4834, S. G. Shimansky in the 1950s | 52 | 49 | 8 |
+| [#47](https://github.com/watchmesink/smolensk-photo-history/issues/47) | ГНИМА НФ-ОФ-875, Shimansky’s 1955 records | 26 | 25 | 6 |
+| [#43](https://github.com/watchmesink/smolensk-photo-history/issues/43) | ГНИМА ОФ-1478, early postcards and reconstruction | 26 | 23 | 0 |
+| | **Total** | **1,845** | **1,027** | **89** |
 
-The [2021 State Catalog snapshot](https://github.com/infoculture/goscatalogru/tree/b5098b2dabda9e5e81b63eed6ba8606294166e1e) provides the inventory numbers, dates of objects, titles, dimensions and author fields. The first four series cover items dated from the 1940s through 1979. The index includes all 45 early views in 22564 and all of 38050 except no. 11 from the late 1980s. All 293 objects in 14948 are included for comparison. In this series a later print may bear a much earlier image. For 14392 we kept items 1–94 and 179–184 where available. For 13765 we used 1–37 and 170–181, for 20280 items 1–34 and for 6031 the 21 available records in 31–52. All records from 18696, 36357 and 36519 are included, even those showing artifacts or places beyond Smolensk. For 9243 and 9244 we included every available entry. Items 9243/25, 9243/26 and 36357/255 are absent from this snapshot. Series 21425, 5214 and 5067 include all available entries. The live catalog can change. A publication date only bounds the original photograph.
+The [2021 State Catalog snapshot](https://github.com/infoculture/goscatalogru/tree/b5098b2dabda9e5e81b63eed6ba8606294166e1e) provides the inventory numbers, dates of objects, titles, dimensions and author fields. The first four series cover items dated from the 1940s through 1979. The index includes all 45 early views in 22564 and all of 38050 except no. 11 from the late 1980s. All 293 objects in 14948 are included for comparison. In this series a later print may bear a much earlier image. For 14392 we kept items 1–94 and 179–184 where available. For 13765 we used 1–37 and 170–181, for 20280 items 1–34 and for 6031 the 21 available records in 31–52. All records from 18696, 36357 and 36519 are included, even those showing artifacts or places beyond Smolensk. For 9243 and 9244 we included every available entry. Items 9243/25, 9243/26 and 36357/255 are absent from this snapshot. Series 21425, 5214 and 5067 include all available entries. For НФ-ОФ-668 we kept only the Rachevka flood item. The other two titles describe plans of a technical school. The live catalog can change. A publication date only bounds the original photograph.
 
 - `location_status=scene` gives a provisional subject location and the evidence to test. These are **research leads**. They never enter the exposure count or the main map export. Other records need a closer look at the medium, boundary or location. An entire street without a known segment has no pin.
 - `cited_by_pastvu` identifies PastVu pages linking the exact catalog ID in the source field. Check caption conflicts such as [Kaverznev 229](https://goskatalog.ru/portal/#/collections?id=10459769) and [the west facade](https://pastvu.com/p/784257).
-- `mentioned_by_pastvu` identifies 17 objects linked in descriptions. A reference can point to a different photograph. For example, [a prewar Agricultural Institute view](https://pastvu.com/p/231185) links to [the burned building in 1943](https://goskatalog.ru/portal/#/collections?id=29591476).
+- `mentioned_by_pastvu` identifies 19 objects linked in descriptions. A reference can point to a different photograph. For example, [a prewar Agricultural Institute view](https://pastvu.com/p/231185) links to [the burned building in 1943](https://goskatalog.ru/portal/#/collections?id=29591476).
 - `catalog_ids` links to exposures whose publication references already include the museum URL. The strength of each identification is recorded in [the publication locator](publications.csv). A reference based on the caption and series can still require a print comparison.
-- `compare_pastvu` lists views to check by subject, series or author. Of the 874 provisional sites, 61 have direct PastVu source links and 6 appear in the catalog’s references. Of the remaining **807 records to review**, 759 already have at least one suggested comparison. A blank comparison still requires a PastVu search.
+- `compare_pastvu` lists views to check by subject, series or author. Of the 1,027 provisional sites, 89 have direct PastVu source links and 6 appear in the catalog’s references. The descriptions identify 7 additional possible publications of the same view. Of the remaining **925 records to review**, 877 already have at least one suggested comparison. A blank comparison still requires a PastVu search.
 - `related_items` links groups with overlapping subjects within and across the series. `check_edition` suggests a possible bibliographic match. Confirm the original, attribution and printing details. Names and order can repeat across editions.
 
 [Compare 79 wartime postcard records](methods/postcards/) across СОМ 13282, СМЗ КП 35776 and two runs of СОМ 14948. The guide links to numbered prints, flags church names to verify and separates views of different crossings.
+
+### Reading PastVu links to museum records
+
+The [citation table](museum-citations.csv) records 318 links between 300 PastVu records and 305 Russian State Catalog IDs in the comparison set. This includes IDs outside the 2021 metadata snapshot. The shape of a link matters. PastVu lists 238 different objects in the source field and 69 in descriptions. Two occur in both. The labels describe the claims in the text. Images have to be compared separately.
+
+| Relation | How to read it | Example |
+|---|---|---|
+| `source` | Explicit source link. A single item may be a page with several views. | [The eastern wall](https://pastvu.com/p/783623) |
+| `original`, `reprint`, `album` | The description points to the original or negative, another printing or a copy in an album. | [A negative](https://pastvu.com/p/499533), [a colorized print](https://pastvu.com/p/387951), [an album](https://pastvu.com/p/211410) |
+| `attribution` | The text discusses authorship or dating of the same view. Check for disagreement. | [M. Savin](https://pastvu.com/p/246726) |
+| `other_view`, `other_panel` | A different view or another part of a panorama. Verify whether two parts come from one negative. | [The same street at another date](https://pastvu.com/p/774640), [six panels named in the caption of part six](https://pastvu.com/p/1527688) |
+| `related` | An additional reference with no clear assertion of identity. | [See also](https://pastvu.com/p/173196) |
+
+`python3 tools/catalog.py --series '*' --review` keeps only placed museum records without a source credit, a publication in this catalog or a description linking the same view. Narrow it to a number or a name, for example `--series 5073/40-52 --review`. Review the remaining comparisons before counting a photograph. A reference tagged `related` can still point to a reprint.
 
 ### Checks that prevent duplicate counts
 
@@ -170,6 +193,9 @@ The [2021 State Catalog snapshot](https://github.com/infoculture/goscatalogru/tr
 11. **Excavations at Smyadyn.** Use [#18](https://github.com/watchmesink/smolensk-photo-history/issues/18) for 5073/40–52 and 94/1816–1817. N. N. Ushakov and E. N. Kletnova recorded the same precinct. Separate the well, the cathedral and St Basil’s Church. Test the latter against [Kletnova’s report](https://elib.shpl.ru/ru/nodes/66200-kletnova-e-n-o-raskopkah-na-smyadyni-proizvedennyh-smolenskoy-uchenoy-arhivnoy-komissiey-v-sentyabre-1909-g-smolensk-191) on the September 1909 work.
 12. **Date conflicts.** For [5071/7](https://goskatalog.ru/portal/#/collections?id=9541375), test the 1920s museum date against [the pre-1900 rampart and photographer on PastVu](https://pastvu.com/p/785359). For [1544/177](https://goskatalog.ru/portal/#/collections?id=12965226), check the 1900s label against the [opening in September 1913](https://www.smoladmin.ru/o-smolenske/turizm/dostoprimechatelnosti/pamyatniki/pamyatnik-blagodarnaya-rossiya-geroyam-1812-goda/). The 1918 anniversary edition in 4995 may also reuse earlier photographs.
 13. **Conflicting place names.** [5073/39](https://goskatalog.ru/portal/#/collections?id=9541586) names the Ascension Convent, yet the [church register](https://www.sobory.ru/article/?object=05782) and [783754](https://pastvu.com/p/783754) place the Conception of St Anne at Trinity Monastery. The original title remains searchable. Compare the same elevation with 5661/257.
+14. **Wartime damage and restoration.** Try `--series 819/9781-9807` for 27 records credited to Klepikov. Compare the 12 unidentified wall fragments with the six named sections in 5871/194–199, then test the pier orientation in [5871/204](https://goskatalog.ru/portal/#/collections?id=10993067). The title says northwest, [PastVu](https://pastvu.com/p/783630) says northeast, and [819/14907](https://goskatalog.ru/portal/#/collections?id=19058123) names a northeast pier. Separate the room, the pier and the negative.
+15. **Two inventories by the same photographer.** The 1950s records credited to Shimansky in 4834, 875 and 1478 include 92 items. The [vestibule](https://goskatalog.ru/portal/#/collections?id=9536546) may match [the version credited by PastVu](https://pastvu.com/p/1532759). The hall views 875/5 and 875/6 face opposite directions. Compare both against 4834/989 and 4834/990.
+16. **Identical names in different places.** The tuberculosis dispensary in [79/40](https://goskatalog.ru/portal/#/collections?id=19056723) is on Kommunalnaya. The [wartime photograph](https://pastvu.com/p/837426) shows an institution near Blonye. [GASO Р-3292](https://gaso-smolensk.ru/f-r-3292-oblastnoe-gosudarstvennoe-uchrezhdenie-zdravoohranenija-smolenskij-protivotuberkuleznyj-klinicheskij-dispanser-g-smolensk-1920-1941-1943-hhhh/) dates the interruption of the service. Consult administrative records for the move and avoid assigning all years to a single address.
 
 ### Examples from 1919 and the occupation
 
