@@ -73,7 +73,7 @@ python3 tools/catalog.py --overlap https://ok.ru/smolenskgu/album/55711652970520
 
 | Key | Publication as identified from the source | Citations | With an external comparison |
 |---|---|---:|---:|
-| `occupation` | S. Amelin, D. Ivochkin and I. Trapeznikov, [Смоленск в оккупации, 2015](https://search.rsl.ru/ru/record/01008164060) | 122 | 58 |
+| `occupation` | S. Amelin, D. Ivochkin and I. Trapeznikov, [Смоленск в оккупации, 2015](https://search.rsl.ru/ru/record/01008164060) | 122 | 59 |
 | `liberation` | Smolensk Museum Reserve, [В Смоленске освобожденном…, 2008](https://www.smolensk-museum.ru/kiosk/cd-izdaniya/velikaya_otechestvennaya_voyna_na_smolenschine_v_smolenske_osvobozhdennom/) | 46 | 46 |
 | `greetings` | D. Ivochkin and I. Trapeznikov, Привет из Смоленска, 2013 | 366 | 332 |
 | `return` | D. Ivochkin and I. Trapeznikov, Возвращение в Смоленск, 2015 | 271 | 269 |
