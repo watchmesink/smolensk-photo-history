@@ -214,7 +214,7 @@ class TestCatalog(unittest.TestCase):
         for series, total in [("30089", 115), ("37196", 45), ("5661", 89), ("14533", 74),
                               ("22564", 45), ("38050", 21), ("14948", 293), ("14392", 84),
                               ("13765", 49), ("18696", 42), ("20280", 34), ("6031", 21),
-                              ("36357", 367), ("36519", 31)]:
+                              ("36357", 367), ("36519", 31), ("9243", 70), ("9244", 34)]:
             self.assertEqual(len(museum_items(series)), total)
         self.assertEqual(museum_items("СОМ 14533/41")[0]["cited_by_pastvu"], "https://pastvu.com/p/787951")
         self.assertEqual(museum_items("ГНИМА ОФ-5661/175")[0]["compare_pastvu"], "https://pastvu.com/p/784271")
@@ -259,13 +259,22 @@ class TestCatalog(unittest.TestCase):
                 for u in r[name].split():
                     link(u)
 
+    def test_liberation_series(self):
+        rally = museum_items("City liberation rally")
+        self.assertEqual(len(rally), 10)
+        self.assertEqual({r["issue"] for r in rally}, {"38"})
+        self.assertEqual(museum_items("9243/45")[0]["mentioned_by_pastvu"], "https://pastvu.com/p/246306")
+        self.assertIn("6031/49", museum_items("9243/48")[0]["related_items"].split())
+        self.assertEqual(museum_items("СОМ 9244/ 17")[0]["catalog_id"], "6611153")
+        self.assertEqual(museum_items("9243/25-26"), [])
+
     def test_museum_sites(self):
         rows = read_csv("museum-index.csv")
         keys = {r["series"] + "/" + r["item"]: r for r in rows}
         self.assertEqual(len(rows), len(keys))
         self.assertEqual(len(rows), len({r["catalog_id"] for r in rows}))
         self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 40)
-        self.assertEqual(sum(bool(r["mentioned_by_pastvu"]) for r in rows), 8)
+        self.assertEqual(sum(bool(r["mentioned_by_pastvu"]) for r in rows), 9)
         for key, r in keys.items():
             self.assertTrue(r["url"].endswith("?id=" + r["catalog_id"]))
             self.assertEqual(bool(r["lat"]), r["location_status"] == "scene")
