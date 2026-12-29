@@ -6,7 +6,7 @@
 
 For #1 and #28 search [book credits and possible reprints](base/README.md#books-and-possible-reprints). Try `python3 tools/catalog.py --book occupation` or `--book liberation`, followed by `--overlap` with a PastVu ID or an external link.
 
-For #19–22 and #25–27 use the [museum index](base/README.md#museum-series). Run `python3 tools/catalog.py --series 30089/111` to see which publications, sites and inventory numbers need comparison.
+For #7–8, #19–22, #25–27 and #33–34 use the [museum index](base/README.md#museum-series). Run `python3 tools/catalog.py --series 30089/111` to see which publications, sites and inventory numbers need comparison.
 
 Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/issues) for the current status and comments. The table gives a starting point for each scope.
 
@@ -44,6 +44,8 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#30. Recover photographs used in montages](https://github.com/watchmesink/smolensk-photo-history/issues/30) | Trace the historical parts of [Из пепла и руин](https://ok.ru/smolenskgu/album/55717926273048) to dated originals |
 | [#31. Krai Smolensky](https://github.com/watchmesink/smolensk-photo-history/issues/31) | Cross-reference the [periodical](https://nlr.ru/kraeved_periodika/edition/190) with its [editorial album](https://ok.ru/group/53984550125578/album/54616411537418) |
 | [#32. Smolensk 1941 by E. Drig and mefody](https://github.com/watchmesink/smolensk-photo-history/issues/32) | Separate [roadside views](https://web.archive.org/web/20130726180302/http://rkka.pskov.ru/Smolensk/smolensk_07.htm) and try the [Sadki panorama calculation](base/methods/panoramas/#sadki-in-1941) |
+| [#33. Architectural survey and 1919 photographs](https://github.com/watchmesink/smolensk-photo-history/issues/33) | Start with [the house on Shklyanaya Hill](https://goskatalog.ru/portal/#/collections?id=21951529), then compare the cathedral, Sts Peter and Paul and the monastic buildings with 1919 views from the Institute for the History of Material Culture |
+| [#34. Damage surveys and railway buildings](https://github.com/watchmesink/smolensk-photo-history/issues/34) | Distinguish the [prewar telegraph building](https://goskatalog.ru/portal/#/collections?id=23355704) from [the ruins](https://goskatalog.ru/portal/#/collections?id=29590896). Check station views in СОМ 18696/16–28 against [the two old stations](base/methods/station/) |
 
 ## Russian state archives
 

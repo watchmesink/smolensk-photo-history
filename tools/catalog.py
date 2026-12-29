@@ -145,13 +145,19 @@ def museum_items(query):
                 (not start or int(start) <= int(r["item"]) <= int(end or start))]
     if code:
         return [r for r in rows if q in (r["catalog_id"], r["register_id"])]
-    q = re.sub(r"\bdorokhov\b", "дорохов", q)
+    if re.fullmatch(r"p\d+", q):
+        page = "https://pastvu.com/p/" + q[1:]
+        return [r for r in rows if any(page in r[f].split() for f in
+                ("cited_by_pastvu", "mentioned_by_pastvu", "compare_pastvu"))]
+    for alias, original in (("dorokhov", "дорохов"), ("savin", "савин")):
+        q = re.sub(r"\b" + alias + r"\b", original, q)
     result = []
     for row in rows:
         terms = normalized(" ".join([row[k] for k in (
             "series", "inventory", "topic", "place", "place_original", "title_original",
             "author_original", "date_original", "location_status", "check_edition", "url",
-            "cited_by_pastvu", "compare_pastvu", "related_items", "note")]))
+            "cited_by_pastvu", "mentioned_by_pastvu", "compare_pastvu", "related_items", "note",
+            "catalog_ids", "bibliography", "location_basis")]))
         if all(t in terms for t in q.split()):
             result.append(row)
     return result
@@ -166,13 +172,17 @@ def print_museum(query, count=False):
                 print("  Possible scene ·", r["place"], r["lat"], r["lon"])
             else:
                 print(" ", r["location_status"])
-            for key, label in (("cited_by_pastvu", "Cited by PastVu"), ("compare_pastvu", "Compare"),
+            for key, label in (("catalog_ids", "Catalog references"),
+                               ("cited_by_pastvu", "PastVu source"),
+                               ("mentioned_by_pastvu", "PastVu description"),
+                               ("compare_pastvu", "Compare"),
                                ("related_items", "Related"), ("check_edition", "Check edition"),
-                               ("note", "Note")):
+                               ("note", "Note"), ("bibliography", "Reading")):
                 if r[key]:
                     print(" ", label, "·", r[key])
     print("Museum records", len(items), "· Direct PastVu citations",
-          sum(bool(r["cited_by_pastvu"]) for r in items), "· Separate from exposure totals")
+          sum(bool(r["cited_by_pastvu"]) for r in items), "· Cited by our catalog",
+          sum(bool(r["catalog_ids"]) for r in items), "· Separate from exposure totals")
 
 
 def search(rows, query="", near=None, years=None):

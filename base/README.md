@@ -10,7 +10,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [smolensk-archive.csv](smolensk-archive.csv) | A research guide to 26 collections at the State Archive of Smolensk Region (GASO). Inventory links are counts of references on each collection page. The descriptions do not establish how many usable photos there are. |
 | [book-index.csv](book-index.csv) | Source credits for [eight books](#book-credits) found on PastVu. |
 | [overlap.csv](overlap.csv) | [Possible reprints](#pair-checks) indexed by publication and PastVu ID. |
-| [museum-index.csv](museum-index.csv) | Provisional sites and publication checks for seven [museum series](#museum-series). |
+| [museum-index.csv](museum-index.csv) | Provisional sites and publication checks for 14 [museum series](#museum-series). |
 | [construction-index.csv](construction-index.csv) | A subject index linking two museum albums from 1929–1935. It is separate from the photo count. |
 | [streets-1941.csv](streets-1941.csv) | A transcription of street and place names in the municipal order of 13 December 1941, with separate German search hints. |
 | [periods.csv](periods.csv) | The four mutually exclusive groups are through 1940, 1941–1945, 1946–1979 and ranges crossing those boundaries. |
@@ -71,7 +71,7 @@ Search the [index](construction-index.csv) with `python3 tools/catalog.py --albu
 
 ## Museum series
 
-The [museum index](museum-index.csv) lists 682 catalog objects from seven series. Search with `python3 tools/catalog.py --series 5661/173-192`, `--series 30089/111` or `--series Rossiya`. Use the first two columns to locate a run. A single negative may have prints in several series.
+The [museum index](museum-index.csv) lists 1,310 objects from 14 series. Search with `python3 tools/catalog.py --series 14392/8-11`, `--series 21951529`, `--series C96147107`, `--series P785693` or `--series Savin`. Use the first two columns to locate a run. A single negative may have prints in several series.
 
 | Issue | Series | Records | Possible scene identified | Direct PastVu citations |
 |---|---|---:|---:|---:|
@@ -82,12 +82,22 @@ The [museum index](museum-index.csv) lists 682 catalog objects from seven series
 | [#25](https://github.com/watchmesink/smolensk-photo-history/issues/25) | СМЗ КП 22564, G. D. Dorokhov | 45 | 35 | 0 |
 | [#26](https://github.com/watchmesink/smolensk-photo-history/issues/26) | СМЗ КП 38050, city streets | 21 | 17 | 0 |
 | [#27](https://github.com/watchmesink/smolensk-photo-history/issues/27) | СОМ 14948, early views, occupation postcards and reconstruction | 293 | 233 | 1 |
+| [#33](https://github.com/watchmesink/smolensk-photo-history/issues/33) | СОМ 14392, architecture, including 14 catalog objects dated 1919 | 84 | 46 | 0 |
+| [#34](https://github.com/watchmesink/smolensk-photo-history/issues/34) | СОМ 13765, war damage and views of churches | 49 | 38 | 1 |
+| [#34](https://github.com/watchmesink/smolensk-photo-history/issues/34) | СОМ 18696, occupation views and railway buildings | 42 | 13 | 0 |
+| [#8](https://github.com/watchmesink/smolensk-photo-history/issues/8) | СОМ 20280, Mikhail Savin, liberation and rebuilding | 34 | 10 | 1 |
+| [#8](https://github.com/watchmesink/smolensk-photo-history/issues/8) | СОМ 6031, the city on 25 September 1943 | 21 | 4 | 0 |
+| [#7](https://github.com/watchmesink/smolensk-photo-history/issues/7) | СМЗ КП 36357, Hagen transfer, market, museum and city | 367 | 25 | 5 |
+| [#7](https://github.com/watchmesink/smolensk-photo-history/issues/7) | СМЗ КП 36519, color slides and contact prints | 31 | 3 | 0 |
+| | **Total** | **1,310** | **644** | **40** |
 
-The [2021 State Catalog snapshot](https://github.com/infoculture/goscatalogru/tree/b5098b2dabda9e5e81b63eed6ba8606294166e1e) provides the inventory numbers, dates of objects, titles, dimensions and author fields. The first four series cover items dated from the 1940s through 1979. The index includes all 45 early views in 22564 and all of 38050 except no. 11 from the late 1980s. All 293 objects in 14948 are included for comparison. In this series a later print may bear a much earlier image. The live catalog can change. A publication date only bounds the original photograph.
+The [2021 State Catalog snapshot](https://github.com/infoculture/goscatalogru/tree/b5098b2dabda9e5e81b63eed6ba8606294166e1e) provides the inventory numbers, dates of objects, titles, dimensions and author fields. The first four series cover items dated from the 1940s through 1979. The index includes all 45 early views in 22564 and all of 38050 except no. 11 from the late 1980s. All 293 objects in 14948 are included for comparison. In this series a later print may bear a much earlier image. For 14392 we kept items 1–94 and 179–184 where available. For 13765 we used 1–37 and 170–181, for 20280 items 1–34 and for 6031 the 21 available records in 31–52. All records from 18696, 36357 and 36519 are included, even those showing artifacts or places beyond Smolensk. Item 36357/255 is absent from the snapshot. The live catalog can change. A publication date only bounds the original photograph.
 
 - `location_status=scene` gives a provisional subject location and the evidence to test. These are **research leads**. They never enter the exposure count or the main map export. Other records need a closer look at the medium, boundary or location. An entire street without a known segment has no pin.
 - `cited_by_pastvu` identifies PastVu pages linking the exact catalog ID in the source field. Check caption conflicts such as [Kaverznev 229](https://goskatalog.ru/portal/#/collections?id=10459769) and [the west facade](https://pastvu.com/p/784257).
-- `compare_pastvu` lists views to check by subject, series or author. Of 472 site leads without a direct citation, 426 have at least one such comparison. A blank comparison still requires a PastVu search.
+- `mentioned_by_pastvu` identifies eight references in descriptions. A reference can point to a different photograph. For example, [a prewar Agricultural Institute view](https://pastvu.com/p/231185) links to [the burned building in 1943](https://goskatalog.ru/portal/#/collections?id=29591476).
+- `catalog_ids` links to exposures whose publication references already include the museum URL. The strength of each identification is recorded in [the publication locator](publications.csv). A reference based on the caption and series can still require a print comparison.
+- `compare_pastvu` lists views to check by subject, series or author. Of the 644 provisional sites, 40 have direct PastVu source links and five appear in the catalog’s references. Of the remaining **599 records to review**, 551 already have at least one suggested comparison. A blank comparison still requires a PastVu search.
 - `related_items` links groups with overlapping subjects within and across the series. `check_edition` suggests a possible bibliographic match. Confirm the original, attribution and printing details. Names and order can repeat across editions.
 
 ### Checks that prevent duplicate counts
@@ -100,6 +110,13 @@ The [2021 State Catalog snapshot](https://github.com/infoculture/goscatalogru/tr
 6. **Wartime views copied later.** Search `--series 14948/85-114` and `--series 14948/286-293`. All 38 cards refer to copies of occupation postcards. Even this label needs checking. The title of /87 describes the cathedral after the occupation. Compare [the laundry scene at /106](https://goskatalog.ru/portal/#/collections?id=6610631) with [the German postcard on PastVu](https://pastvu.com/p/1283497). Check the order of the towers at /92–99 against /286–293.
 7. **Three runs of twelve.** The 1959 sets [starting at /190](https://goskatalog.ru/portal/#/collections?id=6610877), [/202](https://goskatalog.ru/portal/#/collections?id=6610446) and [/214](https://goskatalog.ru/portal/#/collections?id=6610587) list the same sequence of subjects. Check prints at offsets of 12 and 24 before counting any views.
 8. **Two hotels.** [The hotel named for the 13th anniversary of October](https://goskatalog.ru/portal/#/collections?id=6610141) occupied the [former provincial prison](https://pastvu.com/p/1300869) at 2, 12 Let Oktyabrya Street. The [hotel behind the road signs](https://goskatalog.ru/portal/#/collections?id=6611066) on Smirnov Square was [the Smolensk hotel](https://pastvu.com/p/248158).
+
+### Examples from 1919 and the occupation
+
+- [СОМ 14392/8](https://goskatalog.ru/portal/#/collections?id=21951470) and [14392/9](https://goskatalog.ru/portal/#/collections?id=21951529) are the courtyard and street sides of a single house on 20 October 1919. The next two records have identical captions for a tiled stove. Determine whether the viewing angle changes. Check the [1919 apses](https://pastvu.com/p/355527) and [belfry](https://pastvu.com/p/355523) from the institute archive against 14392/16–17.
+- The [Hagen transfer](https://www.freundeskreis-hagen-smolensk.de/de/2011/10/02/fotos-von-dr-hanke-aus-salzburg-aus-den-jahren-194343-fur-das-staatliche-smolensker-museum/) includes nine color slides. The market scene is fourth in the gallery and eighth in the inventory. [V. Sergeyev](https://www.academia.edu/164829825), *Krai Smolensky*, 2026, no. 1, figs. 2–4, identifies 36519/1 and 36357/230–231 as 1942 photographs on Cathedral Hill. Hanke appears in one. Avoid assigning the whole collection to one photographer.
+- The [market repost](https://ok.ru/group70000005936877/topic/159856558665965) combines multiple photographs. The right half of sheet 5, OK photo 5401801838317, matches [the pottery row](https://pastvu.com/p/785693). The soldier on the left has a separate catalog record, UTHKR005a. Look for each panel on its own. The market titles in 36357/265–306 give no exact position. Check both [Sennaya Square](https://pastvu.com/p/301030) and [the upper market](https://pastvu.com/p/400478).
+- Check which cinema a caption names. The [former synagogue](https://pastvu.com/p/234675) was the cinema honoring the fifteenth anniversary of October. The [regional broadcaster](https://gtrksmolensk.ru/news/smolenskomu-kinoteatru-oktyabr-ispolnilos-75-let/) distinguishes it from the Oktyabr cinema on Smirnov Square. The [city history](https://www.smoladmin.ru/o-smolenske/turizm/dostoprimechatelnosti/arhitektura/dvorec-kultury-zheleznodorozhnikov/) and [Transport Ministry address](https://mintrans.gov.ru/ministry/transport-education/list-institutions/18) help to distinguish the old railway club from the palace opened in 1957.
 
 ## Street names in 1941
 
