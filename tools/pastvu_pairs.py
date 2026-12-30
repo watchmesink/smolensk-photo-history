@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 PAIRS = Path(__file__).resolve().parents[1] / "base" / "pastvu-pairs.csv"
-BASELINE = 5108  # Mapped records with an upper date bound through 1979.
+BASELINE = 5107  # Mapped records with an upper date bound through 1979.
 
 
 def read_pairs(path=PAIRS):

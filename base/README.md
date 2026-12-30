@@ -60,7 +60,9 @@ FROM atlas_records AS r JOIN atlas_publications AS p ON p.record_id = r.id
 WHERE r.group_id = 'P759038';
 ```
 
-[PastVu](https://pastvu.com/ps?f=r!380_t!1_y!1826!1979) supplied the source metadata for 5,238 cards in region 380 as of 29 December 2026. Their titles, year ranges, coordinates, district labels and direction codes accompany links to the original pages. The [5,160 cards with coordinates](https://pastvu.com/ps?f=r!380_geo!1_s!5_t!1_y!1826!1979) include 52 dated into the 1980s or later (`crosses_1979`). The [other 78 cards](https://pastvu.com/ps?f=r!380_geo!0_s!5_t!1_y!1826!1979) lack a source pin. An `unplaced` card stays off the map. We keep all 5,108 fully dated source pins (`mapped`) available individually.
+[PastVu](https://pastvu.com/ps?f=r!380_t!1_y!1826!1979) supplied the source metadata for 5,238 cards in region 380 as of 30 December 2026. Their titles, year ranges, coordinates, district labels and direction codes accompany links to the original pages. The [5,160 cards with coordinates](https://pastvu.com/ps?f=r!380_geo!1_s!5_t!1_y!1826!1979) include 53 dated into the 1980s or later (`crosses_1979`). The [other 78 cards](https://pastvu.com/ps?f=r!380_geo!0_s!5_t!1_y!1826!1979) lack a source pin. An `unplaced` card stays off the map. We keep all 5,107 fully dated source pins (`mapped`) available individually.
+
+On 30 December the gallery still listed the same totals and unplaced IDs as on 29 December. A comparison of the map metadata and a check of the individual card found one changed interval. [Gromovaya Tower](https://pastvu.com/p/399944) moved from 1975 to 1979–1981. Its source pin stays in the database for comparison. The strict count dropped by one.
 
 A `pastvu` pin carries the source coordinates. We have no independent accuracy class for these pins. Compass points become the centers of eight sectors, clockwise from north. A north arrow is 0°. An empty code or `AERO` supplies no horizontal bearing. For uncertain source views, `--view ground` explicitly requires evidence that a view was outdoors and terrestrial.
 
@@ -76,7 +78,7 @@ python3 tools/pastvu_pairs.py P759038
 python3 tools/pastvu_pairs.py --conflicts
 ```
 
-In the mapped subset, 201 links marked `same` connect 382 records in 188 groups. Each group represents one exposure in our current interpretation. A group of three records removes two repeated entries no matter how many links connect them. This accounts for 194 repeats among the 5,108 mapped records. The remaining 4,914 records may contain further duplicates and panoramas assembled from several exposures. The period and decade tables retain the original card counts. We never assign a preferred date or location by averaging conflicting records.
+In the mapped subset, 201 links marked `same` connect 382 records in 188 groups. Each group represents one exposure in our current interpretation. A group of three records removes two repeated entries no matter how many links connect them. This accounts for 194 repeats among the 5,107 mapped records. The remaining 4,913 records may contain further duplicates and panoramas assembled from several exposures. The period and decade tables retain the original card counts. We never assign a preferred date or location by averaging conflicting records.
 
 | Decision | Treatment | Example |
 |---|---|---|

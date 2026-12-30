@@ -36,7 +36,7 @@ class TestAtlas(unittest.TestCase):
         statuses = Counter(p["status"] for p in self.rows)
         self.assertEqual(statuses["additional"], len(self.seed))
         self.assertEqual(statuses["mapped"], BASELINE)
-        self.assertEqual(statuses["crosses_1979"], 52)
+        self.assertEqual(statuses["crosses_1979"], 53)
         self.assertEqual(statuses["unplaced"] + statuses["placed"], 78)
         for r in raw:
             p = self.by_id["P" + r["cid"]]
@@ -48,7 +48,7 @@ class TestAtlas(unittest.TestCase):
                 self.assertIsNone(p["radius_band_m"])
                 self.assertEqual(p["azimuth"], atlas.BEARINGS.get(r["direction"]))
         summary = Counter(period_of(p) for p in self.rows if p["status"] == "mapped")
-        self.assertEqual(summary, {"prewar": 1537, "wartime": 1577, "postwar": 1970, "mixed": 24})
+        self.assertEqual(summary, {"prewar": 1537, "wartime": 1577, "postwar": 1969, "mixed": 24})
 
     def test_no_invented_coordinates_or_bearings(self):
         raw = read_csv("pastvu.csv")
@@ -225,7 +225,7 @@ class TestCatalog(unittest.TestCase):
         groups = components(pairs)
         self.assertEqual(Counter(map(len, groups)), {2: 183, 3: 4, 4: 1})
         self.assertEqual(len(set().union(*groups)), 382)
-        self.assertEqual(BASELINE - sum(len(g) - 1 for g in groups), 4914)
+        self.assertEqual(BASELINE - sum(len(g) - 1 for g in groups), 4913)
         self.assertEqual(sum(map(discrepancy, pairs)), 16)
         self.assertIn({2657654, 759038}, groups)
         self.assertNotIn({1235410, 1235411}, groups)

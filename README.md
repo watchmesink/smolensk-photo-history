@@ -2,9 +2,9 @@
 
 Explore **Smolensk through 1979** on a single map layer combining [PastVu](https://pastvu.com/) with photographs from other collections. We prioritize prewar and World War II views and welcome photographs of reconstruction and everyday life through the 1970s. We keep links and metadata only.
 
-**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 6,449 map groups](base/atlas.csv) · [See additions](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
+**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 6,448 map groups](base/atlas.csv) · [See additions](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
 
-The [combined catalog](base/README.md#combined-map) has **6,643 mapped records in 6,449 groups** after grouping known copies. **6,055 groups have a bearing**. The [PastVu index](base/pastvu.csv) keeps every source page, including cards with missing coordinates or dates that may be too late.
+The [combined catalog](base/README.md#combined-map) has **6,642 mapped records in 6,448 groups** after grouping known copies. **6,054 groups have a bearing**. The [PastVu index](base/pastvu.csv) keeps every source page, including cards with missing coordinates or dates that may be too late.
 
 Run `python3 tools/atlas.py` to create a **SQLite database**, a GeoJSON layer and CSV files in `dist/`. The [data guide](base/README.md#combined-map) explains how to inspect groups with conflicting pins or dates.
 
@@ -83,17 +83,17 @@ Our current estimate is **1,535 distinct exposures** with no identified PastVu m
 |---|---:|---:|
 | Through 1940 | 1,537 | 250 |
 | 1941–1945 | 1,577 | 1,098 |
-| 1946–1979 | 1,970 | 141 |
+| 1946–1979 | 1,969 | 141 |
 | Spanning those periods | 24 | 46 |
-| **Total** | **5,108** | **1,535** |
+| **Total** | **5,107** | **1,535** |
 
-See [periods](base/periods.csv) and [decades](base/decades.csv) for the full breakdown. An uncertain date counts once. PastVu lists [5,160 mapped photographs](https://pastvu.com/ps?f=r!380_geo!1_s!5_t!1_y!1826!1979) whose dates overlap this range. The table excludes 52 records whose latest possible year is 1980 or later. We also check unplaced records for duplicates.
+See [periods](base/periods.csv) and [decades](base/decades.csv) for the full breakdown. An uncertain date counts once. PastVu lists [5,160 mapped photographs](https://pastvu.com/ps?f=r!380_geo!1_s!5_t!1_y!1826!1979) whose dates overlap this range. The table excludes 53 records whose latest possible year is 1980 or later. We also check unplaced records for duplicates.
 
-**How many are repeats?** Our [first review of PastVu records](base/README.md#repeated-pastvu-records) links 382 mapped records to 188 exposures. Grouping those copies leaves 4,914 records. Further copies and composite panoramas make the number of unique exposures uncertain. We keep the original map counts above so they can be checked against the gallery.
+**How many are repeats?** Our [first review of PastVu records](base/README.md#repeated-pastvu-records) links 382 mapped records to 188 exposures. Grouping those copies leaves 4,913 records. Further copies and composite panoramas make the number of unique exposures uncertain. We keep the original map counts above so they can be checked against the gallery.
 
 **What does a pin mean?** A camera pin estimates where the photographer stood. A scene pin identifies a specific building, intersection or stretch of street when the viewpoint is uncertain. A PastVu pin preserves the original coordinates and its compass direction when known. Only show an arrow when the bearing is supported. There is no maximum radius. Estimated locations and duplicate decisions are open to correction.
 
 [How to contribute](CONTRIBUTING.md) · [Agent instructions](AGENTS.md) · [Research reports](contributions/) · [Where to look](SOURCES.md)
 
-Photographs remain with their respective rights holders. Reference geometry and city boundary © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The comparison uses a [PastVu](https://pastvu.com/) snapshot checked on 29 December 2026. The invitation to contribute via an agent was inspired by [whales2human](https://github.com/DenisSergeevitch/whales2human).
+Photographs remain with their respective rights holders. Reference geometry and city boundary © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The comparison uses a [PastVu](https://pastvu.com/) snapshot checked on 30 December 2026. The invitation to contribute via an agent was inspired by [whales2human](https://github.com/DenisSergeevitch/whales2human).
 

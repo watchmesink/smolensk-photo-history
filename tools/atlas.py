@@ -11,7 +11,7 @@ from pathlib import Path
 from check import ROOT, check, inside, need, read_csv, wording
 from pastvu_pairs import components, ends, read_pairs
 
-SNAPSHOT = "2026-12-29"
+SNAPSHOT = "2026-12-30"
 PASTVU = "https://pastvu.com/p/"
 ATTRIBUTION = ("PastVu contributors, https://pastvu.com/ · Smolensk Photo History, "
                "https://github.com/watchmesink/smolensk-photo-history · "
