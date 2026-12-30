@@ -22,3 +22,6 @@ In the 412 × 412 working crop, P is the broken merlon, p marks the lower ledge 
 | 329, 320 | 979–987 and −26 to −9 | 211–212° | 24–25 px |
 
 The right edge fits poorly in both cases. Cropping and assumed wall heights have a large effect. The shared model also assumes we identified the correct section. The catalog places the camera approximately east of Veselukha at (986, −26), bearing 215°, with a conservative 100 m band. The spread between fitted positions only captures the changes tested here.
+## Looking north from the wall
+
+[Compare the upper openings of Oryol and Veselukha](towers.md) and check the position of A0269. Two copies of a German postcard put the photographer at different towers.

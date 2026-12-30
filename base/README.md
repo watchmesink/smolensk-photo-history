@@ -34,6 +34,8 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 
 ## Repeated PastVu records
 
+[Oryol or Veselukha?](methods/east-wall/towers.md) Two copies of the same view have pins 393 m apart. Compare the openings in the tower with A0269 and try the offline test.
+
 The [first review](pastvu-pairs.csv) covers 294 selected pairs, including two pairs without pins. Use it to find other editions and check conflicting captions before adopting a location. Run from the repository root.
 
 ```sh

@@ -99,7 +99,7 @@ The [tire repair plant](https://gaso-smolensk.ru/f-r-3453-smolenskij-shinoremont
 
 ## What we have verified in Amelin’s book
 
-The [Old Smolensk index](base/methods/old-smolensk/) links 166 archived articles and a guide to all 23 sections of the first edition. Search by page, forum post, subject or museum object. The links are research leads selected for this project.
+The [Old Smolensk index](base/methods/old-smolensk/) links 176 archived articles and a guide to all 23 sections of the first edition. Search by page, forum post, subject or museum object. The links are research leads selected for this project.
 
 S. A. Amelin, D. A. Ivochkin and I. A. Trapeznikov, *Smolensk under Occupation* (Смоленск в оккупации, 2015). Page 4 of the [available selection](https://web.archive.org/web/20180823144222/http://old-smolensk.ru/?p=25487) credits Igor Trapeznikov’s collection and photographs by Grigory Pernavsky. [Amelin’s interview](https://web.archive.org/web/20180828062516/http://smolnarod.ru/sn/avtor-rasskazal-o-novoj-knige-smolensk-v-okkupacii/) gives 831 photographs for the book. Several also appear elsewhere. Only selected pages have been checked. The full source index, expanded 2020 edition and other books by Amelin still need investigation.
 
