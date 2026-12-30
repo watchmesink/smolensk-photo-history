@@ -54,3 +54,25 @@ The default eastward fit gives **94° and 48 m above water**. The western fit hi
 The best fit would put the camera high above the mouth of the Churilovka. [Modern terrain samples](https://api.open-meteo.com/v1/elevation?latitude=54.792309,54.792192,54.792093,54.793575,54.791734,54.792300,54.792075,54.791806,54.792156,54.792066,54.791653,54.791347,54.791374,54.790332,54.790943,54.792300,54.791833&longitude=32.032962,32.038745,32.036476,32.032978,32.030568,32.030568,32.029325,32.032278,32.031579,32.033677,32.033833,32.033833,32.030413,32.033211,32.031656,32.026060,32.035232) from [Open-Meteo](https://open-meteo.com/en/docs/elevation-api) show little height difference between the fitted site and the river. We have no independent evidence of such a vantage point. A cropped print, different bank outlines or a different identification of the distant low structure could bias the result. Look for an uncropped print, a dated view of this stretch, or a survey of the banks in [issue 11](https://github.com/watchmesink/smolensk-photo-history/issues/11).
 
 River coordinates © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Terrain values are used only as a coarse cross-check.
+
+## A marked vertical view, held out
+
+A [detail in the wartime album](https://ok.ru/starysmole/album/55583787778073/863581069849) has two white lines and a cross alongside a broken road. Is it a new view?
+
+1. **Place.** Fit the two road ends to the current endpoints of [Dzerzhinsky](https://www.openstreetmap.org/way/78353505) and its [other carriageway](https://www.openstreetmap.org/way/315598498), or to [the crossing at Iron Bridge](https://www.openstreetmap.org/way/78353538). Try both ends up. Measure the distance of nine apparent channel midpoints to the [modern Dnieper centreline](https://www.openstreetmap.org/way/173016321). The river bends sharply to the northwest at Dzerzhinsky. Near Iron Bridge the channel is much straighter.
+2. **Publication.** Turn [Aml item 949](https://forum.smolensk.ws/viewtopic.php?p=10094095#p10094095) through half a turn. In the detail near the bend, look for the pale wedge at the water's edge, the broken northern approach and two parallel strips west of the southern approach. This part of the survey appears on the sheet in item 947, associated with [PastVu 2584869](https://pastvu.com/p/2584869). The mark and the crop do not establish another exposure. Keep the match provisional until the frame margins or a second negative become available.
+
+Run `python3 base/methods/bridges/vertical.py` from the repository root. The [standard-library script](vertical.py) uses a 229 × 229 working crop, with the origin at top left. The road endpoints alone set the rotation, scale and shift. The channel midpoints do not influence this initial alignment.
+
+| Crossing | North near top, RMS distance | South near top, RMS distance |
+|---|---:|---:|
+| Dzerzhinsky | 21 m | 55 m |
+| Iron Bridge | 48 m | 55 m |
+
+RMS is the root mean square distance of the nine points from the modern river line. It measures the fit of the channel. The north-up Dzerzhinsky interpretation ranks first in 27 of 27 comparisons with the same perturbation applied to each alternative. These vary scale by up to 15%, rotation by 4° and position along the road by 20 m. The banks and bridge lengths may have changed. The test only compares these two crossings and cannot identify the flight. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+## A different crossing on foot
+
+[The group on the south bank](https://ok.ru/starysmole/album/55583787778073/863581103641) appears twice in that album and also as [a wider print, attachment 13](https://smolbattle.ru/threads/г-Смоленск-и-Смоленская-область-1941-1943гг.259/page-9#post-644802). Match the pale writing panel, path and burnt house to [the north end of the temporary footbridge](https://pastvu.com/p/762964). The crossing used the line of the former wooden Old Bridge, above Iron Bridge.
+
+[The man walking toward the camera](https://ok.ru/starysmole/album/55583787778073/863581046041) is a second exposure. At the far landing the plank walk reaches the edge of a stepped abutment. Compare the small dark opening in the seam with [the southern abutment in profile](https://pastvu.com/p/267447) and [the landing below the cathedral](https://pastvu.com/p/432664). The identification of the bank is provisional. Compare [a different walkway beside the fallen steelwork](https://pastvu.com/p/432666) before using it as a reference.

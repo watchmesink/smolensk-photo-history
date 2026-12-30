@@ -67,6 +67,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#53. Prewar postcards and reprints](https://github.com/watchmesink/smolensk-photo-history/issues/53) | [Four museum series](base/README.md#postcard-editions-and-museum-codes) with the Tenisheva gallery, City Duma in snow and views of the towers |
 | [#54. Early prints in two museums](https://github.com/watchmesink/smolensk-photo-history/issues/54) | Compare [СОМ 20362 and the St Petersburg XII inventory](base/README.md#early-prints-in-smolensk-and-st-petersburg), including conflicting titles for the same view |
 | [#55. Amelin’s postwar albums](https://github.com/watchmesink/smolensk-photo-history/issues/55) | Trace [a 1968 graduation album or the forum collections](base/methods/old-smolensk/#three-traps-when-counting) through the 1970s, checking reprinted postcards. |
+| [#56. The two railway yards](https://github.com/watchmesink/smolensk-photo-history/issues/56) | [Eisenbahnstiftung’s 30 search results](base/methods/station/east.md) include the main station, the East depot and a timber crossing. Match RVM prints to Aml and Waralbum. |
 
 ## Russian state archives
 
