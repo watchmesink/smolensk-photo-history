@@ -4,6 +4,8 @@
 
 For a separate question, see [Smolensk East and the sorting yard in 1942](east.md). The wartime railway had two locomotive depots, independent of the two passenger buildings at the main station.
 
+See also [two views west of the station](west.md). The same building changes scale between two photographs on Vitebskoye Highway. A reverse view from the river side helps place it among the tracks.
+
 ## Sources and observations
 
 The station had two parallel buildings connected over a driveway. See [the city's account](https://www.smoladmin.ru/o-smolenske/turizm/dostoprimechatelnosti/arhitektura/vokzal-v-smolenske/) and the [local history with period views](https://drygoi-smolensk.ru/history/tri-vokzala-nemnogo-iz-istorii-zheleznyih-dorog-goroda_13736/). The north entrance has one large arch. The south entrance has a central gable with three upper windows. The present station was built later.
