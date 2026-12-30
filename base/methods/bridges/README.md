@@ -1,6 +1,6 @@
 # Which bridge did the two archives photograph in 1943?
 
-Both records probably show **Dzerzhinsky Bridge**, known today as Peter and Paul Bridge. Each pin denotes the crossing. Neither pin gives a camera location. The photographs have different viewpoints.
+The working identification for both records is **Dzerzhinsky Bridge**, known today as Peter and Paul Bridge. A railway caption in a second collection puts the RGAKFD attribution in doubt. Each pin denotes the crossing. Neither pin gives a camera location. The photographs have different viewpoints.
 
 - [GASO, exhibition page 7](https://gaso-smolensk.ru/wp-content/uploads/2025/05/3.-vozrozhdenie-iz-pepla.pdf#page=7) dates the photograph to **1943**. The date of the newspaper on the same sheet is 29 March 1944. In the photograph, a broken through truss stands in front of a low crossing. Another projection rises from the water farther back. The table below tests the first two crossings.
 - [RGAKFD, 0-257387](https://photo.rgakfd.ru/photo/264326) gives **September 1943**. The camera was low. Overhead bracing and exposed triangular frames are visible. The skyline cannot identify the bank. Only the structural comparison below applies.
@@ -15,6 +15,16 @@ Both records probably show **Dzerzhinsky Bridge**, known today as Peter and Paul
 | Pyatnitsky | [Diagonal bracing beneath the deck](https://pastvu.com/p/267457), with [a temporary replacement in the autumn](https://pastvu.com/p/246719). This could be the lower crossing in the distance. |
 | Western | [This timber bridge](https://pastvu.com/p/521603) is reported lost in the spring 1942 flood. A 1943 identification requires evidence of a later crossing or remaining piles. |
 | Railway near Sortirovka | [The long low route across the floodplain](https://pastvu.com/p/332478) differs from the short urban crossings. A [local account](https://ok.ru/group/57096162705457/topic/158420158749489) describes wood in winter 1942–43. Seek a detailed structural drawing or earlier source before ruling it out for RGAKFD. |
+
+## A conflicting railway caption
+
+A [September 1943 leaf from the Tvardovsky album](https://ok.ru/starysmole/album/55583712149529/863581362457) attributes a broken **railway bridge near Rachevka** to the collection of G. A. Sevastyanov. Compare it with [Fyodor Kislov’s 0-257387](https://photo.rgakfd.ru/photo/264326). The left truss sags into a raised right span in both prints. The slope of the first near upright and the amount of the left truss visible before the two top chords overlap differ. They could show the same wreck from separate positions. We have kept the album leaf out of the count. The bridge in Kislov’s print is a disputed site pin.
+
+Three checks could settle the attribution.
+
+1. Look for overhead bracing and a through truss on the crossing near Sortirovka in [January 1942](https://pastvu.com/p/1132506), [during the flood](https://pastvu.com/p/332478) and [from the station](https://pastvu.com/p/1509835). The bridge is too small in these views to resolve the connections. The [1868 print](https://pastvu.com/p/211780) predates the rebuilding.
+2. Compare the **deck edge**, railings and attachment of the upright at [Dzerzhinsky](https://pastvu.com/p/378085). A [local history article](https://smolgazeta.ru/history/129078-smolensk-v-gody-okkupacii-smolenskie-mosty.html) describes a ferry near Rachevka on a 1943 plan. Its account of the ferry leaves open the possibility of a railway crossing further upstream.
+3. Check [TASS print СОМ 9244/29](https://goskatalog.ru/portal/#/collections?id=6611644) against Kislov’s negative. The caption is close. [The adjacent negative 0-257386](https://photo.rgakfd.ru/photo/255944) shows [troops by the Pyatnitskaya tower](https://pastvu.com/p/246683) and has the same photographer. Adjacent inventory numbers alone cannot establish his route.
 
 ## A test using the river bend
 
