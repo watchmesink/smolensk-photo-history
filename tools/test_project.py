@@ -143,6 +143,17 @@ class TestAtlas(unittest.TestCase):
         self.assertEqual(self.by_id["O875582572056"]["pin_type"], "scene")
         self.assertIsNone(self.by_id["O875582572056"]["azimuth"])
 
+    def test_postal_sidings(self):
+        for key in ["HV5_4", "HV5_5", "HV6_3", "HV6_4"]:
+            row = self.by_id[key]
+            self.assertEqual(row["pin_type"], "camera")
+            self.assertIsNotNone(row["azimuth"])
+            self.assertGreaterEqual(int(row["radius_band_m"]), 100)
+        for key in ["HV5_6", "HV6_1", "HV6_2"]:
+            row = self.by_id[key]
+            self.assertEqual(row["pin_type"], "scene")
+            self.assertIsNone(row["azimuth"])
+
     def test_hospital_train(self):
         rows = read_csv("methods/station/fortepan.csv")
         self.assertEqual(len({r["fortepan_id"] for r in rows}), 30)
