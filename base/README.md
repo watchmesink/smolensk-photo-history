@@ -7,7 +7,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [photos.csv](photos.csv) | One row per exposure. Use `pin_type` to distinguish camera positions from scenes. |
 | [publications.csv](publications.csv) | One row per publication or panel. Join `photo_id` to `photos.id`. A single exposure can have many publications. A single URL can host several exposures. |
 | [sources.csv](sources.csv) | Collections contributing at least one exposure. Counts overlap across sources. The search volume includes repeats and may omit items found by hand. |
-| [smolensk-archive.csv](smolensk-archive.csv) | A research guide to 43 collections at the State Archive of Smolensk Region (GASO). Inventory links are counts of references on each collection page. The descriptions do not establish how many usable photos there are. |
+| [smolensk-archive.csv](smolensk-archive.csv) | A research guide to 44 collections at the State Archive of Smolensk Region (GASO). Inventory links are counts of references on each collection page. The descriptions do not establish how many usable photos there are. |
 | [book-index.csv](book-index.csv) | Source credits for [eight books](#book-credits) found on PastVu. |
 | [overlap.csv](overlap.csv) | [Possible reprints](#pair-checks) indexed by publication and PastVu ID. |
 | [pastvu-pairs.csv](pastvu-pairs.csv) | [Reviewed pairs of PastVu records](#repeated-pastvu-records) with differing editions, dates or locations. |
@@ -28,17 +28,18 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | --- | --- |
 | Where did the photographer stand? | [Station](methods/station/), [Pyatnitsky viaduct](methods/viaduct/), [tram tracks on Pokrovskaya Hill](methods/tram/), [freight yard and linen mill](methods/railway-views/), [two panoramas](methods/panoramas/), [three pairs of street views](methods/street-pairs/) |
 | Which structure is visible? | [Dnieper bridges](methods/bridges/), [lower market](methods/market/), [eastern wall from the air](methods/aerial/), [two vertical aerial details](methods/vertical/), [a cropped postcard of the same wall](methods/east-wall/) |
-| Which address fits the period? | [Labor exchange before and after the move in 1943](methods/blonye/), [dormitory and two schools](methods/institutions/), [two hospitals before 1918](methods/infirmaries/) |
+| Which address fits the period? | [Labor exchange before and after the move in 1943](methods/blonye/), [dormitory and two schools](methods/institutions/), [a burned building on Dzerzhinskogo](methods/institutions/#a-two-storey-building-on-dzerzhinskogo-street), [two hospitals before 1918](methods/infirmaries/) |
 | What if the caption is incomplete? | [Military hospital on Pokrovskaya Hill](methods/hospital/), [civilian hospital](methods/blonye/hospital.md), [October rally](methods/rally/), [city library and contact sheet](methods/err/) |
+| Is this a reprint or a change of view? | [The Kalinin plant panorama and the regional archive print](methods/kalinin/) |
 | Can two plates share a source link? | [NAC references, two moments on Vitebskoye Highway and two Dnieper views](methods/nac/) |
-
-## Repeated PastVu records
 
 [Five street photographs in May 1943](methods/bolshaya-sovetskaya/) The library windows and the corner across Lenina connect five portraits with a short stretch of sidewalk. Check how well the near wall predicts the distant doorway.
 
 [Where is the second tower?](methods/svirskaya/) Two views over a yard point toward St Michael’s Church. Test the western and southern views using the position of its separate bell tower.
 
 [Oryol or Veselukha?](methods/east-wall/towers.md) Two copies of the same view have pins 393 m apart. Compare the openings in the tower with A0269 and try the offline test.
+
+## Repeated PastVu records
 
 The [first review](pastvu-pairs.csv) covers 294 selected pairs, including two pairs without pins. Use it to find other editions and check conflicting captions before adopting a location. Run from the repository root.
 
