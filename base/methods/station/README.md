@@ -2,6 +2,8 @@
 
 **Result so far** — the four views are mapped with approximate camera positions. Search the seed for `UFR267382a`, `UFR267382b`, `R339700` and `R339808`. The length of the south building is the largest unresolved assumption in this test.
 
+A [comparison across the southern tracks](platform.md) adds a wartime exposure, revises the platform camera in A0294 and tests the Hungarian hospital train sequence against PastVu. It also checks the two directions of view at the Pyatnitsky overpass.
+
 For a separate question, see [Smolensk East and the sorting yard in 1942](east.md). The wartime railway had two locomotive depots, independent of the two passenger buildings at the main station.
 
 See also [two views west of the station](west.md). The same building changes scale between two photographs on Vitebskoye Highway. A reverse view from the river side helps place it among the tracks.

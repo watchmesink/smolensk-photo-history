@@ -143,6 +143,24 @@ class TestAtlas(unittest.TestCase):
         self.assertEqual(self.by_id["O875582572056"]["pin_type"], "scene")
         self.assertIsNone(self.by_id["O875582572056"]["azimuth"])
 
+    def test_hospital_train(self):
+        rows = read_csv("methods/station/fortepan.csv")
+        self.assertEqual(len({r["fortepan_id"] for r in rows}), 30)
+        hits = [r for r in rows if r["search_result"] == "true"]
+        self.assertEqual(len(hits), 15)
+        self.assertEqual(Counter(r["verdict"] for r in hits),
+                         Counter(catalog=1, pastvu=6, outside=8))
+        for r in rows:
+            self.assertEqual(r["url"], "https://fortepan.hu/hu/photos/?id=" + r["fortepan_id"])
+            if r["record_id"]:
+                self.assertEqual(r["city_original"], "Szmolenszk")
+                self.assertIn(r["record_id"], self.by_id)
+            if r["verdict"] == "pastvu":
+                self.assertLessEqual(int(r["matched_features"]), int(r["tested_features"]))
+        for key in ["A0294", "A0777"]:
+            self.assertEqual(self.by_id[key]["pin_type"], "camera")
+        self.assertNotEqual(self.by_id["A0294"]["group_id"], self.by_id["A0777"]["group_id"])
+
     def test_liberation_credits(self):
         rows = read_csv("methods/liberation/credits.csv")
         index = {r["catalog_id"]: r for r in read_csv("museum-index.csv")}
