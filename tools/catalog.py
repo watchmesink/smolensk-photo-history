@@ -137,7 +137,11 @@ def museum_items(query):
     if not q:
         return []
     q = re.sub(r"^(?:(?:smz kp|смз кп|som|сом) |(?:гнима (?:нф[ -])?оф|gnima (?:nf[ -])?of)[ -])", "", q)
-    code = re.fullmatch(r"(\d+)(?:\s*/\s*(\d+)(?:\s*[-–]\s*(\d+))?)?", q)
+    # St Petersburg registers each print separately. XII is the inventory section.
+    q = re.sub(r"^(?:(?:гми спб|gmi spb)\s+(?:инв\.\s*№\s*[-–]?\s*)?)?xii(?=\s*[-–/]|$)", "XII", q)
+    code = re.fullmatch(r"(XII)(?:\s*[-–/]\s*(\d+)(?:\s*[-–]\s*(\d+))?\s*ф?)?", q)
+    if not code:
+        code = re.fullmatch(r"(\d+)(?:\s*/\s*(\d+)(?:\s*[-–]\s*(\d+))?)?", q)
     rows = read_csv("museum-index.csv")
     if q == "*":
         return rows
@@ -147,6 +151,7 @@ def museum_items(query):
                 (not start or int(start) <= int(r["item"]) <= int(end or start))]
     if code:
         return [r for r in rows if q in (r["catalog_id"], r["register_id"])]
+    q = normalized(q)
     if re.fullmatch(r"p\d+", q):
         page = "https://pastvu.com/p/" + q[1:]
         return [r for r in rows if any(page in r[f].split() for f in

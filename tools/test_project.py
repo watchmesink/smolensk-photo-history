@@ -300,10 +300,10 @@ class TestCatalog(unittest.TestCase):
                               ("14533", 74), ("14538", 220), ("14923", 12), ("14947", 475),
                               ("14948", 293), ("15494", 86), ("15744", 10), ("16799", 13),
                               ("17082", 27), ("18514", 11), ("18690", 13), ("18696", 42),
-                              ("19904", 4), ("20280", 34), ("20406", 1), ("21425", 40),
-                              ("22564", 45), ("30089", 115), ("35776", 18), ("36357", 367),
-                              ("36519", 31), ("37196", 45), ("38050", 21), ("38106", 14),
-                              ("38109", 11), ("38953", 8)]:
+                              ("19904", 4), ("20280", 34), ("20362", 23), ("20406", 1),
+                              ("21425", 40), ("22564", 45), ("30089", 115), ("35776", 18),
+                              ("36357", 367), ("36519", 31), ("37196", 45), ("38050", 21),
+                              ("38106", 14), ("38109", 11), ("38953", 8), ("XII", 33)]:
             self.assertEqual(len(museum_items(series)), total)
         self.assertEqual(museum_items("СОМ 14533/41")[0]["cited_by_pastvu"], "https://pastvu.com/p/787951")
         self.assertEqual(museum_items("ГНИМА ОФ-5661/175")[0]["compare_pastvu"], "https://pastvu.com/p/784271")
@@ -373,6 +373,19 @@ class TestCatalog(unittest.TestCase):
         self.assertIn("760134", objects["13021/2"]["bibliography"])
         self.assertEqual(objects["38109/3"]["lat"], "")
         self.assertIn("Берлин", objects["38109/3"]["production_place_original"])
+
+    def test_st_petersburg_inventory(self):
+        both = museum_items("XII-2070–2071")
+        self.assertEqual([r["catalog_id"] for r in both], ["22021987", "22021969"])
+        self.assertEqual(both[0]["cited_by_pastvu"], "")
+        self.assertIn("1078114", both[1]["cited_by_pastvu"])
+        self.assertEqual(museum_items("ГМИ СПб Инв.№-XII-2079 ф"), museum_items("XII/2079"))
+        self.assertEqual(museum_items("ГМИ СПб 192519"), museum_items("GMI SPb XII-2079"))
+        self.assertEqual(museum_items("XII-2070-2069"), [])
+        self.assertEqual(museum_items("XII-207"), [])
+        self.assertIn("20362/3", museum_items("XII-2079")[0]["related_items"].split())
+        self.assertIn("XII/2079", museum_items("20362/3")[0]["related_items"].split())
+        self.assertEqual(museum_items("20362/16")[0]["catalog_ids"], "O885403148313")
 
     def test_museum_provenance(self):
         self.assertEqual(museum_items("21951529")[0]["catalog_ids"], "C96147107")
@@ -480,8 +493,8 @@ class TestCatalog(unittest.TestCase):
         keys = {r["series"] + "/" + r["item"]: r for r in rows}
         self.assertEqual(len(rows), len(keys))
         self.assertEqual(len(rows), len({r["catalog_id"] for r in rows}))
-        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 90)
-        self.assertEqual(sum(bool(r["mentioned_by_pastvu"]) for r in rows), 20)
+        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 105)
+        self.assertEqual(sum(bool(r["mentioned_by_pastvu"]) for r in rows), 25)
         for key, r in keys.items():
             self.assertTrue(r["url"].endswith("?id=" + r["catalog_id"]))
             self.assertEqual(bool(r["lat"]), r["location_status"] == "scene")

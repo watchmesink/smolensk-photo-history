@@ -82,7 +82,7 @@ python3 tools/catalog.py --overlap https://ok.ru/smolenskgu/album/55711652970520
 | `ethnography` | F. Modestov, Смоленский этнографический альбом, 2000 | 75 | 70 |
 | `provincial` | [Губернский город Смоленск, 2008 and 2009](methods/provincial/) | 53 | 51 |
 | `anniversary` | Смоленск 1100. Виды города, 1963 | 51 | 51 |
-| `photographers` | Yu. Balbyshkin and L. Stepchenkov, Фотографы Смоленщины 1858–1918 гг., 2012 | 30 | 25 |
+| `photographers` | Yu. Balbyshkin and L. Stepchenkov, Фотографы Смоленщины 1858–1918 гг., 2012 | 30 | 26 |
 
 A credit identifies a source named on the record. We have not verified every edition against the printed pages. Keep the [expanded 2020 edition](https://search.rsl.ru/ru/record/01010795490) separate. The `liberation` label follows the shortened form «Смоленск освобожденный» in the credits. The 46 dates include [1948](https://pastvu.com/p/246720) and [1960–1975](https://pastvu.com/p/246702). Check them against the original publication. The two dates in each row are the limits of the PastVu estimate.
 
@@ -109,7 +109,7 @@ Search the [index](construction-index.csv) with `python3 tools/catalog.py --albu
 
 ## Museum series
 
-The [museum index](museum-index.csv) lists 2,733 objects from 54 series. Search with `python3 tools/catalog.py --series 14392/8-11`, `--series 21951529`, `--series C96147107`, `--series P785693` or `--series Savin`. Use the first two columns to locate a run. A single negative may have prints in several series.
+The [museum index](museum-index.csv) lists 2,789 objects from 56 series. Search with `python3 tools/catalog.py --series 14392/8-11`, `--series 21951529`, `--series C96147107`, `--series P785693` or `--series Savin`. Use the first two columns to locate a run. A single negative may have prints in several series.
 
 | Issue | Series | Records | Possible scene identified | Direct PastVu citations |
 |---|---|---:|---:|---:|
@@ -167,18 +167,28 @@ The [museum index](museum-index.csv) lists 2,733 objects from 54 series. Search 
 | [#27](https://github.com/watchmesink/smolensk-photo-history/issues/27) | СОМ 16799, dated occupation photographs and bomb damage | 13 | 1 | 0 |
 | [#34](https://github.com/watchmesink/smolensk-photo-history/issues/34) | СМЗ КП 38953, buildings and streets after liberation | 8 | 4 | 1 |
 | [#8](https://github.com/watchmesink/smolensk-photo-history/issues/8) | СОМ 14484, the Dnieper crossings and city ruins | 14 | 4 | 0 |
-| | **Total** | **2,733** | **1,672** | **90** |
+| [#54](https://github.com/watchmesink/smolensk-photo-history/issues/54) | СОМ 20362, early street photographs and railway views | 23 | 19 | 1 |
+| [#54](https://github.com/watchmesink/smolensk-photo-history/issues/54) | ГМИ СПб Инв.№-XII, items 2047–2079, walls, streets and early railway views | 33 | 30 | 14 |
+| | **Total** | **2,789** | **1,721** | **105** |
 
 The [2021 State Catalog snapshot](https://github.com/infoculture/goscatalogru/tree/b5098b2dabda9e5e81b63eed6ba8606294166e1e) provides the inventory numbers, dates of objects, titles, dimensions and author fields. The first four series cover items dated from the 1940s through 1979. The index includes all 45 early views in 22564 and all of 38050 except no. 11 from the late 1980s. All 293 objects in 14948 are included for comparison. In this series a later print may bear a much earlier image. For 14392 we kept items 1–94 and 179–184 where available. For 13765 we used 1–37 and 170–181, for 20280 items 1–34 and for 6031 the 21 available records in 31–52. All records from 18696, 36357 and 36519 are included, even those showing artifacts or places beyond Smolensk. For 9243 and 9244 we included every available entry. Items 9243/25, 9243/26 and 36357/255 are absent from this snapshot. Series 21425, 5214 and 5067 include all available entries. For НФ-ОФ-668 we kept only the Rachevka flood item. The other two titles describe plans of a technical school. The live catalog can change. A publication date only bounds the original photograph.
 
 - `location_status=scene` gives a provisional subject location and the evidence to test. These are **research leads**. They never enter the exposure count or the main map export. Other records need a closer look at the medium, boundary or location. An entire street without a known segment has no pin.
 - `cited_by_pastvu` identifies PastVu pages linking the exact catalog ID in the source field. Check caption conflicts such as [Kaverznev 229](https://goskatalog.ru/portal/#/collections?id=10459769) and [the west facade](https://pastvu.com/p/784257).
-- `mentioned_by_pastvu` identifies 20 objects linked in descriptions. A reference can point to a different photograph. For example, [a prewar Agricultural Institute view](https://pastvu.com/p/231185) links to [the burned building in 1943](https://goskatalog.ru/portal/#/collections?id=29591476).
+- `mentioned_by_pastvu` identifies 25 objects linked in descriptions. A reference can point to a different photograph. For example, [a prewar Agricultural Institute view](https://pastvu.com/p/231185) links to [the burned building in 1943](https://goskatalog.ru/portal/#/collections?id=29591476).
 - `catalog_ids` links to exposures whose publication references already include the museum URL. The strength of each identification is recorded in [the publication locator](publications.csv). A reference based on the caption and series can still require a print comparison.
-- `compare_pastvu` lists views to check by subject, series or author. Of the 1,672 provisional sites, 90 have direct PastVu source links and 6 appear in the catalog’s references. The descriptions identify 7 additional possible publications of the same view. Of the remaining **1,569 records to review**, 1,520 already have at least one suggested comparison. A blank comparison still requires a PastVu search.
+- `compare_pastvu` lists views to check by subject, series or author. Of the 1,721 provisional sites, 105 have direct PastVu source links and 7 appear in the catalog’s references. The descriptions identify 9 additional possible publications of the same view. Of the remaining **1,600 records to review**, 1,551 already have at least one suggested comparison. A blank comparison still requires a PastVu search.
 - `related_items` links groups with overlapping subjects within and across the series. `check_edition` suggests a possible bibliographic match. Confirm the original, attribution and printing details. Names and order can repeat across editions.
 
 [Compare 128 occupation-era subjects and later copies](methods/postcards/) in ten museum inventories with [34 published prints](methods/postcards/prints.csv). The guide links to numbered prints, flags church names to verify and separates views of different crossings.
+
+### Early prints in Smolensk and St Petersburg
+
+[Issue #54](https://github.com/watchmesink/smolensk-photo-history/issues/54) compares 23 prints in СОМ 20362 with 33 in the State Museum of the History of St Petersburg. Use `python3 tools/catalog.py --series XII-2070-2071` to see both records titled “City station”. Only [the second](https://goskatalog.ru/portal/#/collections?id=22021969) has a direct citation on [PastVu](https://pastvu.com/p/1078114). The St Petersburg museum uses a separate accession number for each print. Here `XII/2079` is a search key for the museum code `ГМИ СПб Инв.№-XII-2079 ф`, accession `ГМИ СПб 192519`.
+
+- [The carriages on Kirochnaya](https://commons.wikimedia.org/?curid=87083372) tie [СОМ 20362/3](https://goskatalog.ru/portal/#/collections?id=11217855) to [XII-2079](https://goskatalog.ru/portal/#/collections?id=22022006) through the Commons credit. The vehicles and shadows agree with [PastVu 1102868](https://pastvu.com/p/1102868). Check this indirect link before treating the Smolensk record as an addition. E04a shows different shadows from the same belfry.
+- [The museum title of СОМ 20362/16](https://goskatalog.ru/portal/#/collections?id=11217737) puts a ravine by Vitebskoye Highway. [Old Smolensk](https://web.archive.org/web/20260412063456/https://old-smolensk.ru/?p=35508) links the same record and identifies the fork below Ascension Hill by two monasteries, the stream and the path around the tree. The [published print](https://ok.ru/starysmole/album/55424682033177/885403148313) preserves the old inscription. A [second exposure](https://pastvu.com/p/2494422) shows two people and a long pale roof in the foreground. We use the broader museum date for O885403148313. The proposed 1868–1870 range assumes a link to the railway series.
+- [XII-2056](https://goskatalog.ru/portal/#/collections?id=22021976) names Zaaltarnaya Tower. The [PastVu publication](https://pastvu.com/p/1075205) identifies Dolgochevskaya Tower and gives a later date. The provisional pin follows PastVu. Compare the tower outline and moat before using it.
 
 ### Reading PastVu links to museum records
 

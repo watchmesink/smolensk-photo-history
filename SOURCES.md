@@ -65,6 +65,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#51. Infirmary and Red Cross photographs](https://github.com/watchmesink/smolensk-photo-history/issues/51) | Use [the two hospital sites](base/methods/infirmaries/) to compare ward numbers, institutions, classroom and dining room captions. Trace the original albums with GASO 1205 and the annual reports. |
 | [#52. Amelin family and tram views](https://github.com/watchmesink/smolensk-photo-history/issues/52) | [1970s album index](base/methods/tram/seventies/) with fleet numbers, publication credits, source pins and possible PastVu reprints |
 | [#53. Prewar postcards and reprints](https://github.com/watchmesink/smolensk-photo-history/issues/53) | [Four museum series](base/README.md#postcard-editions-and-museum-codes) with the Tenisheva gallery, City Duma in snow and views of the towers |
+| [#54. Early prints in two museums](https://github.com/watchmesink/smolensk-photo-history/issues/54) | Compare [СОМ 20362 and the St Petersburg XII inventory](base/README.md#early-prints-in-smolensk-and-st-petersburg), including conflicting titles for the same view |
 
 ## Russian state archives
 
@@ -97,6 +98,8 @@ The [tire repair plant](https://gaso-smolensk.ru/f-r-3453-smolenskij-shinoremont
 ## What we have verified in Amelin’s book
 
 S. A. Amelin, D. A. Ivochkin and I. A. Trapeznikov, *Smolensk under Occupation* (Смоленск в оккупации, 2015). Page 4 of the [available selection](https://web.archive.org/web/20180823144222/http://old-smolensk.ru/?p=25487) credits Igor Trapeznikov’s collection and photographs by Grigory Pernavsky. [Amelin’s interview](https://web.archive.org/web/20180828062516/http://smolnarod.ru/sn/avtor-rasskazal-o-novoj-knige-smolensk-v-okkupacii/) gives 831 photographs for the book. Several also appear elsewhere. Only selected pages have been checked. The full source index, expanded 2020 edition and other books by Amelin still need investigation.
+
+Page 224 gives an address for [a view of the surviving houses](https://ok.ru/starysmole/album/55424682033177/885403148569). The printed caption dates it to late summer 1941. The [archived street study](https://web.archive.org/web/20260412061635/https://old-smolensk.ru/?p=24473) identifies the leftmost house as 2 Parizhskoy Kommuny Street and locates the camera above the slope on Bolshaya Sovetskaya. [The same block in snow](https://pastvu.com/p/820860) is a different exposure. For other streets, check the [archived index of Amelin’s forum photographs](https://web.archive.org/web/20260214043018/https://old-smolensk.ru/?p=3260) before assigning a picture to either edition.
 
 The [Smolensk Museum exhibition](https://www.smolensk-museum.ru/afisha/virtualnie-vistavki/skver-pamyati-geroev-v-1940-e-gody/) reproduces a cropped sheet headed «Смоленск в оккупации» in gallery item 2. Compare the upper photograph with [PastVu 287864](https://pastvu.com/p/287864) and the lower one with catalog entry `UH102b`. The spring 1942 date belongs to the upper view. The page number and edition remain unverified.
 
