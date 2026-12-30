@@ -10,7 +10,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [photos.csv](photos.csv) | One row per exposure. Use `pin_type` to distinguish camera positions from scenes. |
 | [publications.csv](publications.csv) | One row per publication or panel. Join `photo_id` to `photos.id`. A single exposure can have many publications. A single URL can host several exposures. |
 | [sources.csv](sources.csv) | Collections contributing at least one exposure. Counts overlap across sources. The search volume includes repeats and may omit items found by hand. |
-| [smolensk-archive.csv](smolensk-archive.csv) | A research guide to 44 collections at the State Archive of Smolensk Region (GASO). Inventory links are counts of references on each collection page. The descriptions do not establish how many usable photos there are. |
+| [smolensk-archive.csv](smolensk-archive.csv) | A research guide to 46 collections at the State Archive of Smolensk Region (GASO). Inventory links are counts of references on each collection page. The descriptions do not establish how many usable photos there are. |
 | [book-index.csv](book-index.csv) | Source credits for [eight books](#book-credits) found on PastVu. |
 | [overlap.csv](overlap.csv) | [Possible reprints](#pair-checks) indexed by publication and PastVu ID. |
 | [pastvu-pairs.csv](pastvu-pairs.csv) | [Reviewed pairs of PastVu records](#repeated-pastvu-records) with differing editions, dates or locations. |
@@ -145,8 +145,10 @@ Search the [index](construction-index.csv) with `python3 tools/catalog.py --albu
 
 - `som_12862` and `som_12863` are Smolensk Museum Reserve inventory codes. Each `entry_` link points to a State Catalog of the Museum Fund record. The index covers all 187 entries. The metadata comes from [the open dataset maintained by Infoculture](https://github.com/infoculture/goscatalogru/tree/b5098b2dabda9e5e81b63eed6ba8606294166e1e). The links use catalog IDs, which differ from registration numbers.
 - `relationship` groups 75 pairs by subject. Twelve more pairs have possible discrepancies or differ in the detail given. Thirteen topics appear only in the second inventory in this comparison. Check the original captions. `identified_as_design` flags 13 items described as reproductions of designs. Exclude these from any count of camera views of the city.
-- `compare_pastvu` suggests 73 views to check by subject. In 11 cases `entry_linked_from_pastvu` records a link to the specific museum record in the PastVu source field. For 70 comparisons, we also identified the same view **on OK and PastVu**. The `parallel_ok_publication` field links that second print. We could not visually check the corresponding image in the museum catalog itself. One [gas station record](https://pastvu.com/p/1653583) is already on PastVu without a map pin.
+- `compare_pastvu` suggests 73 views to check by subject. In 11 cases `entry_linked_from_pastvu` records a link to the specific museum record in the PastVu source field. For 70 comparisons, we also identified the same view **on OK and PastVu**. The `parallel_ok_publication` field links that second print. We could not visually check the corresponding image in the museum catalog itself. For [the gas station](https://pastvu.com/p/1653583), we now mark the probable square in the combined atlas. The original source has no point.
 - A blank field means the index has no comparison for that entry. It says nothing about whether other copies exist. The two inventories sometimes use different street names or describe different stages of a building.
+
+The [print register and comparisons](methods/construction/) cover all 187 entries and 150 pairs of published views. Try `python3 tools/catalog.py --album "Механический цех"` or search by registration number, e.g. `6357291`. The output separates museum descriptions from comparisons of online reproductions.
 
 ## Museum series
 

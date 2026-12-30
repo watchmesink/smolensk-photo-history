@@ -19,12 +19,12 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#1. Amelin’s book](https://github.com/watchmesink/smolensk-photo-history/issues/1) | Station and railway, pp. 369–383 of the first edition |
 | [#2. Imperial visit in 1912](https://github.com/watchmesink/smolensk-photo-history/issues/2) | [Arrival and two views of Novo-Peterburgskaya Street](base/methods/imperial-visit/) with 18 archive references and camera estimates |
 | [#3. Trains by Gorodyanka](https://github.com/watchmesink/smolensk-photo-history/issues/3) | [Fortepan](https://fortepan.hu/hu/photos/?id=257793), [Sobory](https://sobory.ru/photo/374795) |
-| [#4. Construction in 1929–1935](https://github.com/watchmesink/smolensk-photo-history/issues/4) | [СОМ 12862/1](https://goskatalog.ru/portal/#/collections?id=6609965) through [15](https://goskatalog.ru/portal/#/collections?id=6609979), [index of both albums](base/construction-index.csv) |
+| [#4. Construction in 1929–1935](https://github.com/watchmesink/smolensk-photo-history/issues/4) | [СОМ 12862/1](https://goskatalog.ru/portal/#/collections?id=6609965) through [15](https://goskatalog.ru/portal/#/collections?id=6609979), [index of both albums](base/construction-index.csv), [print register and 150 comparisons](base/methods/construction/) |
 | [#5. Cathedral Hill](https://github.com/watchmesink/smolensk-photo-history/issues/5) | [Four exposures from May 1943](https://photo.rgakfd.ru/photo/1200496). Look for a building plan on the Krasny Ruchey side |
 | [#6. Multi-image postcards](https://github.com/watchmesink/smolensk-photo-history/issues/6) | [Petrovsky](https://commons.wikimedia.org/wiki/File:Smolensk_by_Petrovsky_%26_R.T.K._-_Cathedral_%26_Fortress_Tower.jpg), [Fisher](https://commons.wikimedia.org/wiki/File:Smolensk_by_K._Fisher_-_001._Fortress_wall.jpg) |
 | [#7. The Hagen market series](https://github.com/watchmesink/smolensk-photo-history/issues/7) | [СМЗ КП 36357/144–146](https://goskatalog.ru/portal/#/collections?id=9039482) and [265–271](https://goskatalog.ru/portal/#/collections?id=9039543). Compare the [two market towers](base/methods/market/) |
 | [#8. Liberation in 1943](https://github.com/watchmesink/smolensk-photo-history/issues/8) | [СОМ 20280/18](https://goskatalog.ru/portal/#/collections?id=12533796), Lenin Square and the theater, M. I. Savin, 25 September |
-| [#9. Kalinin plant in 1943](https://github.com/watchmesink/smolensk-photo-history/issues/9) | Compare [October](https://photo.rgakfd.ru/photo/298628), [November](https://photo.rgakfd.ru/photo/267398) and regional archive print Р-2736/1/654/71 |
+| [#9. Kalinin plant in 1943](https://github.com/watchmesink/smolensk-photo-history/issues/9) | Compare [October](https://photo.rgakfd.ru/photo/298628), [November](https://photo.rgakfd.ru/photo/267398) and regional archive print Р-2736/1/654/71. [Test the industrial site](base/methods/kalinin/workshop.md) from the railway |
 | [#10. Forced labor in album 261](https://github.com/watchmesink/smolensk-photo-history/issues/10) | [Snow clearance](https://photo.rgakfd.ru/photo/229450038) and rail work in [no. 48](https://photo.rgakfd.ru/photo/230094161) and [no. 49](https://photo.rgakfd.ru/photo/229444695) |
 | [#11. Two Dnieper crossings](https://github.com/watchmesink/smolensk-photo-history/issues/11) | [Smolensk regional archive, PDF page 7](https://gaso-smolensk.ru/wp-content/uploads/2025/05/3.-vozrozhdenie-iz-pepla.pdf#page=7) and [Savin’s 1943 view](https://nat.museum-digital.de/object/935276) |
 | [#12. Bubleika Tower](https://github.com/watchmesink/smolensk-photo-history/issues/12) | [October 1943, 0-154718](https://photo.rgakfd.ru/photo/264316) and [a similar view](https://pastvu.com/p/1418407) across the same ruins |
@@ -87,7 +87,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 
 ### Using the Smolensk archives
 
-[This guide to 44 GASO collections](base/smolensk-archive.csv) distinguishes photographs from other records that can help test a location or date. It links to each official description. Some links to inventories on the archive’s separate portal failed during the survey. A collection’s date range alone cannot establish the date of an exposure.
+[This guide to 46 GASO collections](base/smolensk-archive.csv) distinguishes photographs from other records that can help test a location or date. It links to each official description. Some links to inventories on the archive’s separate portal failed during the survey. A collection’s date range alone cannot establish the date of an exposure.
 
 [Look up wartime street names](base/streets-1941.csv) across the nine districts. See the [reading guide](base/README.md#street-names-in-1941) for uncertain names and reconstructed spellings.
 

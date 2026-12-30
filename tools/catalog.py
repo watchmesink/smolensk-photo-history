@@ -102,9 +102,22 @@ def album_topics(query):
     query = " ".join(normalized(query).replace("сом ", "som ").split())
     if not query:
         return []
+    query = re.sub(r"(?<=/) +(?=\d)", "", query)
+    prints = defaultdict(list)
+    for record in read_csv("methods/construction/prints.csv"):
+        prints[record["topic"]].append(record)
+    reprints = defaultdict(list)
+    for pair in read_csv("methods/construction/comparisons.csv"):
+        reprints[pair["topic"]].append(pair)
     entries = []
     for row in read_csv("construction-index.csv"):
         values = [normalized(v).replace("сом ", "som ") for v in row.values()]
+        row["prints"] = prints[row["som_12863"]]
+        row["reprints"] = reprints[row["som_12863"]]
+        for record in row["prints"]:
+            values.extend(normalized(record[x]) for x in ("caption", "register_number"))
+        for pair in row["reprints"]:
+            values.extend(normalized(pair[x]) for x in ("reference", "copy", "copy_url"))
         codes = [normalized(row["som_" + x]).replace("сом ", "") for x in ("12862", "12863")]
         if query.removeprefix("som ").startswith(("12862/", "12863/")):
             matches = query.removeprefix("som ") in codes
@@ -119,9 +132,14 @@ def print_topics(query):
     rows = album_topics(query)
     for row in rows:
         print(row["subject"], "·", row["relationship"])
-        for album in ("12862", "12863"):
-            if row["som_" + album]:
-                print(" ", row["som_" + album], row["entry_" + album])
+        for item in row["prints"]:
+            print(" ", item["inventory"], "·", item["register_number"], item["source"])
+            print("  ", item["finish"], item["dimensions"], "·", item["caption"])
+        for pair in row["reprints"]:
+            where = " item " + pair["position"] if pair["position"] else ""
+            print(" ", pair["reference"], "=", pair["copy"] + where, pair["copy_url"])
+            if not row["compare_pastvu"] and pair is row["reprints"][0]:
+                print("  ", pair["reference"], pair["reference_url"])
         for key, label in (("identified_as_design", "Design"),
                            ("compare_pastvu", "Compare"),
                            ("entry_linked_from_pastvu", "Cited by PastVu"),

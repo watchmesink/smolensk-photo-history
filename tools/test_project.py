@@ -464,6 +464,66 @@ class TestCatalog(unittest.TestCase):
             if r["parallel_ok_publication"] or r["entry_linked_from_pastvu"]:
                 self.assertTrue(r["compare_pastvu"].startswith("https://pastvu.com/p/"))
 
+    def test_construction_prints(self):
+        topics = read_csv("construction-index.csv")
+        index = {x["som_12863"]: x for x in topics}
+        prints = read_csv("methods/construction/prints.csv")
+        self.assertEqual(len(prints), 187)
+        for key in ("inventory", "catalog_id", "register_number"):
+            self.assertEqual(len({x[key] for x in prints}), len(prints))
+        self.assertEqual(sum(x["design"] == "true" for x in prints), 13)
+        self.assertEqual(sum(bool(x["cited_by_pastvu"]) for x in prints), 11)
+        for x in prints:
+            topic = index[x["topic"]]
+            album = x["inventory"][4:9]
+            self.assertEqual(topic["som_" + album], x["inventory"])
+            self.assertEqual(topic["entry_" + album], x["source"])
+            self.assertTrue(x["source"].endswith("=" + x["catalog_id"]))
+            self.assertEqual(x["design"] == "true",
+                             x["inventory"] in topic["identified_as_design"].split(" & "))
+            if x["cited_by_pastvu"]:
+                self.assertEqual(x["cited_by_pastvu"], topic["compare_pastvu"])
+                self.assertEqual(x["inventory"], topic["entry_linked_from_pastvu"])
+        for term in ("СОМ 12862/ 8", "6357291", "Механический цех", "ER025"):
+            rows = album_topics(term)
+            self.assertEqual([x["som_12863"] for x in rows], ["СОМ 12863/10"])
+            self.assertEqual([x["finish"] for x in rows[0]["prints"]], ["matte", "glossy"])
+            self.assertEqual(len(rows[0]["reprints"]), 2)
+
+    def test_construction_comparisons(self):
+        pairs = read_csv("methods/construction/comparisons.csv")
+        self.assertEqual(len(pairs), 150)
+        reviewed = {(x["pastvu"], x["external_id"], x["url"])
+                    for x in read_csv("overlap.csv") if x["check"] == "reviewed"}
+        index = {x["som_12863"]: x for x in read_csv("construction-index.csv")}
+        by_pair = {(x["reference"], x["copy"]): x for x in pairs}
+        self.assertEqual(len(by_pair), len(pairs))
+        self.assertEqual(len({r["reference"] for r in pairs}), 73)
+        self.assertEqual(len({r["copy"] for r in pairs}), 150)
+        for (ref, copy), pair in by_pair.items():
+            entry = index[pair["topic"]]
+            self.assertLessEqual(int(pair["inliers"]), int(pair["candidate_pairs"]))
+            self.assertTrue(0 < float(pair["hull_fraction"]) <= 1)
+            if ref.startswith("P"):
+                self.assertEqual(pair["reference_url"], "https://pastvu.com/p/" + ref[1:])
+                self.assertEqual(pair["reference_url"], entry["compare_pastvu"])
+                self.assertIn((pair["reference_url"], copy, pair["copy_url"]), reviewed)
+            else:
+                self.assertTrue(ref.startswith("O"))
+                self.assertFalse(entry["compare_pastvu"])
+            if copy.startswith("ER"):
+                self.assertEqual(int(copy[2:]), int(pair["position"]))
+        counts = Counter()
+        for row in read_csv("methods/construction/ties.csv"):
+            key = row["reference"], row["copy"]
+            pair = by_pair[key]
+            counts[key] += 1
+            for field, height in (("ref", "reference_height"), ("copy", "copy_height")):
+                self.assertTrue(0 <= float(row["x_" + field]) < 405)
+                self.assertTrue(0 <= float(row["y_" + field]) < int(pair[height]))
+        self.assertEqual(set(counts), set(by_pair))
+        self.assertTrue(all(8 <= n <= 16 for n in counts.values()))
+
     def test_karta_accessions(self):
         rows = read_csv("methods/karta/index.csv")
         keys = {r["accession"] for r in rows}
