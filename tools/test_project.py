@@ -848,6 +848,8 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(museum_items("21951529")[0]["catalog_ids"], "C96147107")
         self.assertEqual(museum_items("C96147107")[0]["item"], "9")
         self.assertEqual(museum_items("СМЗ КП 36519/1")[0]["catalog_ids"], "HKV001")
+        self.assertEqual(museum_items("СМЗ КП 36519/8")[0]["catalog_ids"], "HKV004")
+        self.assertIn("36357/291", museum_items("36357/144")[0]["related_items"].split())
         self.assertEqual(museum_items("36357/255"), [])
         self.assertEqual(museum_items("СОМ 13765/37")[0]["cited_by_pastvu"], "https://pastvu.com/p/1134572")
         self.assertEqual(museum_items("6031/47")[0]["cited_by_pastvu"], "")

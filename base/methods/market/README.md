@@ -1,5 +1,7 @@
 # A portrait at the Lower Market
 
+See also the [Hagen market registers](hagen.md) for 47 museum entries, Hanke’s nine color slides and an identification of the seller with a roll of fabric.
+
 The lower photograph on [PDF page 468 of Boris Menshagin’s memoirs](https://imwerden.de/pdf/menshagin_vospominaniya_pisma_dokumenty_2019__ocr.pdf#page=468) shows a local policeman in 1942. The caption places him at the Lower Market. Look above his head in **M468b**. A small white tower has a projecting roof, two rows of three openings, a ledge below and a pole to the left. Where was it?
 
 The [wide photograph in post 1050124](https://smolbattle.ru/threads/г-Смоленск-и-Смоленская-область-1941-1943гг.259/page-14#post-1050124) (**S779054**) shows the same features. The two towers in this view have very different outlines. The taller one on the right has vertical strips of windows and a narrower top. Compare the [linen mill tower](https://pastvu.com/p/303512) and the [mill from the west](https://pastvu.com/p/2002124). The small building's function is unknown.
