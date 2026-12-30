@@ -15,7 +15,9 @@ We checked 457 distinct descriptions from [the city index](https://photo.rgakfd.
 
 The initial map join linked 166 archive cards to 169 distinct records. For example, [0-153083](https://photo.rgakfd.ru/photo/256862) and [0-262786](https://photo.rgakfd.ru/photo/260398) both correspond to [P246689](https://pastvu.com/p/246689). The photographs of the destroyed station [а](https://photo.rgakfd.ru/photo/252968) and [б](https://photo.rgakfd.ru/photo/252976) match [one view](https://pastvu.com/p/1206518) and [the other](https://pastvu.com/p/1206517) separately. [The composite](https://pastvu.com/p/1201012) is a poor choice of link for either. [P760135](https://pastvu.com/p/760135) has a particularly tight preview crop. The part under the projecting clock and the upper facade opposite agree with the [wider print](https://photo.rgakfd.ru/photo/256840). The association remains provisional. The [burning building](https://photo.rgakfd.ru/photo/256710) repeats [P1926618](https://pastvu.com/p/1926618) but does not supply a street.
 
-A subsequent [cinema entrance comparison](../cinema/) moved 0-252371 from `unplaced` to `catalog` with a tentative scene pin. The table above describes the first inventory. The queries below read the current index.
+A subsequent [cinema entrance comparison](../cinema/) moved 0-252371 from `unplaced` to `catalog` with a tentative scene pin. The [November sequence](../liberation/two-joins.md) added 0-257016-б. The index now has 150 catalog cards with 154 mapped photographs, 19 matches to PastVu, 14 candidates and 110 unplaced records. One of the 19 still has no site. The mapped join links 168 archive cards to 171 records.
+
+The field `author_original` preserves the archive's **Авторы съемки** heading as written. The URL points to the corresponding archive authority record. In this snapshot 90 cards give a name and 203 leave it blank. There are 15 distinct headings. Several may refer to a single photographer. Compare the [source credits and acquisition notes](../liberation/survey.md) before joining initials or transferring names between copies.
 
 We preserve the original date text, including `05.943` and `октябрь 12943`. Five more descriptions omit dates. The mapped record can have a narrower or corrected date based on another publication. See [the two imperial visits](../imperial-visit/) for an example.
 
@@ -41,6 +43,10 @@ FROM rgakfd_mapped;
 
 SELECT inventory, date_text, record_id, lat, lon, pin_type, azimuth, archive_url
 FROM rgakfd_mapped WHERE inventory LIKE 'П-29%' ORDER BY inventory;
+
+SELECT inventory, date_text, record_id, author_original, author_url
+FROM rgakfd_mapped WHERE author_original LIKE 'Великжанин%'
+ORDER BY author_url, inventory;
 
 SELECT archive_id, caption, url
 FROM rgakfd_index WHERE status = 'unplaced' AND year_from <= 1945;

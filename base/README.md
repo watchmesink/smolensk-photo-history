@@ -10,7 +10,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [photos.csv](photos.csv) | One row per exposure. Use `pin_type` to distinguish camera positions from scenes. |
 | [publications.csv](publications.csv) | One row per publication or panel. Join `photo_id` to `photos.id`. A single exposure can have many publications. A single URL can host several exposures. |
 | [sources.csv](sources.csv) | Collections contributing at least one exposure. Counts overlap across sources. The search volume includes repeats and may omit items found by hand. |
-| [rgakfd-index.csv](rgakfd-index.csv) | [Russian State Film and Photo Archive](methods/rgakfd/). Original captions, dates, source links, catalog IDs, matches to PastVu and a separate list of candidate sites. |
+| [rgakfd-index.csv](rgakfd-index.csv) | [Russian State Film and Photo Archive](methods/rgakfd/). Original captions, dates, [photographer credits](methods/liberation/survey.md), source links, catalog IDs, matches to PastVu and a separate list of candidate sites. |
 | [smolensk-archive.csv](smolensk-archive.csv) | A research guide to 52 collections at the State Archive of Smolensk Region (GASO). Inventory links are counts of references on each collection page. The descriptions do not establish how many usable photos there are. |
 | [book-index.csv](book-index.csv) | Source credits for [eight books](#book-credits) found on PastVu. |
 | [overlap.csv](overlap.csv) | [Possible reprints](#pair-checks) indexed by publication and PastVu ID. |

@@ -8,6 +8,10 @@ Use `album_credit=true` to select the 46. The title, date range and attribution 
 
 The [online selection](https://humus.livejournal.com/2367231.html) has 52 uncaptioned image elements in the article text. [P690581](https://pastvu.com/p/690581) explicitly cites that post. The article supplies no reliable page numbering or complete list of credits for the CD. The 46 PastVu pages give a way to find the photographs. They do not measure the size of the edition.
 
+## Further comparisons
+
+[Two November negatives and two September reproductions](two-joins.md) includes one further map record, R267508, and a test of the two published halves of the Pochtamtskaya panorama. [The inventory crosswalk](survey.md) compares the Smolensk and Kaliningrad holdings. [The credit table](credits.csv) separates photographers, subject headings and acquisitions. These supplements leave the original set of 315 comparisons unchanged.
+
 ## Two photographs recovered from apparent repeats
 
 Both enter [the map](../../atlas.csv) once. The camera positions are estimates on the right bank of the Dnieper. We use a 50 m uncertainty band for each. The bearings point from the photographer toward the scene.

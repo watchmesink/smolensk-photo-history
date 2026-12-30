@@ -1,12 +1,13 @@
 """Preserve RGAKFD descriptions and keep proposed sites separate from mapped photos."""
 import json
+import re
 from collections import defaultdict
 
 from check import inside, link, need, read_csv, wording
 
 BASE = "https://photo.rgakfd.ru/photo/"
 FIELDS = ("archive_id inventory location date_text year_from year_to caption url status "
-          "record_ids site_lat site_lon place evidence controls").split()
+          "record_ids site_lat site_lon place evidence controls author_original author_url").split()
 
 
 def checked(items, published, pastvu):
@@ -21,6 +22,12 @@ def checked(items, published, pastvu):
         start, end = r["year_from"], r["year_to"]
         if start or end:
             need(bool(start and end) and 1826 <= int(start) <= int(end) <= 1979, "Check years " + k)
+        name, credit = r["author_original"], r["author_url"]
+        need(bool(name) == bool(credit), "Incomplete archive credit " + k)
+        if name:
+            wording(name)
+            need(re.fullmatch(r"https://photo\.rgakfd\.ru/object/[1-9][0-9]*", credit),
+                 "Invalid author authority URL " + k)
         ids = r["record_ids"].split()
         need(len(ids) == len(set(ids)) and bool(ids) == (status in ("catalog", "pastvu")),
              "Check catalog references " + k)
@@ -50,14 +57,16 @@ def install(db):
             archive_id TEXT PRIMARY KEY, inventory TEXT NOT NULL, location TEXT NOT NULL,
             date_text TEXT, year_from INTEGER, year_to INTEGER, caption TEXT NOT NULL,
             url TEXT NOT NULL UNIQUE, status TEXT NOT NULL, record_ids TEXT,
-            site_lat REAL, site_lon REAL, place TEXT, evidence TEXT, controls TEXT);
+            site_lat REAL, site_lon REAL, place TEXT, evidence TEXT, controls TEXT,
+            author_original TEXT, author_url TEXT);
         CREATE TABLE rgakfd_links(
             archive_id TEXT REFERENCES rgakfd_index(archive_id),
             record_id TEXT REFERENCES atlas_records(id),
             PRIMARY KEY(archive_id,record_id));
         CREATE VIEW rgakfd_mapped AS
             SELECT i.archive_id, i.inventory, i.date_text, i.caption, i.url AS archive_url,
-                   l.record_id, r.group_id, r.lat, r.lon, r.pin_type, r.azimuth, r.url
+                   l.record_id, r.group_id, r.lat, r.lon, r.pin_type, r.azimuth, r.url,
+                   i.author_original, i.author_url
             FROM rgakfd_links l JOIN rgakfd_index i USING(archive_id)
             JOIN atlas_records r ON l.record_id = r.id WHERE r.group_id IS NOT NULL;
         CREATE VIEW rgakfd_review AS SELECT * FROM rgakfd_index WHERE status='review';

@@ -143,6 +143,25 @@ class TestAtlas(unittest.TestCase):
         self.assertEqual(self.by_id["O875582572056"]["pin_type"], "scene")
         self.assertIsNone(self.by_id["O875582572056"]["azimuth"])
 
+    def test_liberation_credits(self):
+        rows = read_csv("methods/liberation/credits.csv")
+        index = {r["catalog_id"]: r for r in read_csv("museum-index.csv")}
+        self.assertEqual(len({r["catalog_id"] for r in rows}), 71)
+        self.assertEqual(len(rows), 71)
+        self.assertEqual(Counter(r["author_role"] for r in rows),
+                         Counter(subject=42, credit=10, blank=19))
+        self.assertEqual(sum(r["acquisition"] == "purchase" for r in rows), 18)
+        for r in rows:
+            ref = index.get(r["catalog_id"])
+            self.assertEqual(bool(ref), r["in_index"] == "true")
+            self.assertEqual(bool(r["authors_original"]), r["author_role"] != "blank")
+            self.assertEqual(bool(r["obtaining_source_original"]), r["acquisition"] != "blank")
+            link(r["url"])
+            if ref:
+                self.assertEqual(ref["author_original"], r["authors_original"])
+                self.assertEqual(ref["inventory"], r["inventory"])
+                self.assertEqual(ref["url"], r["url"])
+
     def test_rgakfd(self):
         rows = read_csv("rgakfd-index.csv")
         index = {r["archive_id"]: r for r in rows}
@@ -154,10 +173,20 @@ class TestAtlas(unittest.TestCase):
         self.assertEqual(index["R476844727"]["inventory"], "Альбом 46, № 4")
         self.assertEqual(index["R267398"]["record_ids"], "UFR267398a UFR267398b")
         self.assertEqual(index["R1197572"]["record_ids"], "P837426")
+        self.assertEqual(index["R255930"]["author_original"], "Кислов Фёдор Иванович")
+        self.assertEqual(index["R670804"]["author_original"], "Кислов")
+        self.assertEqual(index["R670804"]["author_url"], "https://photo.rgakfd.ru/object/37438")
+        self.assertNotEqual(index["R255930"]["author_url"], index["R670804"]["author_url"])
+        self.assertFalse(index["R264546"]["author_original"])
+        self.assertFalse(index["R264546"]["author_url"])
+        self.assertEqual(sum(bool(r["author_original"]) for r in rows), 90)
         row = index["R267398"]
         pubs = {row["url"]: set(row["record_ids"].split())}
         for change in ({"record_ids": "UFR267398a"}, {"status": "unplaced"},
-                       {"year_to": "1980"}, {"site_lat": "54.79"}, {"url": "https://example.com"}):
+                       {"year_to": "1980"}, {"site_lat": "54.79"}, {"url": "https://example.com"},
+                       {"author_original": "Example", "author_url": ""},
+                       {"author_original": "", "author_url": "https://photo.rgakfd.ru/object/1"},
+                       {"author_original": "Example", "author_url": "https://photo.rgakfd.ru/photo/1"}):
             with self.assertRaises(ValueError):
                 list(atlas.rgakfd.checked([dict(row, **change)], pubs, set()))
 
@@ -239,6 +268,8 @@ class TestAtlas(unittest.TestCase):
             atlas.install(db, self.rows, self.groups, atlas.publications(self.rows, links))
             n = db.execute("SELECT COUNT(*) FROM rgakfd_mapped WHERE archive_id='R267398'").fetchone()[0]
             self.assertEqual(n, 2)
+            self.assertEqual(db.execute("SELECT DISTINCT author_original FROM rgakfd_mapped "
+                                        "WHERE archive_id='R256762'").fetchall(), [("Великжанин Леонид Андреевич",)])
             self.assertFalse(db.execute("SELECT archive_id FROM rgakfd_review JOIN rgakfd_links USING(archive_id)").fetchall())
             self.assertEqual(db.execute("SELECT COUNT(*) FROM rgakfd_index").fetchone()[0], len(read_csv("rgakfd-index.csv")))
             with tempfile.TemporaryDirectory() as tmp:
