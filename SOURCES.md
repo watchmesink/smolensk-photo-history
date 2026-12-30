@@ -17,7 +17,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | Issue | First records to check |
 |---|---|
 | [#1. Amelin’s book](https://github.com/watchmesink/smolensk-photo-history/issues/1) | Station and railway, pp. 369–383 of the first edition |
-| [#2. Imperial visit in 1912](https://github.com/watchmesink/smolensk-photo-history/issues/2) | [Novo-Peterburgskaya Street](https://photo.rgakfd.ru/photo/1084070) and neighboring archive records |
+| [#2. Imperial visit in 1912](https://github.com/watchmesink/smolensk-photo-history/issues/2) | [Arrival and two views of Novo-Peterburgskaya Street](base/methods/imperial-visit/) with 18 archive references and camera estimates |
 | [#3. Trains by Gorodyanka](https://github.com/watchmesink/smolensk-photo-history/issues/3) | [Fortepan](https://fortepan.hu/hu/photos/?id=257793), [Sobory](https://sobory.ru/photo/374795) |
 | [#4. Construction in 1929–1935](https://github.com/watchmesink/smolensk-photo-history/issues/4) | [СОМ 12862/1](https://goskatalog.ru/portal/#/collections?id=6609965) through [15](https://goskatalog.ru/portal/#/collections?id=6609979), [index of both albums](base/construction-index.csv) |
 | [#5. Cathedral Hill](https://github.com/watchmesink/smolensk-photo-history/issues/5) | [Four exposures from May 1943](https://photo.rgakfd.ru/photo/1200496). Look for a building plan on the Krasny Ruchey side |
@@ -29,7 +29,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#11. Two Dnieper crossings](https://github.com/watchmesink/smolensk-photo-history/issues/11) | [Smolensk regional archive, PDF page 7](https://gaso-smolensk.ru/wp-content/uploads/2025/05/3.-vozrozhdenie-iz-pepla.pdf#page=7) and [Savin’s 1943 view](https://nat.museum-digital.de/object/935276) |
 | [#12. Bubleika Tower](https://github.com/watchmesink/smolensk-photo-history/issues/12) | [October 1943, 0-154718](https://photo.rgakfd.ru/photo/264316) and [a similar view](https://pastvu.com/p/1418407) across the same ruins |
 | [#13. Cinema entrance](https://github.com/watchmesink/smolensk-photo-history/issues/13) | [Children at a cinema in 1943](https://photo.rgakfd.ru/photo/256780), [prewar entrance](https://pastvu.com/p/2247770) and local cinema listings |
-| [#14. A gap in a Romanov album](https://github.com/watchmesink/smolensk-photo-history/issues/14) | Identify [0314](https://www.flickr.com/photos/193005003@N06/52442812232/in/album-72177720303064757/) and [0315](https://www.flickr.com/photos/193005003@N06/52443813905/in/album-72177720303064757/) between two known Smolensk views, 1912 |
+| [#14. A gap in a Romanov album](https://github.com/watchmesink/smolensk-photo-history/issues/14) | [Two family albums](base/methods/imperial-visit/albums.md) with 39 item links and a way to test where the printed sheets begin |
 | [#15. Postcards from a fire tower](https://github.com/watchmesink/smolensk-photo-history/issues/15) | Compare [СОМ 14947/427](https://goskatalog.ru/portal/#/collections?id=6610171) and [СОМ 14947/428](https://goskatalog.ru/portal/#/collections?id=6611046) with the two Zadneprovye panels in the seed |
 | [#16. The bishops’ burial chamber](https://github.com/watchmesink/smolensk-photo-history/issues/16) | Check [RGAKFD П-2930](https://photo.rgakfd.ru/photo/1200488) against the historical descriptions of the two cathedrals and the portraits behind the monuments |
 | [#17. Two station buildings](https://github.com/watchmesink/smolensk-photo-history/issues/17) | Find a measurement of the Riga–Oryol building for [four exposures from 1943](base/methods/station/) |
@@ -72,6 +72,10 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#54. Early prints in two museums](https://github.com/watchmesink/smolensk-photo-history/issues/54) | Compare [СОМ 20362 and the St Petersburg XII inventory](base/README.md#early-prints-in-smolensk-and-st-petersburg), including conflicting titles for the same view |
 | [#55. Amelin’s postwar albums](https://github.com/watchmesink/smolensk-photo-history/issues/55) | Trace [a 1968 graduation album or the forum collections](base/methods/old-smolensk/#three-traps-when-counting) through the 1970s, checking reprinted postcards. |
 | [#56. The two railway yards](https://github.com/watchmesink/smolensk-photo-history/issues/56) | [Eisenbahnstiftung’s 30 search results](base/methods/station/east.md) include the main station, the East depot and a timber crossing. Match RVM prints to Aml and Waralbum. |
+| [#57. North and South airfields](https://github.com/watchmesink/smolensk-photo-history/issues/57) | Test airfield attributions against road and hangar layouts before assigning an aircraft view to the city. |
+| [#58. Hospitals and medical school](https://github.com/watchmesink/smolensk-photo-history/issues/58) | Distinguish the old municipal hospital and the medical school in the November 1943 survey. |
+| [#59. Kaliningrad holdings](https://github.com/watchmesink/smolensk-photo-history/issues/59) | Find the street views in Arkashev’s liberation panoramas and the occupation photographs kept with them. |
+| [#60. The 1912 exhibition](https://github.com/watchmesink/smolensk-photo-history/issues/60) | [Nine views and three museum leads](base/methods/exhibition/) near the former Molokhov Gate. |
 
 ## Russian state archives
 

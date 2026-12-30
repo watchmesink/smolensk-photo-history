@@ -138,6 +138,7 @@ def museum_items(query):
     if not q:
         return []
     q = re.sub(r"^(?:(?:smz kp|смз кп|som|сом) |(?:гнима (?:нф[ -])?оф|gnima (?:nf[ -])?of)[ -])", "", q)
+    q = re.sub(r"^(?:км\s*оф|km\s*of)\s*[-– ]\s*(?=\d)", "", q)
     q = re.sub(r"^(?:кгом|kgom)\s*1\s*[-– ]\s*(?=\d)", "", q)
     # St Petersburg registers each print separately. XII is the inventory section.
     q = re.sub(r"^(?:(?:гми спб|gmi spb)\s+(?:инв\.\s*№\s*[-–]?\s*)?)?xii(?=\s*[-–/]|$)", "XII", q)
