@@ -79,6 +79,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 
 ## Russian state archives
 
+- The [Central Archive of the Russian Ministry of Defense](base/methods/okh/) has two related wartime photograph files. The [viewer register](base/methods/okh/pages.csv) lists 175 page positions. In ЦАМО РФ ф. 500 оп. 12451 the description of file 560 identifies its photographs as prints from file 558.
 - The [Russian State Film and Photo Archive](https://photo.rgakfd.ru/) records photographers, dates and inventory numbers. Search both city and region descriptions. Check each catalog date independently. The [Smolensk inventory](base/rgakfd-index.csv) preserves 293 source descriptions. See the [placement checks and separate review layer](base/methods/rgakfd/).
 - The [State Archive of Contemporary History of Smolensk Region](https://archive-n.admin-smolensk.ru/deyatelnost/vystavki/album-1941-god-nachalo-vo/) identifies **Р-2736** as its photo collection. For a known match, compare [file 654, leaf 82, published as item 276](https://militera.org/books/pdf/docs/sb_bsd-smolenskaya-oblast.pdf#page=188) with [RGAKFD 0-153086](https://photo.rgakfd.ru/photo/264586), catalog ID `R264586`.
 - The [State Archive of Smolensk Region](https://gaso-smolensk.ru/ob-arhive/fondy/) also holds negatives, including wartime destruction and reconstruction. Look for photographer A. G. Liepinsh (А. Г. Лиепиньш). These are separate archives. Always give the archive name along with the collection number.
