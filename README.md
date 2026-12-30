@@ -2,9 +2,9 @@
 
 Explore **Smolensk through 1979** on a single map layer combining [PastVu](https://pastvu.com/) with photographs from other collections. We prioritize prewar and World War II views and welcome photographs of reconstruction and everyday life through the 1970s. We keep links and metadata only.
 
-**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 6,480 map groups](base/atlas.csv) · [See additions](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
+**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 6,482 map groups](base/atlas.csv) · [See additions](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
 
-The [combined catalog](base/README.md#combined-map) has **6,675 mapped records in 6,480 groups** after grouping known copies. **6,058 groups have a bearing**. The [PastVu index](base/pastvu.csv) keeps every source page, including cards with missing coordinates or dates that may be too late. We mapped [24 originally unplaced PastVu cards](base/pastvu-placements.csv). These are included in the map and tracked separately from new photographs.
+The [combined catalog](base/README.md#combined-map) has **6,677 mapped records in 6,482 groups** after grouping known copies. **6,058 groups have a bearing**. The [PastVu index](base/pastvu.csv) keeps every source page, including cards with missing coordinates or dates that may be too late. We mapped [24 originally unplaced PastVu cards](base/pastvu-placements.csv). These are included in the map and tracked separately from new photographs.
 
 Run `python3 tools/atlas.py` to create a **SQLite database**, a GeoJSON layer and CSV files in `dist/`. The [data guide](base/README.md#combined-map) explains how to inspect groups with conflicting pins or dates.
 
@@ -78,15 +78,15 @@ The street lookup searches the [1941 street index](base/streets-1941.csv) by old
 
 ## What is in the catalog?
 
-Our current estimate is **1,544 distinct exposures** with no identified PastVu match in the [seed catalog](base/photos.csv). The count may change when fuller prints surface, as the [freight yard comparison](base/methods/viaduct/#two-views-of-the-freight-yard) illustrates. Its [2,565 publication records](base/publications.csv) include reprints. One album page can also hold multiple exposures.
+Our current estimate is **1,546 distinct exposures** with no identified PastVu match in the [seed catalog](base/photos.csv). The count may change when fuller prints surface, as the [freight yard comparison](base/methods/viaduct/#two-views-of-the-freight-yard) illustrates. Its [2,567 publication records](base/publications.csv) include reprints. One album page can also hold multiple exposures.
 
 | Period | PastVu map records | Additional photographs |
 |---|---:|---:|
-| Through 1940 | 1,537 | 250 |
+| Through 1940 | 1,537 | 252 |
 | 1941–1945 | 1,577 | 1,107 |
 | 1946–1979 | 1,969 | 141 |
 | Spanning those periods | 24 | 46 |
-| **Total** | **5,107** | **1,544** |
+| **Total** | **5,107** | **1,546** |
 
 See [periods](base/periods.csv) and [decades](base/decades.csv) for the full breakdown. An uncertain date counts once. PastVu lists [5,160 mapped photographs](https://pastvu.com/ps?f=r!380_geo!1_s!5_t!1_y!1826!1979) whose dates overlap this range. The table excludes 53 records whose latest possible year is 1980 or later. We also check unplaced records for duplicates.
 

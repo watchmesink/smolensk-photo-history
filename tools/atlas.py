@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 from itertools import combinations
 from pathlib import Path
 
+import rgakfd
 from check import ROOT, check, inside, link, need, read_csv, wording
 from pastvu_pairs import components, ends, read_pairs
 
@@ -292,6 +293,7 @@ def install(db, records, groups, links):
     db.executemany("INSERT INTO atlas_notes VALUES (?,?,?,?,?,?)",
                    ((k, axis, r["assessment"], r["preferred_id"] or None, r["summary"], r["section"])
                     for (k, axis), r in reviews().items()))
+    rgakfd.install(db)
     need(not db.execute("PRAGMA foreign_key_check").fetchall(), "Broken atlas reference")
     missing = db.execute("""SELECT id FROM atlas_records LEFT JOIN atlas_publications
                           ON id=record_id WHERE record_id IS NULL LIMIT 1""").fetchone()
@@ -322,6 +324,7 @@ def main():
         db = sqlite3.connect(folder / "smolensk.sqlite")
         try:
             install(db, records, groups, publications(records, read_csv("publications.csv")))
+            rgakfd.write_review(db, folder / "rgakfd-review.geojson")
             need(db.execute("PRAGMA integrity_check").fetchone() == ("ok",), "SQLite integrity check failed")
         finally:
             db.close()

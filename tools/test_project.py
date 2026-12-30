@@ -126,6 +126,24 @@ class TestAtlas(unittest.TestCase):
             self.assertEqual((p["url"], p["pin_type"], p["azimuth"]), (row["url"], "scene", None))
             self.assertIn(row["inventory"], p["locator"])
 
+    def test_rgakfd(self):
+        rows = read_csv("rgakfd-index.csv")
+        index = {r["archive_id"]: r for r in rows}
+        self.assertEqual(len(index), len(rows))
+        self.assertGreaterEqual(len(index), 293)
+        self.assertEqual(index["R256822"]["date_text"], "октябрь 12943")
+        self.assertFalse(index["R256822"]["year_from"])
+        self.assertEqual(index["R1199506"]["date_text"], "05.943")
+        self.assertEqual(index["R476844727"]["inventory"], "Альбом 46, № 4")
+        self.assertEqual(index["R267398"]["record_ids"], "UFR267398a UFR267398b")
+        self.assertEqual(index["R1197572"]["record_ids"], "P837426")
+        row = index["R267398"]
+        pubs = {row["url"]: set(row["record_ids"].split())}
+        for change in ({"record_ids": "UFR267398a"}, {"status": "unplaced"},
+                       {"year_to": "1980"}, {"site_lat": "54.79"}, {"url": "https://example.com"}):
+            with self.assertRaises(ValueError):
+                list(atlas.rgakfd.checked([dict(row, **change)], pubs, set()))
+
     def test_no_invented_coordinates_or_bearings(self):
         raw = read_csv("pastvu.csv")
         unplaced = next(x for x in raw if x["cid"] == "1653583")
@@ -202,6 +220,19 @@ class TestAtlas(unittest.TestCase):
         db = sqlite3.connect(":memory:")
         try:
             atlas.install(db, self.rows, self.groups, atlas.publications(self.rows, links))
+            n = db.execute("SELECT COUNT(*) FROM rgakfd_mapped WHERE archive_id='R267398'").fetchone()[0]
+            self.assertEqual(n, 2)
+            self.assertFalse(db.execute("SELECT archive_id FROM rgakfd_review JOIN rgakfd_links USING(archive_id)").fetchall())
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM rgakfd_index").fetchone()[0], len(read_csv("rgakfd-index.csv")))
+            with tempfile.TemporaryDirectory() as tmp:
+                out = Path(tmp) / "sites.geojson"
+                atlas.rgakfd.write_review(db, out)
+                sites = json.loads(out.read_text("utf-8"))["features"]
+                self.assertEqual(len(sites), db.execute("SELECT COUNT(*) FROM rgakfd_review").fetchone()[0])
+                for s in sites:
+                    self.assertTrue(inside(*s["geometry"]["coordinates"]))
+                    self.assertEqual(s["properties"]["status"], "review")
+                    self.assertIsNone(s["properties"]["record_ids"])
             self.assertEqual(db.execute("PRAGMA integrity_check").fetchone(), ("ok",))
             self.assertEqual(db.execute("SELECT COUNT(*) FROM atlas_publications").fetchone()[0],
                              len(links) + 5238)
