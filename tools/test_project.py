@@ -295,12 +295,14 @@ class TestCatalog(unittest.TestCase):
                               ("4111", 3), ("4834", 52), ("4995", 8), ("5020", 14),
                               ("5067", 7), ("5071", 21), ("5073", 53), ("5214", 6),
                               ("5661", 89), ("5871", 13), ("6031", 21), ("6163", 13),
-                              ("6172", 6), ("9243", 70), ("9244", 34), ("13282", 23),
-                              ("13765", 49), ("14392", 84), ("14533", 74), ("14538", 220),
-                              ("14947", 475), ("14948", 293), ("15494", 86), ("15744", 10),
-                              ("17082", 27), ("18514", 11), ("18696", 42), ("20280", 34),
-                              ("21425", 40), ("22564", 45), ("30089", 115), ("35776", 18),
-                              ("36357", 367), ("36519", 31), ("37196", 45), ("38050", 21)]:
+                              ("6172", 6), ("9243", 70), ("9244", 34), ("13021", 7),
+                              ("13282", 23), ("13765", 49), ("14392", 84), ("14533", 74),
+                              ("14538", 220), ("14923", 12), ("14947", 475), ("14948", 293),
+                              ("15494", 86), ("15744", 10), ("17082", 27), ("18514", 11),
+                              ("18690", 13), ("18696", 42), ("19904", 4), ("20280", 34),
+                              ("20406", 1), ("21425", 40), ("22564", 45), ("30089", 115),
+                              ("35776", 18), ("36357", 367), ("36519", 31), ("37196", 45),
+                              ("38050", 21), ("38109", 11)]:
             self.assertEqual(len(museum_items(series)), total)
         self.assertEqual(museum_items("СОМ 14533/41")[0]["cited_by_pastvu"], "https://pastvu.com/p/787951")
         self.assertEqual(museum_items("ГНИМА ОФ-5661/175")[0]["compare_pastvu"], "https://pastvu.com/p/784271")
@@ -338,6 +340,38 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(len(museum_items("17082/24")[0]["cited_by_pastvu"].split()), 2)
         self.assertIn("18514/29", museum_items("18514/41")[0]["related_items"].split())
         self.assertIn("256682", museum_items("18514/19")[0]["bibliography"])
+
+    def test_occupation_print_register(self):
+        prints = read_csv("methods/postcards/prints.csv")
+        self.assertEqual([int(r["position"]) for r in prints], list(range(1, 35)))
+        self.assertEqual(Counter(r["status"] for r in prints),
+                         {"catalog": 10, "pastvu": 22, "unplaced": 2})
+        self.assertEqual(len({r["url"] for r in prints}), len(prints))
+        urls = {r["url"]: r["photo_id"] for r in read_csv("publications.csv")}
+        objects = {r["series"] + "/" + r["item"]: r for r in read_csv("museum-index.csv")}
+        candidates = set()
+        for r in prints:
+            self.assertEqual(bool(r["photo_id"]), r["status"] == "catalog")
+            self.assertEqual(bool(r["same_view_pastvu"]), r["status"] == "pastvu")
+            if r["photo_id"]:
+                self.assertEqual(urls[r["url"]], r["photo_id"])
+            for p in r["same_view_pastvu"].split():
+                self.assertRegex(p, r"^https://pastvu\.com/p/[0-9]+$")
+            candidates.update(r["compare_museum_only"].split())
+        self.assertEqual(len(candidates), 112)
+        self.assertTrue(candidates <= objects.keys())
+        for n in range(1, 13):
+            first = objects[f"14923/{n}"]
+            second = objects[f"13282/{n}"]
+            self.assertIn(f"13282/{n}", first["related_items"].split())
+            self.assertIn(f"14923/{n}", second["related_items"].split())
+            for row in (first, second):
+                a, b = map(float, row["dimensions_original"].replace(",", ".").split("х"))
+                self.assertEqual(a < b, n < 9)
+        self.assertNotEqual(objects["14923/10"]["place"], objects["13282/10"]["place"])
+        self.assertIn("760134", objects["13021/2"]["bibliography"])
+        self.assertEqual(objects["38109/3"]["lat"], "")
+        self.assertIn("Берлин", objects["38109/3"]["production_place_original"])
 
     def test_museum_provenance(self):
         self.assertEqual(museum_items("21951529")[0]["catalog_ids"], "C96147107")

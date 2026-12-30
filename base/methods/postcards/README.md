@@ -1,6 +1,23 @@
 # How to compare the occupation postcards
 
-The [museum index](../../museum-index.csv) contains **79 records** to check together. They include 23 prints in СОМ 13282, 18 in СМЗ КП 35776 and two runs of 30 and 8 in СОМ 14948. Some are reproductions made decades after the war. Matching inventory positions can identify candidates, but they do not prove that the images match.
+The [museum index](../../museum-index.csv) covers **128 objects in ten inventories** for this comparison. The [print register](prints.csv) checks 34 reproductions against PastVu and the main catalog. It links 112 museum descriptions to possible prints. A candidate in `compare_museum_only` still needs its own check.
+
+| Result for a public reproduction | Prints | How to use it |
+| --- | ---: | --- |
+| Same view found on PastVu | 22 | `same_view_pastvu` identifies matching views, including crops. Two PastVu numbers refer to one gate view. |
+| Already mapped in this catalog | 10 | `photo_id` leads to a pin and the evidence for its location. |
+| Place unresolved | 2 | Check the [market](https://ok.ru/smolenskgu/album/55711652970520/870590711064) and the [Dnieper bank](https://ok.ru/smolenskgu/album/55711652970520/870848854552). |
+
+`position` follows the reviewed album order. `number_read` records a number legible on a print. The inventory, issue number and sequence of the album can differ. The public reproduction and its PastVu or catalog link are one result. Multiple museum descriptions on the same row are alternative comparisons.
+
+## How to distinguish the sets
+
+- **Two runs of twelve subjects.** Compare [СОМ 14923/1](https://goskatalog.ru/portal/#/collections?id=6610462) through /12 with [СОМ 13282/1](https://goskatalog.ru/portal/#/collections?id=6609358) through /12. Both runs switch from horizontal to vertical proportions after item 8, judging by the dimensions in catalog order. The first run uses matte paper, the second glossy. The subjects follow the same order, but the church names at [14923/10](https://goskatalog.ru/portal/#/collections?id=6610810) and [13282/10](https://goskatalog.ru/portal/#/collections?id=6609531) conflict. The wording at /11 also differs about the direction of the view.
+- **A different order.** The thirteen objects in СОМ 18690 also use glossy paper. Items [12](https://goskatalog.ru/portal/#/collections?id=6611983), [11](https://goskatalog.ru/portal/#/collections?id=6611574), [10](https://goskatalog.ru/portal/#/collections?id=6612010) and [9](https://goskatalog.ru/portal/#/collections?id=6611948) give subjects 1, 2, 8 and 6 from the first two runs. Street clearance appears at /13. Compare the four [СОМ 19904](https://goskatalog.ru/portal/#/collections?id=6611205) cards for subjects 7, 9, 10 and 12.
+- **A possible numbering trap.** [Print 18](https://ok.ru/smolenskgu/album/55711652970520/870670143256) is upright and shows a round stove. [13282/18](https://goskatalog.ru/portal/#/collections?id=6609469) measures 8.5 × 11.2 in the catalog. Check the upright prints at [18690/3](https://goskatalog.ru/portal/#/collections?id=6611333) and [20406/1](https://goskatalog.ru/portal/#/collections?id=6611705), each 9 × 6. The catalog order of the dimensions is only a clue. All 18 СМЗ КП 35776 items give the same dimensions, whatever the subject.
+- **Large Berlin cards.** In СМЗ КП 38109 the first two items are photographs. The next nine give Berlin as the place of production. Test [the observer](https://goskatalog.ru/portal/#/collections?id=10709299) against [a man with binoculars](https://pastvu.com/p/900975) and [the grave](https://goskatalog.ru/portal/#/collections?id=10709239) against [a helmet on a cross by a temporary bridge](https://pastvu.com/p/900976). A place of manufacture does not locate a camera.
+- **Different translations.** The seven СОМ 13021 descriptions mention blackletter. The wording [«Тихая жизнь в смоленском соборе»](https://goskatalog.ru/portal/#/collections?id=6609657) could be a literal reading of *Stillleben*. [PastVu 760134](https://pastvu.com/p/760134) gives «Натюрморт» for a German card with objects left from the museum. Verify the original wording, icons and exhibits before attributing the museum copy.
+- **Later copies.** СОМ 14948 has 38 objects in the ranges 85–114 and 286–293. The entry at /87 explicitly mentions the time after the occupation. Compare the eight successive subjects at /92–99 and /286–293. [СОМ 14947/192](https://goskatalog.ru/portal/#/collections?id=6610463) is a German view of Nikolsky Gate amid much earlier material.
 
 For example, the German [view of the bridge](https://ok.ru/smolenskgu/album/55711652970520/870670144280) shows Lower St Nicholas Church on the opposite bank. The title of [13282/11](https://goskatalog.ru/portal/#/collections?id=6609706) suggests a view *from* that church. The name alone could put the camera across the river.
 
@@ -24,6 +41,13 @@ python3 tools/catalog.py --series 13282/1-23
 python3 tools/catalog.py --series 35776/1-18
 python3 tools/catalog.py --series 14948/85-114
 python3 tools/catalog.py --series 14948/286-293
+python3 tools/catalog.py --series 14923/1-12
+python3 tools/catalog.py --series 18690/1-13
+python3 tools/catalog.py --series 38109/3-11
+python3 tools/catalog.py --series 13021/1-7
+python3 tools/catalog.py --series 19904/1-4
+python3 tools/catalog.py --series 20406/1
+python3 tools/catalog.py --series 14947/192
 ```
 
 The bibliography column points to a print or another record to test. Record a match only when a source or a comparison of the actual composition supports it. The original museum title and proposed comparison remain separate even when they disagree. Do not copy the date of the print onto the original negative. The German photograph numbers, museum accession numbers and album order each follow their own sequence.

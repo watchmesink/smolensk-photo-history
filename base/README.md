@@ -109,7 +109,7 @@ Search the [index](construction-index.csv) with `python3 tools/catalog.py --albu
 
 ## Museum series
 
-The [museum index](museum-index.csv) lists 2,636 objects from 44 series. Search with `python3 tools/catalog.py --series 14392/8-11`, `--series 21951529`, `--series C96147107`, `--series P785693` or `--series Savin`. Use the first two columns to locate a run. A single negative may have prints in several series.
+The [museum index](museum-index.csv) lists 2,684 objects from 50 series. Search with `python3 tools/catalog.py --series 14392/8-11`, `--series 21951529`, `--series C96147107`, `--series P785693` or `--series Savin`. Use the first two columns to locate a run. A single negative may have prints in several series.
 
 | Issue | Series | Records | Possible scene identified | Direct PastVu citations |
 |---|---|---:|---:|---:|
@@ -157,7 +157,13 @@ The [museum index](museum-index.csv) lists 2,636 objects from 44 series. Search 
 | [#53](https://github.com/watchmesink/smolensk-photo-history/issues/53) | СОМ 14538, album of old Smolensk and the province | 220 | 126 | 0 |
 | [#53](https://github.com/watchmesink/smolensk-photo-history/issues/53) | СОМ 15494, fortress views and buildings | 86 | 75 | 0 |
 | [#53](https://github.com/watchmesink/smolensk-photo-history/issues/53) | СОМ 15744, prints cataloged as 1915 | 10 | 10 | 0 |
-| | **Total** | **2,636** | **1,622** | **89** |
+| [#27](https://github.com/watchmesink/smolensk-photo-history/issues/27) | СОМ 14923, twelve captured German postcards | 12 | 10 | 0 |
+| [#27](https://github.com/watchmesink/smolensk-photo-history/issues/27) | СОМ 18690, German cards including the House of Teachers | 13 | 9 | 0 |
+| [#27](https://github.com/watchmesink/smolensk-photo-history/issues/27) | СМЗ КП 38109, two photographs and nine Berlin cards | 11 | 4 | 0 |
+| [#27](https://github.com/watchmesink/smolensk-photo-history/issues/27) | СОМ 13021, German captions in blackletter | 7 | 3 | 0 |
+| [#27](https://github.com/watchmesink/smolensk-photo-history/issues/27) | СОМ 19904, bridge, street works, church and ruins | 4 | 3 | 0 |
+| [#27](https://github.com/watchmesink/smolensk-photo-history/issues/27) | СОМ 20406, the fortress through ruins | 1 | 0 | 0 |
+| | **Total** | **2,684** | **1,651** | **89** |
 
 The [2021 State Catalog snapshot](https://github.com/infoculture/goscatalogru/tree/b5098b2dabda9e5e81b63eed6ba8606294166e1e) provides the inventory numbers, dates of objects, titles, dimensions and author fields. The first four series cover items dated from the 1940s through 1979. The index includes all 45 early views in 22564 and all of 38050 except no. 11 from the late 1980s. All 293 objects in 14948 are included for comparison. In this series a later print may bear a much earlier image. For 14392 we kept items 1–94 and 179–184 where available. For 13765 we used 1–37 and 170–181, for 20280 items 1–34 and for 6031 the 21 available records in 31–52. All records from 18696, 36357 and 36519 are included, even those showing artifacts or places beyond Smolensk. For 9243 and 9244 we included every available entry. Items 9243/25, 9243/26 and 36357/255 are absent from this snapshot. Series 21425, 5214 and 5067 include all available entries. For НФ-ОФ-668 we kept only the Rachevka flood item. The other two titles describe plans of a technical school. The live catalog can change. A publication date only bounds the original photograph.
 
@@ -165,10 +171,10 @@ The [2021 State Catalog snapshot](https://github.com/infoculture/goscatalogru/tr
 - `cited_by_pastvu` identifies PastVu pages linking the exact catalog ID in the source field. Check caption conflicts such as [Kaverznev 229](https://goskatalog.ru/portal/#/collections?id=10459769) and [the west facade](https://pastvu.com/p/784257).
 - `mentioned_by_pastvu` identifies 20 objects linked in descriptions. A reference can point to a different photograph. For example, [a prewar Agricultural Institute view](https://pastvu.com/p/231185) links to [the burned building in 1943](https://goskatalog.ru/portal/#/collections?id=29591476).
 - `catalog_ids` links to exposures whose publication references already include the museum URL. The strength of each identification is recorded in [the publication locator](publications.csv). A reference based on the caption and series can still require a print comparison.
-- `compare_pastvu` lists views to check by subject, series or author. Of the 1,622 provisional sites, 89 have direct PastVu source links and 6 appear in the catalog’s references. The descriptions identify 7 additional possible publications of the same view. Of the remaining **1,520 records to review**, 1,471 already have at least one suggested comparison. A blank comparison still requires a PastVu search.
+- `compare_pastvu` lists views to check by subject, series or author. Of the 1,651 provisional sites, 89 have direct PastVu source links and 6 appear in the catalog’s references. The descriptions identify 7 additional possible publications of the same view. Of the remaining **1,549 records to review**, 1,500 already have at least one suggested comparison. A blank comparison still requires a PastVu search.
 - `related_items` links groups with overlapping subjects within and across the series. `check_edition` suggests a possible bibliographic match. Confirm the original, attribution and printing details. Names and order can repeat across editions.
 
-[Compare 79 wartime postcard records](methods/postcards/) across СОМ 13282, СМЗ КП 35776 and two runs of СОМ 14948. The guide links to numbered prints, flags church names to verify and separates views of different crossings.
+[Compare 128 occupation-era subjects and later copies](methods/postcards/) in ten museum inventories with [34 published prints](methods/postcards/prints.csv). The guide links to numbered prints, flags church names to verify and separates views of different crossings.
 
 ### Reading PastVu links to museum records
 
