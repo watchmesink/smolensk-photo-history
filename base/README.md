@@ -109,7 +109,7 @@ Search the [index](construction-index.csv) with `python3 tools/catalog.py --albu
 
 ## Museum series
 
-The [museum index](museum-index.csv) lists 1,845 objects from 40 series. Search with `python3 tools/catalog.py --series 14392/8-11`, `--series 21951529`, `--series C96147107`, `--series P785693` or `--series Savin`. Use the first two columns to locate a run. A single negative may have prints in several series.
+The [museum index](museum-index.csv) lists 2,636 objects from 44 series. Search with `python3 tools/catalog.py --series 14392/8-11`, `--series 21951529`, `--series C96147107`, `--series P785693` or `--series Savin`. Use the first two columns to locate a run. A single negative may have prints in several series.
 
 | Issue | Series | Records | Possible scene identified | Direct PastVu citations |
 |---|---|---:|---:|---:|
@@ -153,15 +153,19 @@ The [museum index](museum-index.csv) lists 1,845 objects from 40 series. Search 
 | [#47](https://github.com/watchmesink/smolensk-photo-history/issues/47) | ГНИМА ОФ-4834, S. G. Shimansky in the 1950s | 52 | 49 | 8 |
 | [#47](https://github.com/watchmesink/smolensk-photo-history/issues/47) | ГНИМА НФ-ОФ-875, Shimansky’s 1955 records | 26 | 25 | 6 |
 | [#43](https://github.com/watchmesink/smolensk-photo-history/issues/43) | ГНИМА ОФ-1478, early postcards and reconstruction | 26 | 23 | 0 |
-| | **Total** | **1,845** | **1,027** | **89** |
+| [#53](https://github.com/watchmesink/smolensk-photo-history/issues/53) | СОМ 14947, Smolensk postcards and historical prints | 475 | 384 | 0 |
+| [#53](https://github.com/watchmesink/smolensk-photo-history/issues/53) | СОМ 14538, album of old Smolensk and the province | 220 | 126 | 0 |
+| [#53](https://github.com/watchmesink/smolensk-photo-history/issues/53) | СОМ 15494, fortress views and buildings | 86 | 75 | 0 |
+| [#53](https://github.com/watchmesink/smolensk-photo-history/issues/53) | СОМ 15744, prints cataloged as 1915 | 10 | 10 | 0 |
+| | **Total** | **2,636** | **1,622** | **89** |
 
 The [2021 State Catalog snapshot](https://github.com/infoculture/goscatalogru/tree/b5098b2dabda9e5e81b63eed6ba8606294166e1e) provides the inventory numbers, dates of objects, titles, dimensions and author fields. The first four series cover items dated from the 1940s through 1979. The index includes all 45 early views in 22564 and all of 38050 except no. 11 from the late 1980s. All 293 objects in 14948 are included for comparison. In this series a later print may bear a much earlier image. For 14392 we kept items 1–94 and 179–184 where available. For 13765 we used 1–37 and 170–181, for 20280 items 1–34 and for 6031 the 21 available records in 31–52. All records from 18696, 36357 and 36519 are included, even those showing artifacts or places beyond Smolensk. For 9243 and 9244 we included every available entry. Items 9243/25, 9243/26 and 36357/255 are absent from this snapshot. Series 21425, 5214 and 5067 include all available entries. For НФ-ОФ-668 we kept only the Rachevka flood item. The other two titles describe plans of a technical school. The live catalog can change. A publication date only bounds the original photograph.
 
 - `location_status=scene` gives a provisional subject location and the evidence to test. These are **research leads**. They never enter the exposure count or the main map export. Other records need a closer look at the medium, boundary or location. An entire street without a known segment has no pin.
 - `cited_by_pastvu` identifies PastVu pages linking the exact catalog ID in the source field. Check caption conflicts such as [Kaverznev 229](https://goskatalog.ru/portal/#/collections?id=10459769) and [the west facade](https://pastvu.com/p/784257).
-- `mentioned_by_pastvu` identifies 19 objects linked in descriptions. A reference can point to a different photograph. For example, [a prewar Agricultural Institute view](https://pastvu.com/p/231185) links to [the burned building in 1943](https://goskatalog.ru/portal/#/collections?id=29591476).
+- `mentioned_by_pastvu` identifies 20 objects linked in descriptions. A reference can point to a different photograph. For example, [a prewar Agricultural Institute view](https://pastvu.com/p/231185) links to [the burned building in 1943](https://goskatalog.ru/portal/#/collections?id=29591476).
 - `catalog_ids` links to exposures whose publication references already include the museum URL. The strength of each identification is recorded in [the publication locator](publications.csv). A reference based on the caption and series can still require a print comparison.
-- `compare_pastvu` lists views to check by subject, series or author. Of the 1,027 provisional sites, 89 have direct PastVu source links and 6 appear in the catalog’s references. The descriptions identify 7 additional possible publications of the same view. Of the remaining **925 records to review**, 877 already have at least one suggested comparison. A blank comparison still requires a PastVu search.
+- `compare_pastvu` lists views to check by subject, series or author. Of the 1,622 provisional sites, 89 have direct PastVu source links and 6 appear in the catalog’s references. The descriptions identify 7 additional possible publications of the same view. Of the remaining **1,520 records to review**, 1,471 already have at least one suggested comparison. A blank comparison still requires a PastVu search.
 - `related_items` links groups with overlapping subjects within and across the series. `check_edition` suggests a possible bibliographic match. Confirm the original, attribution and printing details. Names and order can repeat across editions.
 
 [Compare 79 wartime postcard records](methods/postcards/) across СОМ 13282, СМЗ КП 35776 and two runs of СОМ 14948. The guide links to numbered prints, flags church names to verify and separates views of different crossings.
@@ -198,6 +202,25 @@ The [citation table](museum-citations.csv) records 318 links between 300 PastVu 
 14. **Wartime damage and restoration.** Try `--series 819/9781-9807` for 27 records credited to Klepikov. Compare the 12 unidentified wall fragments with the six named sections in 5871/194–199, then test the pier orientation in [5871/204](https://goskatalog.ru/portal/#/collections?id=10993067). The title says northwest, [PastVu](https://pastvu.com/p/783630) says northeast, and [819/14907](https://goskatalog.ru/portal/#/collections?id=19058123) names a northeast pier. Separate the room, the pier and the negative.
 15. **Two inventories by the same photographer.** The 1950s records credited to Shimansky in 4834, 875 and 1478 include 92 items. The [vestibule](https://goskatalog.ru/portal/#/collections?id=9536546) may match [the version credited by PastVu](https://pastvu.com/p/1532759). The hall views 875/5 and 875/6 face opposite directions. Compare both against 4834/989 and 4834/990.
 16. **Identical names in different places.** The tuberculosis dispensary in [79/40](https://goskatalog.ru/portal/#/collections?id=19056723) is on Kommunalnaya. The [wartime photograph](https://pastvu.com/p/837426) shows an institution near Blonye. [GASO Р-3292](https://gaso-smolensk.ru/f-r-3292-oblastnoe-gosudarstvennoe-uchrezhdenie-zdravoohranenija-smolenskij-protivotuberkuleznyj-klinicheskij-dispanser-g-smolensk-1920-1941-1943-hhhh/) dates the interruption of the service. Consult administrative records for the move and avoid assigning all years to a single address.
+
+### Postcard editions and museum codes
+
+[Four Smolensk Museum Reserve inventories](https://github.com/watchmesink/smolensk-photo-history/issues/53) contribute 791 objects. The titles support 595 provisional sites. The other records include 56 outside the boundary, 25 with uncertain or non-photographic media, 34 naming a street without a secure point and 81 awaiting identification. None enters the exposure total through the title alone.
+
+The acquisition number in `inventory`, such as СОМ 14947/1, can differ from the museum’s `inventory_code`, such as Ф/ 286. The public catalog ID in the URL and the register number are two further identifiers. `production_place_original` is where the museum records production of the item. `technique_original` includes the medium and materials. Check these separately from the place and date of photography. Inventory codes may recur at other institutions.
+
+```sh
+python3 tools/catalog.py --series 'Ф/266-286'
+python3 tools/catalog.py --series 'Ф/560'
+python3 tools/catalog.py --series 'Germany collotype'
+python3 tools/catalog.py --series '14947/188-193'
+```
+
+- **Gallery or hospital.** In inventory order, [Ф/266](https://goskatalog.ru/portal/#/collections?id=6610969) begins a run of 21 Tenisheva Museum items. The last, [Ф/286](https://goskatalog.ru/portal/#/collections?id=6610504), is the first record in acquisition order. The catalog corrects a Talashkino infirmary attribution to the vestibule of the museum in Smolensk. Compare [the three interiors](https://ok.ru/starysmole/album/885089852441/885165706521) with [other views](https://ok.ru/starysmole/album/885089852441/885165706265). A shared title cannot identify a room or match an exposure.
+- **Two items numbered 31.** The Veselukha Tower cards [14947/24](https://goskatalog.ru/portal/#/collections?id=6610192) and [14947/126](https://goskatalog.ru/portal/#/collections?id=6610818) carry the same printed number. Their museum dates and places of production differ. Check the publishers and the branches over the wall.
+- **A German card among earlier items.** The [Nikolsky Gate postcard Ф/560](https://goskatalog.ru/portal/#/collections?id=6610463) is cataloged as a 9 × 14 collotype from Germany, 1941–1943. Check both the prewar views and the [occupation comparisons](methods/postcards/). A later printing can use an earlier negative.
+- **Art reproductions.** Among the views of Nikolsky Gate in 14538, [item 79](https://goskatalog.ru/portal/#/collections?id=6609854) explicitly credits a drawing by V. Mushketov. The album also covers other cities. Test each item independently.
+- **Undated photographs.** The snapshot has no date for items 1–85 of 15494. Look for an independently dated printing. Avoid assigning the last item’s date to the whole collection.
 
 ### Examples from 1919 and the occupation
 

@@ -151,7 +151,17 @@ def museum_items(query):
         page = "https://pastvu.com/p/" + q[1:]
         return [r for r in rows if any(page in r[f].split() for f in
                 ("cited_by_pastvu", "mentioned_by_pastvu", "compare_pastvu"))]
+    photo_code = re.fullmatch(r"ф\s*/\s*(\d+)(?:\s*[-–]\s*(\d+))?", q)
+    if photo_code:
+        first, last = photo_code.groups()
+        matches = []
+        for r in rows:
+            field = re.fullmatch(r"ф\s*/\s*(\d+)", normalized(r["inventory_code"]))
+            if field and int(first) <= int(field[1]) <= int(last or first):
+                matches.append((int(field[1]), r))
+        return [r for _, r in sorted(matches, key=lambda pair: pair[0])]
     for alias, original in (("dorokhov", "дорохов"), ("savin", "савин"),
+                            ("germany", "германия"), ("collotype", "фототипия"),
                             ("klepikov", "клепиков"), ("kletnova", "клетнова"),
                             ("shimansky", "шиманский"), ("kaverznev", "каверзнев")):
         q = re.sub(r"\b" + alias + r"\b", original, q)
@@ -160,6 +170,7 @@ def museum_items(query):
         terms = normalized(" ".join([row[k] for k in (
             "series", "inventory", "topic", "place", "place_original", "title_original",
             "author_original", "date_original", "location_status", "check_edition", "url",
+            "inventory_code", "production_place_original", "technique_original", "dimensions_original",
             "cited_by_pastvu", "mentioned_by_pastvu", "compare_pastvu", "related_items", "note",
             "catalog_ids", "bibliography", "location_basis", "description_role")]))
         if all(t in terms for t in q.split()):
@@ -184,7 +195,11 @@ def print_museum(query, count=False, review=False):
                 print("  Possible scene ·", r["place"], r["lat"], r["lon"])
             else:
                 print(" ", r["location_status"])
-            for key, label in (("catalog_ids", "Catalog references"),
+            for key, label in (("inventory_code", "Inventory code"),
+                               ("production_place_original", "Production place"),
+                               ("technique_original", "Technique"),
+                               ("dimensions_original", "Recorded size"),
+                               ("catalog_ids", "Catalog references"),
                                ("cited_by_pastvu", "PastVu source"),
                                ("mentioned_by_pastvu", "PastVu description"),
                                ("description_role", "Role of the link"),
@@ -313,7 +328,7 @@ def main():
     parser.add_argument("--years", nargs=2, type=int, metavar=("FROM", "TO"))
     parser.add_argument("--book", metavar="TERMS", help="search eight book credits on PastVu")
     parser.add_argument("--overlap", metavar="TERMS", help="find candidate reprints by external ID, URL or PastVu ID")
-    parser.add_argument("--series", metavar="ITEM", help="find a museum number, range, place, title or URL")
+    parser.add_argument("--series", metavar="ITEM", help="find a museum number, range, imprint, production place, technique, title or URL")
     parser.add_argument("--review", action="store_true", help="with --series, only placed leads without a publication credit")
     parser.add_argument("--album", metavar="TOPIC", help="look up the two 1929–1935 construction albums")
     parser.add_argument("--street", metavar="NAME", help="look up names in the December 1941 street index")

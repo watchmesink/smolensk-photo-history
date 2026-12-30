@@ -64,6 +64,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#50. Wartime colour slides](https://github.com/watchmesink/smolensk-photo-history/issues/50) | Use [the 72-group index](base/methods/colour-slides/) to trace ruined streets, markets, river crossings and unidentified churches. Check Vitebsk and other towns where the seller’s location is doubtful. |
 | [#51. Infirmary and Red Cross photographs](https://github.com/watchmesink/smolensk-photo-history/issues/51) | Use [the two hospital sites](base/methods/infirmaries/) to compare ward numbers, institutions, classroom and dining room captions. Trace the original albums with GASO 1205 and the annual reports. |
 | [#52. Amelin family and tram views](https://github.com/watchmesink/smolensk-photo-history/issues/52) | [1970s album index](base/methods/tram/seventies/) with fleet numbers, publication credits, source pins and possible PastVu reprints |
+| [#53. Prewar postcards and reprints](https://github.com/watchmesink/smolensk-photo-history/issues/53) | [Four museum series](base/README.md#postcard-editions-and-museum-codes) with the Tenisheva gallery, City Duma in snow and views of the towers |
 
 ## Russian state archives
 

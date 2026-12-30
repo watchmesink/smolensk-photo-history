@@ -296,7 +296,8 @@ class TestCatalog(unittest.TestCase):
                               ("5067", 7), ("5071", 21), ("5073", 53), ("5214", 6),
                               ("5661", 89), ("5871", 13), ("6031", 21), ("6163", 13),
                               ("6172", 6), ("9243", 70), ("9244", 34), ("13282", 23),
-                              ("13765", 49), ("14392", 84), ("14533", 74), ("14948", 293),
+                              ("13765", 49), ("14392", 84), ("14533", 74), ("14538", 220),
+                              ("14947", 475), ("14948", 293), ("15494", 86), ("15744", 10),
                               ("17082", 27), ("18514", 11), ("18696", 42), ("20280", 34),
                               ("21425", 40), ("22564", 45), ("30089", 115), ("35776", 18),
                               ("36357", 367), ("36519", 31), ("37196", 45), ("38050", 21)]:
@@ -383,6 +384,27 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(museum_items("4995/636")[0]["location_status"], "check_medium")
         self.assertIn("1913", museum_items("1544/177")[0]["check_edition"])
 
+    def test_postcard_editions(self):
+        occupation, = museum_items("СОМ 14947/192")
+        self.assertEqual(occupation["catalog_id"], "6610463")
+        self.assertEqual(occupation["inventory_code"], "Ф/ 560")
+        self.assertEqual(occupation["production_place_original"], "Германия")
+        self.assertIn("фототипия", occupation["technique_original"])
+        self.assertIn(occupation, museum_items("Ф/560"))
+        museum_run = museum_items("Ф/ 266–286")
+        self.assertEqual(len(museum_run), 21)
+        self.assertEqual(museum_run[0]["item"], "293")
+        self.assertEqual(museum_run[-1]["item"], "1")
+        self.assertEqual({q["series"] for q in museum_run}, {"14947"})
+        self.assertIn(occupation, museum_items("germany collotype"))
+        self.assertIn("13282/20", occupation["related_items"].split())
+        self.assertIn("14947/192", museum_items("35776/8")[0]["related_items"].split())
+        self.assertEqual(museum_items("14538/79")[0]["location_status"], "check_medium")
+        self.assertEqual(museum_items("14538/14")[0]["location_status"], "outside_or_boundary")
+        self.assertEqual(museum_items("15744/31")[0]["place"], museum_items("14947/298")[0]["place"])
+        self.assertIn("14947/298", museum_items("15744/31")[0]["related_items"].split())
+        self.assertEqual(museum_items("15494/10")[0]["lat"], "")
+
     def test_museum_citations(self):
         links = read_csv("museum-citations.csv")
         keys = {(r["catalog_id"], r["pastvu_id"], r["field"]): r["relation"] for r in links}
@@ -424,7 +446,7 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(len(rows), len(keys))
         self.assertEqual(len(rows), len({r["catalog_id"] for r in rows}))
         self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 89)
-        self.assertEqual(sum(bool(r["mentioned_by_pastvu"]) for r in rows), 19)
+        self.assertEqual(sum(bool(r["mentioned_by_pastvu"]) for r in rows), 20)
         for key, r in keys.items():
             self.assertTrue(r["url"].endswith("?id=" + r["catalog_id"]))
             self.assertEqual(bool(r["lat"]), r["location_status"] == "scene")
