@@ -1025,6 +1025,46 @@ class TestCatalog(unittest.TestCase):
             self.assertTrue(5 <= int(r["tiles"]) <= 9)
         self.assertEqual(cards["T543282"]["atlas_id"], cards["T1895328"]["atlas_id"])
 
+    def test_postwar_tram(self):
+        rows = read_csv("methods/tram/postwar/cards.csv")
+        pairs = read_csv("methods/tram/postwar/matches.csv")
+        cards = {r["publication_id"]: r for r in rows}
+        self.assertEqual(len(cards), len(rows))
+        self.assertEqual(Counter(r["status"] for r in rows),
+                         {"pastvu": 71, "catalog": 7, "unplaced": 5, "film": 1})
+        self.assertFalse(set(cards) & {"T" + r["transphoto_id"]
+                                      for r in read_csv("methods/tram/seventies/cards.csv")})
+        self.assertEqual(Counter(r["relation"] for r in pairs),
+                         {"same": 71, "different": 1, "composite": 1, "panel": 2})
+        self.assertEqual(len({(r["publication_id"], r["pastvu_id"]) for r in pairs}), 75)
+        atlas_by_member = {m: r["id"] for r in read_csv("atlas.csv") for m in r["member_ids"].split()}
+        pubs = {r["publication_id"]: r["photo_id"] for r in read_csv("publications.csv")}
+        reviewed = {(r["external_id"], r["pastvu"]) for r in read_csv("overlap.csv")
+                    if r["check"] == "reviewed"}
+        matched = [r for r in pairs if r["relation"] in ("same", "composite")]
+        self.assertEqual(len({r["pastvu_id"] for r in matched}), 71)
+        self.assertEqual(len({atlas_by_member[r["pastvu_id"]] for r in matched}), 70)
+        self.assertEqual({r["publication_id"] for r in matched},
+                         {k for k, card in cards.items() if card["status"] == "pastvu"})
+        for k, card in cards.items():
+            self.assertEqual(card["url"], "https://transphoto.org/photo/" + k[1:] + "/")
+            self.assertTrue(card["source_date"] and card["evidence"])
+            if card["status"] == "catalog":
+                self.assertEqual(atlas_by_member[pubs[k]], card["atlas_id"])
+            if card["status"] in ("unplaced", "film"):
+                self.assertFalse(any(card[x] for x in ("atlas_id", "source_lat", "source_lon", "source_dir")))
+        for r in pairs:
+            k, p = r["publication_id"], r["pastvu_id"]
+            self.assertEqual(r["url"], cards[k]["url"])
+            self.assertEqual(r["pastvu_url"], "https://pastvu.com/p/" + p[1:])
+            self.assertEqual((k, r["pastvu_url"]) in reviewed, r in matched)
+            if r in matched:
+                self.assertEqual(atlas_by_member[p], cards[k]["atlas_id"])
+            self.assertTrue(r["evidence"] and int(r["sift_inliers"]) > 0)
+        self.assertNotEqual(cards["T406580"]["atlas_id"], cards["T1846401"]["atlas_id"])
+        self.assertEqual(cards["T2239484"]["atlas_id"], "P707028")
+        self.assertEqual(pubs["O851481084440"], "T1846080")
+
     def test_dorokhov(self):
         rows = read_csv("methods/tram/dorokhov.csv")
         series = museum_items("22564")

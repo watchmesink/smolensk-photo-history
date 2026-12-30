@@ -1,6 +1,6 @@
 # Checking 1970s tram photographs
 
-[54 album entries](cards.csv) · [Contribute a comparison](https://github.com/watchmesink/smolensk-photo-history/issues/52)
+[Track geometry and publication checks](comparisons.md) · [54 album entries](cards.csv) · [Contribute a comparison](https://github.com/watchmesink/smolensk-photo-history/issues/52)
 
 The [TransPhoto album](https://transphoto.org/articles/9196/) lists photographs and film stills together. This index uses the entries whose first displayed year falls in 1970–1979 on the [first](https://transphoto.org/articles/9196/?st=210), [middle](https://transphoto.org/articles/9196/?st=180) and [last](https://transphoto.org/articles/9196/?st=150) relevant pages on 29 December 2026. Page order may change. The individual card IDs identify the sample.
 

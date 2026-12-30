@@ -23,6 +23,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [Montages and original prints](methods/ashes/montages.csv) | [Historical layers](methods/ashes/) of 69 montages plus a parallel album. Check each date against the unblended print. |
 | [Wartime colour slides](methods/colour-slides/slides.csv) | [Cross-checks for two lists](methods/colour-slides/) with 13 repeated views and links to the seed catalog. |
 | [Trams before 1944](methods/tram/early/) | [69 listings](methods/tram/early/cards.csv), [73 PastVu comparisons](methods/tram/early/matches.csv) and four unresolved locations. |
+| [Trams after 1943](methods/tram/postwar/) | [84 listings through the 1960s](methods/tram/postwar/cards.csv) and [75 comparisons](methods/tram/postwar/matches.csv) including two parts of one panorama. |
 | [Tram album](methods/tram/seventies/cards.csv) | [1970s entries](methods/tram/seventies/) including two Amelin family photographs and six direct PastVu links. Separate from the seed. |
 | [streets-1941.csv](streets-1941.csv) | A transcription of street and place names in the municipal order of 13 December 1941, with separate German search hints. |
 | [periods.csv](periods.csv) | The four mutually exclusive groups are through 1940, 1941–1945, 1946–1979 and ranges crossing those boundaries. |
