@@ -29,7 +29,10 @@ The [script](reproduce.py) uses the [station projection model](../station/geomet
 ## Check the whole print first
 
 A full view and four details in the compilation (A0947–A0951) match one [vertical survey already on PastVu](https://pastvu.com/p/2584869). North is down. Check the river bend, the bridges and the street pattern in the overlap before recording any crop. A1008 also appears as [P604748](https://pastvu.com/p/604748). These six publications contribute **zero** new photographs.
+
 ## Reading the annotations on other aerial photographs
+
+[The airfield comparison](airfields.md) uses the marked prints to test a ruined hangar, the flying club and two Bundesarchiv sequences. The [15 records](airfields.csv) distinguish map controls and a provisional comparison from unresolved sites.
 
 A date alone is a poor way to identify an aerial photograph. The [KARTA album](../karta/) and the Smolensk I prints contain several views taken on 10 August 1941.
 
