@@ -77,6 +77,8 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#59. Kaliningrad holdings](https://github.com/watchmesink/smolensk-photo-history/issues/59) | Find the street views in Arkashev’s liberation panoramas and the occupation photographs kept with them. |
 | [#60. The 1912 exhibition](https://github.com/watchmesink/smolensk-photo-history/issues/60) | [Nine views and three museum leads](base/methods/exhibition/) near the former Molokhov Gate. |
 
+The [three German forum discussions](base/methods/german-forum/) have 170 attachments across 43 posts. Start with one location in [the register](base/methods/german-forum/register.csv). The 70 comparison points include the station, Frunze Street, the sports college and hospital photographs.
+
 ## Russian state archives
 
 - The [Central Archive of the Russian Ministry of Defense](base/methods/okh/) has two related wartime photograph files. The [viewer register](base/methods/okh/pages.csv) lists 175 page positions. In ЦАМО РФ ф. 500 оп. 12451 the description of file 560 identifies its photographs as prints from file 558.
