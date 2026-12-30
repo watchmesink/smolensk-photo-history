@@ -18,7 +18,9 @@ The groups are search aids. The year or date in `catalog_date` belongs to the so
 - The grave in [060](https://www.foto.karta.org.pl/nasze-zbiory/kolekcje/ok_0260_kleeberg_piotr,140189,zdjecie.html) is also [RGAKFD 0-325980](https://photo.rgakfd.ru/photo/264596). Compare the position of the helmet, the roof, the battlements and the bend in the wall. The two sources disagree about the year. The record in the seed is `R264596` with a 1941–1943 interval.
 - Compare [052](https://www.foto.karta.org.pl/nasze-zbiory/kolekcje/ok_0260_kleeberg_piotr,140193,zdjecie.html), [053](https://www.foto.karta.org.pl/nasze-zbiory/kolekcje/ok_0260_kleeberg_piotr,140160,zdjecie.html) and [054](https://www.foto.karta.org.pl/nasze-zbiory/kolekcje/ok_0260_kleeberg_piotr,140162,zdjecie.html) with [Government House in Minsk](https://waralbum.ru/252435/) and [the streetscape nearby](https://pastvu.com/p/239943). The tall wings, window spacing and monument differ from the [Smolensk House of Soviets](https://pastvu.com/p/794771). The frontal view gives the strongest evidence. The side and rear views remain provisional.
 
-## Where a location would help most
+## Testing the location of the quarters
+
+[The forest camp comparison](quarters.md) uses the SSO arrow, road directions, a guard hut and the spacing of barracks entrances. It also documents six PastVu placements and two additional views of the separate Army Group Centre quarters.
 
 [Issue 45](https://github.com/watchmesink/smolensk-photo-history/issues/45) covers the command post and the woodland quarters. The 51 entries in the `quarters` group include guards, barracks, tents, performances and personnel. There is no reason to assign all 51 the same pin.
 
