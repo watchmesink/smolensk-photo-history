@@ -74,7 +74,7 @@ python3 tools/catalog.py --overlap P1148142
 python3 tools/catalog.py --export
 ```
 
-The street lookup searches the [1941 street index](base/streets-1941.csv) by old name, occupation-era name or German search term. The album lookup pairs descriptions in the [1929–1935 construction albums](base/construction-index.csv). The series lookup checks [2,894 museum records](base/README.md#museum-series) for overlapping sources. Search [eight book credits and possible reprints](base/README.md#books-and-possible-reprints) by book, external URL or PastVu ID. The last command builds a CSV and a GeoJSON file in `dist/`. See the [field guide](CONTRIBUTING.md#search-near-a-camera-position) for details.
+The street lookup searches the [1941 street index](base/streets-1941.csv) by old name, occupation-era name or German search term. The album lookup pairs descriptions in the [1929–1935 construction albums](base/construction-index.csv). The series lookup checks [2,979 museum records](base/README.md#museum-series) for overlapping sources. Search [eight book credits and possible reprints](base/README.md#books-and-possible-reprints) by book, external URL or PastVu ID. The last command builds a CSV and a GeoJSON file in `dist/`. See the [field guide](CONTRIBUTING.md#search-near-a-camera-position) for details.
 
 ## What is in the catalog?
 
