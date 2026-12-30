@@ -296,13 +296,14 @@ class TestCatalog(unittest.TestCase):
                               ("5067", 7), ("5071", 21), ("5073", 53), ("5214", 6),
                               ("5661", 89), ("5871", 13), ("6031", 21), ("6163", 13),
                               ("6172", 6), ("9243", 70), ("9244", 34), ("13021", 7),
-                              ("13282", 23), ("13765", 49), ("14392", 84), ("14533", 74),
-                              ("14538", 220), ("14923", 12), ("14947", 475), ("14948", 293),
-                              ("15494", 86), ("15744", 10), ("17082", 27), ("18514", 11),
-                              ("18690", 13), ("18696", 42), ("19904", 4), ("20280", 34),
-                              ("20406", 1), ("21425", 40), ("22564", 45), ("30089", 115),
-                              ("35776", 18), ("36357", 367), ("36519", 31), ("37196", 45),
-                              ("38050", 21), ("38109", 11)]:
+                              ("13282", 23), ("13765", 49), ("14392", 84), ("14484", 14),
+                              ("14533", 74), ("14538", 220), ("14923", 12), ("14947", 475),
+                              ("14948", 293), ("15494", 86), ("15744", 10), ("16799", 13),
+                              ("17082", 27), ("18514", 11), ("18690", 13), ("18696", 42),
+                              ("19904", 4), ("20280", 34), ("20406", 1), ("21425", 40),
+                              ("22564", 45), ("30089", 115), ("35776", 18), ("36357", 367),
+                              ("36519", 31), ("37196", 45), ("38050", 21), ("38106", 14),
+                              ("38109", 11), ("38953", 8)]:
             self.assertEqual(len(museum_items(series)), total)
         self.assertEqual(museum_items("СОМ 14533/41")[0]["cited_by_pastvu"], "https://pastvu.com/p/787951")
         self.assertEqual(museum_items("ГНИМА ОФ-5661/175")[0]["compare_pastvu"], "https://pastvu.com/p/784271")
@@ -479,7 +480,7 @@ class TestCatalog(unittest.TestCase):
         keys = {r["series"] + "/" + r["item"]: r for r in rows}
         self.assertEqual(len(rows), len(keys))
         self.assertEqual(len(rows), len({r["catalog_id"] for r in rows}))
-        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 89)
+        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 90)
         self.assertEqual(sum(bool(r["mentioned_by_pastvu"]) for r in rows), 20)
         for key, r in keys.items():
             self.assertTrue(r["url"].endswith("?id=" + r["catalog_id"]))

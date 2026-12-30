@@ -109,7 +109,7 @@ Search the [index](construction-index.csv) with `python3 tools/catalog.py --albu
 
 ## Museum series
 
-The [museum index](museum-index.csv) lists 2,684 objects from 50 series. Search with `python3 tools/catalog.py --series 14392/8-11`, `--series 21951529`, `--series C96147107`, `--series P785693` or `--series Savin`. Use the first two columns to locate a run. A single negative may have prints in several series.
+The [museum index](museum-index.csv) lists 2,733 objects from 54 series. Search with `python3 tools/catalog.py --series 14392/8-11`, `--series 21951529`, `--series C96147107`, `--series P785693` or `--series Savin`. Use the first two columns to locate a run. A single negative may have prints in several series.
 
 | Issue | Series | Records | Possible scene identified | Direct PastVu citations |
 |---|---|---:|---:|---:|
@@ -163,7 +163,11 @@ The [museum index](museum-index.csv) lists 2,684 objects from 50 series. Search 
 | [#27](https://github.com/watchmesink/smolensk-photo-history/issues/27) | СОМ 13021, German captions in blackletter | 7 | 3 | 0 |
 | [#27](https://github.com/watchmesink/smolensk-photo-history/issues/27) | СОМ 19904, bridge, street works, church and ruins | 4 | 3 | 0 |
 | [#27](https://github.com/watchmesink/smolensk-photo-history/issues/27) | СОМ 20406, the fortress through ruins | 1 | 0 | 0 |
-| | **Total** | **2,684** | **1,651** | **89** |
+| [#16](https://github.com/watchmesink/smolensk-photo-history/issues/16) | СМЗ КП 38106, ten cathedral interiors and four outdoor photographs | 14 | 12 | 0 |
+| [#27](https://github.com/watchmesink/smolensk-photo-history/issues/27) | СОМ 16799, dated occupation photographs and bomb damage | 13 | 1 | 0 |
+| [#34](https://github.com/watchmesink/smolensk-photo-history/issues/34) | СМЗ КП 38953, buildings and streets after liberation | 8 | 4 | 1 |
+| [#8](https://github.com/watchmesink/smolensk-photo-history/issues/8) | СОМ 14484, the Dnieper crossings and city ruins | 14 | 4 | 0 |
+| | **Total** | **2,733** | **1,672** | **90** |
 
 The [2021 State Catalog snapshot](https://github.com/infoculture/goscatalogru/tree/b5098b2dabda9e5e81b63eed6ba8606294166e1e) provides the inventory numbers, dates of objects, titles, dimensions and author fields. The first four series cover items dated from the 1940s through 1979. The index includes all 45 early views in 22564 and all of 38050 except no. 11 from the late 1980s. All 293 objects in 14948 are included for comparison. In this series a later print may bear a much earlier image. For 14392 we kept items 1–94 and 179–184 where available. For 13765 we used 1–37 and 170–181, for 20280 items 1–34 and for 6031 the 21 available records in 31–52. All records from 18696, 36357 and 36519 are included, even those showing artifacts or places beyond Smolensk. For 9243 and 9244 we included every available entry. Items 9243/25, 9243/26 and 36357/255 are absent from this snapshot. Series 21425, 5214 and 5067 include all available entries. For НФ-ОФ-668 we kept only the Rachevka flood item. The other two titles describe plans of a technical school. The live catalog can change. A publication date only bounds the original photograph.
 
@@ -171,7 +175,7 @@ The [2021 State Catalog snapshot](https://github.com/infoculture/goscatalogru/tr
 - `cited_by_pastvu` identifies PastVu pages linking the exact catalog ID in the source field. Check caption conflicts such as [Kaverznev 229](https://goskatalog.ru/portal/#/collections?id=10459769) and [the west facade](https://pastvu.com/p/784257).
 - `mentioned_by_pastvu` identifies 20 objects linked in descriptions. A reference can point to a different photograph. For example, [a prewar Agricultural Institute view](https://pastvu.com/p/231185) links to [the burned building in 1943](https://goskatalog.ru/portal/#/collections?id=29591476).
 - `catalog_ids` links to exposures whose publication references already include the museum URL. The strength of each identification is recorded in [the publication locator](publications.csv). A reference based on the caption and series can still require a print comparison.
-- `compare_pastvu` lists views to check by subject, series or author. Of the 1,651 provisional sites, 89 have direct PastVu source links and 6 appear in the catalog’s references. The descriptions identify 7 additional possible publications of the same view. Of the remaining **1,549 records to review**, 1,500 already have at least one suggested comparison. A blank comparison still requires a PastVu search.
+- `compare_pastvu` lists views to check by subject, series or author. Of the 1,672 provisional sites, 90 have direct PastVu source links and 6 appear in the catalog’s references. The descriptions identify 7 additional possible publications of the same view. Of the remaining **1,569 records to review**, 1,520 already have at least one suggested comparison. A blank comparison still requires a PastVu search.
 - `related_items` links groups with overlapping subjects within and across the series. `check_edition` suggests a possible bibliographic match. Confirm the original, attribution and printing details. Names and order can repeat across editions.
 
 [Compare 128 occupation-era subjects and later copies](methods/postcards/) in ten museum inventories with [34 published prints](methods/postcards/prints.csv). The guide links to numbered prints, flags church names to verify and separates views of different crossings.
@@ -230,6 +234,9 @@ python3 tools/catalog.py --series '14947/188-193'
 
 ### Examples from 1919 and the occupation
 
+- Ten cathedral interiors share a caption. Compare the four [smaller prints](https://goskatalog.ru/portal/#/collections?id=10709955) in СМЗ КП 38106/5–8 (7.5 × 6) with the six [larger prints](https://goskatalog.ru/portal/#/collections?id=10709787) in /9–14 (11 × 7.5). The print sizes may help find reprints. Use the doors, congregation and light to distinguish exposures.
+- Four captured cards in СОМ 16799 bear the date 29 December 1942. [One](https://goskatalog.ru/portal/#/collections?id=6611750) places the damage near Smolensk. The [cement store](https://goskatalog.ru/portal/#/collections?id=6611796) and [water tower](https://goskatalog.ru/portal/#/collections?id=6611723) still need independent locations.
+- [СМЗ КП 38953/3](https://goskatalog.ru/portal/#/collections?id=24213111) uses the later name Tukhachevskogo. [PastVu 1157850](https://pastvu.com/p/1157850) cites that very record under Dekabristov. For [СОМ 14484/18](https://goskatalog.ru/portal/#/collections?id=6609841), the pin identifies the [Narva barracks](https://www.smolensk-gov.ru/doc/129289) in the distance. Identify the bridge separately.
 - [СОМ 9243/68](https://goskatalog.ru/portal/#/collections?id=29591923) refers to a hotel basement. The [archive photograph](https://photo.rgakfd.ru/photo/267374) shows a bomb in front of the Smolensk hotel. Compare 9244/13, which mentions only a basement. Two pre-occupation views in the same inventory show [school no. 28](https://goskatalog.ru/portal/#/collections?id=6611153) and [the Catholic church](https://goskatalog.ru/portal/#/collections?id=6611375).
 - [СОМ 14392/8](https://goskatalog.ru/portal/#/collections?id=21951470) and [14392/9](https://goskatalog.ru/portal/#/collections?id=21951529) are the courtyard and street sides of a single house on 20 October 1919. The next two records have identical captions for a tiled stove. Determine whether the viewing angle changes. Check the [1919 apses](https://pastvu.com/p/355527) and [belfry](https://pastvu.com/p/355523) from the institute archive against 14392/16–17.
 - The [Hagen transfer](https://www.freundeskreis-hagen-smolensk.de/de/2011/10/02/fotos-von-dr-hanke-aus-salzburg-aus-den-jahren-194343-fur-das-staatliche-smolensker-museum/) includes nine color slides. The market scene is fourth in the gallery and eighth in the inventory. [V. Sergeyev](https://www.academia.edu/164829825), *Krai Smolensky*, 2026, no. 1, figs. 2–4, identifies 36519/1 and 36357/230–231 as 1942 photographs on Cathedral Hill. Hanke appears in one. Avoid assigning the whole collection to one photographer.
