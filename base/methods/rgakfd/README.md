@@ -25,7 +25,7 @@ We preserve the original date text, including `05.943` and `октябрь 12943
 - **[0-29035, a bond check in 1936](https://photo.rgakfd.ru/photo/936032).** The caption gives the venue of the check. The [plant history](https://kdmsmolensk.ru/history/) dates the Kalinin name to 1932. We use the [factory grounds](../construction/) south of Vitebskoye Highway. The window gives no secure room or direction.
 - **[0-29267, railway management](https://photo.rgakfd.ru/photo/968418)** and [the agricultural institute graduates](https://photo.rgakfd.ru/photo/861972) illustrate the risk of placing people at an employer's or school's address. Neither caption gives a venue. The [exam](https://photo.rgakfd.ru/photo/1033996), by contrast, merits checking at [the institute's former site](https://sciencelab.sgsha.ru/about/). We keep it in the separate review layer.
 
-Compare [wartime schools and public buildings](../institutions/), [medical institutions](../institutions/medical.md) and [the May market sequence](../market/). The archive's place field is a useful filter. It cannot resolve a suburb or a village by itself.
+Compare [the episcopal monuments in May 1943](tombs.md), [wartime schools and public buildings](../institutions/), [medical institutions](../institutions/medical.md) and [the May market sequence](../market/). The archive's place field is a useful filter. It cannot resolve a suburb or a village by itself.
 
 ## Reproduce the counts
 
