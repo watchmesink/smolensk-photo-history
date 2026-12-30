@@ -9,10 +9,17 @@ The index combines 21 records from the NAC partnership on Wikimedia Commons with
 | Result | References | Interpretation |
 |---|---:|---|
 | `on_pastvu` | 18 | A matching picture was found, including three without a map pin. |
-| `scene` | 1 | C79564682 records the blessing on the Dnieper. The camera position is unknown. |
+| `scene` | 2 | A0732 on Vitebskoye Highway and C79564682 at the blessing on the Dnieper. Both camera positions are unknown. |
 | `place_unknown` | 3 | City attribution without a defensible spot. |
 | `area_unconfirmed` | 3 | A meeting near Smolensk and two railway photographs. City limits remain unverified. |
-| `unchecked` | 1 | The title for 2-1742 resembles 2-1740. There is no frame comparison yet. |
+
+## Two moments on Vitebskoye Highway
+
+[Unit 2-1742](https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/5963569) and 2-1740 share a generic title about a ruined building. The number printed below [Aml’s](https://forum.smolensk.ws/viewtopic.php?p=10094095#p10094095) item **732** identifies a closer comparison. Search [publications.csv](../../publications.csv) for `A0732` to find items **195** (press clipping) and **196** (fuller print) of the same view. The catalog dates this unit to August 1941.
+
+The three women, staggered chimneys and fence also appear in [2-1884](https://commons.wikimedia.org/?curid=79564652) and [PastVu 921794](https://pastvu.com/p/921794). Compare the heads against the sloping brace beside the ruined house. In 2-1742 the women have moved relative to the fence. The first woman's face turns away and the figure behind her holds her arms differently. These are separate moments on the same road. Only the second record gives the day, 13 August.
+
+The scene pin follows that identified stretch of Vitebskoye Highway. The foreground supports a street assignment, but the missing roofs make a house number hard to establish. A wider view of the surviving distant buildings could help locate the photographer.
 
 ## Comparing a citation with the actual frame
 

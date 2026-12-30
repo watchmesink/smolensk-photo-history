@@ -30,7 +30,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | Which structure is visible? | [Dnieper bridges](methods/bridges/), [lower market](methods/market/), [eastern wall from the air](methods/aerial/), [two vertical aerial details](methods/vertical/), [a cropped postcard of the same wall](methods/east-wall/) |
 | Which address fits the period? | [Labor exchange before and after the move in 1943](methods/blonye/), [dormitory and two schools](methods/institutions/), [two hospitals before 1918](methods/infirmaries/) |
 | What if the caption is incomplete? | [Military hospital on Pokrovskaya Hill](methods/hospital/), [civilian hospital](methods/blonye/hospital.md), [October rally](methods/rally/), [city library and contact sheet](methods/err/) |
-| Can two plates share a source link? | [NAC references, the park ceremony and two Dnieper views](methods/nac/) |
+| Can two plates share a source link? | [NAC references, two moments on Vitebskoye Highway and two Dnieper views](methods/nac/) |
 
 ## Repeated PastVu records
 
@@ -256,5 +256,7 @@ The document gives German names in Cyrillic. A **?** and `reading_uncertain=true
 ## Sources
 
 Each primary publication links to a catalog entry, album, forum post or book. Use `locator` for the record number, panel, page or original caption. `source_original`, `place_original` and `collection_original` preserve names in the source language. English names are search aids. The seed preserves Russian field notes and historical spellings. Please write new research in English.
+
+`entries_including_repeats` in [sources.csv](sources.csv) counts records from the initial source surveys. A zero means that the catalog has links added during review without a separately inventoried set of records for that source. It does not imply the archive is empty.
 
 The source of the picture may differ from the publisher of a reproduction. Trace the photographer or archive separately where possible. Do not copy image files, private links or credentials into a report.
