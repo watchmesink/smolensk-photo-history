@@ -1,5 +1,7 @@
 # Four oblique views of the eastern wall
 
+For [three Soviet views and the wartime comparison](flights.md), see the clock corner, theater and cathedral measurements. The three undated views remain outside the count.
+
 In **A0542** the line of the wall changes direction twice across a snowy slope. The last square tower barely fits in the frame. How much does identifying that one tower change the estimated position of the aircraft?
 
 These four views come from [Aml’s compilation](https://forum.smolensk.ws/viewtopic.php?p=10094095#p10094095). Use the survey IDs in [publications.csv](../../publications.csv) to locate other editions. The numbers refer to the order in the survey. They are unrelated to the pagination of Amelin’s books. The broad 1941–1945 dates come from the collection. We have no flight log.
