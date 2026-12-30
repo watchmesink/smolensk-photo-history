@@ -19,6 +19,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [museum-citations.csv](museum-citations.csv) | Links in [PastVu sources and descriptions](#reading-pastvu-links-to-museum-records), including items outside the museum index. |
 | [construction-index.csv](construction-index.csv) | A subject index linking two museum albums from 1929–1935. It is separate from the photo count. |
 | [KARTA album](methods/karta/index.csv) | [Smolensk entries](methods/karta/) from the Piotr Kleeberg collection. Join the mapped rows by exposure ID and check the other place attributions. |
+| [Montages and original prints](methods/ashes/montages.csv) | [Historical layers](methods/ashes/) of 69 montages plus a parallel album. Check each date against the unblended print. |
 | [Wartime colour slides](methods/colour-slides/slides.csv) | [Cross-checks for two lists](methods/colour-slides/) with 13 repeated views and links to the seed catalog. |
 | [Tram album](methods/tram/seventies/cards.csv) | [1970s entries](methods/tram/seventies/) including two Amelin family photographs and six direct PastVu links. Separate from the seed. |
 | [streets-1941.csv](streets-1941.csv) | A transcription of street and place names in the municipal order of 13 December 1941, with separate German search hints. |

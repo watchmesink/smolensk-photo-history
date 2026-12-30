@@ -9,6 +9,8 @@ The skyline puts three photographs north of the river facing Cathedral Hill. A f
 | [A0275, second attachment](https://smolbattle.ru/threads/г-Смоленск-и-Смоленская-область-1941-1943гг.259/page-6#post-209595) | Above the same approach | 154° | 250 m |
 | A0445 | Northeast side of Cathedral Hill | 8° | 200 m |
 
+A [joint test with A0727](../ashes/#the-freight-yard) places A0139 about 20 m east of the estimate from the six views below. The heading and search radius hold. The catalog uses the joint result.
+
 Use the IDs to find the prints in [publications.csv](../../publications.csv). The dates come from the wartime album. The second publication of A0275 is filed with the same photograph.
 
 ## Distinguishing the photographs
