@@ -1,14 +1,14 @@
 collection,distinct_photos,primary_records,publications,entries_including_repeats,url,code,collection_original
-Public Smolensk albums on OK,594,357,841,12375,https://ok.ru/smolenskgu/albums,ok,Публичные альбомы о Смоленске в ОК
-Aml’s compilation on the Smolensk forum,526,488,567,1548,https://forum.smolensk.ws/viewtopic.php?p=10094095#p10094095,aml,"Aml, сводный альбом Смоленского форума"
+Public Smolensk albums on OK,596,358,843,12375,https://ok.ru/smolenskgu/albums,ok,Публичные альбомы о Смоленске в ОК
+Aml’s compilation on the Smolensk forum,527,489,569,1548,https://forum.smolensk.ws/viewtopic.php?p=10094095#p10094095,aml,"Aml, сводный альбом Смоленского форума"
 Russian State Film and Photo Archive (RGAKFD),146,143,146,254,https://photo.rgakfd.ru/,rgakfd,"РГАКФД, электронный каталог кинодокументов и фотодокументов"
+Photographs on postcard sheets and album pages,99,41,126,1047,https://ok.ru/smolenskgu/album/55108715806744/902126475800,leaf,Фрагменты альбомов открыток и листов
 "E. Drig and mefody, Smolensk 1941",99,13,100,148,https://web.archive.org/web/20130726180302/http://rkka.pskov.ru/Smolensk/smolensk.htm,rkka,"Е. Дриг и mefody, «Смоленск, 1941»"
-Photographs on postcard sheets and album pages,98,41,125,1047,https://ok.ru/smolenskgu/album/55108715806744/902126475800,leaf,Фрагменты альбомов открыток и листов
 SmolBattle local history discussions,70,34,70,272,https://smolbattle.ru/threads/г-Смоленск-и-Смоленская-область-1941-1943гг.259/,smolbattle,"SmolBattle, краеведческие темы"
-"Sobory.ru, catalog of Orthodox architecture",64,51,64,247,https://sobory.ru/article/?object=00471,sobory,"Народный каталог православной архитектуры, Соборы.ру"
+"Sobory.ru, catalog of Orthodox architecture",65,52,65,247,https://sobory.ru/article/?object=00471,sobory,"Народный каталог православной архитектуры, Соборы.ру"
 "Wikimedia Commons, Smolensk",59,38,79,769,https://commons.wikimedia.org/wiki/Category:History_of_Smolensk,commons,"Викисклад, Смоленск"
+Aml’s multi-image sheets,58,22,61,194,https://forum.smolensk.ws/viewtopic.php?p=10094095#p10094095,panels,"Aml, фрагменты составных листов"
 "SmolBattle, additional 1941–1943 discussion pages",58,47,58,150,https://smolbattle.ru/threads/г-Смоленск-и-Смоленская-область-1941-1943гг.259/,smolbattle_more,"SmolBattle, дополнительные страницы темы 1941–1943"
-Aml’s multi-image sheets,56,21,59,194,https://forum.smolensk.ws/viewtopic.php?p=10094095#p10094095,panels,"Aml, фрагменты составных листов"
 "V. L. Amelchenkov, The Smolensk Diocese during the Great Patriotic War",34,33,34,63,https://militera.org/books/pdf/research/amelchenkov_vl.pdf,eparchy,"В. Л. Амельченков, «Смоленская епархия в годы Великой Отечественной войны»"
 "Smolensk guidebook, 1957",28,28,29,39,https://www.etomesto.com/map/smolensk/1957/smolensk1957.pdf,1957,"Путеводитель по Смоленску, 1957"
 "My World, Your City’s History in Photographs",20,2,23,82,https://my.mail.ru/community/istorifoto/photo/52,my_mail,"Мой Мир, «История вашего города в фотографиях»"
@@ -54,6 +54,7 @@ Bridgeman Images,3,3,3,16,https://www.bridgemanimages.com/en/noartistknown/smole
 "Old Smolensk, archived local history articles",2,0,2,0,https://web.archive.org/web/20260214043018/https://old-smolensk.ru/?p=3260,oldsmol,"«Старый Смоленск», архивные копии краеведческих публикаций"
 "Archivogram, Russian museum collection records",2,0,2,0,https://archivogram.top/,archivogram,"Архивограм, описания российских музейных коллекций"
 "State Historical Museum, online catalog",2,0,2,0,https://catalog.shm.ru/,shm,"Государственный исторический музей, электронный каталог"
+"The Great Russian Album, family photographs",1,1,1,142,https://www.rusalbom.ru/photo/default/58199,rusalbom,Большой Русский Альбом
 "Andcvet collection, USSR",1,0,1,45,https://andcvet.narod.ru/USSR/06/asd1.html,andcvet,"Коллекция andcvet, СССР"
 "EtoRetro, Smolensk",1,0,1,40,https://etoretro.ru/city1772.htm,etoretro,"ЭтоРетро, Смоленск"
 "Views of Smolensk Province, and110",1,0,1,37,https://and110.ucoz.ru/gub/smol/03/asd01.html#0,and110,"Виды Смоленской губернии, and110"

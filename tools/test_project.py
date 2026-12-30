@@ -329,11 +329,12 @@ class TestCatalog(unittest.TestCase):
                               ("4111", 3), ("4834", 52), ("4995", 8), ("5020", 14),
                               ("5067", 7), ("5071", 21), ("5073", 53), ("5214", 6),
                               ("5661", 89), ("5871", 13), ("6031", 21), ("6163", 13),
-                              ("6172", 6), ("9243", 70), ("9244", 34), ("13021", 7),
-                              ("13282", 23), ("13765", 49), ("14392", 84), ("14484", 14),
-                              ("14533", 74), ("14538", 220), ("14923", 12), ("14947", 475),
-                              ("14948", 293), ("15494", 86), ("15744", 10), ("16799", 13),
-                              ("17082", 27), ("18514", 11), ("18690", 13), ("18696", 42),
+                              ("6172", 6), ("9243", 70), ("9244", 34), ("9725", 5),
+                              ("13021", 7), ("13282", 23), ("13765", 49), ("14392", 84),
+                              ("14484", 14), ("14533", 74), ("14538", 220), ("14923", 12),
+                              ("14947", 475), ("14948", 293), ("15494", 86), ("15744", 10),
+                              ("16799", 13), ("17082", 27), ("18514", 11), ("18690", 13),
+                              ("18696", 42), ("19117", 2), ("19210", 8), ("19262", 3),
                               ("19904", 4), ("20280", 34), ("20362", 23), ("20406", 1),
                               ("21425", 40), ("22564", 45), ("30089", 115), ("35776", 18),
                               ("36357", 367), ("36519", 31), ("37196", 45), ("38050", 21),
@@ -407,6 +408,21 @@ class TestCatalog(unittest.TestCase):
         self.assertIn("760134", objects["13021/2"]["bibliography"])
         self.assertEqual(objects["38109/3"]["lat"], "")
         self.assertIn("Берлин", objects["38109/3"]["production_place_original"])
+
+    def test_kaliningrad_inventory(self):
+        items = museum_items("КГОМ1-9725/79–85")
+        self.assertEqual(items, museum_items("FN-5509–5515"))
+        self.assertEqual(items, museum_items("KGOM1-9725/79-85"))
+        self.assertEqual([r["item"] for r in items], ["79", "81", "85"])
+        self.assertEqual(items[:1], museum_items("ФН-5509"))
+        self.assertEqual(museum_items("ФН-550"), [])
+        self.assertEqual(museum_items("КГОМ1-19210/1")[0]["cited_by_pastvu"],
+                         "https://pastvu.com/p/1291513")
+        self.assertIn("6031/46", items[0]["related_items"].split())
+        self.assertIn("9725/79", museum_items("6031/46")[0]["related_items"].split())
+        self.assertEqual(items[1]["lat"], "")
+        self.assertEqual(items[2]["issue"], "59")
+        self.assertIn(items[2], museum_items("Arkashev"))
 
     def test_st_petersburg_inventory(self):
         both = museum_items("XII-2070–2071")
@@ -527,7 +543,7 @@ class TestCatalog(unittest.TestCase):
         keys = {r["series"] + "/" + r["item"]: r for r in rows}
         self.assertEqual(len(rows), len(keys))
         self.assertEqual(len(rows), len({r["catalog_id"] for r in rows}))
-        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 105)
+        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 108)
         self.assertEqual(sum(bool(r["mentioned_by_pastvu"]) for r in rows), 25)
         for key, r in keys.items():
             self.assertTrue(r["url"].endswith("?id=" + r["catalog_id"]))

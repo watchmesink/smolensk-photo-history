@@ -2,7 +2,7 @@
 
 Help find **photographs of Smolensk through 1979** that are missing from [PastVu](https://pastvu.com/). Every photograph gets a map pin. We prioritize prewar and World War II views and welcome photographs of reconstruction and everyday life through the 1970s. We keep links and metadata only.
 
-**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 1,519 photographs](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
+**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 1,524 photographs](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
 
 ## Contribute with an agent
 
@@ -66,19 +66,19 @@ python3 tools/catalog.py --overlap P1148142
 python3 tools/catalog.py --export
 ```
 
-The street lookup searches the [1941 street index](base/streets-1941.csv) by old name, occupation-era name or German search term. The album lookup pairs descriptions in the [1929–1935 construction albums](base/construction-index.csv). The series lookup checks [2,789 museum records](base/README.md#museum-series) for overlapping sources. Search [eight book credits and possible reprints](base/README.md#books-and-possible-reprints) by book, external URL or PastVu ID. The last command builds a CSV and a GeoJSON file in `dist/`. See the [field guide](CONTRIBUTING.md#search-near-a-camera-position) for details.
+The street lookup searches the [1941 street index](base/streets-1941.csv) by old name, occupation-era name or German search term. The album lookup pairs descriptions in the [1929–1935 construction albums](base/construction-index.csv). The series lookup checks [2,807 museum records](base/README.md#museum-series) for overlapping sources. Search [eight book credits and possible reprints](base/README.md#books-and-possible-reprints) by book, external URL or PastVu ID. The last command builds a CSV and a GeoJSON file in `dist/`. See the [field guide](CONTRIBUTING.md#search-near-a-camera-position) for details.
 
 ## What is in the catalog?
 
-Our current estimate is **1,519 distinct exposures** with no identified PastVu match in the [seed catalog](base/photos.csv). The count may change when fuller prints surface, as the [freight yard comparison](base/methods/viaduct/#two-views-of-the-freight-yard) illustrates. Its [2,529 publication records](base/publications.csv) include reprints. One album page can also hold multiple exposures.
+Our current estimate is **1,524 distinct exposures** with no identified PastVu match in the [seed catalog](base/photos.csv). The count may change when fuller prints surface, as the [freight yard comparison](base/methods/viaduct/#two-views-of-the-freight-yard) illustrates. Its [2,538 publication records](base/publications.csv) include reprints. One album page can also hold multiple exposures.
 
 | Period | PastVu map records | Additional photographs |
 |---|---:|---:|
 | Through 1940 | 1,537 | 250 |
-| 1941–1945 | 1,577 | 1,083 |
-| 1946–1979 | 1,970 | 140 |
+| 1941–1945 | 1,577 | 1,087 |
+| 1946–1979 | 1,970 | 141 |
 | Spanning those periods | 24 | 46 |
-| **Total** | **5,108** | **1,519** |
+| **Total** | **5,108** | **1,524** |
 
 See [periods](base/periods.csv) and [decades](base/decades.csv) for the full breakdown. An uncertain date counts once. PastVu lists [5,160 mapped photographs](https://pastvu.com/ps?f=r!380_geo!1_s!5_t!1_y!1826!1979) whose dates overlap this range. The table excludes 52 records whose latest possible year is 1980 or later. We also check unplaced records for duplicates.
 

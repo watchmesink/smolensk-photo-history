@@ -137,6 +137,7 @@ def museum_items(query):
     if not q:
         return []
     q = re.sub(r"^(?:(?:smz kp|смз кп|som|сом) |(?:гнима (?:нф[ -])?оф|gnima (?:nf[ -])?of)[ -])", "", q)
+    q = re.sub(r"^(?:кгом|kgom)\s*1\s*[-– ]\s*(?=\d)", "", q)
     # St Petersburg registers each print separately. XII is the inventory section.
     q = re.sub(r"^(?:(?:гми спб|gmi spb)\s+(?:инв\.\s*№\s*[-–]?\s*)?)?xii(?=\s*[-–/]|$)", "XII", q)
     code = re.fullmatch(r"(XII)(?:\s*[-–/]\s*(\d+)(?:\s*[-–]\s*(\d+))?\s*ф?)?", q)
@@ -156,16 +157,20 @@ def museum_items(query):
         page = "https://pastvu.com/p/" + q[1:]
         return [r for r in rows if any(page in r[f].split() for f in
                 ("cited_by_pastvu", "mentioned_by_pastvu", "compare_pastvu"))]
-    photo_code = re.fullmatch(r"ф\s*/\s*(\d+)(?:\s*[-–]\s*(\d+))?", q)
-    if photo_code:
+    # Resolve exact inventory codes separately from the museum's main register.
+    q = re.sub(r"^fn(?=[ –-]\s*\d)", "фн", q)
+    for prefix in (r"фн\s*[-– ]\s*", r"ф\s*/\s*"):
+        photo_code = re.fullmatch(prefix + r"(\d+)(?:\s*[-–]\s*(\d+))?", q)
+        if not photo_code:
+            continue
         first, last = photo_code.groups()
         matches = []
         for r in rows:
-            field = re.fullmatch(r"ф\s*/\s*(\d+)", normalized(r["inventory_code"]))
+            field = re.fullmatch(prefix + r"(\d+)", normalized(r["inventory_code"]))
             if field and int(first) <= int(field[1]) <= int(last or first):
                 matches.append((int(field[1]), r))
         return [r for _, r in sorted(matches, key=lambda pair: pair[0])]
-    for alias, original in (("dorokhov", "дорохов"), ("savin", "савин"),
+    for alias, original in (("arkashev", "аркашев"), ("dorokhov", "дорохов"), ("savin", "савин"),
                             ("germany", "германия"), ("collotype", "фототипия"),
                             ("klepikov", "клепиков"), ("kletnova", "клетнова"),
                             ("shimansky", "шиманский"), ("kaverznev", "каверзнев")):

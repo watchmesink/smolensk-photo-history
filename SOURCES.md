@@ -8,6 +8,10 @@ For #1 and #28 search [book credits and possible reprints](base/README.md#books-
 
 For #7–8, #19–22, #25–27 and #33–34 use the [museum index](base/README.md#museum-series). Run `python3 tools/catalog.py --series 30089/111` to see which publications, sites and inventory numbers need comparison.
 
+For [#59](https://github.com/watchmesink/smolensk-photo-history/issues/59) try `python3 tools/catalog.py --series 'KGOM1-9725/79-85'`. The Kaliningrad Regional Museum of History and Art holds three large prints by Vasily Arkashev. Compare sections of [his street panorama](https://pastvu.com/p/1333444) separately. Look up `КГОМ1-19210`, `КГОМ1-19117` and `КГОМ1-19262` for occupation photographs.
+
+In [The Great Russian Album](https://www.rusalbom.ru/photo/default/40465), a group portrait in 1955 preserves a distant view of the cathedral across a ravine. Compare the [1958 panorama](https://pastvu.com/p/421575). The adjoining [tower portrait](https://www.rusalbom.ru/photo/default/40466) needs a separate identification. Check the [slots in the parapet](base/methods/east-wall/towers.md) before assuming that both photographs were taken at the same stop.
+
 Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/issues) for the current status and comments. The table gives a starting point for each scope.
 
 | Issue | First records to check |
