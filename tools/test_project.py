@@ -312,7 +312,7 @@ class TestCatalog(unittest.TestCase):
         rows = read_csv("methods/colour-slides/slides.csv")
         self.assertEqual(len(rows), 72)
         self.assertEqual(Counter(r["status"] for r in rows),
-                         {"catalog": 38, "unplaced": 28, "pastvu": 3, "outside_lead": 3})
+                         {"catalog": 39, "unplaced": 25, "pastvu": 3, "outside_lead": 5})
         sources = {(p["photo_id"], p["url"]) for p in read_csv("publications.csv")}
         for source, count in (("album", 64), ("forum", 21)):
             position = source + "_position"
@@ -332,6 +332,25 @@ class TestCatalog(unittest.TestCase):
             self.assertEqual(bool(r["pastvu"]), r["status"] == "pastvu")
             for url in r["other_album_urls"].split() + r["pastvu"].split():
                 link(url)
+
+    def test_montage_sources(self):
+        primary = read_csv("methods/ashes/montages.csv")
+        other = read_csv("methods/ashes/parallel.csv")
+        atlas = {r["id"] for r in read_csv("atlas.csv")}
+        self.assertEqual([int(r["a_no"]) for r in primary], list(range(1, 70)))
+        self.assertEqual(sorted(int(r["b_no"]) for r in primary + other if r["b_no"]),
+                         list(range(1, 51)))
+        self.assertEqual(len({r["atlas_id"] for r in primary}), 68)
+        self.assertEqual(primary[35]["atlas_id"], primary[39]["atlas_id"])
+        for r in primary + other:
+            if r["atlas_id"]:
+                self.assertIn(r["atlas_id"], atlas)
+            if r.get("a_no"):
+                self.assertTrue(r["atlas_id"])
+                self.assertGreaterEqual(int(r["samples"]), 6)
+            for field in ("a_url", "b_url"):
+                if r.get(field):
+                    link(r[field])
 
     def test_examples(self):
         validate(self.photo, 99999, set(), set())
