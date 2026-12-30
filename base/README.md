@@ -5,7 +5,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | File | Unit and use |
 |---|---|
 | [atlas.csv](atlas.csv) | [Combined map](#combined-map), one display point per group of records. |
-| [pastvu-placements.csv](pastvu-placements.csv) | Independent locations for cards without a PastVu pin, with evidence and comparison links. See the [1912 platform](methods/imperial-visit/) and [the crafts exhibition](methods/exhibition/). |
+| [pastvu-placements.csv](pastvu-placements.csv) | Independent locations for cards without a PastVu pin, with evidence and comparison links. See the [1912 platform](methods/imperial-visit/), [crafts exhibition](methods/exhibition/) and [Profintern factory](methods/pastvu/factory.md). |
 | [pastvu.csv](pastvu.csv) | The Smolensk gallery snapshot, including unplaced and late-range cards. |
 | [photos.csv](photos.csv) | One row per exposure. Use `pin_type` to distinguish camera positions from scenes. |
 | [publications.csv](publications.csv) | One row per publication or panel. Join `photo_id` to `photos.id`. A single exposure can have many publications. A single URL can host several exposures. |
