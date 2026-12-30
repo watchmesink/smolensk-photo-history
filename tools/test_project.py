@@ -21,6 +21,40 @@ class TestCatalog(unittest.TestCase):
         self.photo = example("photo")
         self.report = example("report")
 
+    def test_old_smolensk(self):
+        from old_smolensk import BASE, lookup
+
+        rows = read_csv(BASE + "index.csv")
+        keys = {r["post"] for r in rows}
+        self.assertEqual(len(keys), len(rows))
+        for r in rows:
+            self.assertTrue(r["post"].isdigit())
+            self.assertIn(r["period"], ("prewar", "wartime", "postwar", "mixed"))
+            self.assertTrue(r["subject"].strip() and r["title_original"].strip())
+            self.assertRegex(r["archive_url"],
+                             r"^https://web\.archive\.org/web/\d{14}/https?://old-smolensk\.ru/\?p="
+                             + r["post"] + "$")
+            self.assertLessEqual(set(r["related_posts"].split()), keys - {r["post"]})
+            for f in ("related_posts", "forum_posts", "pastvu_ids", "goskatalog_ids", "issue"):
+                self.assertTrue(all(v.isdigit() for v in r[f].split()))
+            for j in r["journal_posts"].split():
+                self.assertRegex(j, r"^[a-z0-9_-]+/[0-9]+$")
+        start = 4
+        for ch in read_csv(BASE + "chapters.csv"):
+            self.assertEqual(int(ch["first_page"]), start)
+            start = int(ch["last_before_next"]) + 1
+            self.assertLessEqual(set(ch["topic_leads"].split()), keys)
+        self.assertEqual(start, 435)
+        self.assertIn("24473", {r["post"] for r in lookup(page=224)})
+        self.assertIn("18476", {r["post"] for r in lookup(page=369)})
+        self.assertIn("35508", {r["post"] for r in lookup(via=("goskatalog_ids", "11217737"))})
+        self.assertEqual({r["post"] for r in lookup(via=("forum_posts", "8622201"))},
+                         {"3600", "13983"})
+        self.assertIn("3600", {r["post"] for r in lookup(["bridge"], post="13983")})
+        self.assertIn("12773", {r["post"] for r in lookup(["амелин"], period="postwar")})
+        with self.assertRaises(ValueError):
+            list(lookup(page=435))
+
     def test_slide_lists(self):
         rows = read_csv("methods/colour-slides/slides.csv")
         self.assertEqual(len(rows), 72)

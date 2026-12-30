@@ -66,6 +66,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#52. Amelin family and tram views](https://github.com/watchmesink/smolensk-photo-history/issues/52) | [1970s album index](base/methods/tram/seventies/) with fleet numbers, publication credits, source pins and possible PastVu reprints |
 | [#53. Prewar postcards and reprints](https://github.com/watchmesink/smolensk-photo-history/issues/53) | [Four museum series](base/README.md#postcard-editions-and-museum-codes) with the Tenisheva gallery, City Duma in snow and views of the towers |
 | [#54. Early prints in two museums](https://github.com/watchmesink/smolensk-photo-history/issues/54) | Compare [СОМ 20362 and the St Petersburg XII inventory](base/README.md#early-prints-in-smolensk-and-st-petersburg), including conflicting titles for the same view |
+| [#55. Amelin’s postwar albums](https://github.com/watchmesink/smolensk-photo-history/issues/55) | Trace [a 1968 graduation album or the forum collections](base/methods/old-smolensk/#three-traps-when-counting) through the 1970s, checking reprinted postcards. |
 
 ## Russian state archives
 
@@ -96,6 +97,8 @@ Two [RGAKFD exposures](https://photo.rgakfd.ru/photo/256608) from [30 December 1
 The [tire repair plant](https://gaso-smolensk.ru/f-r-3453-smolenskij-shinoremontnyj-zavod-smolenskogo-oblastnogo-avtomobilnogo-upravlenija-g-smolensk-1935-1941-1943-hhhh/) was established in 1935 and the [veterinary supply office](https://gaso-smolensk.ru/f-r-1451-otkrytoe-akcionernoe-obshhestvo-smolzoovetsnab-g-smolensk-pos-tihvinka-1934-1941-1943-17-08-2015/) in 1934. The record ranges given on their archive pages start in 1943. Do not assign a modern address to a prewar warehouse without evidence of continuity.
 
 ## What we have verified in Amelin’s book
+
+The [Old Smolensk index](base/methods/old-smolensk/) links 166 archived articles and a guide to all 23 sections of the first edition. Search by page, forum post, subject or museum object. The links are research leads selected for this project.
 
 S. A. Amelin, D. A. Ivochkin and I. A. Trapeznikov, *Smolensk under Occupation* (Смоленск в оккупации, 2015). Page 4 of the [available selection](https://web.archive.org/web/20180823144222/http://old-smolensk.ru/?p=25487) credits Igor Trapeznikov’s collection and photographs by Grigory Pernavsky. [Amelin’s interview](https://web.archive.org/web/20180828062516/http://smolnarod.ru/sn/avtor-rasskazal-o-novoj-knige-smolensk-v-okkupacii/) gives 831 photographs for the book. Several also appear elsewhere. Only selected pages have been checked. The full source index, expanded 2020 edition and other books by Amelin still need investigation.
 

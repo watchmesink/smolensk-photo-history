@@ -59,6 +59,8 @@ Only `mapped` pairs enter the calculation. `wider` pairs come from the wider sea
 
 ## Books and possible reprints
 
+Use [Old Smolensk](methods/old-smolensk/) for the 2015 chapter ranges and the sources behind Amelin’s collections. Try `python3 tools/old_smolensk.py --page 224` for the houses on Parizhskoy Kommuny Street.
+
 Use these two lookups **before** proposing a new exposure. They contain references to records on [PastVu](https://pastvu.com/). They contribute zero photographs to the additional count.
 
 ```sh
