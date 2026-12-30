@@ -34,6 +34,8 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 
 ## Repeated PastVu records
 
+[Where is the second tower?](methods/svirskaya/) Two views over a yard point toward St Michael’s Church. Test the western and southern views using the position of its separate bell tower.
+
 [Oryol or Veselukha?](methods/east-wall/towers.md) Two copies of the same view have pins 393 m apart. Compare the openings in the tower with A0269 and try the offline test.
 
 The [first review](pastvu-pairs.csv) covers 294 selected pairs, including two pairs without pins. Use it to find other editions and check conflicting captions before adopting a location. Run from the repository root.
