@@ -1,8 +1,12 @@
 # Smolensk in historical photographs
 
-Help find **photographs of Smolensk through 1979** that are missing from [PastVu](https://pastvu.com/). Every photograph gets a map pin. We prioritize prewar and World War II views and welcome photographs of reconstruction and everyday life through the 1970s. We keep links and metadata only.
+Explore **Smolensk through 1979** on a single map layer combining [PastVu](https://pastvu.com/) with photographs from other collections. We prioritize prewar and World War II views and welcome photographs of reconstruction and everyday life through the 1970s. We keep links and metadata only.
 
-**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 1,535 photographs](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
+**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 6,449 map groups](base/atlas.csv) · [See additions](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
+
+The [combined catalog](base/README.md#combined-map) has **6,643 mapped records in 6,449 groups** after grouping known copies. **6,052 groups have a bearing**. The [PastVu index](base/pastvu.csv) keeps every source page, including cards with missing coordinates or dates that may be too late.
+
+Run `python3 tools/atlas.py` to create a **SQLite database**, a GeoJSON layer and CSV files in `dist/`. The [data guide](base/README.md#combined-map) explains how to inspect groups with conflicting pins or dates.
 
 ## Contribute with an agent
 
@@ -43,10 +47,13 @@ For an example of how to test a position, see [four views of the old station in 
 
 ## Search offline
 
-Use Python 3.10 or later from the repository root. No packages, network access or image files are required. The search recognizes English and Russian place names.
+Use Python 3.10 or later from the repository root. No packages, network access or image files are required. Searches include every mapped source record so you can find alternative dates and pins. Use `--source additional` for new finds and `--source pastvu` for PastVu cards. The search recognizes English and Russian place names.
 
 ```sh
 python3 tools/catalog.py W244798
+python3 tools/catalog.py --source pastvu P759038
+python3 tools/catalog.py --source additional --count
+python3 tools/catalog.py --pending --count
 python3 tools/catalog.py --near 54.788536 32.053498 10 --years 1941 1941
 python3 tools/catalog.py --period postwar --count
 python3 tools/catalog.py --years 1970 1979
@@ -84,7 +91,7 @@ See [periods](base/periods.csv) and [decades](base/decades.csv) for the full bre
 
 **How many are repeats?** Our [first review of PastVu records](base/README.md#repeated-pastvu-records) links 382 mapped records to 188 exposures. Grouping those copies leaves 4,914 records. Further copies and composite panoramas make the number of unique exposures uncertain. We keep the original map counts above so they can be checked against the gallery.
 
-**What does a pin mean?** A camera pin estimates where the photographer stood. A scene pin identifies a specific building, intersection or stretch of street when the viewpoint is uncertain. Only show an arrow when the bearing is supported. There is no maximum radius. Estimated locations and duplicate decisions are open to correction.
+**What does a pin mean?** A camera pin estimates where the photographer stood. A scene pin identifies a specific building, intersection or stretch of street when the viewpoint is uncertain. A PastVu pin preserves the original coordinates and its compass direction when known. Only show an arrow when the bearing is supported. There is no maximum radius. Estimated locations and duplicate decisions are open to correction.
 
 [How to contribute](CONTRIBUTING.md) · [Agent instructions](AGENTS.md) · [Research reports](contributions/) · [Where to look](SOURCES.md)
 

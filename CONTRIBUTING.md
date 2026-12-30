@@ -15,7 +15,7 @@ Read the [issues](https://github.com/watchmesink/smolensk-photo-history/issues),
 
 ### Search near a camera position
 
-Run the following from the repository root with Python 3.10 or later. These commands search the seed, linked publications and new exposures in local reports without network access. Check the live PastVu site separately.
+Run the following from the repository root with Python 3.10 or later. The default search includes every mapped PastVu card dated through 1979, the seed, linked publications and new exposures in local reports. Use `--pending` to search unplaced and late-range cards. Check the live PastVu site for updates.
 
 ```sh
 python3 tools/catalog.py "Городянк"
@@ -26,10 +26,13 @@ python3 tools/catalog.py --album 12862/8
 python3 tools/catalog.py --series 5661/173-192
 python3 tools/catalog.py --book 'occupation cathedral'
 python3 tools/catalog.py --overlap P1148142
+python3 tools/catalog.py --source pastvu P759038
+python3 tools/catalog.py --source additional --count
+python3 tools/catalog.py --pending --count
 python3 tools/catalog.py --export
 ```
 
-Use `--period postwar` for photographs dated entirely within 1946–1979. The alternatives are `prewar`, `wartime` and `mixed`. Use `--pin scene` for known subjects, `--pin camera` for estimated viewpoints or `--directed` for positions with bearings. The default includes all. `--max-radius 50` is an optional filter for camera estimates with a known radius. `--count` counts matches. `--export` writes just the selected records and replaces the previous local export. The `--near` arguments are latitude, longitude and a separate search distance in meters. The years filter includes overlapping intervals. In the initial survey, the staircase query finds 14 candidates by time and place. Several shots can come from the same spot.
+Use `--period postwar` for photographs dated entirely within 1946–1979. The alternatives are `prewar`, `wartime` and `mixed`. Use `--pin scene` for known subjects, `--pin camera` for estimated viewpoints or `--directed` for positions with bearings. The default includes all. `--max-radius 50` is an optional filter for camera estimates with a known radius. `--count` counts matches. `--export` writes just the selected records and replaces the previous local export. The `--near` arguments are latitude, longitude and a separate search distance in meters. The years filter includes overlapping intervals. The staircase query finds candidates by time and place across both collections. Several shots can come from the same spot.
 
 Use `--street` alone to search [order 44, dated 13 December 1941](https://gaso-smolensk.ru/wp-content/uploads/2024/10/6-f-r-2573-op-1-d-1-l-43.pdf). Try `Hauptstrasse`, `Хауптштрассе` or `Sovetskaya ulitsa`. This is a separate lookup of the names as recorded at the time. The order can help interpret a sign or caption. A name match alone cannot locate a photograph. See [the transcription notes](base/README.md#street-names-in-1941) for limitations.
 
@@ -39,7 +42,7 @@ Use `--series` to pull the inventory items in your claim and compare known publi
 
 Use `--album` alone to compare the two [construction albums of 1929–1935](base/README.md#construction-albums-of-19291935) by code or English subject. A topic can have several records even when the images differ.
 
-The last command builds `dist/catalog.csv` and `dist/cameras.geojson` for local use, including QGIS. GeoJSON stores longitude first. The optional `radius_band_m` is a rough upper estimate. Only give `radius_m` in a submission if you can explain it. Neither field is a measured error. The maintainer reviews corrections in `findings` separately. Export leaves existing records untouched.
+For [a combined SQLite database and a grouped map](base/README.md#combined-map), run `python3 tools/atlas.py`. The search command with `--export` builds `dist/catalog.csv` and `dist/cameras.geojson` for local use, including QGIS. GeoJSON stores longitude first. The optional `radius_band_m` is a rough upper estimate. Only give `radius_m` in a submission if you can explain it. Neither field is a measured error. The maintainer reviews corrections in `findings` separately. Export leaves existing records untouched.
 
 ## 3. Prepare one report
 

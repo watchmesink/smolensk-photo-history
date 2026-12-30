@@ -1,4 +1,4 @@
-"""Search the seed and accepted submissions, or export CSV and GeoJSON without network access."""
+"""Search both parts of the Smolensk catalog or export selected records offline."""
 import argparse
 import csv
 import json
@@ -7,6 +7,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+from atlas import ATTRIBUTION, collect
 from check import ROOT, check, read_csv
 
 
@@ -50,8 +51,8 @@ def inventory(base, reports):
 
 def feature(p):
     props = {k: v for k, v in p.items() if k not in ("lat", "lon")}
-    return dict(type="Feature", id=p["id"], properties=props,
-                geometry=dict(type="Point", coordinates=[p["lon"], p["lat"]]))
+    geometry = None if p["lat"] is None else dict(type="Point", coordinates=[p["lon"], p["lat"]])
+    return dict(type="Feature", id=p["id"], properties=props, geometry=geometry)
 
 
 def distance(p, lat, lon):
@@ -236,6 +237,8 @@ def search(rows, query="", near=None, years=None):
     for p in rows:
         if years and (p["year_from"] > years[1] or p["year_to"] < years[0]):
             continue
+        if near and p["lat"] is None:
+            continue
         d = distance(p, *near[:2]) if near else 0
         if near and d > near[2]:
             continue
@@ -251,7 +254,7 @@ def export(rows, folder):
     folder = Path(folder)
     folder.mkdir(exist_ok=True, parents=True)
     collection = dict(type="FeatureCollection",
-                      attribution="© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright",
+                      attribution=ATTRIBUTION,
                       features=[feature(p) for p in rows])
     with (folder / "cameras.geojson").open("w", encoding="utf-8") as f:
         json.dump(collection, f, ensure_ascii=False, allow_nan=False)
@@ -265,6 +268,8 @@ def export(rows, folder):
 def view_type(p):
     if p["aerial"]:
         return "aerial"
+    if p["interior"] is None:
+        return "unknown"
     return "interior" if p["interior"] else "ground"
 
 
@@ -330,7 +335,10 @@ def main():
                         help="only cameras with a known estimate up to this radius")
     parser.add_argument("--period", choices=("prewar", "wartime", "postwar", "mixed"),
                         help="before 1941, 1941–1945, 1946–1979, or crossing those periods")
-    parser.add_argument("--pin", choices=("camera", "scene"), help="filter by what the pin represents")
+    parser.add_argument("--source", choices=("all", "additional", "pastvu"),
+                        help="include all mapped records, only additions or only PastVu")
+    parser.add_argument("--pending", action="store_true", help="only unplaced cards or dates extending past 1979")
+    parser.add_argument("--pin", choices=("camera", "scene", "pastvu"), help="filter by what the pin represents")
     parser.add_argument("--view", choices=("ground", "aerial", "interior"),
                         help="ground includes outdoor views from buildings and towers")
     parser.add_argument("--directed", action="store_true", help="only cameras with a bearing")
@@ -344,6 +352,11 @@ def main():
     parser.add_argument("--street", metavar="NAME", help="look up names in the December 1941 street index")
     parser.add_argument("--export", action="store_true", help="export the selection to dist/")
     args = parser.parse_args()
+    if (args.pending or args.source) and any(t is not None for t in
+                                             (args.book, args.overlap, args.series, args.album, args.street)):
+        parser.error("Use --source or --pending with the photograph search")
+    if args.pending and args.source == "additional":
+        parser.error("--pending covers only PastVu records")
     if args.review and args.series is None:
         parser.error("Use --review with --series ITEM")
     if args.max_radius is not None and (not math.isfinite(args.max_radius) or args.max_radius <= 0):
@@ -373,7 +386,11 @@ def main():
             parser.error("Use --street NAME on its own")
         print_streets(args.street)
         return
-    rows = select(inventory(*check()), period=args.period, pin=args.pin, view=args.view,
+    seed, reports = check()
+    records = collect(inventory(seed, reports), seed)
+    eligible = (p for p in records if (p["group_id"] is None) == args.pending
+                and (args.source in (None, "all") or p["origin"] == args.source))
+    rows = select(eligible, period=args.period, pin=args.pin, view=args.view,
                   max_radius=args.max_radius, directed=args.directed)
     if args.years and args.years[0] > args.years[1]:
         parser.error("The first year must precede or equal the last year")
@@ -384,15 +401,20 @@ def main():
         if not result:
             parser.error("Nothing to export. The previous files have been left untouched.")
         export([p for _, p in result], ROOT / "dist")
-        print(len(result), "mapped photographs · dist/catalog.csv · dist/cameras.geojson")
+        print(len(result), "records · dist/catalog.csv · dist/cameras.geojson")
         return
     if not args.count:
         for d, p in result:
             direction = str(p["azimuth"]) + "°" if p["azimuth"] is not None else ""
             scale = f'≤{p["radius_band_m"]} m' if p["radius_band_m"] else ""
+            point = f'{p["lat"]}, {p["lon"]}' if p["lat"] is not None else "unplaced"
+            group = "group " + p["group_id"] if p["group_id"] and p["group_id"] != p["id"] else ""
             print(p["id"], f'{d:.0f} m' if args.near else "", p["year_from"], p["year_to"],
-                  p["title"], f'{p["lat"]}, {p["lon"]}', p["pin_type"], direction, scale, p["url"])
-    print("Exposures", len(result))
+                  p["title"], point, p["pin_type"] or "", direction, scale, group, p["url"])
+    if args.pending:
+        print("Review records", len(result))
+    else:
+        print("Records", len(result), "· map groups", len({p["group_id"] for _, p in result}))
 
 
 if __name__ == "__main__":

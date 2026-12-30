@@ -1,7 +1,10 @@
 """Run with python3 tools/test_project.py. No API and no image files."""
 import csv
 import json
+import sqlite3
 import tempfile
+
+import atlas
 import unittest
 from collections import Counter
 from copy import deepcopy
@@ -14,6 +17,99 @@ from catalog import museum_review, reference_rows, museum_items, inventory, sear
 
 def example(name):
     return json.loads((ROOT / "examples" / (name + ".json")).read_text("utf-8"))
+
+
+class TestAtlas(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.seed, _ = check()
+        cls.rows = atlas.collect(inventory(cls.seed, []), cls.seed)
+        cls.by_id = {p["id"]: p for p in cls.rows}
+        cls.groups = list(atlas.grouped(cls.rows))
+        cls.by_group = {g["id"]: g for g in cls.groups}
+
+    def test_gallery_and_scope(self):
+        raw = read_csv("pastvu.csv")
+        self.assertEqual(len(raw), 5238)
+        self.assertEqual(set(raw[0]), set("cid title year_from year_to lat lon direction district url".split()))
+        self.assertEqual(len(self.by_id), len(self.seed) + len(raw))
+        statuses = Counter(p["status"] for p in self.rows)
+        self.assertEqual(statuses["additional"], len(self.seed))
+        self.assertEqual(statuses["mapped"], BASELINE)
+        self.assertEqual(statuses["crosses_1979"], 52)
+        self.assertEqual(statuses["unplaced"] + statuses["placed"], 78)
+        for r in raw:
+            p = self.by_id["P" + r["cid"]]
+            self.assertEqual(p["url"], "https://pastvu.com/p/" + r["cid"])
+            self.assertEqual(bool(p["group_id"]), p["lat"] is not None and p["year_to"] <= 1979)
+            if p["status"] == "mapped":
+                self.assertEqual(p["pin_type"], "pastvu")
+                self.assertIsNone(p["location_class"])
+                self.assertIsNone(p["radius_band_m"])
+                self.assertEqual(p["azimuth"], atlas.BEARINGS.get(r["direction"]))
+        summary = Counter(period_of(p) for p in self.rows if p["status"] == "mapped")
+        self.assertEqual(summary, {"prewar": 1537, "wartime": 1577, "postwar": 1970, "mixed": 24})
+
+    def test_no_invented_coordinates_or_bearings(self):
+        raw = read_csv("pastvu.csv")
+        unplaced = next(x for x in raw if x["cid"] == "1653583")
+        p, = atlas.pastvu_records([unplaced])
+        self.assertIsNone(p["lat"])
+        self.assertEqual(p["azimuth"], 0)
+        self.assertEqual(search([p], near=(54.79, 32.05, 99999)), [])
+        self.assertIsNone(self.by_id["P2584869"]["azimuth"])
+        self.assertIsNone(self.by_id["P2584869"]["radius_band_m"])
+        self.assertEqual(list(select([self.by_id["P162092"]], view="ground")), [])
+        for bad in [dict(lon="32.05"), dict(url="https://pastvu.com/p/42"), dict(direction="NA"),
+                    dict(year_to="1800"), dict(title="=123"), dict(lat="nan", lon="32.1")]:
+            with self.assertRaises(ValueError):
+                list(atlas.pastvu_records([dict(unplaced, **bad)]))
+
+    def test_groups_and_disagreements(self):
+        flagged = self.by_group["P759038"]
+        self.assertEqual(set(flagged["member_ids"].split()), {"P759038", "P2657654"})
+        self.assertEqual(set(flagged["flags"].split()), {"pins", "bearings"})
+        self.assertIsNone(flagged["azimuth"])
+        self.assertEqual(self.by_id["P2657654"]["azimuth"], 45)
+        self.assertEqual(self.by_id["P759038"]["azimuth"], 90)
+        self.assertEqual(self.by_group["P355520"]["flags"], "dates")
+        for key in ["P165511", "P165512", "P707028", "P301294", "P301295", "W244798"]:
+            self.assertEqual(self.by_id[key]["group_id"], key)
+        mapped = [p["id"] for p in self.rows if p["group_id"]]
+        self.assertCountEqual(mapped, [k for g in self.groups for k in g["member_ids"].split()])
+        self.assertEqual(len(self.groups), len(self.by_group))
+        for g in self.groups:
+            for k in g["member_ids"].split():
+                p = self.by_id[k]
+                self.assertEqual(g["id"], p["group_id"])
+                self.assertLessEqual(g["year_from"], p["year_from"])
+                self.assertGreaterEqual(g["year_to"], p["year_to"])
+
+    def test_public_table_and_sqlite(self):
+        links = read_csv("publications.csv")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            atlas.write_csv(path / "preview.csv", self.groups)
+            self.assertEqual((path / "preview.csv").read_bytes(), (ROOT / "base/atlas.csv").read_bytes())
+            atlas.write_map(path / "preview.geojson", self.groups)
+            geo = json.loads((path / "preview.geojson").read_text("utf-8"))
+            self.assertEqual(len(geo["features"]), len(self.groups))
+            self.assertIn("PastVu", geo["attribution"])
+            for p in geo["features"]:
+                g = self.by_group[p["id"]]
+                self.assertEqual(p["geometry"]["coordinates"], [g["lon"], g["lat"]])
+        db = sqlite3.connect(":memory:")
+        try:
+            atlas.install(db, self.rows, self.groups, atlas.publications(self.rows, links))
+            self.assertEqual(db.execute("PRAGMA integrity_check").fetchone(), ("ok",))
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM atlas_publications").fetchone()[0],
+                             len(links) + 5238)
+            self.assertEqual(db.execute("SELECT COUNT(DISTINCT group_id) FROM atlas_mapped").fetchone()[0],
+                             len(self.groups))
+            self.assertFalse(db.execute("SELECT id FROM atlas WHERE lat IS NULL OR year_to>1979").fetchall())
+            self.assertFalse(db.execute("SELECT id FROM atlas_review WHERE group_id IS NOT NULL").fetchall())
+        finally:
+            db.close()
 
 
 class TestCatalog(unittest.TestCase):

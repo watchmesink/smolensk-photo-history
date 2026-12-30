@@ -1,9 +1,11 @@
-# Reading the seed catalog
+# Using the Smolensk photo catalog
 
 The seed is a research snapshot. Submit new work as [reports](../contributions/) so independent contributions can proceed in parallel. The [local export](../CONTRIBUTING.md#search-near-a-camera-position) combines the seed with new, verified exposures in reports.
 
 | File | Unit and use |
 |---|---|
+| [atlas.csv](atlas.csv) | [Combined map](#combined-map), one display point per group of records. |
+| [pastvu.csv](pastvu.csv) | The Smolensk gallery snapshot, including unplaced and late-range cards. |
 | [photos.csv](photos.csv) | One row per exposure. Use `pin_type` to distinguish camera positions from scenes. |
 | [publications.csv](publications.csv) | One row per publication or panel. Join `photo_id` to `photos.id`. A single exposure can have many publications. A single URL can host several exposures. |
 | [sources.csv](sources.csv) | Collections contributing at least one exposure. Counts overlap across sources. The search volume includes repeats and may omit items found by hand. |
@@ -38,6 +40,31 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 [Where is the second tower?](methods/svirskaya/) Two views over a yard point toward St Michael’s Church. Test the western and southern views using the position of its separate bell tower.
 
 [Oryol or Veselukha?](methods/east-wall/towers.md) Two copies of the same view have pins 393 m apart. Compare the openings in the tower with A0269 and try the offline test.
+
+## Combined map
+
+[atlas.csv](atlas.csv) is ready to import into a GIS with `lon` as X and `lat` as Y in WGS 84. Each row links to one publication. Use `member_ids` to see which source records share that row. The committed table covers the seed and the PastVu snapshot. Rebuild with local contributions by running `python3 tools/atlas.py` from the repository root. This command needs only the Python standard library. It makes four files in `dist/`.
+
+| File | Contents |
+|---|---|
+| `atlas.csv` | One row per mapped group with an original link, date range and pin. |
+| `atlas.geojson` | The same rows as points, longitude first. |
+| `records.csv` | Every source record with its own location and date, plus cards held for review. |
+| `smolensk.sqlite` | Tables `atlas`, `atlas_records`, `atlas_publications` and `atlas_info`. The views `atlas_mapped`, `atlas_review` and `atlas_conflicts` separate all accepted pins, excluded cards and flagged groups. |
+
+Use `origin=additional` for photographs with no identified PastVu match. `origin=pastvu` identifies PastVu cards. A `P` followed by a number is a PastVu ID. The first step in an audit is to inspect every underlying record and publication.
+
+```sql
+SELECT r.id, r.title, r.year_from, r.year_to, r.lat, r.lon, r.direction, p.url, p.locator
+FROM atlas_records AS r JOIN atlas_publications AS p ON p.record_id = r.id
+WHERE r.group_id = 'P759038';
+```
+
+[PastVu](https://pastvu.com/ps?f=r!380_t!1_y!1826!1979) supplied the source metadata for 5,238 cards in region 380 as of 29 December 2026. Their titles, year ranges, coordinates, district labels and direction codes accompany links to the original pages. The [5,160 cards with coordinates](https://pastvu.com/ps?f=r!380_geo!1_s!5_t!1_y!1826!1979) include 52 dated into the 1980s or later (`crosses_1979`). The [other 78 cards](https://pastvu.com/ps?f=r!380_geo!0_s!5_t!1_y!1826!1979) lack a source pin. An `unplaced` card stays off the map. We keep all 5,108 fully dated source pins (`mapped`) available individually.
+
+A `pastvu` pin carries the source coordinates. We have no independent accuracy class for these pins. Compass points become the centers of eight sectors, clockwise from north. A north arrow is 0°. An empty code or `AERO` supplies no horizontal bearing. For uncertain source views, `--view ground` explicitly requires evidence that a view was outdoors and terrestrial.
+
+Only [reviewed copies](#repeated-pastvu-records) share a group. Its lowest numeric ID selects a display point for reproducibility. Dates span the union of the record intervals. A `dates` flag means no year fits all records, `pins` marks a spread over 100 m, and `bearings` marks conflicting directions. The grouped map suppresses arrows for the last two flags. Use the individual records to investigate disagreements. A map group may still contain a composite, and more duplicates may emerge.
 
 ## Repeated PastVu records
 
