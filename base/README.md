@@ -136,6 +136,8 @@ The English `topics` are search hints derived from words in the record title. Th
 
 ### Pair checks
 
+[Compare three postcard subjects and 21 Tenisheva Museum records](methods/postcards/reissues.md). The [twelve panels](methods/postcards/tenisheva.csv) include two newly placed interior views and one unresolved crop.
+
 [Match 17 city views on 15 Fisher and Petrovsky cards](methods/postcards/imperial.md). The [panel register](methods/postcards/imperial.csv) connects each view to its own map group.
 
 [overlap.csv](overlap.csv) indexes comparisons between external publications and PastVu. Each line connects **one publication or panel** with **one PastVu page**. The same item may have multiple comparisons. A gallery URL can cover dozens of items. Check its `locator`. For the Aml compilation the link points to the [public forum post](https://forum.smolensk.ws/viewtopic.php?p=10094095#p10094095). Use the item identifier alongside its number in the survey. The album order can change. These numbers have no relationship to page numbers in the book.
