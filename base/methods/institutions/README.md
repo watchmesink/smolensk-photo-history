@@ -41,6 +41,25 @@ At the eastern end of the street the L-shaped plan agrees with the projecting en
 - **[П-2901](https://photo.rgakfd.ru/photo/1199602), [П-2902](https://photo.rgakfd.ru/photo/1199606) and [П-2903](https://photo.rgakfd.ru/photo/1199608).** The colonnade appears at opposite ends of two views. The [wartime courtyard scene](https://pastvu.com/p/1248368) shows the same arrangement of two rows of windows behind columns, with a much smaller row above. The comparison pin on PastVu is approximate. See the [2018 discussion](https://forum.smolensk.ws/viewtopic.php?p=9926894#p9926894) and [2020 account of Amelin's discovery of other views](https://drygoi-smolensk.ru/history/voennyiy-gorodok-smolenskogo-voenno-pehotnogo-uchilishha-unichtozhennyiy-vo-vremena-velikoy-otechestvennoy_18433/). Use the former infantry school grounds between Kotovskogo and Lavochkina. The street pattern and site identify the compound. The modern buildings cannot provide exact corners for the old ones. П-2902 relies most heavily on the grouping of the photographs.
 
 A useful follow-up would be a prewar plan or a second archive reference that tests one of these addresses. [Issue 35](https://github.com/watchmesink/smolensk-photo-history/issues/35) also lists other buildings yet to be placed.
+
+## A brick facade on Zapolnaya
+
+[П-2868](https://photo.rgakfd.ru/photo/1197340) and [П-2869](https://photo.rgakfd.ru/photo/1197350) have a bracketed word for “institute” in the archive captions. We place both at the former electrical technical school. Check the following clues in order.
+
+1. [PastVu 403376](https://pastvu.com/p/403376) gives the name and street. Three vertical openings form a recess in the center. The upper balcony spans the middle opening and the lower one spans all three. Two blind semicircles flank the upper storey. In the closer archive view the side of the entrance block is out of frame. In the wider view the nearest sentry box stands clear of the return wall and a barrier crosses the yard. The PastVu photograph has a closer wooden structure covering part of that wall.
+2. [The wartime location list, post 709](https://smolbattle.ru/threads/Сведения-о-размещении-немецких-организаций.91/#post-709) names the technical school and school No. 27 as two former headquarters sites. The period it gives ends in February 1943. The archive gives only a year for these photographs. Their dates cannot establish who occupied either building that day.
+3. [S. A. Amelin’s plan on PDF page 338](https://imwerden.de/pdf/menshagin_vospominaniya_pisma_dokumenty_2019__ocr.pdf#page=338) has two markers numbered 6 on the south side of Zapolnaya. The western outline has a projecting center and two wings towards the road. It is close to the continuation of Volodarskogo, catalogued as Technikumstraße in [the 1941 street order, entries 75 and 80](../../streets-1941.csv). The street name corroborates the area. It cannot identify a building by itself.
+4. The plan check keeps [school No. 27](https://www.openstreetmap.org/way/99549271) out of the fit. The predicted center of the eastern block is about 8 m from the present school center. The old [discussion about a competing address](https://web.archive.org/web/20260122093922/https://old-smolensk.ru/?p=7072) illustrates the risk of projecting later premises back to the war.
+
+Run `python3 base/methods/institutions/energy.py` from the repository root with NumPy and SciPy installed. The [script](energy.py) uses 77 image measurements, a plan and three street points around [Volodarskogo](https://www.openstreetmap.org/way/116000491) and [Herzena](https://www.openstreetmap.org/way/116000465). The fourth point is near the former [Upper St Nicholas church](https://pastvu.com/p/502405). The map crop is specified as fractions from the left and top of the PDF page. The entrance is the outer end of the middle projection. The local origin is 54.79° N, 32.05° E. Distances are in meters.
+
+| Archive number | Approximate east, north | Bearing | Shift if the PastVu view is omitted |
+|---|---:|---:|---:|
+| П-2868 | 614, −1630 | 182° | 4 m |
+| П-2869 | 598, −1681 | 156° | 7 m |
+
+The plan alignment alone has residuals up to 17 m. Changing the entrance width moves one camera by 11 m. The 50 m bands allow for uncertainty in the street line and the dimensions of the lost building. Compare the [postwar street in 1957](https://pastvu.com/p/1485928).
+
 ## Two views of the House of Specialists
 
 Compare [the prewar photograph](https://pastvu.com/p/352455) with [a wreck on the former Kyiv highway](https://pastvu.com/p/252413). The change in the height of the roof and the rhythm of the windows on the south side identify the same corner. Use the combined frontage of [12/1 Gagarina](https://www.openstreetmap.org/way/98938949) and the [adjoining wing](https://www.openstreetmap.org/way/98938961). Search [the publication list](../../publications.csv) for A0298 and A0299.

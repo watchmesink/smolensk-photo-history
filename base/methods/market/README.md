@@ -74,4 +74,17 @@ The figure with a can, the small cart and the people behind it align in [759038]
 
 [Waralbum 109085](https://waralbum.ru/109085/) shows a different man with glasses and a sack. Compare the blank gable, the band across the wall and the cornice on the right in A1118. The proposed link is weaker than the arch comparison. **MM52_71** has a provisional scene pin and no camera estimate. **A1471** looks towards the opposite side of the square, with a bright corner window and the scalloped outline of four shop fronts to its right. Compare [the winter crowd](https://pastvu.com/p/476584) and [the empty row](https://pastvu.com/p/502397).
 
-The [archive series of May 1943](https://github.com/watchmesink/smolensk-photo-history/issues/40) raises a separate question. The same kiosk appears in two inventory runs. The city contained several markets. A street-level identification still needs an independent control.
+## An incomplete facade behind three tables
+
+[П-2968](https://photo.rgakfd.ru/photo/1209956) shows four vendors, a horse and a wall with blocked openings. The proposed location is the north side of the Lower Market, with a scene pin only. Compare the lower storey of the [blind arcade](https://pastvu.com/p/793988), the [wider view](https://pastvu.com/p/301030) and the [Hagen view with milk cans, HKR008](https://ok.ru/starysmole/album/55533650968601/862000633881). The prewar [clothing factory](https://pastvu.com/p/829408) next door has a similar base. In [one wartime view](https://pastvu.com/p/759042) some factory windows still have frames.
+
+A quick spacing check uses photographs scaled to 600 px wide. Estimate the distance between opening centers, then divide by the spacing of the horizontal grooves between them.
+
+| View | Approximate opening centers x, px | Grooves in one clear vertical strip y, px | Bay width in groove spacings |
+|---|---|---|---:|
+| П-2968 | 69, 212, 340, 477 | 2, 12, 21, 31, 40, 49 at x = 373–425 | 14–15 |
+| HKR008 | 146, 278, 403 | 8, 18, 27, 36, 46, 55 at x = 310–362 | 13–14 |
+
+Perspective, blocked openings and the narrow strip of wall all limit this check. The bright post with a sloping cap recalls the wire enclosure in A1228 and A1467. The braced poles with metal bands are visible elsewhere at this market. Together these support a provisional square. They do not determine the stall, the exact building or the camera bearing.
+
+The same address cannot be applied to the rest of the market photographs. The kiosk with two matching posters and taped panes in [П-2943](https://photo.rgakfd.ru/photo/1201316) and [П-2965](https://photo.rgakfd.ru/photo/1209780) connects two inventory runs, but it still needs an address. The portico up a slope in [П-2969](https://photo.rgakfd.ru/photo/1209960) also remains open. See [issue 40](https://github.com/watchmesink/smolensk-photo-history/issues/40).
