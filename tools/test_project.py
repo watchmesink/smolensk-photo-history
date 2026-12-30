@@ -98,6 +98,23 @@ class TestAtlas(unittest.TestCase):
         self.assertEqual(self.by_id["O976102119448"]["year_to"], 1914)
         self.assertEqual(self.by_id["O976102119448"]["year_from"], 1912)
 
+    def test_album_sequence(self):
+        rows = read_csv("methods/imperial-visit/albums.csv")
+        self.assertEqual(len(rows), len({r["item_url"] for r in rows}))
+        self.assertEqual(sum(r["studied_item_page"] == "true" for r in rows), 15)
+        self.assertEqual([r["online_title"] for r in rows],
+                         [f"{i:04d}" for i in range(304, 325)] + [str(i) for i in range(256, 274)])
+        self.assertEqual([r["pastvu_id"] for r in rows if r["pastvu_id"]],
+                         ["P2065032", "P2065030", "P2065029", "P2065028", "P2065031"])
+        for r in rows:
+            link(r["item_url"])
+            self.assertEqual(r["date_taken_unknown"], "true")
+            if r["pastvu_id"]:
+                self.assertEqual(self.by_id[r["pastvu_id"]]["year_from"], 1912)
+            if r["online_title"] in ("0314", "0315"):
+                self.assertFalse(r["pastvu_id"])
+                self.assertEqual(r["studied_item_page"], "true")
+
     def test_market_review(self):
         rows = read_csv("methods/market/may-1943.csv")
         self.assertEqual(len(rows), len({r["inventory"] for r in rows}))
