@@ -38,7 +38,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#20. The linen mill and workers’ housing](https://github.com/watchmesink/smolensk-photo-history/issues/20) | [Reconstruction in 1945](https://goskatalog.ru/portal/#/collections?id=9070628) and [housing in 1947](https://goskatalog.ru/portal/#/collections?id=9073387) |
 | [#21. Kaverznev’s 1952 survey](https://github.com/watchmesink/smolensk-photo-history/issues/21) | [ГНИМА ОФ-5661/175](https://goskatalog.ru/portal/#/collections?id=10459636) and [/176](https://goskatalog.ru/portal/#/collections?id=10459656) |
 | [#22. Granovsky’s 1963 album](https://github.com/watchmesink/smolensk-photo-history/issues/22) | [Smirnov Square](https://goskatalog.ru/portal/#/collections?id=12534020) and [Rossiya hotel](https://goskatalog.ru/portal/#/collections?id=12533926) |
-| [#23. Floods and the river port](https://github.com/watchmesink/smolensk-photo-history/issues/23) | Compare [СОМ 14948/178](https://goskatalog.ru/portal/#/collections?id=6611087) and the [local flood album](https://ok.ru/smolenskgu/album/916298729240) |
+| [#23. Floods and the river port](https://github.com/watchmesink/smolensk-photo-history/issues/23) | [96 album items and 17 museum descriptions](base/methods/river/), including [СОМ 14948/178](https://goskatalog.ru/portal/#/collections?id=6611087) and the [local flood album](https://ok.ru/smolenskgu/album/916298729240) |
 | [#24. Sports venues](https://github.com/watchmesink/smolensk-photo-history/issues/24) | The university museum’s [college](https://sgus.ru/universitet/muzey/tekhnikum-fizicheskoy-kultury-1930-1950/) and [institute](https://sgus.ru/universitet/muzey/institut-nachalo-deyatelnosti/) sections |
 | [#25. Dorokhov’s early city views](https://github.com/watchmesink/smolensk-photo-history/issues/25) | [Viaduct in 1907](https://goskatalog.ru/portal/#/collections?id=10257876) and [tram derailment in 1910](https://goskatalog.ru/portal/#/collections?id=10257953) |
 | [#26. Rebuilt streets](https://github.com/watchmesink/smolensk-photo-history/issues/26) | [Artists’ House](https://goskatalog.ru/portal/#/collections?id=9645037) and [the same building in the 1940s](https://goskatalog.ru/portal/#/collections?id=9645204) |
@@ -87,7 +87,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 
 ### Using the Smolensk archives
 
-[This guide to 50 GASO collections](base/smolensk-archive.csv) distinguishes photographs from other records that can help test a location or date. It links to each official description. Some links to inventories on the archive’s separate portal failed during the survey. A collection’s date range alone cannot establish the date of an exposure.
+[This guide to 52 GASO collections](base/smolensk-archive.csv) distinguishes photographs from other records that can help test a location or date. It links to each official description. Some links to inventories on the archive’s separate portal failed during the survey. A collection’s date range alone cannot establish the date of an exposure.
 
 [Look up wartime street names](base/streets-1941.csv) across the nine districts. See the [reading guide](base/README.md#street-names-in-1941) for uncertain names and reconstructed spellings.
 
