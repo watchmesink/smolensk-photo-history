@@ -33,7 +33,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | Which structure is visible? | [Dnieper bridges](methods/bridges/), [lower market](methods/market/), [eastern wall from the air](methods/aerial/), [two vertical aerial details](methods/vertical/), [a cropped postcard of the same wall](methods/east-wall/) |
 | Which address fits the period? | [Labor exchange before and after the move in 1943](methods/blonye/), [dormitory and two schools](methods/institutions/), [a burned building on Dzerzhinskogo](methods/institutions/#a-two-storey-building-on-dzerzhinskogo-street), [two hospitals before 1918](methods/infirmaries/) |
 | What if the caption is incomplete? | [Military hospital on Pokrovskaya Hill](methods/hospital/), [civilian hospital](methods/blonye/hospital.md), [October rally](methods/rally/), [city library and contact sheet](methods/err/) |
-| Is this a reprint or a change of view? | [The Kalinin plant panorama and the regional archive print](methods/kalinin/) |
+| Is this a reprint or a change of view? | [The Kalinin plant panorama and the regional archive print](methods/kalinin/), [two riverbank pairs in September 1943](methods/liberation/) |
 | Can two plates share a source link? | [NAC references, two moments on Vitebskoye Highway and two Dnieper views](methods/nac/) |
 
 [Five street photographs in May 1943](methods/bolshaya-sovetskaya/) The library windows and the corner across Lenina connect five portraits with a short stretch of sidewalk. Check how well the near wall predicts the distant doorway.
@@ -124,6 +124,8 @@ python3 tools/catalog.py --overlap https://ok.ru/smolenskgu/album/55711652970520
 | `provincial` | [Губернский город Смоленск, 2008 and 2009](methods/provincial/) | 53 | 51 |
 | `anniversary` | Смоленск 1100. Виды города, 1963 | 51 | 51 |
 | `photographers` | Yu. Balbyshkin and L. Stepchenkov, Фотографы Смоленщины 1858–1918 гг., 2012 | 30 | 26 |
+
+[The liberation study](methods/liberation/) traces all 46 credits for the 2008 edition, plus seven related views. The [comparison table](methods/liberation/comparisons.csv) records 315 agreements on part or all of a photograph. A further two scenes yielded distinct exposures.
 
 A credit identifies a source named on the record. We have not verified every edition against the printed pages. Keep the [expanded 2020 edition](https://search.rsl.ru/ru/record/01010795490) separate. The `liberation` label follows the shortened form «Смоленск освобожденный» in the credits. The 46 dates include [1948](https://pastvu.com/p/246720) and [1960–1975](https://pastvu.com/p/246702). Check them against the original publication. The two dates in each row are the limits of the PastVu estimate.
 

@@ -490,6 +490,48 @@ class TestCatalog(unittest.TestCase):
             self.assertEqual([x["finish"] for x in rows[0]["prints"]], ["matte", "glossy"])
             self.assertEqual(len(rows[0]["reprints"]), 2)
 
+    def test_liberation_comparisons(self):
+        prefix = "methods/liberation/"
+        refs = {r["reference"]: r for r in read_csv(prefix + "references.csv")}
+        credits = {r["pastvu"] for r in read_csv("book-index.csv")
+                   if r["book"] == "liberation"}
+        self.assertEqual(len(refs), 53)
+        self.assertEqual({r["pastvu"] for r in refs.values() if r["album_credit"] == "true"},
+                         credits)
+        objects = {r["inventory"]: r["url"] for r in read_csv("museum-index.csv")}
+        reviewed = {(r["pastvu"], r["external_id"], r["url"])
+                    for r in read_csv("overlap.csv") if r["check"] == "reviewed"}
+        pairs = read_csv(prefix + "comparisons.csv")
+        index = {(r["reference"], r["copy"]): r for r in pairs}
+        self.assertEqual(len(pairs), len(index))
+        self.assertEqual(len(index), 315)
+        self.assertEqual(len({j for k, j in index}), len(index))
+        counts = Counter(k for k, j in index)
+        for ref, r in refs.items():
+            self.assertEqual(r["pastvu"], "https://pastvu.com/p/" + ref[1:])
+            self.assertEqual(counts[ref], int(r["comparisons"]))
+            self.assertEqual([objects[n] for n in r["museum_leads"].split(" / ") if n],
+                             r["catalog_urls"].split())
+            self.assertTrue(r["evidence"])
+        for (ref, copy), pair in index.items():
+            url = refs[ref]["pastvu"]
+            self.assertEqual(pair["reference_url"], url)
+            self.assertIn((url, copy, pair["copy_url"]), reviewed)
+            self.assertTrue(0 < int(pair["inliers"]) <= int(pair["candidate_pairs"]))
+        ties = Counter()
+        for row in read_csv(prefix + "ties.csv"):
+            key = row["reference"], row["copy"]
+            pair = index[key]
+            ties[key] += 1
+            for point, image in (("ref", "reference"), ("copy", "copy")):
+                self.assertTrue(0 <= float(row["x_" + point]) < 405)
+                self.assertTrue(0 <= float(row["y_" + point]) < int(pair[image + "_height"]))
+        self.assertEqual(set(ties), set(index))
+        self.assertTrue(all(8 <= n <= 16 for n in ties.values()))
+        seed = {r["id"] for r in read_csv("photos.csv")}
+        self.assertTrue({"K935282", "UO244_78a"} <= seed)
+        self.assertTrue(seed.isdisjoint(copy for ref, copy in index))
+
     def test_construction_comparisons(self):
         pairs = read_csv("methods/construction/comparisons.csv")
         self.assertEqual(len(pairs), 150)

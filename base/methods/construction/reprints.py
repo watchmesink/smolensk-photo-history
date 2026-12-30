@@ -1,4 +1,5 @@
-"""Cross-check repeated publications of interwar views offline with NumPy."""
+"""Cross-check the interwar and liberation series offline with NumPy."""
+import argparse
 import csv
 import sys
 from collections import defaultdict
@@ -11,8 +12,8 @@ sys.path.insert(0, str(HERE.parent / "kalinin"))
 from compare import project, solve  # noqa: E402
 
 
-def read(name):
-    with (HERE / name).open(encoding="utf-8") as file:
+def read(path, name):
+    with (path / name).open(encoding="utf-8") as file:
         return list(csv.DictReader(file))
 
 
@@ -32,11 +33,14 @@ def errors(matches, perspective):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--series", choices=("construction", "liberation"), default="construction")
+    path = HERE.parent / parser.parse_args().series
     by_pair = defaultdict(list)
-    for row in read("ties.csv"):
+    for row in read(path, "ties.csv"):
         key = row["reference"], row["copy"]
         by_pair[key].append([row[k] for k in ("x_ref", "y_ref", "x_copy", "y_copy")])
-    data = read("comparisons.csv")
+    data = read(path, "comparisons.csv")
     print("Topic      Reference      Copy         Ties  Affine p50/p90  Projective p50/p90")
     summary = []
     for row in data:
