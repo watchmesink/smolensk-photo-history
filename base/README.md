@@ -34,6 +34,8 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 
 ## Repeated PastVu records
 
+[Five street photographs in May 1943](methods/bolshaya-sovetskaya/) The library windows and the corner across Lenina connect five portraits with a short stretch of sidewalk. Check how well the near wall predicts the distant doorway.
+
 [Where is the second tower?](methods/svirskaya/) Two views over a yard point toward St Michael’s Church. Test the western and southern views using the position of its separate bell tower.
 
 [Oryol or Veselukha?](methods/east-wall/towers.md) Two copies of the same view have pins 393 m apart. Compare the openings in the tower with A0269 and try the offline test.
