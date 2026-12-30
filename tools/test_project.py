@@ -306,9 +306,9 @@ class TestCatalog(unittest.TestCase):
         for panel in [165511, 165512]:
             self.assertEqual(reviewed[frozenset({panel, 707028})], "composite")
         groups = components(pairs)
-        self.assertEqual(Counter(map(len, groups)), {2: 183, 3: 4, 4: 1})
-        self.assertEqual(len(set().union(*groups)), 382)
-        self.assertEqual(BASELINE - sum(len(g) - 1 for g in groups), 4913)
+        self.assertEqual(Counter(map(len, groups)), {2: 184, 3: 4, 4: 1})
+        self.assertEqual(len(set().union(*groups)), 384)
+        self.assertEqual(BASELINE - sum(len(g) - 1 for g in groups), 4912)
         self.assertEqual(sum(map(discrepancy, pairs)), 16)
         self.assertIn({2657654, 759038}, groups)
         self.assertNotIn({1235410, 1235411}, groups)
