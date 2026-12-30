@@ -1,5 +1,5 @@
 collection,distinct_photos,primary_records,publications,entries_including_repeats,url,code,collection_original
-Public Smolensk albums on OK,574,345,814,12375,https://ok.ru/smolenskgu/albums,ok,Публичные альбомы о Смоленске в ОК
+Public Smolensk albums on OK,584,354,824,12375,https://ok.ru/smolenskgu/albums,ok,Публичные альбомы о Смоленске в ОК
 Aml’s compilation on the Smolensk forum,482,446,520,1548,https://forum.smolensk.ws/viewtopic.php?p=10094095#p10094095,aml,"Aml, сводный альбом Смоленского форума"
 Russian State Film and Photo Archive (RGAKFD),135,132,135,254,https://photo.rgakfd.ru/,rgakfd,"РГАКФД, электронный каталог кинодокументов и фотодокументов"
 "E. Drig and mefody, Smolensk 1941",99,13,100,148,https://web.archive.org/web/20130726180302/http://rkka.pskov.ru/Smolensk/smolensk.htm,rkka,"Е. Дриг и mefody, «Смоленск, 1941»"
@@ -8,7 +8,7 @@ SmolBattle local history discussions,65,33,65,272,https://smolbattle.ru/threads/
 "Sobory.ru, catalog of Orthodox architecture",64,51,64,247,https://sobory.ru/article/?object=00471,sobory,"Народный каталог православной архитектуры, Соборы.ру"
 "Wikimedia Commons, Smolensk",59,38,79,769,https://commons.wikimedia.org/wiki/Category:History_of_Smolensk,commons,"Викисклад, Смоленск"
 "SmolBattle, additional 1941–1943 discussion pages",58,47,58,150,https://smolbattle.ru/threads/г-Смоленск-и-Смоленская-область-1941-1943гг.259/,smolbattle_more,"SmolBattle, дополнительные страницы темы 1941–1943"
-Aml’s multi-image sheets,53,20,56,194,https://forum.smolensk.ws/viewtopic.php?p=10094095#p10094095,panels,"Aml, фрагменты составных листов"
+Aml’s multi-image sheets,54,21,57,194,https://forum.smolensk.ws/viewtopic.php?p=10094095#p10094095,panels,"Aml, фрагменты составных листов"
 "V. L. Amelchenkov, The Smolensk Diocese during the Great Patriotic War",34,33,34,63,https://militera.org/books/pdf/research/amelchenkov_vl.pdf,eparchy,"В. Л. Амельченков, «Смоленская епархия в годы Великой Отечественной войны»"
 "Smolensk guidebook, 1957",28,28,29,39,https://www.etomesto.com/map/smolensk/1957/smolensk1957.pdf,1957,"Путеводитель по Смоленску, 1957"
 "Smolensk State Museum Reserve, virtual exhibitions",20,19,20,62,https://www.smolensk-museum.ru/afisha/virtualnie-vistavki/,local_museum,"Смоленский музей-заповедник, виртуальные выставки"
@@ -50,6 +50,7 @@ S. Zvereva on cultural life in occupied Smolensk,3,3,3,10,https://theatre.sias.r
 "Railwayz, railway photographs",2,2,2,13,https://railwayz.info/photolines/photo/26853,railwayz,"Railwayz, железнодорожные фотолинии"
 "Smolensk Through the Centuries, Argumenty i Fakty exhibition coverage",2,1,2,10,https://smol.aif.ru/culture/fotovystavka_smolensk_skvoz_stoletiya,stoletiya,Выставка «Смоленск сквозь столетия» в АиФ
 "Argumenty i Fakty Smolensk, wartime selection",2,0,2,8,https://smol.aif.ru/society/205828,aif,"АиФ Смоленск, военная подборка"
+"Izvestia, 26 September 1943, no. 228, Elektronekrasovka",2,0,2,0,https://opac.nekrasovka.ru/books/NEWSPAPERS/IZVESTIA/1943/Iz_1943_228.pdf,izvestia,"«Известия» за 26 сентября 1943 года, № 228. Электронекрасовка"
 "Old Smolensk, archived local history articles",2,0,2,0,https://web.archive.org/web/20260214043018/https://old-smolensk.ru/?p=3260,oldsmol,"«Старый Смоленск», архивные копии краеведческих публикаций"
 "Archivogram, Russian museum collection records",2,0,2,0,https://archivogram.top/,archivogram,"Архивограм, описания российских музейных коллекций"
 "State Historical Museum, online catalog",2,0,2,0,https://catalog.shm.ru/,shm,"Государственный исторический музей, электронный каталог"
@@ -66,6 +67,5 @@ Shchusev Museum of Architecture,1,1,1,2,https://muar.ru/exhibitions/arkhitektura
 Smolensk State Museum Reserve on Smolensk under Occupation,1,1,1,2,https://www.smolensk-museum.ru/novosti/muzeynaya_zhizn/kakim-smolensk-byl-v-gody-okkupacii/,bookmuseum,Смоленский музей-заповедник по альбому «Смоленск в оккупации»
 Jan Hindrik Beuker family archive,1,1,1,1,https://www.altreformiert.de/beuker/geschichte/ns-zeit/Beuker_Krieg_und_Gefangenschaft.pdf#page=4,beuker,Семейный архив Яна Хиндрика Бёкера
 "Drugoy Smolensk, local history and museum photographs",1,0,1,0,https://drygoi-smolensk.ru/history/redchayshie-fotografii-smolenska-xix-veka_13438/,drygoi,"«Другой Смоленск», публикации музейных фотографий"
-"Izvestia, 26 September 1943, no. 228, Elektronekrasovka",1,0,1,0,https://opac.nekrasovka.ru/books/NEWSPAPERS/IZVESTIA/1943/Iz_1943_228.pdf,izvestia,"«Известия» за 26 сентября 1943 года, № 228. Электронекрасовка"
 "Krai Smolensky, illustrated articles with museum inventory references",1,0,1,0,https://www.academia.edu/164829825,krai,"Журнал «Край Смоленский», публикации со ссылками на музейные шифры"
 "Polish National Digital Archives, Kraków–Warsaw press collection",1,0,1,0,https://www.szukajwarchiwach.gov.pl/en/zespol/-/zespol/55703,nac,"Национальный цифровой архив Польши, фонд 3/2/0, Wydawnictwo Prasowe Kraków-Warszawa"

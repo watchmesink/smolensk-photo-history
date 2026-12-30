@@ -48,3 +48,15 @@ Compare [the prewar photograph](https://pastvu.com/p/352455) with [a wreck on th
 In **A0298** nearly the whole south wing extends left of the corner. The road is crowded, with a chimney in the foreground. In **A0299** two soldiers stand by a bus. Its window frames and the curved ribs of its roof remain visible. In the closer PastVu view the vehicle body is crushed and the far end of the south wing is outside the frame.
 
 Run `python3 base/methods/institutions/specialists.py` to fit the two controls and the two photographs together. The 23 observations in A0298 put the camera near **(−176, −2008), facing 328°**. The 19 in A0299 give **(−187, −1989), facing 342°**. Removing the north end shifts the two positions by about 17 m and 9 m. Removing both controls moves them by less than 2 m. All fits share the same approximate footprint. Both catalog positions have 50 m search bands.
+## Four classrooms in the Second Girls’ Gymnasium album
+
+The [cover](https://ok.ru/starysmole/album/55424682033177/884892814361) reads «Смоленская Вторая женская гимназия». Several plates in the sequence are also on PastVu. Match the [entrance](https://pastvu.com/p/931343), [staff meeting](https://pastvu.com/p/931344) and [dance lesson](https://pastvu.com/p/931349). Another plate shows a [fifth-year classroom](https://pastvu.com/p/931345). These records date the album to 1913–1914 and cite the 2012 book by Ю. А. Балбышкин and Л. Л. Степченков. We use the range as a series estimate. The publication year is missing from the album citation.
+
+| Classroom plate | Distinguishing details |
+| --- | --- |
+| [Main section](https://ok.ru/starysmole/album/55424682033177/884892833049) | Fruit on a plate and a vase on the foreground table. |
+| [Parallel sixth-year section](https://ok.ru/starysmole/album/55424682033177/884892832793) | Two girls on the nearest bench. A double door separates two arched recesses. |
+| [Model school](https://ok.ru/starysmole/album/55424682033177/884892832537) | Younger class, a woman standing behind the pupils, and a table at left. The association with the same site rests mainly on the album. |
+| [Fourth-year class](https://ok.ru/starysmole/album/55424682033177/884892832025) | A woman at the desk by the door. The doorway sits in a shallow recess. |
+
+The [site history](https://goru.travel/place/byvshiy-dom-kuptsa-lanina) connects the [corner building](https://www.openstreetmap.org/way/239326010) with the [school wing](https://www.openstreetmap.org/way/239326011). The four scene pins share a location at 27/20 Bolshaya Sovetskaya. No floor or bearing is inferred. We left the [staff portrait by a wooden wall](https://ok.ru/starysmole/album/55424682033177/884892833305) out because the background does not identify a building. [GASO fond 80](https://gaso-smolensk.ru/f-80-smolenskaja-2-ja-zhenskaja-gimnazija-g-smolensk-1886-1918/) covers the Second Gymnasium. Its online description does not establish that the archive holds this album.
