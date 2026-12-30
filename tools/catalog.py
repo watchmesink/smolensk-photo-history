@@ -337,7 +337,9 @@ def main():
                         help="before 1941, 1941–1945, 1946–1979, or crossing those periods")
     parser.add_argument("--source", choices=("all", "additional", "pastvu"),
                         help="include all mapped records, only additions or only PastVu")
-    parser.add_argument("--pending", action="store_true", help="only unplaced cards or dates extending past 1979")
+    status = parser.add_mutually_exclusive_group()
+    status.add_argument("--placed", action="store_true", help="only PastVu cards first mapped by this project")
+    status.add_argument("--pending", action="store_true", help="only unplaced cards or dates extending past 1979")
     parser.add_argument("--pin", choices=("camera", "scene", "pastvu"), help="filter by what the pin represents")
     parser.add_argument("--view", choices=("ground", "aerial", "interior"),
                         help="ground includes outdoor views from buildings and towers")
@@ -352,11 +354,11 @@ def main():
     parser.add_argument("--street", metavar="NAME", help="look up names in the December 1941 street index")
     parser.add_argument("--export", action="store_true", help="export the selection to dist/")
     args = parser.parse_args()
-    if (args.pending or args.source) and any(t is not None for t in
+    if (args.pending or args.placed or args.source) and any(t is not None for t in
                                              (args.book, args.overlap, args.series, args.album, args.street)):
-        parser.error("Use --source or --pending with the photograph search")
-    if args.pending and args.source == "additional":
-        parser.error("--pending covers only PastVu records")
+        parser.error("Use --source, --placed or --pending with the photograph search")
+    if (args.pending or args.placed) and args.source == "additional":
+        parser.error("--pending and --placed cover only PastVu records")
     if args.review and args.series is None:
         parser.error("Use --review with --series ITEM")
     if args.max_radius is not None and (not math.isfinite(args.max_radius) or args.max_radius <= 0):
@@ -389,6 +391,7 @@ def main():
     seed, reports = check()
     records = collect(inventory(seed, reports), seed)
     eligible = (p for p in records if (p["group_id"] is None) == args.pending
+                and (not args.placed or p["status"] == "placed")
                 and (args.source in (None, "all") or p["origin"] == args.source))
     rows = select(eligible, period=args.period, pin=args.pin, view=args.view,
                   max_radius=args.max_radius, directed=args.directed)

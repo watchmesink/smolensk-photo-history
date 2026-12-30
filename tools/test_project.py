@@ -50,6 +50,54 @@ class TestAtlas(unittest.TestCase):
         summary = Counter(period_of(p) for p in self.rows if p["status"] == "mapped")
         self.assertEqual(summary, {"prewar": 1537, "wartime": 1577, "postwar": 1969, "mixed": 24})
 
+    def test_new_pastvu_locations(self):
+        rows = read_csv("pastvu-placements.csv")
+        self.assertEqual(len(rows), sum(p["status"] == "placed" for p in self.rows))
+        for r in rows:
+            p = self.by_id["P" + r["cid"]]
+            self.assertEqual((p["origin"], p["status"]), ("pastvu", "placed"))
+            self.assertTrue(p["controls"])
+            self.assertIn(p["group_id"], self.by_group)
+            if p["location_class"] == "C":
+                self.assertEqual((p["pin_type"], p["azimuth"], p["direction"], p["radius_m"]),
+                                 ("scene", None, None, None))
+        raw = {p["id"]: p for p in atlas.pastvu_records(read_csv("pastvu.csv"))}
+        a = next(r for r in rows if r["cid"] == "167594")
+        src = raw["P167594"]
+        self.assertEqual(src["status"], "unplaced")
+        self.assertIsNone(src["lat"])
+        self.assertEqual(self.by_id["P167595"]["lat"], self.by_id["R1319812"]["lat"])
+        self.assertEqual(self.by_id["P2001833"]["lon"], self.by_id["R48922"]["lon"])
+        self.assertIsNone(next(atlas.placed_cards([dict(src, azimuth=315, direction="NW")], [a]))["direction"])
+        cam = dict(a, location_class="B", radius_band_m="600", azimuth="0")
+        p, = atlas.placed_cards([src], [cam])
+        self.assertEqual((p["direction"], p["azimuth"], p["radius_m"]), ("N", 0, 600))
+        for bad in [dict(cid="42"), dict(lat="nan"), dict(lon="0"), dict(controls=""),
+                    dict(controls=src["url"]), dict(controls="file://bad"), dict(azimuth="0"),
+                    dict(radius_band_m="5"), dict(interior="wrong"), dict(location_class="B")]:
+            with self.assertRaises(ValueError):
+                list(atlas.placed_cards([src], [dict(a, **bad)]))
+        with self.assertRaises(ValueError):
+            list(atlas.placed_cards([src], [a, a]))
+        with self.assertRaises(ValueError):
+            list(atlas.placed_cards([raw["P162092"]], [dict(a, cid="162092")]))
+
+    def test_imperial_visit(self):
+        rows = read_csv("methods/imperial-visit/archive.csv")
+        self.assertEqual(len(rows), 18)
+        self.assertEqual(len({r["inventory"] for r in rows}), 18)
+        self.assertEqual(sum(bool(r["pastvu"]) for r in rows), 4)
+        links = {r["url"]: r["photo_id"] for r in read_csv("publications.csv")}
+        for r in rows:
+            link(r["archive_url"])
+            self.assertNotEqual(bool(r["catalog_id"]), bool(r["pastvu"]))
+            if r["catalog_id"]:
+                self.assertEqual(links[r["archive_url"]], r["catalog_id"])
+            else:
+                self.assertEqual(self.by_id[r["pastvu"]]["origin"], "pastvu")
+        self.assertEqual(self.by_id["O976102119448"]["year_to"], 1914)
+        self.assertEqual(self.by_id["O976102119448"]["year_from"], 1912)
+
     def test_market_review(self):
         rows = read_csv("methods/market/may-1943.csv")
         self.assertEqual(len(rows), len({r["inventory"] for r in rows}))
@@ -144,6 +192,13 @@ class TestAtlas(unittest.TestCase):
                              len(self.groups))
             self.assertEqual(db.execute("SELECT COUNT(*) FROM atlas_notes").fetchone()[0], len(atlas.reviews()))
             self.assertFalse(db.execute("SELECT id FROM atlas WHERE lat IS NULL OR year_to>1979").fetchall())
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM atlas_pastvu").fetchone()[0], 5238)
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM atlas_placements").fetchone()[0],
+                             len(read_csv("pastvu-placements.csv")))
+            self.assertFalse(db.execute("""SELECT id FROM atlas_placements a
+                JOIN atlas_pastvu p ON a.id='P'||p.cid
+                WHERE p.lat IS NOT NULL OR p.lon IS NOT NULL OR a.lat IS NULL OR a.lon IS NULL
+                      OR a.url!=p.url OR p.title!=a.title""").fetchall())
             self.assertFalse(db.execute("SELECT id FROM atlas_review WHERE group_id IS NOT NULL").fetchall())
         finally:
             db.close()

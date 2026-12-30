@@ -5,6 +5,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | File | Unit and use |
 |---|---|
 | [atlas.csv](atlas.csv) | [Combined map](#combined-map), one display point per group of records. |
+| [pastvu-placements.csv](pastvu-placements.csv) | Independent locations for cards without a PastVu pin, with evidence and comparison links. See the [1912 platform](methods/imperial-visit/). |
 | [pastvu.csv](pastvu.csv) | The Smolensk gallery snapshot, including unplaced and late-range cards. |
 | [photos.csv](photos.csv) | One row per exposure. Use `pin_type` to distinguish camera positions from scenes. |
 | [publications.csv](publications.csv) | One row per publication or panel. Join `photo_id` to `photos.id`. A single exposure can have many publications. A single URL can host several exposures. |
@@ -50,7 +51,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | `atlas.csv` | One row per mapped group with an original link, date range and pin. |
 | `atlas.geojson` | The same rows as points, longitude first. |
 | `records.csv` | Every source record with its own location and date, plus cards held for review. |
-| `smolensk.sqlite` | Tables `atlas`, `atlas_records`, `atlas_publications`, `atlas_notes` and `atlas_info`. The views `atlas_mapped`, `atlas_review` and `atlas_conflicts` separate all accepted pins, excluded cards and flagged groups. |
+| `smolensk.sqlite` | Tables `atlas`, `atlas_records`, `atlas_publications`, `atlas_notes`, `atlas_pastvu` and `atlas_info`. The views `atlas_mapped`, `atlas_review` and `atlas_conflicts` separate all accepted pins, excluded cards and flagged groups. |
 
 Use `origin=additional` for photographs with no identified PastVu match. `origin=pastvu` identifies PastVu cards. A `P` followed by a number is a PastVu ID. The first step in an audit is to inspect every underlying record and publication.
 
@@ -61,6 +62,8 @@ WHERE r.group_id = 'P759038';
 ```
 
 [PastVu](https://pastvu.com/ps?f=r!380_t!1_y!1826!1979) supplied the source metadata for 5,238 cards in region 380 as of 30 December 2026. Their titles, year ranges, coordinates, district labels and direction codes accompany links to the original pages. The [5,160 cards with coordinates](https://pastvu.com/ps?f=r!380_geo!1_s!5_t!1_y!1826!1979) include 53 dated into the 1980s or later (`crosses_1979`). The [other 78 cards](https://pastvu.com/ps?f=r!380_geo!0_s!5_t!1_y!1826!1979) lack a source pin. An `unplaced` card stays off the map. We keep all 5,107 fully dated source pins (`mapped`) available individually.
+
+When a source card lacks coordinates, we can identify a site independently. Use `python3 tools/catalog.py --placed` or the SQLite view `atlas_placements` to see these records. Join `atlas_records.id = 'P' || atlas_pastvu.cid` to compare each identification with the original metadata. Coordinates, directions and district names in `atlas_pastvu` come directly from the snapshot. For a scene pin, the map omits any source bearing. A site may extend over several streets. We count each placement only on the combined map. The original PastVu totals and the number of additional exposures stay unchanged.
 
 On 30 December the gallery still listed the same totals and unplaced IDs as on 29 December. A comparison of the map metadata and a check of the individual card found one changed interval. [Gromovaya Tower](https://pastvu.com/p/399944) moved from 1975 to 1979–1981. Its source pin stays in the database for comparison. The strict count dropped by one.
 
@@ -91,7 +94,7 @@ We compared previously available material using SSCD and local features to find 
 
 The numerical columns document the comparison used during review. A robust affine fit on RootSIFT correspondences uses grayscale copies with the long side scaled to 270 pixels. `flip` indicates a mirrored fit, `aligned_cells` counts occupied 5 × 5 pixel cells among inliers and `spread` gives the larger fractional area covered by their convex hull in either record. `median_error_px` is the median residual after alignment. `gray_corr` and `detail_corr` measure intensity and high-frequency agreement over the shared region. For detail we subtract a Gaussian blur with a standard deviation of three pixels. Scores help prioritize review. They do not determine the decision.
 
-Only `mapped` pairs enter the calculation. `wider` pairs come from the wider search. `years_disjoint` flags non-overlapping date intervals and `pin_gap_m` estimates distance between map markers, rounded to the nearest metre. Among mapped copies, 10 pairs have disjoint dates and 6 have pins more than 100 m apart. The distance is a review aid. The catalog accepts identifiable places at any radius.
+Only `mapped` pairs enter the source comparison. `wider` pairs come from the wider search. The combined map groups a reviewed `same` pair once both records have eligible pins, including new placements. `years_disjoint` flags non-overlapping date intervals and `pin_gap_m` estimates distance between map markers, rounded to the nearest metre. Among mapped copies, 10 pairs have disjoint dates and 6 have pins more than 100 m apart. The distance is a review aid. The catalog accepts identifiable places at any radius.
 
 ## Books and possible reprints
 

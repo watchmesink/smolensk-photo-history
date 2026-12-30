@@ -8,7 +8,7 @@ from collections import Counter, defaultdict
 from itertools import combinations
 from pathlib import Path
 
-from check import ROOT, check, inside, need, read_csv, wording
+from check import ROOT, check, inside, link, need, read_csv, wording
 from pastvu_pairs import components, ends, read_pairs
 
 SNAPSHOT = "2026-12-30"
@@ -50,6 +50,46 @@ def pastvu_records(raw):
                    source="PastVu", status=status)
 
 
+def placed_cards(cards, placements):
+    """Add an independent pin only where the original gallery has none."""
+    remaining = {}
+    for r in placements:
+        key = "P" + r["cid"]
+        need(key not in remaining, "Repeated placement " + key)
+        remaining[key] = r
+    for p in cards:
+        key = p["id"]
+        r = remaining.pop(key, None)
+        if r is None:
+            yield p
+            continue
+        need(p["status"] == "unplaced" and p["lat"] is None, "PastVu already places " + key)
+        for k in ("place", "evidence", "controls"):
+            wording(r[k])
+        controls = r["controls"].split()
+        for url in controls:
+            link(url)
+        need(any(url != p["url"] for url in controls), "Missing independent control " + key)
+        lat, lon = float(r["lat"]), float(r["lon"])
+        need(math.isfinite(lat) and math.isfinite(lon) and inside(lon, lat), "Invalid placement " + key)
+        grade = r["location_class"]
+        radius = int(r["radius_band_m"]) if r["radius_band_m"] else None
+        angle = int(r["azimuth"]) if r["azimuth"] else None
+        need(grade in {"A", "B", "C"}, "Check location class " + key)
+        need(r["interior"] in {"true", "false", ""}, "Check interior " + key)
+        if grade == "C":
+            need(radius is None and angle is None, "A scene has no radius or bearing " + key)
+        else:
+            need(radius and radius > 0, "Missing camera radius " + key)
+            need(angle is None or 0 <= angle < 360, "Check bearing " + key)
+        direction = COMPASS[int(angle / 22.5 + 0.5) % 16] if angle is not None else None
+        yield dict(p, status="placed", lat=lat, lon=lon, place=r["place"], location_class=grade,
+                   pin_type="scene" if grade == "C" else "camera", radius_m=radius,
+                   radius_band_m=radius, azimuth=angle, direction=direction, controls=controls,
+                   evidence=r["evidence"], interior={"true": True, "false": False}.get(r["interior"]))
+    need(not remaining, "Unknown PastVu cards " + str(sorted(remaining)))
+
+
 def join_records(additions, pastvu, pairs):
     """Keep every original pin searchable. Assign a key only to eligible records."""
     records = list(additions) + list(pastvu)
@@ -82,7 +122,8 @@ def collect(additions, seed):
         direction = COMPASS[int(d / 22.5 + 0.5) % 16] if d is not None else None
         name = titles.get(p["id"], "Contributor report #" + str(p["issue"]))
         prepared.append(dict(p, origin="additional", source=name, direction=direction, status="additional"))
-    return join_records(prepared, pastvu_records(read_csv("pastvu.csv")), read_pairs())
+    cards = placed_cards(pastvu_records(read_csv("pastvu.csv")), read_csv("pastvu-placements.csv"))
+    return join_records(prepared, cards, read_pairs())
 
 
 def reviews():
@@ -214,6 +255,10 @@ def install(db, records, groups, links):
             CHECK((group_id IS NULL)=(status IN ('unplaced','crosses_1979'))),
             CHECK((lat IS NULL)=(lon IS NULL)),
             CHECK(group_id IS NULL OR (year_to<=1979 AND lat IS NOT NULL)));
+        CREATE TABLE atlas_pastvu(
+            cid INTEGER PRIMARY KEY, title TEXT NOT NULL, year_from INTEGER NOT NULL,
+            year_to INTEGER NOT NULL, lat REAL, lon REAL, direction TEXT, district TEXT NOT NULL,
+            url TEXT NOT NULL UNIQUE);
         CREATE TABLE atlas_publications(
             record_id TEXT NOT NULL REFERENCES atlas_records(id), publication_id TEXT NOT NULL,
             source TEXT NOT NULL, locator TEXT NOT NULL, url TEXT NOT NULL,
@@ -223,6 +268,7 @@ def install(db, records, groups, links):
             assessment TEXT NOT NULL, preferred_id TEXT REFERENCES atlas_records(id),
             summary TEXT NOT NULL, section TEXT NOT NULL, PRIMARY KEY(group_id,axis));
         CREATE TABLE atlas_info(key TEXT PRIMARY KEY, value TEXT NOT NULL);
+        CREATE VIEW atlas_placements AS SELECT * FROM atlas_records WHERE status='placed';
         CREATE VIEW atlas_review AS SELECT * FROM atlas_records WHERE group_id IS NULL;
         CREATE VIEW atlas_mapped AS SELECT * FROM atlas_records WHERE group_id IS NOT NULL;
         CREATE VIEW atlas_conflicts AS SELECT * FROM atlas WHERE flags!='';
@@ -238,6 +284,10 @@ def install(db, records, groups, links):
     for name, rows, fields in [("atlas", groups, GROUP), ("atlas_records", records, RECORD)]:
         db.executemany(f"INSERT INTO {name} VALUES (" + ",".join("?" for _ in fields) + ")",
                        ordered(rows, fields))
+    db.executemany("INSERT INTO atlas_pastvu VALUES (?,?,?,?,?,?,?,?,?)",
+                   ((r["cid"], r["title"], r["year_from"], r["year_to"], r["lat"] or None,
+                     r["lon"] or None, r["direction"] or None, r["district"], r["url"])
+                    for r in read_csv("pastvu.csv")))
     db.executemany("INSERT INTO atlas_publications VALUES (?,?,?,?,?)", links)
     db.executemany("INSERT INTO atlas_notes VALUES (?,?,?,?,?,?)",
                    ((k, axis, r["assessment"], r["preferred_id"] or None, r["summary"], r["section"])
@@ -252,7 +302,7 @@ def install(db, records, groups, links):
 def describe(records, groups):
     counts = Counter(p["status"] for p in records)
     print(f"{len(groups):,} map groups · {sum(counts[k] for k in MAPPED):,} mapped records · "
-          f"{counts['additional']:,} additional photographs")
+          f"{counts['additional']:,} additional photographs · {counts['placed']} new PastVu placements")
     print(f"Review separately · {counts['unplaced']} unplaced · {counts['crosses_1979']} crossing 1979")
 
 
