@@ -4,7 +4,7 @@ Explore **Smolensk through 1979** on a single map layer combining [PastVu](https
 
 **[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 6,509 map groups](base/atlas.csv) · [See additions](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
 
-The [combined catalog](base/README.md#combined-map) has **6,704 mapped records in 6,509 groups** after grouping known copies. **6,075 groups have a bearing**. The [PastVu index](base/pastvu.csv) keeps every source page, including cards with missing coordinates or dates that may be too late. We mapped [24 originally unplaced PastVu cards](base/pastvu-placements.csv). These are included in the map and tracked separately from new photographs.
+The [combined catalog](base/README.md#combined-map) has **6,704 mapped records in 6,509 groups** after grouping known copies. **6,077 groups have a bearing**. The [PastVu index](base/pastvu.csv) keeps every source page, including cards with missing coordinates or dates that may be too late. We mapped [24 originally unplaced PastVu cards](base/pastvu-placements.csv). These are included in the map and tracked separately from new photographs.
 
 Run `python3 tools/atlas.py` to create a **SQLite database**, a GeoJSON layer and CSV files in `dist/`. The [data guide](base/README.md#combined-map) explains how to inspect groups with conflicting pins or dates.
 
