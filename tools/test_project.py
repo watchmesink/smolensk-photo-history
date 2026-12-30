@@ -712,9 +712,9 @@ class TestCatalog(unittest.TestCase):
                               ("18619", 5), ("18690", 13), ("18696", 42), ("19117", 2),
                               ("19210", 8), ("19262", 3), ("19904", 4), ("20280", 34),
                               ("20362", 23), ("20406", 1), ("21425", 40), ("22378", 3),
-                              ("22564", 45), ("30089", 115), ("35776", 18), ("36357", 367),
-                              ("36519", 31), ("37196", 45), ("38050", 21), ("38106", 14),
-                              ("38109", 11), ("38953", 8), ("XII", 33)]:
+                              ("22564", 45), ("27141", 2), ("30089", 115), ("35776", 18),
+                              ("36357", 367), ("36519", 31), ("37196", 45), ("38050", 21),
+                              ("38106", 14), ("38109", 11), ("38953", 8), ("XII", 33)]:
             self.assertEqual(len(museum_items(series)), total)
         self.assertEqual(museum_items("СОМ 14533/41")[0]["cited_by_pastvu"], "https://pastvu.com/p/787951")
         self.assertEqual(museum_items("ГНИМА ОФ-5661/175")[0]["compare_pastvu"], "https://pastvu.com/p/784271")
@@ -970,6 +970,45 @@ class TestCatalog(unittest.TestCase):
         self.assertIn("5661/174", museum_items("6163/73")[0]["related_items"].split())
         self.assertFalse(museum_review(museum_items("875/12")[0]))
         self.assertEqual(museum_items("1478/17219")[0]["location_status"], "check_medium")
+
+    def test_dorokhov(self):
+        rows = read_csv("methods/tram/dorokhov.csv")
+        series = museum_items("22564")
+        self.assertEqual(len(rows), len(series))
+        pv = {r["cid"]: r["url"] for r in read_csv("pastvu.csv")}
+        for n, (r, obj) in enumerate(zip(rows, series), 1):
+            self.assertEqual((r["inventory"], r["url"], r["inventory_code"]),
+                             (obj["inventory"], obj["url"], obj["inventory_code"]))
+            self.assertEqual(r["group"] == "album", n >= 10)
+            self.assertEqual(r["assessment"] == "unresolved", not obj["lat"])
+            self.assertEqual(r["comparison_urls"].split(), [pv[p] for p in r["pastvu_ids"].split()])
+        self.assertEqual(series[14]["catalog_ids"], "O869146760217")
+        self.assertEqual(rows[26]["pastvu_ids"], "175234")
+        self.assertEqual(rows[41]["pastvu_ids"], "175232")
+        self.assertEqual(sum(map(museum_review, series)), 35)
+
+    def test_indirect_museum_credits(self):
+        items = {r["catalog_id"]: r for r in read_csv("museum-index.csv")}
+        pairs = {(r["external_id"], r["url"], r["pastvu"])
+                 for r in read_csv("overlap.csv") if r["check"] == "reviewed"}
+        links = read_csv("museum-matches.csv")
+        keys = {(r["catalog_id"], r["publication_id"], r["pastvu_id"]) for r in links}
+        self.assertEqual(len(keys), len(links))
+        self.assertIn(("10257953", "T1216607", "1068083"), keys)
+        self.assertIn(("10257953", "T1216607", "2374188"), keys)
+        self.assertIn(("5996837", "T1669803", "1664028"), keys)
+        for link in links:
+            obj = items[link["catalog_id"]]
+            self.assertEqual(link["url"], obj["url"])
+            self.assertEqual(link["pastvu_url"], "https://pastvu.com/p/" + link["pastvu_id"])
+            self.assertIn((link["publication_id"], link["publication_url"], link["pastvu_url"]), pairs)
+            self.assertIn(link["publication_url"], obj["bibliography"].split())
+            self.assertTrue(link["evidence"].strip())
+            self.assertFalse(museum_review(obj))
+        self.assertFalse(items["10257953"]["cited_by_pastvu"])
+        self.assertFalse(items["5996837"]["cited_by_pastvu"])
+        self.assertEqual(museum_items("27141/43")[0]["location_status"], "street_only")
+        self.assertTrue(museum_review(museum_items("22564/4")[0]))
 
     def test_museum_sites(self):
         rows = read_csv("museum-index.csv")

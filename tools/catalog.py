@@ -1,6 +1,7 @@
 """Search both parts of the Smolensk catalog or export selected records offline."""
 import argparse
 import csv
+from functools import lru_cache
 import json
 import math
 import re
@@ -208,9 +209,19 @@ def museum_items(query):
     return result
 
 
+@lru_cache(maxsize=1)
+def museum_matches():
+    """Group reviewed copies that explicitly credit a museum item."""
+    links = defaultdict(list)
+    for r in read_csv("museum-matches.csv"):
+        links[r["catalog_id"]].append(r)
+    return dict(links)
+
+
 def museum_review(row):
     """Keep placeable leads without a publication credit in either collection."""
     return bool(row["lat"] and not row["cited_by_pastvu"] and not row["catalog_ids"]
+                and row["catalog_id"] not in museum_matches()
                 and row["description_role"] not in {"original", "reprint", "album", "attribution"})
 
 
@@ -225,6 +236,8 @@ def print_museum(query, count=False, review=False):
                 print("  Possible scene ·", r["place"], r["lat"], r["lon"])
             else:
                 print(" ", r["location_status"])
+            for m in museum_matches().get(r["catalog_id"], ()):
+                print("  Via", m["publication_url"], "·", m["pastvu_url"], "·", m["evidence"])
             for key, label in (("inventory_code", "Inventory code"),
                                ("production_place_original", "Production place"),
                                ("technique_original", "Technique"),
