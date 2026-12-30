@@ -87,4 +87,32 @@ A quick spacing check uses photographs scaled to 600 px wide. Estimate the dista
 
 Perspective, blocked openings and the narrow strip of wall all limit this check. The bright post with a sloping cap recalls the wire enclosure in A1228 and A1467. The braced poles with metal bands are visible elsewhere at this market. Together these support a provisional square. They do not determine the stall, the exact building or the camera bearing.
 
-The same address cannot be applied to the rest of the market photographs. The kiosk with two matching posters and taped panes in [П-2943](https://photo.rgakfd.ru/photo/1201316) and [П-2965](https://photo.rgakfd.ru/photo/1209780) connects two inventory runs, but it still needs an address. The portico up a slope in [П-2969](https://photo.rgakfd.ru/photo/1209960) also remains open. See [issue 40](https://github.com/watchmesink/smolensk-photo-history/issues/40).
+## Two posters and a winter crossing
+
+The [register of 24 May 1943 photographs](may-1943.csv) covers П-2923, П-2939–2951, П-2964–2972 and П-2985 at RGAKFD. Three have scene pins. The others have no defensible map point yet. Only **П-2943** and **П-2965** are new in this pass. [П-2968](#an-incomplete-facade-behind-three-tables) is already in the catalog at the Lower Market.
+
+On [П-2943](https://photo.rgakfd.ru/photo/1201316) and [П-2965](https://photo.rgakfd.ru/photo/1209780) compare the paired posters and the diagonal tape in different panes. The carts, framing and people change. A second control is [the winter street scene](https://pastvu.com/p/251985). The [discussion of that view](https://forum.smolensk.ws/viewtopic.php?p=7843647#p7843647) places the two lost houses by the Red Cross hospital. The [hospital history](https://smolgazeta.ru/culture/12970-krasnyj-krest-na-ulice-tenishevoj-istoriya-s.html) uses 11 for the hospital address too. We do not assign a modern house number.
+
+| Working copy | What to compare |
+| --- | --- |
+| Winter, 246 × 164 | On the left a large gable near x 34, small dormer near 62 and corner cap above a projecting bay near 85. On the right a separate gable with an attic light and an A-shaped pole to its left. |
+| П-2943, 600 × 409 | From the opposite corner of the long facade, check the cap above the tall windows near x 477, small dormer around 515 and larger gable around 568. The proportions of the intervals are similar but the camera is oblique. |
+| П-2965, 416 × 600 | End gable near (188, 21), left eave near (82, 68), divided attic light and pole around (41, 19). The roof rises about 0.44 of the half-span. In the small winter view the right roof rises about 0.4. The pole reaches approximately the ridge level in both views. |
+
+The two roof comparisons are suggestive together. A gable alone would be a weak match. The [bell tower along the side street](https://pastvu.com/p/780865) and [market from the other side](https://pastvu.com/p/400478) help identify the area. The [1941–1943 city map, labels 20 and 21](https://imwerden.de/pdf/menshagin_vospominaniya_pisma_dokumenty_2019__ocr.pdf#page=338) and [editorial note 2](https://imwerden.de/pdf/menshagin_vospominaniya_pisma_dokumenty_2019__ocr.pdf#page=392) distinguish two trading areas here. There is no evidence for which administrative market collected fees at this kiosk.
+
+### An aerial check
+
+Compare [662355](https://pastvu.com/p/662355) with [the wider copy, S834523](https://smolbattle.ru/threads/г-Смоленск-и-Смоленская-область-1941-1943гг.259/page-17#post-1089354). The nearby apartment block at [4 Tenishevoy](https://www.openstreetmap.org/way/78357381) and the [surgical wing with a rounded corner](https://www.openstreetmap.org/way/99506680) survive. See [the block from the ground](https://pastvu.com/p/251984) and [the clinic](https://pastvu.com/p/352454). The main clinic facade ends before the bright projecting wing. Moving its corner onto the end of that wing would understate the apparent width.
+
+Run `python3 base/methods/market/kiosk.py` with NumPy and SciPy. The code uses the [same axes and projection](../pastvu/#reproduction) as the street junction test. The marks are approximate and the terrain model is level. The fit uses the two buildings and the junction with [Tvardovskogo](https://www.openstreetmap.org/way/27664249). It leaves the mouth of Malo-Engelsovskaya, today's Kovtyukha, out of the fit.
+
+The RMS error is 3.4 pixels. A ray through (524, 238) on the 1200 × 776 copy meets the assumed ground at (291, −1671). Leaving out the Tvardovskogo junction gives (300, −1684). Our scene pin near **(294, −1684)** is on the crossing. It is provisional. The model tests the street layout. It cannot verify the exact houses. In fact, the two partly obscured gable bases estimated by the script lie more than 75 m apart under the flat-ground assumption. A line of sight to the nearer house could easily hide another facade. An uncropped view across the junction, or a plan placing the two roofs on a different street, could change both identifications.
+
+### Tests that did not locate a stall
+
+- [П-2948](https://photo.rgakfd.ru/photo/1201652) has a bicycle against a glazed stand with a projecting roof. The panes lack the same tape and the wall lacks the two posters. The [light screen in П-2945](https://photo.rgakfd.ru/photo/1201322) recurs at the [bucket stall in П-2972](https://photo.rgakfd.ru/photo/1210022). Neither shows the junction.
+- [П-2964](https://photo.rgakfd.ru/photo/1209774) also shows flowers. The padded coat has different fastenings and no part of the taped window is visible. A mobile vendor would be insufficient evidence even with a matching coat.
+- In [П-2969](https://photo.rgakfd.ru/photo/1209960) the portico stands uphill at left and the fence continues right. A light roof on a side road in the aerial view invites comparison. Its two chimneys and the orientation of its porch need a ground view. [П-2940](https://photo.rgakfd.ru/photo/1201306) shows a garage with a truck below houses at left. [П-2967](https://photo.rgakfd.ru/photo/1209952) has a dark opening on the left but lacks a matching truck, porch or continuous fence. Similar slopes do not establish one address.
+
+See [issue 40](https://github.com/watchmesink/smolensk-photo-history/issues/40) for the initial alternatives.

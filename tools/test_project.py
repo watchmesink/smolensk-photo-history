@@ -50,6 +50,17 @@ class TestAtlas(unittest.TestCase):
         summary = Counter(period_of(p) for p in self.rows if p["status"] == "mapped")
         self.assertEqual(summary, {"prewar": 1537, "wartime": 1577, "postwar": 1969, "mixed": 24})
 
+    def test_market_review(self):
+        rows = read_csv("methods/market/may-1943.csv")
+        self.assertEqual(len(rows), len({r["inventory"] for r in rows}))
+        self.assertEqual(len({r["url"] for r in rows}), 24)
+        placed = {r["catalog_id"]: r for r in rows if r["catalog_id"]}
+        self.assertEqual(set(placed), {"R1201316", "R1209780", "R1209956"})
+        for key, row in placed.items():
+            p = self.by_id[key]
+            self.assertEqual((p["url"], p["pin_type"], p["azimuth"]), (row["url"], "scene", None))
+            self.assertIn(row["inventory"], p["locator"])
+
     def test_no_invented_coordinates_or_bearings(self):
         raw = read_csv("pastvu.csv")
         unplaced = next(x for x in raw if x["cid"] == "1653583")
