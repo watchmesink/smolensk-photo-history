@@ -85,19 +85,51 @@ def collect(additions, seed):
     return join_records(prepared, pastvu_records(read_csv("pastvu.csv")), read_pairs())
 
 
+def reviews():
+    notes = {}
+    report = ROOT / "base/methods/pastvu/README.md"
+    headings = {s[3:].lower().replace(" ", "-") for s in report.read_text(encoding="utf-8").splitlines()
+                if s.startswith("## ")}
+    for row in read_csv("methods/pastvu/review.csv"):
+        key, axis = row["group_id"], row["axis"]
+        need((key, axis) not in notes, "Repeated review for " + key)
+        need(axis in {"dates", "pins", "bearings"}, "Invalid review axis for " + key)
+        need(row["assessment"] in {"favored", "tentative", "open"}, "Invalid assessment for " + key)
+        need(bool(row["preferred_id"]) == (row["assessment"] != "open"), "Check preference for " + key)
+        need(row["section"] in headings, "Missing section for " + key)
+        wording(row["summary"])
+        notes[key, axis] = row
+    return notes
+
+
+def preference(notes, key, flags, rows):
+    """Choose one source for display. A heading alone never moves the point."""
+    ids = {p["id"] for p in rows}
+    display, bearing = None, None
+    for axis in ("pins", "dates", "bearings"):
+        item = notes.pop((key, axis), None)
+        if not item:
+            continue
+        need(axis in flags, "Stale review for " + key + " " + axis)
+        choice = item["preferred_id"]
+        need(not choice or choice in ids, "Unrelated preferred card for " + key)
+        if axis == "bearings":
+            if item["assessment"] == "favored":
+                bearing = choice
+        elif not display:
+            display = choice
+    return display or key, bearing
+
+
 def grouped(records):
-    """Use a stable representative and retain the envelope of conflicting dates."""
+    """Preserve the stable group key and every source date even after review."""
+    notes = reviews()
     groups = defaultdict(list)
     for p in records:
         if p["group_id"]:
             groups[p["group_id"]].append(p)
     for key in sorted(groups):
         rows = groups[key]
-        first = next(p for p in rows if p["id"] == key)
-        g = {k: first[k] for k in COLUMNS}
-        g["member_ids"] = " ".join(sorted(p["id"] for p in rows))
-        g["year_from"] = min(p["year_from"] for p in rows)
-        g["year_to"] = max(p["year_to"] for p in rows)
         flags = []
         if max(p["year_from"] for p in rows) > min(p["year_to"] for p in rows):
             flags.append("dates")
@@ -106,10 +138,22 @@ def grouped(records):
             flags.append("pins")
         if len({p["direction"] for p in rows if p["direction"]}) > 1:
             flags.append("bearings")
-        if "bearings" in flags or "pins" in flags:
+        display, bearing = preference(notes, key, flags, rows)
+        first = next(p for p in rows if p["id"] == display)
+        g = {k: first[k] for k in COLUMNS}
+        g["id"] = key
+        g["member_ids"] = " ".join(sorted(p["id"] for p in rows))
+        g["year_from"] = min(p["year_from"] for p in rows)
+        g["year_to"] = max(p["year_to"] for p in rows)
+        if "pins" in flags or ("bearings" in flags and not bearing):
             g["azimuth"] = g["direction"] = None
+        elif bearing:
+            card = next(p for p in rows if p["id"] == bearing)
+            need(card["azimuth"] is not None, "Missing reviewed bearing for " + key)
+            g["azimuth"], g["direction"] = card["azimuth"], card["direction"]
         g["flags"] = " ".join(flags)
         yield g
+    need(not notes, "Missing groups for reviews " + str(sorted(notes)))
 
 
 def publications(records, seed_links):
@@ -174,6 +218,10 @@ def install(db, records, groups, links):
             record_id TEXT NOT NULL REFERENCES atlas_records(id), publication_id TEXT NOT NULL,
             source TEXT NOT NULL, locator TEXT NOT NULL, url TEXT NOT NULL,
             PRIMARY KEY(record_id,publication_id));
+        CREATE TABLE atlas_notes(
+            group_id TEXT NOT NULL REFERENCES atlas(id), axis TEXT NOT NULL,
+            assessment TEXT NOT NULL, preferred_id TEXT REFERENCES atlas_records(id),
+            summary TEXT NOT NULL, section TEXT NOT NULL, PRIMARY KEY(group_id,axis));
         CREATE TABLE atlas_info(key TEXT PRIMARY KEY, value TEXT NOT NULL);
         CREATE VIEW atlas_review AS SELECT * FROM atlas_records WHERE group_id IS NULL;
         CREATE VIEW atlas_mapped AS SELECT * FROM atlas_records WHERE group_id IS NOT NULL;
@@ -186,11 +234,14 @@ def install(db, records, groups, links):
     db.executemany("INSERT INTO atlas_info VALUES (?,?)",
                    [("attribution", ATTRIBUTION), ("pastvu_snapshot", SNAPSHOT),
                     ("bearing", "Clockwise from north. PastVu compass sectors use their centers."),
-                    ("groups", "Lowest record ID for display. Review every source when flags are set.")])
+                    ("groups", "Stable group key. PastVu locator gives the display card. See atlas_notes for conflicts.")])
     for name, rows, fields in [("atlas", groups, GROUP), ("atlas_records", records, RECORD)]:
         db.executemany(f"INSERT INTO {name} VALUES (" + ",".join("?" for _ in fields) + ")",
                        ordered(rows, fields))
     db.executemany("INSERT INTO atlas_publications VALUES (?,?,?,?,?)", links)
+    db.executemany("INSERT INTO atlas_notes VALUES (?,?,?,?,?,?)",
+                   ((k, axis, r["assessment"], r["preferred_id"] or None, r["summary"], r["section"])
+                    for (k, axis), r in reviews().items()))
     need(not db.execute("PRAGMA foreign_key_check").fetchall(), "Broken atlas reference")
     missing = db.execute("""SELECT id FROM atlas_records LEFT JOIN atlas_publications
                           ON id=record_id WHERE record_id IS NULL LIMIT 1""").fetchone()

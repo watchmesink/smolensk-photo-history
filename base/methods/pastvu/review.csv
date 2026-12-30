@@ -1,0 +1,20 @@
+group_id,axis,assessment,preferred_id,summary,section
+P906532,pins,favored,P906532,The slit is near the hood height and the merlons are continuous.,oryol
+P232648,pins,favored,P343001,Volkova Tower is left of the cathedral. Only the southern pin reproduces this order.,yamshchina
+P759038,pins,tentative,P759038,The damaged block to mill tower size ratio fits Sennaya Square if both identifications hold.,vendor
+P1346725,pins,favored,P1346725,The eastern pin fits the street junctions and withheld roof corners better.,flight
+P175236,pins,tentative,P175236,The eastern camera can look northwest towards the opposite landing.,landing
+P341099,pins,open,,Neither the factory address nor the surviving records fix the historic stack.,spool
+P1161744,dates,favored,P2311165,The museum associates the event with May Day 1921. The documented visit in 1925 was in August.,may-day
+P355520,dates,open,,The museum account lacks an inventory crosswalk. Two differently attributed copies may share a scan.,old-bridge
+P254853,dates,tentative,P2353239,An album mount favors an early print. Check its exact date and binding.,kopytenskaya
+P482682,dates,open,,An album date alone cannot separate an 1872 negative from a later print.,monument
+P745994,dates,open,,Lighting can explain the dark windows. No dated structural change identified.,trinity
+P460730,dates,open,,A second matching frame dated 1967 does not tie this view to the same flight.,square
+P1132501,bearings,favored,P1132501,The pavilion and gable are behind the tank. The hotel would be visible from the south.,tank
+P1330689,bearings,tentative,P1330689,The child faces the camera next to the front of a north-facing lion. Check historic statue orientation.,lion
+P1575571,bearings,favored,P1575571,The centered tower is 73 to 79 degrees from the two source positions.,tower
+P307049,bearings,tentative,P307049,The north row and the sequence of south-side gables converge along the eastward street.,market
+P745994,bearings,favored,P745994,The cathedral near the middle is within eight degrees of north from both points.,trinity
+P460730,bearings,open,,The flower bed lies near the boundary between the two sectors for the competing positions.,square
+P759038,bearings,open,,Both source sectors remain possible with different crops and a disputed building identification.,vendor

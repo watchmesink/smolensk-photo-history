@@ -50,7 +50,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | `atlas.csv` | One row per mapped group with an original link, date range and pin. |
 | `atlas.geojson` | The same rows as points, longitude first. |
 | `records.csv` | Every source record with its own location and date, plus cards held for review. |
-| `smolensk.sqlite` | Tables `atlas`, `atlas_records`, `atlas_publications` and `atlas_info`. The views `atlas_mapped`, `atlas_review` and `atlas_conflicts` separate all accepted pins, excluded cards and flagged groups. |
+| `smolensk.sqlite` | Tables `atlas`, `atlas_records`, `atlas_publications`, `atlas_notes` and `atlas_info`. The views `atlas_mapped`, `atlas_review` and `atlas_conflicts` separate all accepted pins, excluded cards and flagged groups. |
 
 Use `origin=additional` for photographs with no identified PastVu match. `origin=pastvu` identifies PastVu cards. A `P` followed by a number is a PastVu ID. The first step in an audit is to inspect every underlying record and publication.
 
@@ -64,7 +64,7 @@ WHERE r.group_id = 'P759038';
 
 A `pastvu` pin carries the source coordinates. We have no independent accuracy class for these pins. Compass points become the centers of eight sectors, clockwise from north. A north arrow is 0°. An empty code or `AERO` supplies no horizontal bearing. For uncertain source views, `--view ground` explicitly requires evidence that a view was outdoors and terrestrial.
 
-Only [reviewed copies](#repeated-pastvu-records) share a group. Its lowest numeric ID selects a display point for reproducibility. Dates span the union of the record intervals. A `dates` flag means no year fits all records, `pins` marks a spread over 100 m, and `bearings` marks conflicting directions. The grouped map suppresses arrows for the last two flags. Use the individual records to investigate disagreements. A map group may still contain a composite, and more duplicates may emerge.
+Only [reviewed copies](#repeated-pastvu-records) share a group. Its lowest numeric ID serves as the group key. The PastVu `locator` gives the card chosen for the title, link and display point. It defaults to the lowest number unless the [comparison notes](methods/pastvu/) favor another location or attribution. The date range spans the earliest and latest years in all copies. A `dates` flag means no year fits all records, `pins` marks a spread over 100 m, and `bearings` marks conflicting directions. The grouped map suppresses arrows for divergent pins. Where only the bearings disagree it shows a direction only if the [review](methods/pastvu/review.csv) favors a sector with independent evidence. Join SQLite `atlas_notes.group_id` to `atlas.id` for the reasoning by flag. Each section links to controls and lists uncertainties. Use the individual records to investigate disagreements. A map group may still contain a composite, and more duplicates may emerge.
 
 ## Repeated PastVu records
 

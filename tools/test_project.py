@@ -65,6 +65,31 @@ class TestAtlas(unittest.TestCase):
             with self.assertRaises(ValueError):
                 list(atlas.pastvu_records([dict(unplaced, **bad)]))
 
+    def test_notes_and_display_choices(self):
+        notes = atlas.reviews()
+        self.assertEqual(set(notes), {(k, flag) for k, g in self.by_group.items()
+                                     for flag in g["flags"].split()})
+        for (k, axis), note in notes.items():
+            group = self.by_group[k]
+            if note["preferred_id"]:
+                self.assertIn(note["preferred_id"], group["member_ids"].split())
+            self.assertEqual(group["url"], self.by_id[group["locator"]]["url"])
+            if "pins" in group["flags"]:
+                self.assertIsNone(group["azimuth"])
+            if axis == "bearings" and note["assessment"] != "favored":
+                self.assertIsNone(group["azimuth"])
+        hill = self.by_group["P232648"]
+        self.assertEqual(hill["locator"], "P343001")
+        self.assertEqual(hill["lat"], self.by_id["P343001"]["lat"])
+        self.assertNotEqual(hill["lat"], self.by_id["P232648"]["lat"])
+        may = self.by_group["P1161744"]
+        self.assertEqual((may["locator"], may["year_from"], may["year_to"]), ("P2311165", 1921, 1925))
+        self.assertEqual(self.by_group["P1575571"]["azimuth"], 90)
+        self.assertIsNone(self.by_group["P460730"]["azimuth"])
+        bad = {("P232648", "pins"): {"preferred_id": "P759038"}}
+        with self.assertRaises(ValueError):
+            atlas.preference(bad, "P232648", ["pins"], [self.by_id["P232648"]])
+
     def test_groups_and_disagreements(self):
         flagged = self.by_group["P759038"]
         self.assertEqual(set(flagged["member_ids"].split()), {"P759038", "P2657654"})
@@ -106,6 +131,7 @@ class TestAtlas(unittest.TestCase):
                              len(links) + 5238)
             self.assertEqual(db.execute("SELECT COUNT(DISTINCT group_id) FROM atlas_mapped").fetchone()[0],
                              len(self.groups))
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM atlas_notes").fetchone()[0], len(atlas.reviews()))
             self.assertFalse(db.execute("SELECT id FROM atlas WHERE lat IS NULL OR year_to>1979").fetchall())
             self.assertFalse(db.execute("SELECT id FROM atlas_review WHERE group_id IS NOT NULL").fetchall())
         finally:
