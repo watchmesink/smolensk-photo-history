@@ -136,9 +136,11 @@ The English `topics` are search hints derived from words in the record title. Th
 
 ### Pair checks
 
+[Match 17 city views on 15 Fisher and Petrovsky cards](methods/postcards/imperial.md). The [panel register](methods/postcards/imperial.csv) connects each view to its own map group.
+
 [overlap.csv](overlap.csv) indexes comparisons between external publications and PastVu. Each line connects **one publication or panel** with **one PastVu page**. The same item may have multiple comparisons. A gallery URL can cover dozens of items. Check its `locator`. For the Aml compilation the link points to the [public forum post](https://forum.smolensk.ws/viewtopic.php?p=10094095#p10094095). Use the item identifier alongside its number in the survey. The album order can change. These numbers have no relationship to page numbers in the book.
 
-- `reviewed` means we recorded a positive comparison by hand. One example is the [staircase postcard on OK](https://ok.ru/smolenskgu/album/55711652970520/870670133272) and a [closer crop on PastVu](https://pastvu.com/p/1148142). Align the belfry and the windows before checking shadows.
+- `reviewed` means we recorded a positive comparison by hand. The [City Duma entry](https://commons.wikimedia.org/?curid=117976285) is marked in the locator as a direct source credit only. One example is the [staircase postcard on OK](https://ok.ru/smolenskgu/album/55711652970520/870670133272) and a [closer crop on PastVu](https://pastvu.com/p/1148142). Align the belfry and the windows before checking shadows.
 - `close` and `possible` are two levels of visual similarity in an earlier survey. The closer level required at least 32 matched grid cells spanning 12% of either frame. It also required a median position error of at most 0.7 pixels at comparison size, a greyscale correlation of at least 0.94 and a fine-detail correlation of at least 0.84. Similar buildings, a fixed watermark or neighboring exposures can cause false matches. Recheck before making any claim.
 - The survey includes comparison material outside the exact city and year filters. The index omits weaker suggestions, known false positives and indirect links. A missing match here says nothing conclusive about novelty. Check PastVu directly, including [photographs without coordinates](https://pastvu.com/ps?f=r!380_geo!0_s!5_t!1_y!1826!1979).
 
