@@ -159,18 +159,33 @@ def museum_items(query):
     q = re.sub(r"^(?:(?:smz kp|смз кп|som|сом) |(?:гнима (?:нф[ -])?оф|gnima (?:nf[ -])?of)[ -])", "", q)
     q = re.sub(r"^(?:км\s*оф|km\s*of)\s*[-– ]\s*(?=\d)", "", q)
     q = re.sub(r"^(?:кгом|kgom)\s*1\s*[-– ]\s*(?=\d)", "", q)
+    q = re.sub(r"^(?:(?:гцмсир|gtsmsir)(?:\s+(?:гик|gik))?|гим|gim)\s+(?=\d)", "", q)
+    q = re.sub(r"^(?:дмц\s*кп|dmts\s*kp)\s*[-– ]\s*(?=\d)", "", q)
+    q = re.sub(r"^(?:гми спб|gmi spb)\s+(?=(?:363242|312500)(?:\s*/|$))", "", q)
     # St Petersburg registers each print separately. XII is the inventory section.
     q = re.sub(r"^(?:(?:гми спб|gmi spb)\s+(?:инв\.\s*№\s*[-–]?\s*)?)?xii(?=\s*[-–/]|$)", "XII", q)
     code = re.fullmatch(r"(XII)(?:\s*[-–/]\s*(\d+)(?:\s*[-–]\s*(\d+))?\s*ф?)?", q)
     if not code:
-        code = re.fullmatch(r"(\d+)(?:\s*/\s*(\d+)(?:\s*[-–]\s*(\d+))?)?", q)
+        code = re.fullmatch(r"(\d+)(?:\s*/\s*(\d+[а-я]?)(?:\s*[-–]\s*(\d+[а-я]?|[а-я]))?)?", q)
     rows = read_csv("museum-index.csv")
     if q == "*":
         return rows
     if code and (code.group(2) or code.group(1) in {r["series"] for r in rows}):
         series, start, end = code.groups()
-        return [r for r in rows if r["series"] == series and
-                (not start or int(start) <= int(r["item"]) <= int(end or start))]
+        subset = [r for r in rows if r["series"] == series]
+        if not start:
+            return subset
+        # A numeric parent includes its lettered prints. Keep /170а and /170д distinct.
+        def part(value):
+            m = re.fullmatch(r"(\d+)([а-я]?)", value.casefold())
+            return int(m[1]), m[2]
+
+        low = part(start)
+        if end and end.isalpha():
+            end = str(low[0]) + end
+        number, suffix = part(end or start)
+        high = (number, suffix or "\uffff")
+        return [r for r in subset if low <= part(r["item"]) <= high]
     if code:
         return [r for r in rows if q in (r["catalog_id"], r["register_id"])]
     q = normalized(q)

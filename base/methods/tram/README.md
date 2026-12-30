@@ -1,5 +1,7 @@
 # Two exposures along the tram line on Pokrovskaya Hill
 
+See also [the 1901–1943 album review](early/), [Dorokhov and the 1910 accident](dorokhov.md) and [the 1970s](seventies/).
+
 Both 1941 views show a burnt row of houses on 12 Let Oktyabrya Street. The road falls toward the river. Six chimney tops can be followed across both prints. The cathedral and its belfry are much farther away. Their shift relative to the chimneys helps position the photographer along the tracks.
 
 | Bridgeman record | What distinguishes this view | East, north in metres | Bearing | Shift when the substation is omitted |

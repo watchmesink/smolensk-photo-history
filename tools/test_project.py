@@ -699,22 +699,23 @@ class TestCatalog(unittest.TestCase):
 
     def test_museum_index(self):
         for series, total in [("19", 11), ("79", 11), ("94", 5), ("365", 2),
-                              ("668", 1), ("819", 33), ("875", 26), ("1478", 26),
-                              ("1544", 3), ("4111", 3), ("4834", 52), ("4995", 8),
-                              ("5020", 14), ("5067", 7), ("5071", 21), ("5073", 53),
+                              ("668", 1), ("819", 33), ("875", 26), ("1478", 33),
+                              ("1544", 5), ("4111", 21), ("4834", 52), ("4995", 17),
+                              ("5020", 18), ("5067", 7), ("5071", 21), ("5073", 53),
                               ("5214", 6), ("5661", 89), ("5871", 13), ("6031", 21),
-                              ("6163", 13), ("6172", 6), ("9243", 70), ("9244", 34),
-                              ("9725", 5), ("11960", 8), ("13021", 7), ("13282", 23),
-                              ("13765", 49), ("13810", 7), ("14392", 84), ("14484", 14),
-                              ("14533", 74), ("14538", 220), ("14620", 5), ("14923", 12),
-                              ("14947", 475), ("14948", 293), ("15494", 86), ("15744", 10),
-                              ("16799", 13), ("16871", 4), ("17082", 27), ("18514", 11),
-                              ("18619", 5), ("18690", 13), ("18696", 42), ("19117", 2),
-                              ("19210", 8), ("19262", 3), ("19904", 4), ("20280", 34),
-                              ("20362", 23), ("20406", 1), ("21425", 40), ("22378", 3),
-                              ("22564", 45), ("27141", 2), ("30089", 115), ("35776", 18),
-                              ("36357", 367), ("36519", 31), ("37196", 45), ("38050", 21),
-                              ("38106", 14), ("38109", 11), ("38953", 8), ("XII", 33)]:
+                              ("6163", 13), ("6172", 6), ("7626", 5), ("9243", 70),
+                              ("9244", 34), ("9725", 5), ("11960", 8), ("13021", 7),
+                              ("13282", 23), ("13765", 49), ("13810", 7), ("14392", 84),
+                              ("14484", 14), ("14533", 74), ("14538", 220), ("14620", 5),
+                              ("14923", 12), ("14947", 475), ("14948", 293), ("15494", 86),
+                              ("15744", 10), ("16799", 13), ("16871", 4), ("17082", 27),
+                              ("18514", 11), ("18619", 5), ("18690", 13), ("18696", 42),
+                              ("19117", 2), ("19210", 8), ("19262", 3), ("19904", 4),
+                              ("20280", 34), ("20362", 23), ("20406", 1), ("21425", 40),
+                              ("22378", 3), ("22564", 45), ("26853", 5), ("27141", 2),
+                              ("30089", 115), ("35776", 18), ("36357", 367), ("36519", 31),
+                              ("37196", 45), ("37926", 1), ("38050", 21), ("38106", 14),
+                              ("38109", 11), ("38953", 8), ("XII", 33)]:
             self.assertEqual(len(museum_items(series)), total)
         self.assertEqual(museum_items("СОМ 14533/41")[0]["cited_by_pastvu"], "https://pastvu.com/p/787951")
         self.assertEqual(museum_items("ГНИМА ОФ-5661/175")[0]["compare_pastvu"], "https://pastvu.com/p/784271")
@@ -971,6 +972,59 @@ class TestCatalog(unittest.TestCase):
         self.assertFalse(museum_review(museum_items("875/12")[0]))
         self.assertEqual(museum_items("1478/17219")[0]["location_status"], "check_medium")
 
+    def test_lettered_museum_prints(self):
+        group = museum_items("ГЦМСИР ГИК 26853/170")
+        self.assertEqual([r["item"] for r in group], ["170а", "170б", "170в", "170г", "170д"])
+        self.assertEqual(museum_items("26853/170а–д"), group)
+        self.assertEqual(museum_items("26853/170б-170г"), group[1:4])
+        self.assertEqual(museum_items("26853/170Г"), [group[3]])
+        self.assertEqual(group[3]["catalog_id"], "10269392")
+        self.assertEqual(group[4]["catalog_id"], "10269307")
+        self.assertEqual(group[3]["description_role"], "related")
+        self.assertFalse(group[3]["lat"])
+        self.assertFalse(group[4]["lat"])
+        self.assertFalse(museum_review(group[0]))
+        self.assertEqual(museum_items("ДМЦ КП-7626/87")[0]["catalog_id"], "29346751")
+        self.assertFalse(museum_review(museum_items("7626/87")[0]))
+        self.assertEqual(museum_items("4111/2")[0]["catalog_id"], "11846661")
+        self.assertTrue(museum_review(museum_items("4111/2")[0]))
+
+    def test_early_tram(self):
+        rows = read_csv("methods/tram/early/cards.csv")
+        pairs = read_csv("methods/tram/early/matches.csv")
+        cards = {r["publication_id"]: r for r in rows}
+        self.assertEqual(len(cards), len(rows))
+        self.assertEqual(Counter((r["album"], r["status"]) for r in rows), {
+            ("9194", "pastvu"): 42, ("9195", "pastvu"): 17,
+            ("9194", "catalog"): 1, ("9195", "catalog"): 5,
+            ("9194", "unplaced"): 2, ("9195", "unplaced"): 2})
+        atlas_by_member = {m: r["id"] for r in read_csv("atlas.csv") for m in r["member_ids"].split()}
+        pubs = {r["publication_id"]: r["photo_id"] for r in read_csv("publications.csv")}
+        reviewed = {(r["external_id"], r["pastvu"]) for r in read_csv("overlap.csv")
+                    if r["check"] == "reviewed"}
+        members = {r["publication_id"] for r in pairs}
+        self.assertEqual(len(pairs), 73)
+        self.assertEqual(len({(r["publication_id"], r["pastvu_id"]) for r in pairs}), 73)
+        self.assertEqual(len({r["pastvu_id"] for r in pairs}), 71)
+        self.assertEqual(len({cards[k]["atlas_id"] for k in members}), 58)
+        for k, card in cards.items():
+            self.assertEqual(card["url"], "https://transphoto.org/photo/" + k[1:] + "/")
+            self.assertTrue(card["source_date"] and card["evidence"])
+            self.assertEqual(k in members, card["status"] == "pastvu")
+            if card["status"] == "catalog":
+                self.assertEqual(atlas_by_member[pubs[k]], card["atlas_id"])
+            if card["status"] == "unplaced":
+                self.assertFalse(any(card[x] for x in ("atlas_id", "source_lat", "source_lon", "source_dir")))
+        for r in pairs:
+            k, p = r["publication_id"], r["pastvu_id"]
+            self.assertEqual(r["url"], cards[k]["url"])
+            self.assertEqual(r["pastvu_url"], "https://pastvu.com/p/" + p[1:])
+            self.assertIn((k, r["pastvu_url"]), reviewed)
+            self.assertEqual(atlas_by_member[p], cards[k]["atlas_id"])
+            self.assertGreaterEqual(int(r["sift_inliers"]), 85)
+            self.assertTrue(5 <= int(r["tiles"]) <= 9)
+        self.assertEqual(cards["T543282"]["atlas_id"], cards["T1895328"]["atlas_id"])
+
     def test_dorokhov(self):
         rows = read_csv("methods/tram/dorokhov.csv")
         series = museum_items("22564")
@@ -1015,8 +1069,8 @@ class TestCatalog(unittest.TestCase):
         keys = {r["series"] + "/" + r["item"]: r for r in rows}
         self.assertEqual(len(rows), len(keys))
         self.assertEqual(len(rows), len({r["catalog_id"] for r in rows}))
-        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 108)
-        self.assertEqual(sum(bool(r["mentioned_by_pastvu"]) for r in rows), 25)
+        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 109)
+        self.assertEqual(sum(bool(r["mentioned_by_pastvu"]) for r in rows), 28)
         for key, r in keys.items():
             self.assertTrue(r["url"].endswith("?id=" + r["catalog_id"]))
             self.assertEqual(bool(r["lat"]), r["location_status"] == "scene")
