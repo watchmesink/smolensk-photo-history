@@ -1,0 +1,36 @@
+# A different address for the left block
+
+Two elevated views show the textile workers’ housing on Bakunina Street from across Vorovskogo. One is [the lower picture on page 361 of Menshagin's memoirs](https://imwerden.de/pdf/menshagin_vospominaniya_pisma_dokumenty_2019__ocr.pdf#page=361), taken during the occupation. The other is [RGAKFD 0-371965](https://photo.rgakfd.ru/photo/784512) from 1953. The lower houses change between them. The dark gap between the six-storey section of [No. 7](https://www.openstreetmap.org/way/237967389) and the southern return of [No. 5](https://www.openstreetmap.org/way/237967372) stays recognizable.
+
+We had identified the long block on the left as [No. 9](https://www.openstreetmap.org/way/237967433). The museum's [1959 construction view of an 80-flat building](https://goskatalog.ru/portal/#/collections?id=9070475) led us to test that assumption. [No. 12](https://www.openstreetmap.org/way/237967232) across the street fits both views better.
+
+## How to check the skyline
+
+Run `python3 base/methods/linen/bakunina.py` from the repository root with NumPy and SciPy installed. [The script](bakunina.py) uses the [same camera model as the station study](../station/geometry.py). The inputs are 28 annotated points on grids of 642 × 444 and 642 × 416 pixels, measured from the top left. The model uses metres east and north from 54.79° N, 32.05° E and rounded building footprints. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+We removed all five marks assigned to the left block before estimating the camera positions from Nos. 7 and 5. We then projected the south end of each candidate and the break in its eastern wall into each picture. The wartime print gives two measurements there, the postwar print three. The errors below are root mean square horizontal distances on the working grids.
+
+| Assumed camera positions | Left block | Wartime M361b | 1953 R784512 |
+|---|---|---:|---:|
+| Loose, allowed to move along the slope | 9 | 47.6 px | 34.8 px |
+| Same | 12 | **16.5 px** | **3.4 px** |
+| Near the [institute](https://www.openstreetmap.org/way/237393610) and [6/25](https://www.openstreetmap.org/way/98240645) respectively | 9 | 45.4 px | 31.3 px |
+| Same | 12 | **16.4 px** | **2.7 px** |
+
+The catalog uses the second set of camera assumptions with all marks restored. The azimuths round to 306° and 324°. Removing the building constraints moves the fitted positions by about 27 and 15 metres. Those shifts only measure sensitivity to one assumption. Historical heights, modified wings, the choice of viewpoint and the relatively poor definition of the wartime left edge still matter. We retain the broad 200 m and 100 m bands. Compare the [crane view](https://pastvu.com/p/479263), the [street in the late 1950s](https://pastvu.com/p/352429) and the [later view north](https://pastvu.com/p/222622).
+
+## Crosswalk for СМЗ КП 37196
+
+Run `python3 tools/catalog.py --series 37196` to see the 45 entries in [the museum index](../../museum-index.csv). This review used catalog descriptions and earlier publications available to the project. We did not inspect the museum scans. The 24 scene references include five new site estimates. They do not increase the count of distinct photographs.
+
+| Items | Findings and limits |
+|---|---|
+| 14, 17 and 16 | [The new wing](https://goskatalog.ru/portal/#/collections?id=9070656) and [a residential view](https://goskatalog.ru/portal/#/collections?id=9071210) name No. 5. [Item 16](https://goskatalog.ru/portal/#/collections?id=9070978) names No. 12. The [housing directory](https://domscanner.ru/houses/smolenskaya-oblast/smolensk/ul-bakunina-78cae20/) assigns 1951 and 1952 to these buildings. [The city history](https://www.smoladmin.ru/o-smolenske/turizm/interesnyj-smolensk/ulicy-goroda/ulica-bakunina/) and the wartime photograph establish an earlier estate. A registration year cannot by itself date its first construction. |
+| 15 | Probable No. 9. [The regional repair program](https://base.garant.ru/42903114/baf8d0298b9a3923e3794eecbe3d1996/) lists 1960, five floors and four entrances. [One directory](https://ossdoc.ru/mkd/smolenskaya-oblast/smolensk/ul-bakunina-9) lists 80 flats, [another](https://domscanner.ru/houses/smolenskaya-oblast/smolensk/ul-bakunina-78cae20/) 81. Matching the year after construction and the number of flats supports this address. An original plan or a different 80-flat block could overturn it. |
+| 23–26 | Four 1970 descriptions credit Евг. Бурак and identify [the estate](https://goskatalog.ru/portal/#/collections?id=9073767). The pin covers the group. The titles cannot establish which house is visible or how many negatives were used. |
+| 7–8, 11–13 | [6/25](https://goskatalog.ru/portal/#/collections?id=9073319) is [one building with two street numbers](https://domophoto.ru/building/400680/), 6 Przhevalskogo and 25 Vorovskogo. Check the return of the courtyard wing in [RGAKFD 1-114277](https://photo.rgakfd.ru/photo/787808), [construction from the street](https://pastvu.com/p/821561) and [the finished corner](https://pastvu.com/p/1532814). Items 6, 9–10 and 21–22 lack that address. |
+| 1–2, 28, 32–34, 40 | The [west facade of the weaving and finishing works](https://goskatalog.ru/portal/#/collections?id=9073295), [administration and gate](https://goskatalog.ru/portal/#/collections?id=9073236) and [weaving entrance](https://goskatalog.ru/portal/#/collections?id=9073523) describe different parts of the [historic mill](https://www.smolensk-gov.ru/doc/106796). Check [the street gate](https://photo.rgakfd.ru/photo/300946), [the interior road and damaged bays](https://photo.rgakfd.ru/photo/264340) and [spinning machinery in April 1944](https://photo.rgakfd.ru/photo/298770) separately. Neither the 1941 date on the first two titles nor a similar caption identifies the [1945 clearance photograph](https://goskatalog.ru/portal/#/collections?id=9070628). |
+| 3–4, 18–20 | The first volunteer-built house and the Komsomol house have no unique street address. Item 20 records foundations for two 40-flat buildings in 1960. [No. 8 Konyonkova](https://ossdoc.ru/mkd/smolenskaya-oblast/smolensk/ul-konenkova-8) dates to 1961 but [the totals differ](https://openaddress.ru/houses/55a62b32-07f4-44f1-9465-28c6d90f6b66) and the second building is unidentified. No generic street pins. |
+| 61, 64–71 | [Former employees describe](https://www.rabochy-put.ru/society/42440-zhizn-i-smert-lnokombinata.html) a health resort and a children's camp in Krasny Bor. The [municipal list, item 29](https://www.lawmix.ru/zakonodatelstvo/579599) also places the health resort there. This does not identify a shared property or establish which camp building appears in [PastVu 1343853](https://pastvu.com/p/1343853). |
+
+The [1930s album](../construction/prints.csv) includes copies of the design under СОМ 12862/86 and 12863/54. A drawing cannot establish how much was built before 1941. The gun crew on [the southwest slope](https://pastvu.com/p/246726) gives a reverse view of the wartime buildings. Its source mentions СОМ 20280/27 in a discussion of the date. Both the attribution and the identification of the museum print need independent evidence.
