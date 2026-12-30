@@ -126,6 +126,23 @@ class TestAtlas(unittest.TestCase):
             self.assertEqual((p["url"], p["pin_type"], p["azimuth"]), (row["url"], "scene", None))
             self.assertIn(row["inventory"], p["locator"])
 
+    def test_nac_series(self):
+        rows = read_csv("methods/nac/index.csv")
+        index = {int(r["accession"].split("-")[1]): r for r in rows}
+        self.assertEqual(len(index), len(rows))
+        self.assertEqual(set(range(1883, 1897)), set(range(1883, 1897)) & set(index))
+        self.assertEqual(index[1892]["result"], "review_site")
+        self.assertEqual(index[1894]["result"], "regional")
+        self.assertEqual(index[1896]["image_match"], "P287922 P921782")
+        for r in rows:
+            link(r["source_record"])
+            if r["audiovis"]:
+                link(r["audiovis"])
+            for p in (r["image_match"] + " " + r["direct_citation"]).split():
+                self.assertIn(p, self.by_id)
+        self.assertEqual(self.by_id["O875582572056"]["pin_type"], "scene")
+        self.assertIsNone(self.by_id["O875582572056"]["azimuth"])
+
     def test_rgakfd(self):
         rows = read_csv("rgakfd-index.csv")
         index = {r["archive_id"]: r for r in rows}
