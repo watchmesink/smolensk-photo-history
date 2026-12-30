@@ -1,6 +1,6 @@
 # How to compare the occupation postcards
 
-The [museum index](../../museum-index.csv) covers **140 objects in twelve inventories** for this comparison. The [print register](prints.csv) checks 34 reproductions against PastVu and the main catalog. It links 124 museum descriptions to possible prints. A candidate in `compare_museum_only` still needs its own check.
+The [museum index](../../museum-index.csv) covers **140 objects in twelve inventories** for this comparison. The [print register](prints.csv) checks 34 reproductions against PastVu and the main catalog. It links 121 museum descriptions to possible prints. The [square comparison](square.csv) adds five more candidate descriptions. A candidate in `compare_museum_only` still needs its own check.
 
 | Result for a public reproduction | Prints | How to use it |
 | --- | ---: | --- |
@@ -10,6 +10,20 @@ The [museum index](../../museum-index.csv) covers **140 objects in twelve invent
 
 `position` follows the reviewed album order. `number_read` records a number legible on a print. The inventory, issue number and sequence of the album can differ. The public reproduction and its PastVu or catalog link are one result. Multiple museum descriptions on the same row are alternative comparisons.
 
+[Compare the prewar sequence, the two wartime sizes and the 1958–1962 editions of СОМ 14948](editions.md). The [edition table](editions.csv) aligns 85 printed objects by subject.
+
+## Which way did the photographer face on Smirnov Square?
+
+The earlier register suggested three hotel comparisons for [print 10](https://ok.ru/smolenskgu/album/55711652970520/870587033112). We removed all three. Two columned buildings across the square can look alike in a crop. Follow the adjacent ruins and the position of the tank.
+
+| Repeated view | Copies checked outside PastVu | Distinguishing evidence |
+|---|---:|---|
+| [P863588](https://pastvu.com/p/863588) | 7 | The tank is at right. At left is the exposed framework of the Press House. The middle building is the office of *Krasnoarmeyskaya Pravda*. [A second summer view](https://pastvu.com/p/1127089), credited to Amelin and coauthors, identifies the buildings. [The winter view](https://pastvu.com/p/293006) confirms the arrangement. The view faces roughly west. |
+| [P430041](https://pastvu.com/p/430041) | 7 | Look north towards the hotel. A pole leans above the arrows. A white board covers part of a tank to the right of the hotel entrance. [P261349](https://pastvu.com/p/261349) puts the pole farther to the left of the hotel. [P799762](https://pastvu.com/p/799762) identifies a damaged Soviet T-26 carrying German signs. The labels on two museum objects call the tank German. |
+| [P293680](https://pastvu.com/p/293680) | 3 | The camera is closer to the hotel. The entrance, vehicles at the curb and clouds match the [cover reproduction](https://smolbattle.ru/threads/г-Смоленск-и-Смоленская-область-1941-1943гг.259/page-9#post-751113). Check the full tower above the three large openings in the hotel portico. |
+
+[The 17 comparisons](square.csv) link to [overlap.csv](../../overlap.csv) by PastVu URL and external publication ID. Use the locator to distinguish pages and panels. The last column gives candidates for the museum cards. Even the best subject match does not establish a common negative. The inlier column counts matches at 405 pixels wide using the contrast enhancement, feature ratio and projective screening in the [construction comparison](../construction/). These numbers depend on the copies measured.
+
 ## Five prints found in Königsberg
 
 The description repeated on [СОМ 14620/1](https://goskatalog.ru/portal/#/collections?id=6610501) and four other records says that someone found these prints in a damaged house in Königsberg in 1945. All five show Smolensk according to the museum. It dates them to 1941–1943. The other seven prints in СОМ 13810 have a shorter provenance note referring to captured photographs. Neither description identifies the photographer.
@@ -17,7 +31,7 @@ The description repeated on [СОМ 14620/1](https://goskatalog.ru/portal/#/coll
 | Compare | What could distinguish the prints |
 | --- | --- |
 | [13810/1](https://goskatalog.ru/portal/#/collections?id=6609755) and [14620/1](https://goskatalog.ru/portal/#/collections?id=6610501) | Both have the same title, size and position. Check whether the end of the temporary bridge falls under the same point on the far bank. Compare the skyline against the [higher view from Cathedral Hill](https://pastvu.com/p/1125898). |
-| [14620/2](https://goskatalog.ru/portal/#/collections?id=6610872) | The description mentions a forest of German signs. In [one view](https://pastvu.com/p/430041) they fill the foreground. In [another](https://pastvu.com/p/863588) a tank is on the right. Check these independently before pairing the print with position 10. |
+| [14620/2](https://goskatalog.ru/portal/#/collections?id=6610872) | The description mentions a forest of German signs. In [one view](https://pastvu.com/p/430041) they fill the foreground. The [opposite view](https://pastvu.com/p/863588) shows a different building. Compare the hotel first with [the other signpost view](https://pastvu.com/p/261349). |
 | [13810/7](https://goskatalog.ru/portal/#/collections?id=6609523) and [14620/4](https://goskatalog.ru/portal/#/collections?id=6610779) | Both descriptions name St Nicholas by the river. The measurements read 9 × 6 and 6 × 9. Look for an intact bridge truss, a pier and its reflection to distinguish different framing from a change of viewpoint. |
 | [14620/6](https://goskatalog.ru/portal/#/collections?id=6610314) | The title describes Veselukha through an embrasure. The [numbered print 14](https://ok.ru/smolenskgu/album/55711652970520/870670143768) frames Oryol with a much taller opening. Check the [tower geometry](../east-wall/towers.md) before assigning a name. |
 

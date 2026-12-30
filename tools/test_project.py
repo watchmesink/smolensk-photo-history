@@ -661,7 +661,18 @@ class TestCatalog(unittest.TestCase):
             for p in r["same_view_pastvu"].split():
                 self.assertRegex(p, r"^https://pastvu\.com/p/[0-9]+$")
             candidates.update(r["compare_museum_only"].split())
-        self.assertEqual(len(candidates), 124)
+        self.assertEqual(len(candidates), 121)
+        self.assertFalse(prints[9]["compare_museum_only"])
+        pairs = read_csv("methods/postcards/square.csv")
+        self.assertEqual(len(pairs), 17)
+        reviewed = {(r["pastvu"], r["external_id"], r["url"], r["locator"])
+                    for r in read_csv("overlap.csv") if r["check"] == "reviewed"}
+        for row in pairs:
+            self.assertIn((row["pastvu"], row["publication"], row["url"], row["locator"]), reviewed)
+            if row["pastvu"].endswith("/863588"):
+                self.assertFalse(row["compare_museum_only"])
+            candidates.update(row["compare_museum_only"].split())
+        self.assertEqual(len(candidates), 126)
         self.assertEqual({key for key in candidates if key.startswith("14620/")},
                          {f"14620/{i}" for i in [1, 2, 4, 6, 9]})
         for i in [1, 2, 4, 6, 9]:
@@ -768,6 +779,30 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(museum_items("5071/9")[0]["lat"], "")
         self.assertEqual(museum_items("4995/636")[0]["location_status"], "check_medium")
         self.assertIn("1913", museum_items("1544/177")[0]["check_edition"])
+
+    def test_postcard_runs(self):
+        items = {int(r["item"]): r for r in read_csv("museum-index.csv") if r["series"] == "14948"}
+        rows = read_csv("methods/postcards/editions.csv")
+        pastvu = {r["url"] for r in read_csv("pastvu.csv")}
+        for year, count in (("1958", 33), ("1959", 37), ("1962", 15)):
+            wanted = {k for k, r in items.items() if r["date_original"].startswith(year)
+                      and "открыт" in r["title_original"].lower()}
+            seen = []
+            for row in rows:
+                self.assertTrue(set(row["compare_pastvu"].split()) <= pastvu)
+                for k in map(int, row["items_" + year].split()):
+                    seen.append(k)
+                    self.assertEqual(items[k]["topic"], row["topic"])
+            self.assertCountEqual(seen, wanted)
+            self.assertEqual(len(seen), count)
+        for k in range(190, 202):
+            self.assertEqual({items[k + j]["topic"] for j in (0, 12, 24)}, {items[k]["topic"]})
+        for i in range(18, 26):
+            self.assertEqual(items[i]["title_original"], items[i + 243]["title_original"])
+            self.assertIn("specifies color", items[i + 243]["check_edition"])
+        for i in range(92, 100):
+            self.assertIn(f"14948/{i + 194}", items[i]["related_items"].split())
+            self.assertIn(f"14948/{i}", items[i + 194]["related_items"].split())
 
     def test_postcard_editions(self):
         occupation, = museum_items("СОМ 14947/192")
