@@ -1,6 +1,6 @@
 # How to compare the occupation postcards
 
-The [museum index](../../museum-index.csv) covers **128 objects in ten inventories** for this comparison. The [print register](prints.csv) checks 34 reproductions against PastVu and the main catalog. It links 112 museum descriptions to possible prints. A candidate in `compare_museum_only` still needs its own check.
+The [museum index](../../museum-index.csv) covers **140 objects in twelve inventories** for this comparison. The [print register](prints.csv) checks 34 reproductions against PastVu and the main catalog. It links 124 museum descriptions to possible prints. A candidate in `compare_museum_only` still needs its own check.
 
 | Result for a public reproduction | Prints | How to use it |
 | --- | ---: | --- |
@@ -9,6 +9,17 @@ The [museum index](../../museum-index.csv) covers **128 objects in ten inventori
 | Place unresolved | 2 | Check the [market](https://ok.ru/smolenskgu/album/55711652970520/870590711064) and the [Dnieper bank](https://ok.ru/smolenskgu/album/55711652970520/870848854552). |
 
 `position` follows the reviewed album order. `number_read` records a number legible on a print. The inventory, issue number and sequence of the album can differ. The public reproduction and its PastVu or catalog link are one result. Multiple museum descriptions on the same row are alternative comparisons.
+
+## Five prints found in Königsberg
+
+The description repeated on [СОМ 14620/1](https://goskatalog.ru/portal/#/collections?id=6610501) and four other records says that someone found these prints in a damaged house in Königsberg in 1945. All five show Smolensk according to the museum. It dates them to 1941–1943. The other seven prints in СОМ 13810 have a shorter provenance note referring to captured photographs. Neither description identifies the photographer.
+
+| Compare | What could distinguish the prints |
+| --- | --- |
+| [13810/1](https://goskatalog.ru/portal/#/collections?id=6609755) and [14620/1](https://goskatalog.ru/portal/#/collections?id=6610501) | Both have the same title, size and position. Check whether the end of the temporary bridge falls under the same point on the far bank. Compare the skyline against the [higher view from Cathedral Hill](https://pastvu.com/p/1125898). |
+| [14620/2](https://goskatalog.ru/portal/#/collections?id=6610872) | The description mentions a forest of German signs. In [one view](https://pastvu.com/p/430041) they fill the foreground. In [another](https://pastvu.com/p/863588) a tank is on the right. Check these independently before pairing the print with position 10. |
+| [13810/7](https://goskatalog.ru/portal/#/collections?id=6609523) and [14620/4](https://goskatalog.ru/portal/#/collections?id=6610779) | Both descriptions name St Nicholas by the river. The measurements read 9 × 6 and 6 × 9. Look for an intact bridge truss, a pier and its reflection to distinguish different framing from a change of viewpoint. |
+| [14620/6](https://goskatalog.ru/portal/#/collections?id=6610314) | The title describes Veselukha through an embrasure. The [numbered print 14](https://ok.ru/smolenskgu/album/55711652970520/870670143768) frames Oryol with a much taller opening. Check the [tower geometry](../east-wall/towers.md) before assigning a name. |
 
 ## How to distinguish the sets
 
@@ -48,6 +59,8 @@ python3 tools/catalog.py --series 13021/1-7
 python3 tools/catalog.py --series 19904/1-4
 python3 tools/catalog.py --series 20406/1
 python3 tools/catalog.py --series 14947/192
+python3 tools/catalog.py --series 13810
+python3 tools/catalog.py --series 14620
 ```
 
 The bibliography column points to a print or another record to test. Record a match only when a source or a comparison of the actual composition supports it. The original museum title and proposed comparison remain separate even when they disagree. Do not copy the date of the print onto the original negative. The German photograph numbers, museum accession numbers and album order each follow their own sequence.

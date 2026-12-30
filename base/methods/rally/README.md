@@ -14,6 +14,7 @@ Six of these seven records have a common **provisional event site** in Lopatinsk
 
 ## Did the speeches take place on Saturday or Sunday?
 
+- **September.** The titles of [СОМ 11960/29](https://goskatalog.ru/portal/#/collections?id=10258099), [30](https://goskatalog.ru/portal/#/collections?id=10257887) and [34](https://goskatalog.ru/portal/#/collections?id=10257975) give September. The first two share the unusual spelling «Минтинг». Test for a common caption and for a separate event before matching the platform or copying the date. Items 31 and 32 describe Popov with generals without naming a rally.
 - **2 October.** [The regional archive cites the local paper of 6 October](https://gaso-smolensk.ru/pozdravljaem-s-godovshhinoj-osvobozhdenija-smolenska-ot-nemecko-fashistskih-zahvatchikov/). [The museum](https://www.smolensk-museum.ru/afisha/virtualnie-vistavki/smolensk-75/noviy-razdel_1084/) and the titles of [СОМ 9243/16](https://goskatalog.ru/portal/#/collections?id=29592250), [17](https://goskatalog.ru/portal/#/collections?id=29591694) and [18](https://goskatalog.ru/portal/#/collections?id=29591883) also give this date. They may share a source.
 - **3 October.** A [TASS dispatch, page 15 of the file](https://nbdrx.ru/pdf/Hakasia/1943/gx011943203-225.pdf#page=15) names Popov, Mozin and Tvardovsky. [A second printing](https://dspace.nplg.gov.ge/bitstream/1234/471411/1/Zaria_Vostoka_1943_N208.pdf#page=1) repeats the wire report. Count this as one witness.
 
