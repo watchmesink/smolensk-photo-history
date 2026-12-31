@@ -1,0 +1,20 @@
+# A pre-restoration sequence from the 1950s
+
+The 2021 [State Catalog export](https://github.com/infoculture/goscatalogru/tree/b5098b2dabda9e5e81b63eed6ba8606294166e1e) has **all 42 suffixes** of СМЗ КП 37179. The [museum table](../../museum-index.csv) keeps 37 site references. Only 16 of those have separate [documentary pins](../../documented.csv). No additional exposure is claimed from an inventory title alone.
+
+## Check the sequence
+
+Run `python3 tools/catalog.py --series 'СМЗ КП 37179' --count` from the repository root. Omit `--count` for the item links. The secondary inventory numbers run from Ф/4149 to Ф/4177 for /1–29. They resume at Ф/4178 for /31 and end at Ф/4189. Preserve **Ф/2771** for [/30](https://goskatalog.ru/portal/#/collections?id=10258263). That outlier describes Zadneprovye with a flour mill. Placing it at the [silo on Roslavl Highway](https://pastvu.com/p/246702) would put it on the wrong side of the city.
+
+| Prints | Finding |
+|---|---|
+| /1, /6, /9, /38–39 | [The city lists Luchinskaya and Veselukha as names for the same tower](https://www.smoladmin.ru/o-smolenske/turizm/dostoprimechatelnosti/arhitektura/bashnya-veseluha-luchinskaya-krivoluchinskaya/). Avoid treating the four names in /1 as four separate structures. Check the [two-tower view](https://pastvu.com/p/1487005) before splitting the two landscape prints /38 and /39. |
+| /2, /31, /42 | Three 11 × 18 cm views of [Nikolsky Gate](https://goskatalog.ru/portal/#/collections?id=10258234). Compare [the outside](https://pastvu.com/p/784272) and [the side of the gateway](https://pastvu.com/p/784274) in the 1952 survey. Leave all three in review. |
+| /3–5, /16, /23 | [Makhovaya and Mokhovaya](https://www.krepost-smolensk.ru/smolenskaya-krepostnaya-stena/smolenskaya-krepost-bashni/mohovaya-mahovaya-bashnya/) refer to the same tower. [/5](https://goskatalog.ru/portal/#/collections?id=10257848) has a vertical format. Compare the scaffold with [the horizontal museum print on PastVu](https://pastvu.com/p/2343364). A different aspect ratio can result from cropping. |
+| /10 | [The gate, curtain and dry moat](https://goskatalog.ru/portal/#/collections?id=10258137) have a specific pre-restoration caption. The 1943 [foreground ruins](README.md) are closer to Bubleika. |
+| /11 and /27 | [The former boys’ gymnasium](https://www.smoladmin.ru/o-smolenske/turizm/dostoprimechatelnosti/ulicy-goroda-smolenska/ulica-lenina1/) became School No. 7. Check the boulevard in front of it. One marker represents the pair until a print comparison. |
+| /13, /24 and /34 | [The academy history](https://saga67.ru/sveden/history/) places a construction school in the former Alexander school on Kommunisticheskaya. The regional archive also records [a second institution renamed in 1955](https://gaso-smolensk.ru/f-r-1613-smolenskij-tehnologicheskij-tehnikum-upravlenija-uchebnymi-zavedenijami-ministerstva-mestnoj-promyshlennosti-rsfsr-g-smolensk-1954-1957/). Retain a possible comparison with [the guidebook facade](https://pastvu.com/p/1150916) and withhold these pins. |
+| /20, /37, /40 | The sequence with Avraamievskaya supports [Oryol, also called Gorodetskaya](https://www.smoladmin.ru/o-smolenske/turizm/dostoprimechatelnosti/arhitektura/bashnya-orel-gorodeckaya/?svSpace=2). There was also [a lost Gorodetskaya Tower](https://www.smoladmin.ru/o-smolenske/turizm/dostoprimechatelnosti/arhitektura/bashnya-gorodeckaya-utrachennaya/). The [1952 view](https://pastvu.com/p/784275) is a possible duplicate for /40. |
+| /33 | [Early 1950s, winter](https://goskatalog.ru/portal/#/collections?id=10258155). [The 1953 print of the cinema and the wall](https://pastvu.com/p/420280) is a close subject and season match. Keep the candidate out of the map until the print is compared. |
+
+The five records without a scene are Bolshaya Sovetskaya without a block (/7), the village of Gnezdovo (/25–26) and two views of Zadneprovye without a secure landmark (/29–30). Photographs remaining in review can be searched by either the suffix or the full State Catalog link.
