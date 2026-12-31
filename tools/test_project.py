@@ -810,7 +810,8 @@ class TestCatalog(unittest.TestCase):
                               ("36519", 31), ("36644", 16), ("36792", 82), ("36887", 90),
                               ("37196", 45), ("37926", 1), ("38050", 21), ("38106", 14),
                               ("38109", 11), ("38953", 8), ("41496", 3), ("43812", 1),
-                              ("45094", 16), ("47961", 9), ("XII", 33)]:
+                              ("45094", 16), ("47961", 9), ("74154", 2), ("80787", 2),
+                              ("81292", 115), ("89430", 10), ("96309", 1), ("XII", 33)]:
             self.assertEqual(len(museum_items(series)), total)
         self.assertEqual(museum_items("СОМ 14533/41")[0]["cited_by_pastvu"], "https://pastvu.com/p/787951")
         self.assertEqual(museum_items("ГНИМА ОФ-5661/175")[0]["compare_pastvu"], "https://pastvu.com/p/784271")
@@ -1032,12 +1033,29 @@ class TestCatalog(unittest.TestCase):
         self.assertIn("14947/298", museum_items("15744/31")[0]["related_items"].split())
         self.assertEqual(museum_items("15494/10")[0]["lat"], "")
 
+    def test_state_historical_museum_join(self):
+        group = museum_items("ГИМ 81292")
+        self.assertEqual(len(group), 115)
+        self.assertEqual(len(museum_items("GIM 81292/157–159")), 3)
+        self.assertEqual(sum(bool(r["lat"]) for r in group), 94)
+        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in group), 12)
+        self.assertEqual(sum(bool(r["mentioned_by_pastvu"]) for r in group), 10)
+        self.assertEqual(museum_items("81292/69")[0]["cited_by_pastvu"], "https://pastvu.com/p/1096272")
+        self.assertFalse(museum_items("81292/70")[0]["lat"])
+        self.assertIn("https://catalog.shm.ru/entity/OBJECT/1784921",
+                      museum_items("81292/158")[0]["bibliography"].split())
+        self.assertFalse(museum_review(museum_items("81292/158")[0]))
+        self.assertTrue(museum_review(museum_items("81292/103")[0]))
+        self.assertEqual(museum_items("81292/152")[0]["cited_by_pastvu"], "https://pastvu.com/p/1054890")
+        self.assertEqual(museum_items("89430/2041")[0]["location_status"], "check_medium")
+        self.assertNotEqual(museum_items("81292/130")[0]["place"], museum_items("81292/131")[0]["place"])
+
     def test_museum_citations(self):
         links = read_csv("museum-citations.csv")
         keys = {(r["catalog_id"], r["pastvu_id"], r["field"]): r["relation"] for r in links}
         self.assertEqual(len(keys), len(links))
-        self.assertEqual(len({k[0] for k in keys}), 305)
-        self.assertEqual(len({k[1] for k in keys}), 300)
+        self.assertEqual(len({k[0] for k in keys}), 327)
+        self.assertEqual(len({k[1] for k in keys}), 322)
         self.assertEqual(keys["33783989", "1527688", "source"], "source")
         self.assertEqual(keys["33783991", "1527688", "description"], "other_panel")
         self.assertFalse(museum_review(museum_items("21425/4")[0]))
@@ -1233,8 +1251,8 @@ class TestCatalog(unittest.TestCase):
         keys = {r["series"] + "/" + r["item"]: r for r in rows}
         self.assertEqual(len(rows), len(keys))
         self.assertEqual(len(rows), len({r["catalog_id"] for r in rows}))
-        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 118)
-        self.assertEqual(sum(bool(r["mentioned_by_pastvu"]) for r in rows), 29)
+        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 131)
+        self.assertEqual(sum(bool(r["mentioned_by_pastvu"]) for r in rows), 39)
         for key, r in keys.items():
             self.assertTrue(r["url"].endswith("?id=" + r["catalog_id"]))
             self.assertEqual(bool(r["lat"]), r["location_status"] == "scene")
