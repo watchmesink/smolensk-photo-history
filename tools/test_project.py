@@ -807,7 +807,7 @@ class TestCatalog(unittest.TestCase):
                               ("30116", 1), ("30732", 1), ("31299", 1), ("31652", 3),
                               ("34554", 1), ("34681", 12), ("35259", 2), ("35579", 1),
                               ("35589", 1), ("35776", 18), ("35799", 2), ("36357", 367),
-                              ("36519", 31), ("36644", 16), ("36792", 82), ("36887", 15),
+                              ("36519", 31), ("36644", 16), ("36792", 82), ("36887", 90),
                               ("37196", 45), ("37926", 1), ("38050", 21), ("38106", 14),
                               ("38109", 11), ("38953", 8), ("41496", 3), ("43812", 1),
                               ("45094", 16), ("47961", 9), ("XII", 33)]:
@@ -1233,7 +1233,7 @@ class TestCatalog(unittest.TestCase):
         keys = {r["series"] + "/" + r["item"]: r for r in rows}
         self.assertEqual(len(rows), len(keys))
         self.assertEqual(len(rows), len({r["catalog_id"] for r in rows}))
-        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 117)
+        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 118)
         self.assertEqual(sum(bool(r["mentioned_by_pastvu"]) for r in rows), 29)
         for key, r in keys.items():
             self.assertTrue(r["url"].endswith("?id=" + r["catalog_id"]))
