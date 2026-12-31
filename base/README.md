@@ -188,7 +188,7 @@ The [museum index](museum-index.csv) lists 3,363 objects from 105 series. Search
 | [#21](https://github.com/watchmesink/smolensk-photo-history/issues/21) | ГНИМА ОФ-5661, [M. Kaverznev, September 1952](methods/kaverznev/) | 89 | 88 | 31 |
 | [#22](https://github.com/watchmesink/smolensk-photo-history/issues/22) | СОМ 14533, [N. Granovsky, 1963](methods/granovsky/) | 74 | 41 | 1 |
 | [#25](https://github.com/watchmesink/smolensk-photo-history/issues/25) | СМЗ КП 22564, [G. D. Dorokhov](methods/tram/dorokhov.md) | 45 | 37 | 0 |
-| [#26](https://github.com/watchmesink/smolensk-photo-history/issues/26) | СМЗ КП 38050, city streets | 21 | 17 | 0 |
+| [#26](https://github.com/watchmesink/smolensk-photo-history/issues/26) | СМЗ КП 38050, [city streets](methods/smirnov/) | 21 | 17 | 0 |
 | [#27](https://github.com/watchmesink/smolensk-photo-history/issues/27) | СОМ 14948, early views, occupation postcards and reconstruction | 293 | 241 | 1 |
 | [#33](https://github.com/watchmesink/smolensk-photo-history/issues/33) | СОМ 14392, architecture, including 14 catalog objects dated 1919 | 84 | 46 | 0 |
 | [#34](https://github.com/watchmesink/smolensk-photo-history/issues/34) | СОМ 13765, war damage and views of churches | 49 | 38 | 1 |
