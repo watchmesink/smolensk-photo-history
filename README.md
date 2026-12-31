@@ -4,7 +4,7 @@ Explore **Smolensk through 1979** on a single map layer combining [PastVu](https
 
 **[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 6,608 map groups](base/atlas.csv) · [See additions](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
 
-The [combined catalog](base/README.md#combined-map) has **6,803 mapped records in 6,608 groups** after grouping known copies. **6,081 groups have a bearing**. The [PastVu index](base/pastvu.csv) keeps every source page, including cards with missing coordinates or dates that may be too late. We mapped [32 originally unplaced PastVu cards](base/pastvu-placements.csv). These are included in the map and tracked separately from new photographs.
+The [combined catalog](base/README.md#combined-map) has **6,803 mapped records in 6,608 groups** after grouping known copies. **6,083 groups have a bearing**. The [PastVu index](base/pastvu.csv) keeps every source page, including cards with missing coordinates or dates that may be too late. We mapped [32 originally unplaced PastVu cards](base/pastvu-placements.csv). These are included in the map and tracked separately from new photographs.
 
 The map includes **84 mapped museum descriptions** with a separate [comparison record](base/documented.csv). These pins identify a place from an inventory entry. They remain outside the additional photograph totals until the prints can be compared.
 
@@ -81,7 +81,7 @@ The street lookup searches the [1941 street index](base/streets-1941.csv) by old
 
 ## What is in the catalog?
 
-Our current estimate is **1,580 distinct exposures** with no identified PastVu match in the [seed catalog](base/photos.csv). The count may change when fuller prints surface, as the [freight yard comparison](base/methods/viaduct/#two-views-of-the-freight-yard) illustrates. Its [2,624 publication records](base/publications.csv) include reprints. One album page can also hold multiple exposures.
+Our current estimate is **1,580 distinct exposures** with no identified PastVu match in the [seed catalog](base/photos.csv). The count may change when fuller prints surface, as the [freight yard comparison](base/methods/viaduct/#two-views-of-the-freight-yard) illustrates. Its [2,625 publication records](base/publications.csv) include reprints. One album page can also hold multiple exposures.
 
 | Period | PastVu map records | Additional photographs |
 |---|---:|---:|
