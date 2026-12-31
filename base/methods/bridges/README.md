@@ -18,6 +18,8 @@ The working identification for both records is **Dzerzhinsky Bridge**, known tod
 
 ## A conflicting railway caption
 
+See the [dated evidence and comparison of the two prints](chronology.md#september-1943-what-the-railway-evidence-can-establish), including a separate [November 1941 crossing](chronology.md) and five leads from the Warsaw Rising Museum.
+
 A [September 1943 leaf from the Tvardovsky album](https://ok.ru/starysmole/album/55583712149529/863581362457) attributes a broken **railway bridge near Rachevka** to the collection of G. A. Sevastyanov. Compare it with [Fyodor Kislov’s 0-257387](https://photo.rgakfd.ru/photo/264326). The left truss sags into a raised right span in both prints. The slope of the first near upright and the amount of the left truss visible before the two top chords overlap differ. They could show the same wreck from separate positions. We have kept the album leaf out of the count. The bridge in Kislov’s print is a disputed site pin.
 
 Three checks could settle the attribution.
