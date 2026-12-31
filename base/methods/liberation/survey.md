@@ -2,6 +2,12 @@
 
 The clearest positive result is a further view of the ruins by the former synagogue. The [November join and the Pochtamtskaya crop test](two-joins.md) give the measurements for the two panoramas. The remaining comparisons below distinguish a publication that actually cites an inventory number from a possible match by subject. A site shared by several prints does not entitle us to count extra exposures.
 
+## A skyline visible through a gateway
+
+[RGAKFD 0-353866](https://photo.rgakfd.ru/photo/95572) dates the ruins to September 1943. In the 253 × 177 working view, look in the strip between x = 38 and 100, y = 88 and 111. A pale wing leads to a raised facade and a small roof pavilion above a projecting portico. The dark recesses below the pavilion continue down the central bays. Compare the [front elevation](https://pastvu.com/p/165686), the [step in the roof behind the nearer gables](https://pastvu.com/p/293678) and the [whole wing](https://pastvu.com/p/410691) of Hotel Smolensk. [The railway workers’ building](https://pastvu.com/p/367204) has a narrower, enclosed rooftop projection and lacks the recessed colonnade.
+
+**R95572** marks the hotel in the background. The photograph has no reliable foreground address. At this resolution the roof pavilion spans only about eight pixels. An 11 m pavilion at 360 m with a focal length of 260 pixels and the same pavilion at 480 m with a focal length of 350 pixels both give about eight pixels before foreshortening. That ambiguity prevents using the hotel on its own to plot the camera. [The next](https://photo.rgakfd.ru/photo/95574) [two negatives](https://photo.rgakfd.ru/photo/95576) show ruined chimneys. Neither has a verified join with this view.
+
 ## Where a name appears
 
 [credits.csv](credits.csv) preserves the `authors` and `obtainingSource` fields of 71 records from the [2021 State Catalog snapshot](https://github.com/infoculture/goscatalogru/tree/b5098b2dabda9e5e81b63eed6ba8606294166e1e). Look up `id` with `catalog_id` and check `gikNumber` against `inventory`. A blank means the field is absent or empty. The three entries marked `in_index=false` are context for interpreting the series.
