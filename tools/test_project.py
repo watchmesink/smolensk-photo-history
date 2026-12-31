@@ -32,7 +32,7 @@ class TestAtlas(unittest.TestCase):
         raw = read_csv("pastvu.csv")
         self.assertEqual(len(raw), 5238)
         self.assertEqual(set(raw[0]), set("cid title year_from year_to lat lon direction district url".split()))
-        self.assertEqual(len(self.by_id), len(self.seed) + len(raw))
+        self.assertEqual(len(self.by_id), len(self.seed) + len(raw) + len(read_csv("documented.csv")))
         statuses = Counter(p["status"] for p in self.rows)
         self.assertEqual(statuses["additional"], len(self.seed))
         self.assertEqual(statuses["mapped"], BASELINE)
@@ -49,6 +49,32 @@ class TestAtlas(unittest.TestCase):
                 self.assertEqual(p["azimuth"], atlas.BEARINGS.get(r["direction"]))
         summary = Counter(period_of(p) for p in self.rows if p["status"] == "mapped")
         self.assertEqual(summary, {"prewar": 1537, "wartime": 1577, "postwar": 1969, "mixed": 24})
+
+    def test_documented_records(self):
+        rows = read_csv("documented.csv")
+        keys = {"GK" + r["catalog_id"] for r in rows}
+        self.assertEqual(keys, {p["id"] for p in self.rows if p["origin"] == "documented"})
+        self.assertEqual(len(keys), len(rows))
+        for key in keys:
+            p = self.by_id[key]
+            self.assertEqual(p["group_id"], key)
+            self.assertIn("metadata only", p["source"])
+            self.assertEqual(self.by_group[key]["origin"], "documented")
+            self.assertTrue(p["controls"])
+            self.assertTrue(inside(p["lon"], p["lat"]))
+            if p["pin_type"] == "scene":
+                self.assertIsNone(p["azimuth"])
+                self.assertIsNone(p["radius_band_m"])
+        known = {"P" + r["cid"]: r["url"] for r in read_csv("pastvu.csv")}
+        for bad in [dict(rows[0], year_to="1980"), dict(rows[0], checked_pastvu="P0"),
+                    dict(rows[0], location_class="C", azimuth="10"), dict(rows[0], catalog_id="0"),
+                    dict(rows[0], catalog_id="9071294")]:
+            with self.assertRaises(ValueError):
+                list(atlas.documented.entries([bad], known, []))
+        with self.assertRaises(ValueError):
+            list(atlas.documented.entries([rows[0], rows[0]], known, []))
+        with self.assertRaises(ValueError):
+            list(atlas.documented.entries(rows[:1], known, self.rows))
 
     def test_new_pastvu_locations(self):
         rows = read_csv("pastvu-placements.csv")
@@ -295,6 +321,8 @@ class TestAtlas(unittest.TestCase):
         db = sqlite3.connect(":memory:")
         try:
             atlas.install(db, self.rows, self.groups, atlas.publications(self.rows, links))
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM atlas_documented").fetchone()[0],
+                             len(read_csv("documented.csv")))
             n = db.execute("SELECT COUNT(*) FROM rgakfd_mapped WHERE archive_id='R267398'").fetchone()[0]
             self.assertEqual(n, 2)
             self.assertEqual(db.execute("SELECT DISTINCT author_original FROM rgakfd_mapped "
@@ -312,7 +340,7 @@ class TestAtlas(unittest.TestCase):
                     self.assertIsNone(s["properties"]["record_ids"])
             self.assertEqual(db.execute("PRAGMA integrity_check").fetchone(), ("ok",))
             self.assertEqual(db.execute("SELECT COUNT(*) FROM atlas_publications").fetchone()[0],
-                             len(links) + 5238)
+                             len(links) + 5238 + len(read_csv("documented.csv")))
             self.assertEqual(db.execute("SELECT COUNT(DISTINCT group_id) FROM atlas_mapped").fetchone()[0],
                              len(self.groups))
             self.assertEqual(db.execute("SELECT COUNT(*) FROM atlas_notes").fetchone()[0], len(atlas.reviews()))

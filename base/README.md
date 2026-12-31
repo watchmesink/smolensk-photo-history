@@ -16,6 +16,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [overlap.csv](overlap.csv) | [Possible reprints](#pair-checks) indexed by publication and PastVu ID. |
 | [pastvu-pairs.csv](pastvu-pairs.csv) | [Reviewed pairs of PastVu records](#repeated-pastvu-records) with differing editions, dates or locations. |
 | [museum-matches.csv](museum-matches.csv) | Reviewed PastVu copies traced through a publication that credits a museum item. |
+| [documented.csv](documented.csv) | [Selected museum photographs on the map](#museum-descriptions-on-the-map) with date range, location evidence and comparison notes. |
 | [museum-index.csv](museum-index.csv) | Provisional sites and publication checks for [museum series](#museum-series). |
 | [museum-citations.csv](museum-citations.csv) | Links in [PastVu sources and descriptions](#reading-pastvu-links-to-museum-records), including items outside the museum index. |
 | [construction-index.csv](construction-index.csv) | A subject index linking two museum albums from 1929–1935. It is separate from the photo count. |
@@ -47,6 +48,16 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 
 [Oryol or Veselukha?](methods/east-wall/towers.md) Two copies of the same view have pins 393 m apart. Compare the openings in the tower with A0269 and try the offline test.
 
+## Museum descriptions on the map
+
+The map includes a separate group of photographs identified from museum records. Use `origin=documented` in [atlas.csv](atlas.csv), the SQLite view `atlas_documented` or `python3 tools/catalog.py --source documented`. The ID joins the prefix `GK` to the State Catalog ID. The original title, inventory number and museum link travel with the pin. Use [documented.csv](documented.csv) for the date interpretation, pin type and comparison notes. Reproduce the site lookup by joining `catalog_id` to [museum-index.csv](museum-index.csv).
+
+Each selected record describes an individual photograph with a usable date range and a specific location. Catalog evidence identifies the subject or the photographer’s position. Only records that name or constrain the camera get a camera pin. The check covers inventory credits, known publications, place, event, dates and comparison photographs. No new image files were requested. The original print still needs comparison. Copies may exist on PastVu or elsewhere in the catalog.
+
+The museum review queue still includes these records for print comparison. Exclude `origin=documented` for the map of PastVu and additional photographs alone. The [totals by decade](decades.csv) and [period](periods.csv) exclude this category. If a reviewed record turns out to be a copy, remove it from this list and cross-reference the existing exposure. A confirmed separate photograph can move into the main catalog.
+
+For instance, the [three Gorky camp records](methods/sports/#check-the-records) distinguish two, four and five rows of people. The location is only known to the woodland. The [1969 football record](https://goskatalog.ru/portal/#/collections?id=9070830) names the opposing teams and goalkeeper. The [1970–72 view](https://pastvu.com/p/1574145) has a different attribution. Both remain searchable.
+
 ## Combined map
 
 [atlas.csv](atlas.csv) is ready to import into a GIS with `lon` as X and `lat` as Y in WGS 84. Each row links to one publication. Use `member_ids` to see which source records share that row. The committed table covers the seed and the PastVu snapshot. Rebuild with local contributions by running `python3 tools/atlas.py` from the repository root. This command needs only the Python standard library. It makes four files in `dist/`.
@@ -59,7 +70,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | `rgakfd-review.geojson` | [Proposed sites from archive captions](methods/rgakfd/) for review only. The SQLite view `rgakfd_mapped` links published archive records to the map. |
 | `smolensk.sqlite` | Tables `atlas`, `atlas_records`, `atlas_publications`, `atlas_notes`, `atlas_pastvu` and `atlas_info`. The views `atlas_mapped`, `atlas_review` and `atlas_conflicts` separate all accepted pins, excluded cards and flagged groups. |
 
-Use `origin=additional` for photographs with no identified PastVu match. `origin=pastvu` identifies PastVu cards. A `P` followed by a number is a PastVu ID. The first step in an audit is to inspect every underlying record and publication.
+Use `origin=additional` for photographs with no identified PastVu match. `origin=pastvu` identifies PastVu cards. `origin=documented` marks [museum descriptions](#museum-descriptions-on-the-map). A `P` followed by a number is a PastVu ID. The first step in an audit is to inspect every underlying record and publication.
 
 ```sql
 SELECT r.id, r.title, r.year_from, r.year_to, r.lat, r.lon, r.direction, p.url, p.locator
@@ -270,8 +281,8 @@ The [museum index](museum-index.csv) lists 3,116 objects from 99 series. Search 
 | [#65](https://github.com/watchmesink/smolensk-photo-history/issues/65) | СМЗ КП 36644, children and workers in Krasny Bor | 16 | 16 | 0 |
 | [#65](https://github.com/watchmesink/smolensk-photo-history/issues/65) | СОМ 13226, prewar rest home | 1 | 1 | 0 |
 | [#65](https://github.com/watchmesink/smolensk-photo-history/issues/65) | СМЗ КП 30732, camp assembly | 1 | 1 | 0 |
-| [#24](https://github.com/watchmesink/smolensk-photo-history/issues/24) | СМЗ КП 36887, N. K. Vostrikova, riverside, Spartak and Krasny Bor | 15 | 11 | 0 |
-| | **Total** | **3,116** | **1,926** | **117** |
+| [#24](https://github.com/watchmesink/smolensk-photo-history/issues/24) | СМЗ КП 36887, N. K. Vostrikova, riverside, Spartak and Krasny Bor | 15 | 9 | 0 |
+| | **Total** | **3,116** | **1,924** | **117** |
 
 The [2021 State Catalog snapshot](https://github.com/infoculture/goscatalogru/tree/b5098b2dabda9e5e81b63eed6ba8606294166e1e) provides the inventory numbers, dates of objects, titles, dimensions and author fields. The first four series cover items dated from the 1940s through 1979. The index includes all 45 early views in 22564 and all of 38050 except no. 11 from the late 1980s. All 293 objects in 14948 are included for comparison. In this series a later print may bear a much earlier image. For 14392 we kept items 1–94 and 179–184 where available. For 13765 we used 1–37 and 170–181, for 20280 items 1–34 and for 6031 the 21 available records in 31–52. All records from 18696, 36357 and 36519 are included, even those showing artifacts or places beyond Smolensk. For 9243 and 9244 we included every available entry. Items 9243/25, 9243/26 and 36357/255 are absent from this snapshot. Series 21425, 5214 and 5067 include all available entries. For НФ-ОФ-668 we kept only the Rachevka flood item. The other two titles describe plans of a technical school. For КМ ОФ-365 we identified only two exhibition entries in the Smolensk subset, /27 and /66. Both are photographs from the Elbrus district museum. In СОМ 22378 only /2 identifies the [fairground](methods/exhibition/). The live catalog can change. A publication date only bounds the original photograph.
 
@@ -280,7 +291,7 @@ The [2021 State Catalog snapshot](https://github.com/infoculture/goscatalogru/tr
 - `mentioned_by_pastvu` identifies 29 objects linked in descriptions. A reference can point to a different photograph. For example, [a prewar Agricultural Institute view](https://pastvu.com/p/231185) links to [the burned building in 1943](https://goskatalog.ru/portal/#/collections?id=29591476).
 - `catalog_ids` links to exposures whose publication references already include the museum URL. The strength of each identification is recorded in [the publication locator](publications.csv). A reference based on the caption and series can still require a print comparison.
 - [Indirect credits](museum-matches.csv) link a State Catalog object to a publication that explicitly cites it and then to a reviewed PastVu copy. Each line retains all three identifiers and URLs plus the grounds for the match. These links exclude the object from the review queue. They leave the original PastVu credit intact. Two PastVu copies can refer to one object.
-- `compare_pastvu` lists views to check by subject, series or author. Of the 1,926 provisional sites, 117 have direct PastVu source links and 9 appear in the catalog’s references. The descriptions identify 11 additional possible publications of the same view. A further 2 are linked through [other reproductions](museum-matches.csv). Of the remaining **1,787 records to review**, 1,736 already have at least one suggested comparison. A blank comparison still requires a PastVu search.
+- `compare_pastvu` lists views to check by subject, series or author. Of the 1,924 provisional sites, 117 have direct PastVu source links and 9 appear in the catalog’s references. The descriptions identify 11 additional possible publications of the same view. A further 2 are linked through [other reproductions](museum-matches.csv). Of the remaining **1,785 records to review**, 1,736 already have at least one suggested comparison. A blank comparison still requires a PastVu search.
 - `related_items` links groups with overlapping subjects within and across the series. `check_edition` suggests a possible bibliographic match. Confirm the original, attribution and printing details. Names and order can repeat across editions.
 
 [Compare 140 occupation-era objects and later copies](methods/postcards/) in twelve museum inventories with [34 published prints](methods/postcards/prints.csv). The guide links to numbered prints, flags church names to verify and separates views of different crossings. [Compare the sequences in СОМ 14948](methods/postcards/editions.md) and check [17 reproductions from Smirnov Square](methods/postcards/square.csv) separately.

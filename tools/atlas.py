@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 from itertools import combinations
 from pathlib import Path
 
+import documented
 import rgakfd
 from check import ROOT, check, inside, link, need, read_csv, wording
 from pastvu_pairs import components, ends, read_pairs
@@ -23,7 +24,7 @@ COLUMNS = ("id origin title year_from year_to lat lon azimuth direction pin_type
            "location_class radius_band_m url source locator").split()
 GROUP = COLUMNS + ["member_ids", "flags"]
 RECORD = COLUMNS + ["group_id", "status", "place", "evidence", "controls"]
-MAPPED = {"additional", "mapped", "placed"}
+MAPPED = {"additional", "documented", "mapped", "placed"}
 
 
 def pastvu_records(raw):
@@ -119,11 +120,15 @@ def collect(additions, seed):
     titles = {r["id"]: r["source"] for r in seed}
     prepared = []
     for p in additions:
-        d = p["azimuth"]
-        direction = COMPASS[int(d / 22.5 + 0.5) % 16] if d is not None else None
         name = titles.get(p["id"], "Contributor report #" + str(p["issue"]))
-        prepared.append(dict(p, origin="additional", source=name, direction=direction, status="additional"))
-    cards = placed_cards(pastvu_records(read_csv("pastvu.csv")), read_csv("pastvu-placements.csv"))
+        prepared.append(dict(p, origin="additional", source=name, status="additional"))
+    raw = read_csv("pastvu.csv")
+    known = {"P" + r["cid"]: r["url"] for r in raw}
+    prepared.extend(documented.entries(read_csv("documented.csv"), known, prepared))
+    for p in prepared:
+        d = p["azimuth"]
+        p["direction"] = COMPASS[int(d / 22.5 + 0.5) % 16] if d is not None else None
+    cards = placed_cards(pastvu_records(raw), read_csv("pastvu-placements.csv"))
     return join_records(prepared, cards, read_pairs())
 
 
@@ -240,7 +245,7 @@ def write_map(path, groups):
 def install(db, records, groups, links):
     """Populate either a fresh SQLite file or the local research database."""
     common = """
-        id TEXT PRIMARY KEY NOT NULL, origin TEXT NOT NULL CHECK(origin IN ('pastvu','additional')),
+        id TEXT PRIMARY KEY NOT NULL, origin TEXT NOT NULL CHECK(origin IN ('pastvu','additional','documented')),
         title TEXT NOT NULL, year_from INTEGER NOT NULL, year_to INTEGER NOT NULL,
         lat REAL, lon REAL, azimuth INTEGER CHECK(azimuth BETWEEN 0 AND 359),
         direction TEXT, pin_type TEXT, location_class TEXT, radius_band_m INTEGER,
@@ -252,7 +257,7 @@ def install(db, records, groups, links):
         CREATE TABLE atlas_records({common},
             group_id TEXT REFERENCES atlas(id), status TEXT NOT NULL, place TEXT NOT NULL,
             evidence TEXT NOT NULL, controls TEXT NOT NULL,
-            CHECK(status IN ('mapped','additional','placed','unplaced','crosses_1979')),
+            CHECK(status IN ('mapped','additional','documented','placed','unplaced','crosses_1979')),
             CHECK((group_id IS NULL)=(status IN ('unplaced','crosses_1979'))),
             CHECK((lat IS NULL)=(lon IS NULL)),
             CHECK(group_id IS NULL OR (year_to<=1979 AND lat IS NOT NULL)));
@@ -270,6 +275,7 @@ def install(db, records, groups, links):
             summary TEXT NOT NULL, section TEXT NOT NULL, PRIMARY KEY(group_id,axis));
         CREATE TABLE atlas_info(key TEXT PRIMARY KEY, value TEXT NOT NULL);
         CREATE VIEW atlas_placements AS SELECT * FROM atlas_records WHERE status='placed';
+        CREATE VIEW atlas_documented AS SELECT * FROM atlas_records WHERE status='documented';
         CREATE VIEW atlas_review AS SELECT * FROM atlas_records WHERE group_id IS NULL;
         CREATE VIEW atlas_mapped AS SELECT * FROM atlas_records WHERE group_id IS NOT NULL;
         CREATE VIEW atlas_conflicts AS SELECT * FROM atlas WHERE flags!='';
@@ -280,6 +286,7 @@ def install(db, records, groups, links):
     """)
     db.executemany("INSERT INTO atlas_info VALUES (?,?)",
                    [("attribution", ATTRIBUTION), ("pastvu_snapshot", SNAPSHOT),
+                    ("documented", "Museum descriptions only. Count separately until the prints are compared."),
                     ("bearing", "Clockwise from north. PastVu compass sectors use their centers."),
                     ("groups", "Stable group key. PastVu locator gives the display card. See atlas_notes for conflicts.")])
     for name, rows, fields in [("atlas", groups, GROUP), ("atlas_records", records, RECORD)]:
@@ -304,7 +311,8 @@ def install(db, records, groups, links):
 def describe(records, groups):
     counts = Counter(p["status"] for p in records)
     print(f"{len(groups):,} map groups · {sum(counts[k] for k in MAPPED):,} mapped records · "
-          f"{counts['additional']:,} additional photographs · {counts['placed']} new PastVu placements")
+          f"{counts['additional']:,} additional photographs · {counts['documented']} museum descriptions · "
+          f"{counts['placed']} new PastVu placements")
     print(f"Review separately · {counts['unplaced']} unplaced · {counts['crosses_1979']} crossing 1979")
 
 

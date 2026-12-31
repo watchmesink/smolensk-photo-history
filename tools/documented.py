@@ -1,0 +1,62 @@
+"""Named photographs known through museum records. Keep comparison status explicit."""
+from check import inside, link, need, read_csv, wording
+
+
+FIELDS = ("catalog_id year_from year_to view location_class radius_m azimuth "
+          "evidence checked_pastvu comparison").split()
+LABEL = "State Catalog of the Museum Fund, Russia · metadata only"
+
+
+def entries(raw, known, additions):
+    """Reuse the museum register and reject stale links and known duplicate records."""
+    register = {r["catalog_id"]: r for r in read_csv("museum-index.csv")}
+    blocked = {r["catalog_id"] for r in read_csv("museum-matches.csv")}
+    blocked.update(r["catalog_id"] for r in read_csv("museum-citations.csv")
+                   if r["relation"] in {"source", "original", "reprint", "album", "attribution"})
+    occupied = {r["url"] for r in additions}
+    known_ids = set(known)
+    occupied.update(r["url"] for r in read_csv("publications.csv"))
+    seen = set()
+    for r in raw:
+        need(set(r) == set(FIELDS), "Check the columns in documented.csv")
+        code = r["catalog_id"]
+        need(code in register and code not in seen, "Unknown or repeated museum ID " + code)
+        seen.add(code)
+        item = register[code]
+        url = item["url"]
+        need(code not in blocked and url not in occupied and not item["catalog_ids"]
+             and not item["cited_by_pastvu"], "Already represented in the atlas " + code)
+        need(item["location_status"] == "scene" and item["lat"] and item["lon"],
+             "Missing museum site " + code)
+        lat, lon = float(item["lat"]), float(item["lon"])
+        need(inside(lon, lat), "Outside the city " + code)
+        start, end = int(r["year_from"]), int(r["year_to"])
+        need(1800 <= start <= end <= 1979 and item["date_original"], "Check dating " + code)
+        grade = r["location_class"]
+        radius = int(r["radius_m"]) if r["radius_m"] else None
+        angle = int(r["azimuth"]) if r["azimuth"] else None
+        need(grade in {"A", "B", "C"} and (angle is None or 0 <= angle < 360)
+             and (radius is None or radius > 0), "Check camera parameters " + code)
+        need(grade != "C" or (radius is None and angle is None), "Scene with camera fields " + code)
+        need(r["view"] in {"ground", "interior", "aerial", "unknown"}, "Check view " + code)
+        for text in (r["comparison"], r["evidence"], item["title_original"], item["place"]):
+            wording(text)
+        refs = r["checked_pastvu"].split()
+        need(refs and set(refs) <= known_ids and len(refs) == len(set(refs)),
+             "Use distinct PastVu comparison IDs in the city index " + code)
+        geo = item["location_sources"].split()
+        need(geo, "Missing location evidence " + code)
+        for address in geo + [url]:
+            link(address)
+        controls = list(dict.fromkeys([known[c] for c in refs] + geo))
+        view = r["view"]
+        yield dict(id="GK" + code, title=item["title_original"], year_from=start, year_to=end,
+                   dating=item["date_original"], url=url, locator=item["inventory"], place=item["place"],
+                   lat=lat, lon=lon, azimuth=angle, location_class=grade,
+                   pin_type="scene" if grade == "C" else "camera", radius_m=None,
+                   radius_band_m=radius, interior=None if view == "unknown" else view == "interior",
+                   aerial=None if view == "unknown" else view == "aerial",
+                   evidence=r["evidence"] + " " + r["comparison"], controls=controls,
+                   comparison="Museum description only. Visual match pending.",
+                   issue=int(item["issue"]), owner=None, origin="documented", source=LABEL,
+                   status="documented")

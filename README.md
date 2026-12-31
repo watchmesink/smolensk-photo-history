@@ -2,9 +2,11 @@
 
 Explore **Smolensk through 1979** on a single map layer combining [PastVu](https://pastvu.com/) with photographs from other collections. We prioritize prewar and World War II views and welcome photographs of reconstruction and everyday life through the 1970s. We keep links and metadata only.
 
-**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 6,522 map groups](base/atlas.csv) · [See additions](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
+**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 6,558 map groups](base/atlas.csv) · [See additions](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
 
-The [combined catalog](base/README.md#combined-map) has **6,717 mapped records in 6,522 groups** after grouping known copies. **6,078 groups have a bearing**. The [PastVu index](base/pastvu.csv) keeps every source page, including cards with missing coordinates or dates that may be too late. We mapped [32 originally unplaced PastVu cards](base/pastvu-placements.csv). These are included in the map and tracked separately from new photographs.
+The [combined catalog](base/README.md#combined-map) has **6,753 mapped records in 6,558 groups** after grouping known copies. **6,078 groups have a bearing**. The [PastVu index](base/pastvu.csv) keeps every source page, including cards with missing coordinates or dates that may be too late. We mapped [32 originally unplaced PastVu cards](base/pastvu-placements.csv). These are included in the map and tracked separately from new photographs.
+
+The map includes **36 mapped museum descriptions** with a separate [comparison record](base/documented.csv). These pins identify a place from an inventory entry. They remain outside the additional photograph totals until the prints can be compared.
 
 Run `python3 tools/atlas.py` to create a **SQLite database**, a GeoJSON layer and CSV files in `dist/`. The [data guide](base/README.md#combined-map) explains how to inspect groups with conflicting pins or dates.
 
@@ -47,12 +49,13 @@ For an example of how to test a position, see [four views of the old station in 
 
 ## Search offline
 
-Use Python 3.10 or later from the repository root. No packages, network access or image files are required. Searches include every mapped source record so you can find alternative dates and pins. Use `--source additional` for new finds and `--source pastvu` for PastVu cards. The search recognizes English and Russian place names.
+Use Python 3.10 or later from the repository root. No packages, network access or image files are required. Searches include every mapped source record so you can find alternative dates and pins. Use `--source additional` for new finds, `--source pastvu` for PastVu cards and `--source documented` for [museum records awaiting print comparison](base/README.md#museum-descriptions-on-the-map). The search recognizes English and Russian place names.
 
 ```sh
 python3 tools/catalog.py W244798
 python3 tools/catalog.py --source pastvu P759038
 python3 tools/catalog.py --source additional --count
+python3 tools/catalog.py --source documented --count
 python3 tools/catalog.py --placed
 python3 tools/catalog.py --pending --count
 python3 tools/catalog.py --near 54.788536 32.053498 10 --years 1941 1941
