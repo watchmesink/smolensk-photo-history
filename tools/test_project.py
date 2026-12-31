@@ -50,6 +50,27 @@ class TestAtlas(unittest.TestCase):
         summary = Counter(period_of(p) for p in self.rows if p["status"] == "mapped")
         self.assertEqual(summary, {"prewar": 1537, "wartime": 1577, "postwar": 1969, "mixed": 24})
 
+    def test_documented_offsets(self):
+        rows = read_csv("documented.csv")
+        shifted = [r for r in rows if r["offset_east_m"]]
+        self.assertTrue(shifted)
+        sites = {r["catalog_id"]: r for r in read_csv("museum-index.csv")}
+        for r in shifted:
+            p = self.by_id["GK" + r["catalog_id"]]
+            site = sites[r["catalog_id"]]
+            self.assertEqual(p["pin_type"], "camera")
+            self.assertIsNotNone(p["azimuth"])
+            self.assertAlmostEqual((p["lon"] - float(site["lon"])) * 64327.92596,
+                                   int(r["offset_east_m"]), delta=0.1)
+            self.assertAlmostEqual((p["lat"] - float(site["lat"])) * 111319.6577,
+                                   int(r["offset_north_m"]), delta=0.1)
+        known = {"P" + r["cid"]: r["url"] for r in read_csv("pastvu.csv")}
+        for change in ({"offset_east_m": ""}, {"offset_north_m": ""},
+                       {"offset_east_m": "500000"}, {"radius_m": ""}, {"azimuth": ""},
+                       {"location_class": "C", "radius_m": "", "azimuth": ""}):
+            with self.assertRaises(ValueError):
+                list(atlas.documented.entries([dict(shifted[0], **change)], known, []))
+
     def test_documented_records(self):
         rows = read_csv("documented.csv")
         keys = {"GK" + r["catalog_id"] for r in rows}

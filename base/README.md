@@ -50,7 +50,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 
 ## Museum descriptions on the map
 
-The map includes a separate group of photographs identified from museum records. Use `origin=documented` in [atlas.csv](atlas.csv), the SQLite view `atlas_documented` or `python3 tools/catalog.py --source documented`. The ID joins the prefix `GK` to the State Catalog ID. The original title, inventory number and museum link travel with the pin. Use [documented.csv](documented.csv) for the date interpretation, pin type and comparison notes. Reproduce the site lookup by joining `catalog_id` to [museum-index.csv](museum-index.csv).
+The map includes a separate group of photographs identified from museum records. Use `origin=documented` in [atlas.csv](atlas.csv), the SQLite view `atlas_documented` or `python3 tools/catalog.py --source documented`. The ID joins the prefix `GK` to the State Catalog ID. The original title, inventory number and museum link travel with the pin. Use [documented.csv](documented.csv) for the date interpretation, pin type and comparison notes. Reproduce the site lookup by joining `catalog_id` to [museum-index.csv](museum-index.csv). For views with an estimated camera away from that site, add `offset_east_m` and `offset_north_m` to the site in local metres. The map uses 64,327.92596 m per degree of longitude and 111,319.6577 m per degree of latitude. The uncertainty band describes the camera estimate. Both offsets stay blank for a scene pin.
 
 Each selected record describes an individual photograph with a usable date range and a specific location. Catalog evidence identifies the subject or the photographer’s position. Only records that name or constrain the camera get a camera pin. The check covers inventory credits, known publications, place, event, dates and comparison photographs. No new image files were requested. The original print still needs comparison. Copies may exist on PastVu or elsewhere in the catalog.
 
@@ -185,7 +185,7 @@ The [museum index](museum-index.csv) lists 3,363 objects from 105 series. Search
 |---|---|---:|---:|---:|
 | [#19](https://github.com/watchmesink/smolensk-photo-history/issues/19) | СМЗ КП 30089, postcard sets | 115 | 73 | 0 |
 | [#20](https://github.com/watchmesink/smolensk-photo-history/issues/20) | СМЗ КП 37196, linen mill and housing | 45 | 24 | 0 |
-| [#21](https://github.com/watchmesink/smolensk-photo-history/issues/21) | ГНИМА ОФ-5661, M. Kaverznev, September 1952 | 89 | 88 | 31 |
+| [#21](https://github.com/watchmesink/smolensk-photo-history/issues/21) | ГНИМА ОФ-5661, [M. Kaverznev, September 1952](methods/kaverznev/) | 89 | 88 | 31 |
 | [#22](https://github.com/watchmesink/smolensk-photo-history/issues/22) | СОМ 14533, N. Granovsky, 1963 | 74 | 40 | 1 |
 | [#25](https://github.com/watchmesink/smolensk-photo-history/issues/25) | СМЗ КП 22564, [G. D. Dorokhov](methods/tram/dorokhov.md) | 45 | 37 | 0 |
 | [#26](https://github.com/watchmesink/smolensk-photo-history/issues/26) | СМЗ КП 38050, city streets | 21 | 17 | 0 |

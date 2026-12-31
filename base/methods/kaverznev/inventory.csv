@@ -1,0 +1,90 @@
+item,catalog_id,museum_system_id,day,print_cm,role,atlas_id,direct_citation,test_pastvu,test
+173,10459576,155804,14,"23,8х17,8",documented,GK10459576,,1434091 1471857,The intervening tower is Voronina. No viewing side stated.
+174,10459550,155815,14,"16,5х23,5",pending,,,784271 504770 783626,Compare the receding arcade and pole line. The order of the tower names alone cannot reverse a camera. The last sheet is portrait.
+175,10459636,155820,14,"17,5х23,5",pending,,,784271 504770 783626,Compare the receding arcade and pole line. The order of the tower names alone cannot reverse a camera. The last sheet is portrait.
+176,10459656,155821,14,"16х22,5",cited,P784271,784271,784271 504770 783626,Compare the receding arcade and pole line. The order of the tower names alone cannot reverse a camera. The last sheet is portrait.
+177,10459577,155822,14,"16,5х22,4",pending,,,784271 504770 783626,Compare the receding arcade and pole line. The order of the tower names alone cannot reverse a camera. The last sheet is portrait.
+178,10459615,155825,14,"23х17,5",pending,,,784271 504770 783626,Compare the receding arcade and pole line. The order of the tower names alone cannot reverse a camera. The last sheet is portrait.
+179,10459609,156146,14,"23,5х17,5",site-unknown,,,,An outer embrasure has no unique street or tower. Number order leaves several segments possible.
+180,10459592,156147,14,24х18,pending,,,784273 784275,Test both the exterior angle with Oryol and the inner gate.
+181,10459580,156148,14,"23,7х17,7",pending,,,784273 784275,Test both the exterior angle with Oryol and the inner gate.
+182,10459583,156149,14,"23,5х17,5",pending,,,784275,Check Oryol against the gate corner and crenellations.
+183,10459629,156153,14,"23,5х17,5",cited,P784275,784275,784275,Check Oryol against the gate corner and crenellations.
+184,10459653,156156,17,"23,5х17,7",cited,P784273,784273,784273,The inner wall and projecting stones distinguish this from 182 and 183.
+185,10459604,156166,17,"23,8х17,5",pending,,,784273,The inner wall and projecting stones distinguish this from 182 and 183.
+186,10459581,156182,14,"23х17,5",documented,GK10459581,,2061293 2341473,Veselukha is also Luchinskaya. Test the inner wall and the next tower.
+187,10459573,156183,14,"22,3х16,8",pending,,,2061293 2341473,Veselukha is also Luchinskaya. Test the inner wall and the next tower.
+188,10459618,156185,14,"24х17,5",cited,P784274,784274,784274,Compare the diagonal corner and visible arcade with the inner Nikolsky view.
+189,10459570,156186,14,"23,8х17,8",pending,,,784274,Compare the diagonal corner and visible arcade with the inner Nikolsky view.
+190,10459655,156188,14,"23х16,7",cited,P784272,784272,784272,Compare the blocked outer opening and the parapet above it.
+191,10459579,156195,14,"23,7х17,7",pending,,,784272,Compare the blocked outer opening and the parapet above it.
+192,10459665,156199,14,"22,8х17",cited,P784270,784270,784270,One credited view up the wall to Pozdnyakova.
+193,10459617,156225,15,"23,8х17,8",documented,GK10459617,,2042340 2043019 785358,"Southeast, 15 September. Compare apse overlap with the later southeast views."
+194,10459657,156226,15,"23х17,8",pending,,,2042340 2043019 785358,"Southeast, 15 September. Compare apse overlap with the later southeast views."
+195,10459606,156227,13,"23,7х17,7",documented,GK10459606,,785358 407361,"South, 13 September. Test how far the western extension projects left of the dome."
+196,10459563,156229,13,"23,5х17,5",pending,,,785358,Southwest. Compare the extension and the roofline.
+197,10459633,156231,13,"23,8х17,8",cited,P785358,785358,785358,Southwest. Compare the extension and the roofline.
+198,10459634,156232,13,"23,8х17,8",pending,,,784253,"West, showing the interrupted plaster in front of the drum."
+199,10459779,156233,13,"22х16,8",cited,P784253,784253,784253,"West, showing the interrupted plaster in front of the drum."
+200,10459702,156236,13,"19,7х17",documented,GK10459702,,420273 356162,Northeast. Test the north opening relative to the apses.
+201,10459771,156239,13,"23,5х17,5",documented,GK10459771,,356162 420273,Portal detail. Check cropping beyond the jambs.
+202,10459744,156252,13,"22,3х17",pending,,,356162 420273,Portal detail. Check cropping beyond the jambs.
+203,10459758,156255,13,22х17,documented,GK10459758,,462970,Northeast vault. Compare its junction with the drum in the following pair.
+204,10459773,156260,13,"23х16,3",pending,,,462970,Northeast vault. Compare its junction with the drum in the following pair.
+205,10459766,156278,13,"23,5х17,5",documented,GK10459766,,462970 536318,Dome from below at St John’s. The dated overhead PastVu reference shows another church.
+206,10459742,156279,13,"23,3х17",pending,,,462970 536318,Dome from below at St John’s. The dated overhead PastVu reference shows another church.
+207,10459727,156281,13,"22,8х16,8",cited,P784262,784262,784262,Adamini column in the park.
+208,10459685,156287,15,"22,3х16,5",cited,P784269,784269,784269,Shutsman’s eagle monument is a separate work from 207.
+209,10459699,156292,15,"23,5х17,5",pending,,,784269,Shutsman’s eagle monument is a separate work from 207.
+210,10459684,156300,15,22Х17,pending,,,784264,Match the statue base and branches at the Glinka monument.
+211,10459726,156320,15,"22,7х16,5",cited,P784264,784264,784264,Match the statue base and branches at the Glinka monument.
+212,10459781,156322,15,"23,5х17,5",cited,P784255,784255,784255,The same bust on consecutive days. Compare the pedestal and shadows before splitting.
+213,10459683,156345,16,"23,5х17,2",pending,,,784255,The same bust on consecutive days. Compare the pedestal and shadows before splitting.
+214,10459678,156576,15,"23,5х17,5",pending,,,784266,East end. Compare apses and the tall drum.
+215,10459710,156580,15,23х17,cited,P784266,784266,784266,East end. Compare apses and the tall drum.
+216,10459728,156581,16,"23х16,5",cited,P784263,784263,784263,Shared belfry at St Barbara. Check the west elevation.
+217,10459700,156582,16,"23,5х17,5",pending,,,784263,Shared belfry at St Barbara. Check the west elevation.
+218,10459703,156584,15,"23,7х17,7",cited,P784265,784265,784265,"North, with the adjoining roof at right."
+219,10459716,156586,15,"23,8х17,7",pending,,,784265,"North, with the adjoining roof at right."
+220,10459696,156587,15,"23,7х17,7",cited,P784268,784268,784268,Southeast. Compare the long vertical opening with the edge of the apse.
+221,10459709,156588,15,"23,8х17,6",pending,,,784268,Southeast. Compare the long vertical opening with the edge of the apse.
+222,10459759,156591,15,"23,8х17,8",pending,,,784259,Compare the close southern elevation with the larger group in 224.
+223,10459730,156623,15,"23,8х17,6",cited,P784259,784259,784259,Compare the close southern elevation with the larger group in 224.
+224,10459705,156624,15,"23х16,4",cited,P784267,784267,784267,Includes the adjoining chambers and belfry.
+225,10459729,156625,16,"23,8х17,8",pending,,,784257,Southern curved gable on the west side. Keep for comparison with the west-wall claims below.
+226,10459712,156626,16,23х17,pending,,,784257,Southern curved gable on the west side. Keep for comparison with the west-wall claims below.
+227,10459679,156627,16,"23,7х17,7",pending,,,784257,"Museum 229 says interior, PastVu says west facade. Check 227 and 228 as alternative sources. No identity assigned."
+228,10459721,156628,16,"23,5х17,5",pending,,,784257,"Museum 229 says interior, PastVu says west facade. Check 227 and 228 as alternative sources. No identity assigned."
+229,10459769,156629,16,"12х16,7",citation-disputed,P784257,784257,784257,"Museum 229 says interior, PastVu says west facade. Check 227 and 228 as alternative sources. No identity assigned."
+230,10459719,156630,15,"23,8х17,8",documented,GK10459719,,536316 784254 784260,Southeast. Compare the projecting porches with Klepikov’s 1949 exposure.
+231,10459745,156631,15,24х17.5,pending,,,536316 784254 784260,Southeast. Compare the projecting porches with Klepikov’s 1949 exposure.
+232,10459715,156632,15,"23,7х17,7",pending,,,784254,South. Compare the arch and the drum.
+233,10459774,156633,15,"23,7х17,7",cited,P784254,784254,784254,South. Compare the arch and the drum.
+234,10459751,156634,15,"23,8х17,8",cited,P784260,784260,784260,Southwest. Check the round window and porch against the tower.
+235,10459720,156635,15,"22,3х16,3",pending,,,784260,Southwest. Check the round window and porch against the tower.
+236,10459763,156637,15,"21,7х16,5",cited,P784256,784256,784256,Northwest. Check the return of the western porch.
+237,10459698,156638,15,"23х16,8",pending,,,784256,Northwest. Check the return of the western porch.
+238,10459686,156639,15,"23,8х17,2",documented,GK10459686,,784260 784256,West portal. Check both oblique exteriors for a possible enlargement.
+239,10459718,156641,15,"23,8х17,8",pending,,,784260 784256,West portal. Check both oblique exteriors for a possible enlargement.
+240,10459749,156645,15,"23,7х17,8",documented,GK10459749,,784254,A south arcade detail might be a crop of the full south facade.
+241,10459733,156646,15,"22,7х16,2",cited,P784261,784261,784261,Northern narthex. Retain the framing arch as a control.
+242,10459694,156647,15,"23,5х17",pending,,,784261,Northern narthex. Retain the framing arch as a control.
+243,10459739,156649,15,"23,8х18",pending,,,536318,Unnumbered museum credit for the same day. A view of the vault from below could belong to either record.
+244,10459752,156650,15,"23,8х17,6",pending,,,536318,Unnumbered museum credit for the same day. A view of the vault from below could belong to either record.
+245,10459760,156653,14,"23,8х17,8",cited,P784258,784258,784258,"View from the opening near Pozdnyakova, far east of Cathedral Hill."
+246,10459673,156655,14,"23х16,9",pending,,,784258,"View from the opening near Pozdnyakova, far east of Cathedral Hill."
+247,10459902,156836,17,"23,7х17,7",pending,,,784246,Southwest overview and southwest corner. Check the outer limits of the crop.
+248,10459848,156837,14,"23,5х17,5",pending,,,784252,Northern view with or without the bell tower. Both dated 14 September.
+249,10459878,156838,17,"22,3х17",cited,P784246,784246,784246,Southwest overview and southwest corner. Check the outer limits of the crop.
+250,10459840,156839,14,"23,5х17,3",cited,P784252,784252,784252,Northern view with or without the bell tower. Both dated 14 September.
+251,10459910,156840,17,"22х15,8",pending,,,784250,Look for the stair landing and the small opening in the wall.
+252,10459868,156841,17,"23,5х17,5",cited,P784250,784250,784250,Look for the stair landing and the small opening in the wall.
+253,10459876,156843,17,"23,5х17,5",cited,P784248,784248,784248,Royal doors. Compare the central arch and flanking columns.
+254,10459836,156845,17,"22,8х17",pending,,,784248,Royal doors. Compare the central arch and flanking columns.
+255,10459875,156846,17,"23,5х17,5",cited,P784247,784247,784247,Upper iconostasis. Compare the height and the rectangular icon.
+256,10459835,156847,17,"22,3х17",pending,,,784247,Upper iconostasis. Compare the height and the rectangular icon.
+257,10459822,156848,14,"23,5х17,8",documented,GK10459822,,357849 783754 2668899,The Trinity courtyard contains two churches. Use the smaller building and the north window.
+258,10459866,156849,17,"23,5х17,7",pending,,,784249,East end of the Transfiguration Cathedral. Compare the apse and gable.
+259,10459845,156853,17,"23,5х17,5",cited,P784249,784249,784249,East end of the Transfiguration Cathedral. Compare the apse and gable.
+260,10459842,156854,17,"23,5х17,5",cited,P784251,784251,784251,North facade. The southern porch belongs to the building history in the title.
+261,10459864,156855,17,"23,5х17,8",pending,,,784251,North facade. The southern porch belongs to the building history in the title.

@@ -3,7 +3,7 @@ from check import inside, link, need, read_csv, wording
 
 
 FIELDS = ("catalog_id year_from year_to view location_class radius_m azimuth "
-          "evidence checked_pastvu comparison").split()
+          "evidence checked_pastvu comparison offset_east_m offset_north_m").split()
 LABEL = "State Catalog of the Museum Fund, Russia · metadata only"
 
 
@@ -38,6 +38,13 @@ def entries(raw, known, additions):
         need(grade in {"A", "B", "C"} and (angle is None or 0 <= angle < 360)
              and (radius is None or radius > 0), "Check camera parameters " + code)
         need(grade != "C" or (radius is None and angle is None), "Scene with camera fields " + code)
+        east, north = r["offset_east_m"], r["offset_north_m"]
+        need(bool(east) == bool(north), "Supply both camera offsets " + code)
+        if east:
+            need(grade in {"A", "B"} and radius and angle is not None, "Offsets need camera evidence " + code)
+            lat = round(lat + int(north) / 111319.6577, 6)
+            lon = round(lon + int(east) / 64327.92596, 6)
+            need(inside(lon, lat), "Camera outside the city " + code)
         need(r["view"] in {"ground", "interior", "aerial", "unknown"}, "Check view " + code)
         for text in (r["comparison"], r["evidence"], item["title_original"], item["place"]):
             wording(text)
