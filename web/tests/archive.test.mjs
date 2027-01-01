@@ -99,8 +99,14 @@ test('New collection photographs use explicit comparisons and a stable source li
     assert.equal(r.point,p.id)
     assert.equal(p.origin,'a')
     assert.ok(p.archiveIds.includes(r.id))
-    assert.ok(r.available)
-    assert.ok(p.picture)
+    if(r.kind==='restricted'){
+      assert.ok(!r.available && !p.picture)
+      assert.match(r.credit,/INTERFOTO/)
+      assert.equal(archiveAsset(r.filename),'')
+    }else{
+      assert.ok(r.available)
+      assert.ok(p.picture)
+    }
     if(s.relation==='primary'){
       assert.ok(!ids.has(p.id))
       ids.add(p.id)
@@ -108,6 +114,11 @@ test('New collection photographs use explicit comparisons and a stable source li
     }
   }
   for(const r of placements)assert.ok(ids.has(r.atlas_id))
+  for(const [id,point] of [['U08-012','DST27040'],['T27-040','DST27040'],
+    ['U08-014','DSU08014'],['U08-018','DSU08014']]){
+    assert.equal(index.byId.get(id).point,point)
+    assert.ok(!index.byId.get(id).available)
+  }
   assert.equal(index.byId.get('T18-001').point,'DST18001')
   assert.equal(index.byId.get('T18-036').point,'O918351323416')
   assert.equal(filter(rows,{...initial(),q:'T18-007'})[0]?.id,'DST18007')

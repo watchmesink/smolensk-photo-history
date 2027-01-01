@@ -66,7 +66,7 @@ export function groupArchive(rows,folders,copies,atlas,aml,decisions=[]){
     if(d){
       const p=atlas.get(r.atlas_id)
       if(!p||p.origin!=='additional'||p.id!==d.atlas_id||r.review!=='placement'||
-         r.kind!=='photo'||r.via||r.comparison_id||r.aml_id||
+         !['photo','restricted'].includes(r.kind)||r.via||r.comparison_id||r.aml_id||
          (d.relation==='primary')!==(p.id==='DS'+r.id.replace('-','')))
         throw Error('Invalid collection placement '+r.id)
       if(d.relation==='primary'&&p.url!=='https://smolensk-production.up.railway.app/archive.html?id='+r.id)
