@@ -80,7 +80,7 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 | [#59. Kaliningrad holdings](https://github.com/watchmesink/smolensk-photo-history/issues/59) | Find the street views in Arkashev’s liberation panoramas and the occupation photographs kept with them. |
 | [#60. The 1912 exhibition](https://github.com/watchmesink/smolensk-photo-history/issues/60) | [Nine views and three museum leads](base/methods/exhibition/) near the former Molokhov Gate. |
 
-The [three German forum discussions](base/methods/german-forum/) have 170 attachments across 43 posts. Start with one location in [the register](base/methods/german-forum/register.csv). The 70 comparison points include the station, Frunze Street, the sports college and hospital photographs.
+The [three German forum discussions](base/methods/german-forum/) have 170 attachments across 43 posts. Start with one location in [the register](base/methods/german-forum/register.csv). The 70 comparison points include the station, Frunze Street, the sports college and hospital photographs. The [follow-up review](base/methods/german-forum/review.md) links 62 German and Russian forum descriptions to the map and tests the mill and hotel geometry.
 
 [The Museum Reserve’s virtual exhibitions](base/methods/reserve/) include the 1914 infirmary, two wartime correspondents in Zapolny Lane, the September 1943 liberation series and the newspaper collection. See [the dated press comparisons](base/methods/reserve/press.csv). [The Berlin register](base/methods/karlshorst/) covers the Dieckmann and Savin photographs. [The Shchusev finding aid](base/methods/shchusev-5755/) connects architectural albums with individual leaves.
 

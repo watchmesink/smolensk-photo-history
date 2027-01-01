@@ -12,6 +12,8 @@ To reproduce the inventory, read the text of the four pages of the first thread 
 
 The file ID, display order, handwritten number and caption number can differ. The register uses the **attachment ID** and links to the enclosing post. Periods come from the posts or file labels and may describe a series. `subject` means a name in a label or post. `context` marks a tentative association. `sequence` leaves multiple files together when captions cannot be assigned reliably. Other flags identify open dates, comparison material, plans, suspected crops and repeated editions. The points refer to the subjects of the checks, never to the cameras. Modern reference geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
+[The follow-up review](review.md) places 46 forum descriptions and 16 related references from SmolBattle. It separates the mill from the bakery, tests the roof direction and identifies the records that still lack an exposure date. Run [geometry.py](geometry.py) to repeat the checks.
+
 ## High-value comparisons
 
 1. **July 1941 album.** In [the first post](https://www.forum-der-wehrmacht.de/index.php?thread/22193-smolensk-1941-1943/&postID=212454#post212454) and [the next batch](https://www.forum-der-wehrmacht.de/index.php?thread/22193-smolensk-1941-1943/&postID=212486#post212486) the attachment suffixes run from 5 to 1 twice, but the writer lists photographs 2–6, then 7–11. The July date belongs to the fire caption. Do not copy it to a hotel view. Follow up the hotel and the roof view separately against [the hotel](https://pastvu.com/p/293008) and [a view from above](https://pastvu.com/p/1298764).
