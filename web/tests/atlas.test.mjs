@@ -267,3 +267,32 @@ test('Survey pins retain their evidence in Russian and keep comparison links sep
     }
   }
 })
+
+test('Shchusev archive searches resolve files, their leaf numbers and multiple scenes per catalogue card',()=>{
+  const collection=byQuery('ГНИМА ОФ-5755')
+  assert.equal(collection.length,29)
+  assert.ok(collection.every(p=>p.origin==='r' && !p.picture && !p.scan))
+  for(const p of collection){
+    assert.ok(byQuery(p.id).some(point=>point===p))
+    for(const n of p.inventory[3]){
+      const got=byQuery(p.inventory[0]+' л. '+n)
+      assert.equal(got.length,1)
+      assert.equal(got[0].id,p.id)
+    }
+  }
+  for(const q of ['ГНИМА ОФ-5755/82','8825314','GK8825314','8710569'])assert.equal(byQuery(q).length,3)
+  assert.equal(byQuery('ГНИМА ОФ-5755/79').length,4)
+  assert.equal(byQuery('ГНИМА ОФ-5755/79 лист 3').length,0)
+  assert.equal(byQuery('ГНИМА ОФ-5755/47 л. 92').length,0)
+  assert.equal(byQuery('ГНИМА ОФ-5755/47 лист 76')[0].kind,'inside')
+  const roof=byQuery('ГНИМА ОФ-5755/82 л. 2')[0]
+  assert.deepEqual([roof.grade,roof.deg,roof.radius,date(roof)],['B',63,20,'Дело 1962'])
+  const info=panel(roof,rows,notes[roof.id])
+  assert.match(info,/Открыть серию · ГНИМА ОФ-5755/)
+  assert.match(info,/Открыть дело · ГНИМА ОФ-5755\/82/)
+  assert.match(info,/Дата относится к делу/)
+  assert.equal(byQuery('ГНИМА ОФ-5755/82 л. 3')[0].deg,315)
+  const excavation=points.get('ARC-SGMZ-PROT02')
+  assert.match(linkTo(excavation),/382\/2-raskopki-sobora-na-prot\.jpg$/)
+  assert.ok(notes[excavation.id][3].some(([,url])=>url.endsWith('pastvu.com/p/175765')))
+})

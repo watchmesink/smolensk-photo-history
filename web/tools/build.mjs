@@ -66,6 +66,7 @@ function checkedLinks(raw){
     const names={'pastvu.com':'PastVu','openstreetmap.org':'OpenStreetMap','photo.rgakfd.ru':'РГАКФД',
       'gaso-smolensk.ru':'ГАСО','gaso.admin-smolensk.ru':'ГАСО','goskatalog.ru':'Госкаталог',
       'smoladmin.ru':'Администрация Смоленска','smolensk-museum.ru':'Смоленский музей-заповедник',
+      'sobory.ru':'Соборы.ру','culture.ru':'Культура.РФ','arheologija.ru':'Археология','github.com':'Материалы исследования',
       'ok.ru':'Одноклассники','web.archive.org':'Интернет-архив','vk.com':'ВКонтакте'}
     const id=site==='goskatalog.ru'?url.hash.match(/id=(\d+)/)?.[1]:
       ['pastvu.com','openstreetmap.org','photo.rgakfd.ru'].includes(site)?url.pathname.split('/').filter(Boolean).pop():''
@@ -74,6 +75,18 @@ function checkedLinks(raw){
   return out
 }
 const archives = by(await csv(base + 'archival-scenes'),'id')
+const findingAid = base+'methods/shchusev-5755/'
+const files = by(await csv(findingAid+'files'),'file')
+const groups = new Map()
+for(const row of await csv(findingAid+'leaves')) {
+  if(!row.map_id)continue
+  const f=files.get(row.file), a=archives.get(row.map_id)
+  if(!f || a?.url!==f.url || row.url!==a.url || !a.locator.startsWith(f.shelfmark+' · ') || row.status!=='mapped')
+    throw new Error('Review file/leaf link '+row.file+'/'+row.leaf)
+  const info=groups.get(a.id) || [f.shelfmark,f.catalog_id,f.register_id,[]]
+  if(row.leaf)info[3].push(+row.leaf)
+  groups.set(a.id,info)
+}
 const archiveViews = new Map()
 for(const item of await csv('data/archival-displays')){
   const row=archives.get(item.id)
@@ -209,6 +222,8 @@ for (const r of av) {
   const refs = isPast ? ids.filter(k=>k!==r.id) : [...(secondary.get(r.id)||[])]
   const editions = isPast ? [...new Set(ids.flatMap(i=>[...(editionMap.get(i)||[])]))] : []
   const credits = isDoc ? [] : creditsFor(r.id,[r.id,...refs])
+  const inventory=groups.get(r.id)
+  if(r.id.startsWith('ARC-MUAR-5755-') && !inventory)throw new Error('Missing file '+r.id)
   let search = provenance(obj)
   if (isPast) {
     for (const id of ids) {
@@ -234,7 +249,7 @@ for (const r of av) {
   output.push([r.id,origin,title,+r.year_from,+r.year_to,round(r.lat),round(r.lon),
     r.azimuth === '' ? null : +r.azimuth, r.location_class || 'P',
     +r.radius_band_m || null, safeLink(r.url), source, label, author, place || '', photoLink,
-    r.flags, r.direction === 'AERO' || other?.aerial === 'true' || view==='aerial' ? 'air' : other?.interior === 'true' || view==='interior' ? 'inside' : '', ...(credits.length?[scan||null,refs,editions,search,credits]:refs.length||editions.length||search?[scan||null,refs,editions,search]:scan?[scan]:[])])
+    r.flags, r.direction === 'AERO' || other?.aerial === 'true' || view==='aerial' ? 'air' : other?.interior === 'true' || view==='interior' ? 'inside' : '', ...(inventory?[null,refs,editions,search,credits,inventory]:credits.length?[scan||null,refs,editions,search,credits]:refs.length||editions.length||search?[scan||null,refs,editions,search]:scan?[scan]:[])])
   if (references.length || other || isDoc || placed)
     details[r.id] = [references, [local?.note || other?.evidence || placed?.evidence || (isDoc && record?.evidence),provenance(obj)].filter(Boolean).join(' '),
                     other?.dating || archive?.date_original || (isDoc && museum.get(r.url)?.date_original) || '',
