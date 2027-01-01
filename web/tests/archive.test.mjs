@@ -74,6 +74,9 @@ test('Map, archive and Aml links agree in both directions. PastVu remains the de
     }
   }
   assert.ok(!index.byId.get('T33-004').prints.some(([id])=>id==='T33-005'))
+  const sequence=['T33-003','T33-004','T33-005'].map(id=>index.byId.get(id).point)
+  assert.ok(sequence.every(Boolean))
+  assert.equal(new Set(sequence).size,3)
   for(const p of rows){
     const choices=viewerPrints(p)
     if(!choices.length)continue
