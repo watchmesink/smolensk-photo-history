@@ -4,7 +4,7 @@ A search for `Smolensk` in the [Eisenbahnstiftung catalog](https://www.eisenbahn
 
 * Three refer to the main station or its vicinity (*Hbf*, short for *Hauptbahnhof*). Three name Smolensk East (*Ost*). One identifies a temporary Dnieper crossing.
 * Seven use a broader city or station name. Two may be outside the city. Fourteen show other places. For example, the railcar in 56027 was at Roslavl. The unit had its headquarters in Smolensk.
-* The table is a search index. Two captions probably correspond to records in the main catalog. The other entries still need a location or a duplicate check. None of the 30 counts as an additional photograph on the strength of the search alone.
+* The table is a search index. Three captions probably correspond to records in the main catalog. Four [archival descriptions](#four-archival-descriptions) supply further sites for comparison. None of the 30 counts as an additional photograph on the strength of the search alone.
 
 ## Recheck a caption
 
@@ -31,9 +31,28 @@ The [gallery](https://www.eisenbahnstiftung.de/bildergalerie) and Aml's older ca
 | 812 | [32691 on the first page](https://www.eisenbahnstiftung.de/bildergalerie/Reichsbahn%20im%20Krieg?page=0) mentions immobile engines and the removal of fuel, agreeing with the long Donath caption. Snow and icicles run along a low gabled workshop with a long row of narrow bays. A low shed and pole break up the yard. | The [main-station depot](https://pastvu.com/p/644537) has a three-door end and damaged center. Its end cannot be matched to the side wall. [P2236762](https://pastvu.com/p/2236762) has two tiers of arches. [W389971](https://waralbum.ru/389971/) has a curved roof end between two vents. None demonstrates that these are the same building. The [sorting yard panorama](https://pastvu.com/p/1509835) leaves individual bays unresolved. |
 | 813 | The switch worker, shovel and lamp correspond to the task in 7733. The album prints winter 1942/43 and also gives 1942. The current record gives winter 1941/42 and February 1942. | The background between the two vans is too small to locate the switch. Preserve the two winter claims. |
 
-For a further control, web IDs 76485 and 76486 specify the main station in October 1941. The text of 76485 describes a shunting locomotive marked 3. It cannot be used to assign the ruined station to October. The photographed [north](https://pastvu.com/p/299718) and [south](https://pastvu.com/p/299720) buildings and [passage](https://pastvu.com/p/297066) still have recognizable exterior walls in the occupation material. The [post-liberation ruins](reconstruction.md) require a separate date. ID 12247 only says the surroundings of the station. No additional pins follow from these captions.
+For a further control, web IDs 76485 and 76486 specify the main station in October 1941. The text of 76485 describes a shunting locomotive marked 3. It cannot be used to assign the ruined station to October. The photographed [north](https://pastvu.com/p/299718) and [south](https://pastvu.com/p/299720) buildings and [passage](https://pastvu.com/p/297066) still have recognizable exterior walls in the occupation material. The [post-liberation ruins](reconstruction.md) require a separate date. ID 12247 only says the surroundings of the station. The results below distinguish the sites named in individual captions from the unresolved locations of the four winter prints.
 
 This resolves the uncertain-yard comparison in [issue 56](https://github.com/watchmesink/smolensk-photo-history/issues/56) with a negative result for four disputed positions. The strongest evidence for W389971 remains the named photographer and the unusually specific description of the men clearing snow beside the cropped engine. It remains a tentative East depot scene.
+
+## IS20-113 at Smolensk East
+
+On 1 January 2027 the entry numbered [4496](https://www.eisenbahnstiftung.de/bildergalerie/Reichsbahn%20im%20Krieg?page=1#:~:text=russische%20Beutelok) still named the eastern depot. The title is *russische Beutelok*. The [local album](https://ok.ru/starysmole/album/55424609878041/861986731289) and [War Album 319303](https://waralbum.ru/319303/) have the same unusual identification of a soldier in the cab of IS20-113, the same uncertainty over Smolensk and the year 1942. The album entry followed the War Album publication by seven months. We count the two publications once, under [O861986731289](https://smolensk-production.up.railway.app/?id=O861986731289).
+
+The War Album card credits Donath and cites Kipping and Schulz. Three details connect it to the German entry. The locomotive number matches, it bears the German military inscription and the photographer is Donath. A [published railway study, page 4](https://www.o5m6.de/wehrmacht/downloads/Reichsbahn%20on%20the%20Eastern%20Front.pdf#page=4) places the numbered engine with a person in the cab in Smolensk in February 1942. These sources could descend from the same print. The depot identification comes from 4496. A second negative of this engine remains possible.
+
+[IS20-475](https://waralbum.ru/343986/) also appears in Kipping and Schulz. Its road name and engine number differ, and a [second photograph](https://waralbum.ru/359263/) points to Vodopoy in Mykolaiv. We excluded that pair. For IS20-113, the position represents the eastern yard discussed above, without a specific track or photographer position.
+
+## Four archival descriptions
+
+We checked the [current gallery pages](eisenbahn.csv) again on 1 January. Use the item title or number if the browser cannot jump to the caption. The four [archive records](../../archival-scenes.csv) show sites for comparison. Each needs a print check before it can enter the additional photograph count. We link to the gallery under [the foundation's publication conditions](https://www.eisenbahnstiftung.de/datenschutzbg?catid=2&id=23%3Abildershop-agb&view=article).
+
+| Web ID | Subject and limits |
+| --- | --- |
+| [76485](https://www.eisenbahnstiftung.de/bildergalerie/Reichsbahn%20im%20Krieg?page=0#:~:text=Smolensk%201941%20%281%29) | *Smolensk 1941 (1)*. The tracks also appear in the terminal and depot views. A station name and a locomotive type cannot single out a particular platform or prove a shared negative. Compare A0291 and S803874. |
+| [76486](https://www.eisenbahnstiftung.de/bildergalerie/Reichsbahn%20im%20Krieg?page=0#:~:text=Smolensk%201941%20%282%29) | *Smolensk 1941 (2)*. Compare the old facades and the connecting arch with the later ruins. Neither the locomotive in 76485 nor the destruction in P798851 can be attributed to this print by sequence alone. |
+| [12247](https://www.eisenbahnstiftung.de/bildergalerie/Reichsbahn%20im%20Krieg?page=1#:~:text=Zerst%C3%B6rtes%20Smolensk) | *Zerstörtes Smolensk*. RWZ26857 also records destruction at the station in 1941. Compare both sides of the lines and the later ruins before assigning a building, a month or a match. |
+| [49565](https://www.eisenbahnstiftung.de/bildergalerie/Reichsbahn%20im%20Krieg?page=0#:~:text=Winter%20in%20Russland%20%285%29) | *Winter in Russland (5)*. The marked date of 10 April 1941 refers to an inspection in Tempelhof. The picture dates to February 1942. The iced tender in A0811 and engine in W389971 do not establish the same view. |
 
 ## The railway bridge
 

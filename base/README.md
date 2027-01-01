@@ -65,7 +65,7 @@ Rows in [archival-scenes.csv](archival-scenes.csv) are another part of `origin=d
 
 Each entry requires an individual photograph, a public page and a locator on that page, a date within scope, a specific site, independent evidence of the location and an explicit comparison with PastVu. Use the site as a scene marker. Keep camera position, radius and bearing empty. Leave out plans, portraits without an identified setting and views whose only connection to the city is the owner, the workplace of the sitter or the title of the exhibition.
 
-The first two [GANISO entries](methods/ganiso/) share a page. The archive position and file identifier distinguish their subjects. A subject match with a different print is a comparison lead. Remove confirmed copies from this layer, retain a reference to the publication and count the underlying photograph once. The additional exposure totals exclude these records.
+The first two [GANISO entries](methods/ganiso/) share a page. The archive position and file identifier distinguish their subjects. A subject match with a different print is a comparison lead. Remove confirmed copies from this layer, retain a reference to the publication and count the underlying photograph once. The additional exposure totals exclude these records. [Four German railway captions](methods/station/east.md#four-archival-descriptions) identify distinct archive entries near the main station and at Smolensk East. Search the named gallery for the title if a page moves.
 
 ## Combined map
 
