@@ -35,8 +35,17 @@ def main(paths):
                            ('date_original', 'date_original'), ('title_original', 'title_original')]:
             assert row[col] == m[field], (k, col)
         assert set(row['compare_pastvu'].split()) <= links
-        if k in {'3', '7', '14', '15', '18', '20'}:
-            assert m['catalog_id'] in pins
+        mapped = pins.get(m['catalog_id'])
+        assert bool(mapped) == bool(m['lat']), k
+        if not mapped:
+            continue
+        if k != '7':
+            assert mapped['location_class'] == 'C' and not mapped['azimuth']
+        if k in {'4', '5', '21', '22', '17', '19'}:
+            assert row['compare_pastvu']
+            pv = {'P' + url.split('/')[-1] for url in row['compare_pastvu'].split()}
+            assert pv <= set(mapped['checked_pastvu'].split()), k
+    assert sum(m['catalog_id'] in pins for m in city.values()) == 18
     for a, b in [('4', '5'), ('12', '13'), ('21', '22')]:
         assert rows[a]['title_original'] == rows[b]['title_original']
         assert rows[a]['size_cm'] != rows[b]['size_cm']

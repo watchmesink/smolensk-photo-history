@@ -6,11 +6,11 @@ The [map and gallery](web/README.md) are in Russian. Filter by year, collection 
 
 Explore **Smolensk through 1979** on a single map layer combining [PastVu](https://pastvu.com/) with photographs from other collections. We prioritize prewar and World War II views and welcome photographs of reconstruction and everyday life through the 1970s. The repository stores links and metadata. The [Aml gallery](https://smolensk-production.up.railway.app/album.html) includes a separate record for every file, with [frame references and location links](base/methods/aml-1941/).
 
-**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 7,008 map groups](base/atlas.csv) · [See additions](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
+**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 7,020 map groups](base/atlas.csv) · [See additions](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
 
-The [combined catalog](base/README.md#combined-map) has **7,218 mapped records in 7,008 groups** after grouping known copies. **6,118 groups have a bearing**. The [PastVu index](base/pastvu.csv) keeps every source page, including cards with missing coordinates or dates that may be too late. We mapped [36 originally unplaced PastVu cards](base/pastvu-placements.csv). These are included in the map and tracked separately from new photographs.
+The [combined catalog](base/README.md#combined-map) has **7,230 mapped records in 7,020 groups** after grouping known copies. **6,118 groups have a bearing**. The [PastVu index](base/pastvu.csv) keeps every source page, including cards with missing coordinates or dates that may be too late. We mapped [36 originally unplaced PastVu cards](base/pastvu-placements.csv). These are included in the map and tracked separately from new photographs.
 
-The map includes **320 mapped museum descriptions** in the [museum comparison table](base/documented.csv) and **127 archival descriptions** in the [archive table](base/archival-scenes.csv). These pins identify a place from a catalog record or a caption. They remain outside the additional photograph totals until the prints can be compared.
+The map includes **332 mapped museum descriptions** in the [museum comparison table](base/documented.csv) and **127 archival descriptions** in the [archive table](base/archival-scenes.csv). These pins identify a place from a catalog record or a caption. They remain outside the additional photograph totals until the prints can be compared.
 
 Run `python3 tools/atlas.py` to create a **SQLite database**, a GeoJSON layer and CSV files in `dist/`. The [data guide](base/README.md#combined-map) explains how to inspect groups with conflicting pins or dates.
 
