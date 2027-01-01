@@ -10,7 +10,7 @@ function checkEvidence(r,id){
       +r.coverage_a<=1 && +r.coverage_b<=1 && +r.residual>=0 && +r.residual<=1.55 && /^[01]$/.test(r.mirrored)))
     throw Error('Review geometric evidence '+id)
 }
-export function groupArchive(rows,folders,copies,atlas,aml){
+export function groupArchive(rows,folders,copies,atlas,aml,decisions=[]){
   const groups=new Map(),index=new Map(),paths=new Map(),prints=new Map(),entries=[],sections={}
   const lookup=new Map(aml.map(r=>[r.id,r]))
   for(const s of folders){
@@ -45,7 +45,7 @@ export function groupArchive(rows,folders,copies,atlas,aml){
     if(!!target!==(r.status==='mapped')||!!target!==!!r.atlas_id)
       throw Error('Unknown archive point '+id)
     if(target){
-      if(!['photo','restricted'].includes(r.kind)||['U04','B02','T13'].includes(r.section)||!r.comparison_id&&!r.via)
+      if(!['photo','restricted'].includes(r.kind)||['U04','B02','T13'].includes(r.section)||!r.comparison_id&&!r.via&&r.review!=='placement')
         throw Error('Review linked archive item '+id)
       if(!groups.has(target.id))groups.set(target.id,[])
       groups.get(target.id).push(r)
@@ -53,6 +53,27 @@ export function groupArchive(rows,folders,copies,atlas,aml){
     index.set(id,r)
     prints.set(id,[])
   }
+  const placed=new Map()
+  for(const s of decisions){
+    if(placed.has(s.item_id)||!['primary','reprint'].includes(s.relation)||s.finding.length<64||!s.controls||
+       !/^(?:P\d+ ){4}P\d+$/.test(s.nearest_pastvu)||s.similarity_scores.split(' ').length!==5||
+       !s.similarity_scores.split(' ').every(n=>Number.isFinite(+n)&&+n>=-1&&+n<=1))
+      throw Error('Review archive location evidence '+s.item_id)
+    placed.set(s.item_id,s)
+  }
+  for(const r of rows){
+    const d=placed.get(r.id)
+    if(d){
+      const p=atlas.get(r.atlas_id)
+      if(!p||p.origin!=='additional'||p.id!==d.atlas_id||r.review!=='placement'||
+         r.kind!=='photo'||r.via||r.comparison_id||r.aml_id||
+         (d.relation==='primary')!==(p.id==='DS'+r.id.replace('-','')))
+        throw Error('Invalid collection placement '+r.id)
+      if(d.relation==='primary'&&p.url!=='https://smolensk-production.up.railway.app/archive.html?id='+r.id)
+        throw Error('Invalid archive source '+r.id)
+    }else if(r.review==='placement'||/^DS[BDTU]\d{5}$/.test(r.atlas_id))throw Error('Missing exposure audit '+r.id)
+  }
+  if([...placed.keys()].some(id=>!index.has(id)))throw Error('Unexpected collection placement')
   for(const r of copies){
     const a=index.get(r.first),b=index.get(r.second)
     if(!a?.full||!b?.full||a.id>=b.id||a.atlas_id!==b.atlas_id||!['identical','print'].includes(r.relation)||

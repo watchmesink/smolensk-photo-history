@@ -76,7 +76,9 @@ test('No provider access key, external photo, unsupported format or unverified l
   const data=csv('smolensk-collection/items'),folders=csv('smolensk-collection/sections')
   const copies=csv('smolensk-collection/prints'),album=csv('aml-1941/album')
   const av=new Map(parse(readFileSync('../base/atlas.csv'),{columns:true}).map(r=>[r.id,r]))
-  const build=r=>groupArchive(r,folders,copies,av,album)
+  const placements=csv('smolensk-collection/placements')
+  const build=r=>groupArchive(r,folders,copies,av,album,placements)
+  assert.throws(()=>groupArchive(data,folders,copies,av,album,placements.slice(1)))
   assert.deepEqual(JSON.parse(build(data).json),read(assets.archive))
   for(const diff of [{full:'https://example.org/a.jpg'},{small:'small/invalid.webp'},{comment:'?resourcekey=test'},
     {atlas_id:'missing'},{kind:'document'},{filename_original:'drive.google.com/path'}]){
@@ -88,4 +90,26 @@ test('No provider access key, external photo, unsupported format or unverified l
     assert.equal(html.match(/<title>/g).length,1)
     assert.doesNotMatch(html,/__ALBUM__|__APP__|__CSS__|<!-- (?:archive|album) -->|resourcekey|googleusercontent/i)
   }
+})
+test('New collection photographs use explicit comparisons and a stable source link',()=>{
+  const placements=csv('smolensk-collection/placements')
+  const ids=new Set()
+  for(const s of placements){
+    const r=index.byId.get(s.item_id),p=points.get(s.atlas_id)
+    assert.equal(r.point,p.id)
+    assert.equal(p.origin,'a')
+    assert.ok(p.archiveIds.includes(r.id))
+    assert.ok(r.available)
+    assert.ok(p.picture)
+    if(s.relation==='primary'){
+      assert.ok(!ids.has(p.id))
+      ids.add(p.id)
+      assert.equal(p.url,'https://smolensk-production.up.railway.app/archive.html?id='+r.id)
+    }
+  }
+  for(const r of placements)assert.ok(ids.has(r.atlas_id))
+  assert.equal(index.byId.get('T18-001').point,'DST18001')
+  assert.equal(index.byId.get('T18-036').point,'O918351323416')
+  assert.equal(filter(rows,{...initial(),q:'T18-007'})[0]?.id,'DST18007')
+  assert.equal(linkTo(points.get('DST18007'),'full'),archiveAsset('T18-007.jpg'))
 })
