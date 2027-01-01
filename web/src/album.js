@@ -183,7 +183,8 @@ function close(){
 function sync(){
   const params=new URLSearchParams(location.search)
   query.value=(params.get('q')||'').slice(0,100)
-  view=Object.hasOwn(filters,params.get('show'))?params.get('show'):'all'
+  const show=params.get('show')
+  view=archive&&show==='mapped'?'map':Object.hasOwn(filters,show)?show:'all'
   const p=catalog.byId.get(params.get('id'))
   if(section)section.value=Object.hasOwn(catalog.sections,params.get('folder'))?params.get('folder'):''
   page=parseInt(params.get('page'),10)||(p&&!query.value&&view==='all'?Math.ceil((catalog.files.indexOf(catalog.byId.get(p.file))+1)/size):1)
