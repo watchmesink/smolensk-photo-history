@@ -17,6 +17,7 @@ export function shot(p,mode='thumb',lazy=true) {
 function credit(p) {
   if(!p.picture||p.origin==='p')return ''
   const [, , url,license,licenseUrl,provider]=p.picture
+  if(p.archiveIds?.some(id=>archivePage(id)===url))return ''
   const tag=provider || (url.includes('wikimedia.org')?'Викисклад':'РГАКФД')
   const details=[p.url!==url && external(url,'Фото · '+esc(tag)),license && (licenseUrl?external(licenseUrl,esc(license)):esc(license))]
     .filter(Boolean)
@@ -84,7 +85,7 @@ export function panel(p,rows,meta,stack) {
   const name=esc(prettySource(p))
   const badge=p.origin==='r'?'По архивной подписи':p.origin==='m'?'По описанию музея':p.origin==='a'?'Сверх PastVu':'PastVu'
   const by=p.author?'<div class="author">'+esc(p.author)+'</div>':''
-  const info=(p.locator&&!p.picture || p.origin==='p'||p.wartime?.length&&p.locator.startsWith('Альбом Aml · №'))?'':'<p class="locator">'+esc(p.locator)+'</p>'
+  const info=(p.locator&&!p.picture || p.origin==='p'||p.archiveIds?.length&&p.locator.startsWith('Собрание Smolensk · ')||p.wartime?.length&&p.locator.startsWith('Альбом Aml · №'))?'':'<p class="locator">'+esc(p.locator)+'</p>'
   const top='<div class="panelNav"><div class="shortSteps">'+
     button('Предыдущий кадр','left','data-step="-1"')+button('Следующий кадр','right','data-step="1"')+
     '</div><span class="stamp">'+(stack?count(stack.length)+' здесь':'Карточка снимка')+'</span>'+
