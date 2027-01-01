@@ -38,4 +38,6 @@ The chapter guide follows the starts of 23 sections in the [table of contents on
 
 [Forum post 9574945](https://forum.smolensk.ws/viewtopic.php?p=9574945#p9574945) points to page 353 for the cab windows of a damaged STZ-5 tractor. Check the edition and the caption on the page before recording a match. The nearby attachments [714.jpg](https://forum.smolensk.ws/viewtopic.php?p=9574916#p9574916) and [715.jpg](https://forum.smolensk.ws/viewtopic.php?p=9574957#p9574957) have their own filenames. Their numbers cannot establish the position of a print in an online album.
 
+The [album comparison](../amelin-albums/) traces 98 PastVu links to Aml and other contributors and reconstructs the order of the 1968 class album.
+
 Use the [book credit and reprint lookups](../../README.md#books-and-possible-reprints) before proposing a photograph.

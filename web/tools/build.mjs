@@ -107,6 +107,33 @@ for (const item of await csv(base+'methods/karlshorst/register')) {
   berlin.set(item.map_id,item)
 }
 if(berlinNotes.size)throw new Error('Unlinked museum note '+berlinNotes.keys().next().value)
+// Match individual forum citations without exposing retired album links or shared keys.
+const forumAlbums = {
+  '8621080':'Сергей Амелин · альбом «Смоленск 1941–1945»',
+  '8622201':'Сергей Амелин · альбом «Мосты в 1941–1945»',
+  '8921601':'Сергей Амелин · альбом «Смоленск 1945–1970»',
+  '8918083':'Смоленский форум · Igor K.',
+  '8918101':'Смоленский форум · Igor K.',
+  '8176476':'Смоленский форум · Natka'
+}
+const annotations = {
+  album_item:'PastVu ссылается на отдельный снимок в этом альбоме.',
+  album:'В источнике PastVu указан альбом целиком.',
+  inline_pastvu:'Автор вставил в сообщение изображение с PastVu.',
+  post_and_caption:'Дату и беседку подтверждает обсуждение фотографии.',
+  post:'PastVu ссылается на подборку. Номер снимка ещё не установлен.'
+}
+const forumCitations = new Map()
+for(const item of await csv(base+'methods/amelin-albums/citations')){
+  const {post,cid,evidence,position} = item
+  const key='P'+cid
+  if(!Object.hasOwn(forumAlbums,post)||!Object.hasOwn(annotations,evidence)||
+      item.forum_url!=='https://forum.smolensk.ws/viewtopic.php?p='+post+'#p'+post||
+      item.pastvu_url!=='https://pastvu.com/p/'+cid||forumCitations.has(key)||
+      (position && !/^[1-9]\d*$/.test(position)))
+    throw new Error('Review forum citation '+key)
+  forumCitations.set(key, item)
+}
 const reserveExhibitions=new Map([
   ['https://smolmuseum.tilda.ws/barchevski','https://static.tildacdn.pub'],
   ['https://the-main-defender-of-smolensk.tilda.ws/','https://static.tildacdn.info'],
@@ -122,7 +149,11 @@ for(const item of await csv('data/archival-displays')){
   if(archiveViews.has(item.id)||(!museumCard&&row?.url!==item.url)) throw new Error('Review archive item '+item.id)
   for(const src of [item.view,item.thumb]){
     const target=new URL(safeLink(src))
-    const expected=collection?sourceHost:exhibit.origin
+    const forumPhoto = exhibit.origin==='https://forum.smolensk.ws' &&
+      exhibit.pathname==='/viewtopic.php' && /^ARC-WS-\d+-\d+$/.test(item.id) &&
+      /^\/get\/\d+\/\d+\.\d+\/0_[a-z\d]+_[a-z\d]+_XL\.jpg$/.test(target.pathname) &&
+      !target.search && !target.hash
+    const expected=collection?sourceHost:forumPhoto?'https://img-fotki.yandex.ru':exhibit.origin
     if(target.protocol!=='https:'||target.origin!==expected)
       throw new Error('Review archive display '+item.id)
   }
@@ -241,7 +272,10 @@ for (const r of av) {
   const placed = isPast && record?.status === 'placed' ? record : null
   const local=places.get(r.id)
   if(local){
-    if(!(placed||isDoc||press.has(r.id))||!local.note||placed&&!local.place||press.has(r.id)&&local.place)throw new Error('Review local note '+r.id)
+    const caption = forumCitations.get(r.id)?.evidence === 'post_and_caption'
+    if(!(placed||isDoc||press.has(r.id)||caption) || !local.note ||
+       (placed && !local.place) || (press.has(r.id) && local.place))
+      throw new Error('Review local note '+r.id)
     places.delete(r.id)
   }
   const place = local?.place || (archive ? archive.place_original : isDoc ? museum.get(r.url)?.place_original : other?.place_original || other?.place || placed?.place)
@@ -260,6 +294,14 @@ for (const r of av) {
   let search = provenance(obj)
   if (isPast) {
     for (const id of ids) {
+      if(forumCitations.has(id)){
+        const {post,position,evidence,forum_url} = forumCitations.get(id)
+        const caption=forumAlbums[post]
+        const slot = position?' · фото № '+position:''
+        search+=' '+caption+' сообщение '+post+(caption.includes('Амелин')?' Aml Смоленский форум':'')
+        references.push([caption,safeLink(forum_url),post+slot+' · '+annotations[evidence]])
+        forumCitations.delete(id)
+      }
       if(press.has(id)){
         const print=press.get(id)
         press.delete(id)
@@ -304,6 +346,7 @@ for (const r of av) {
                     other?.dating || archive?.date_original || (isDoc && museum.get(r.url)?.date_original) || '',
                     ...(placed||isDoc ? [checkedLinks(record?.controls)] : [])]
 }
+if(forumCitations.size)throw new Error('Unlinked forum citation '+forumCitations.keys().next().value)
 if(press.size)throw new Error('Unlinked newspaper record')
 for(const [code,targets] of creditTargets){
   if(targets.size===1&&!checked.has('GK'+code)&&!Object.hasOwn(alternate,'GK'+code))alternate['GK'+code]=[...targets][0]

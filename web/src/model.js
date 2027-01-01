@@ -74,6 +74,8 @@ export function filter(rows,f) {
   const idMatch = p => p.id.toLowerCase().replaceAll('-',' ')===id || 'p'+id===p.id.toLowerCase() ||
     p.refs.some(ref=>ref.toLowerCase()===id||/^\d+$/.test(id)&&['P','O'].includes(ref[0])&&ref.slice(1)===id) ||
     p.id[0]==='O'&&p.id.slice(1)===id ||
+    /^\d{5,}$/.test(id) && (p.id.startsWith('ARC-') && p.id.split('-').includes(id) ||
+      p.text.includes('сообщение '+id+' ')) ||
     p.origin==='m'&&('gk'+id===p.id.toLowerCase() || p.scan?.[0]===id) ||
     p.berlin && (id===p.berlin[0]||id===p.berlin[1]) ||
     p.inventory && (id===p.inventory[1]||id===p.inventory[2]||id==='gk'+p.inventory[1]) ||

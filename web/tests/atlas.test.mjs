@@ -41,7 +41,7 @@ test('A direct source reference is available for every mapped PastVu group, with
     if(p.picture){
       for(const size of ['thumb','view','full']){
         const u=new URL(linkTo(p,size))
-        assert.ok(['img.pastvu.com','upload.wikimedia.org','photo.rgakfd.ru','smolbattle.ru','sobory.ru','sgus.ru','www.smolensk-museum.ru','railwayz.info','www.freundeskreis-hagen-smolensk.de','www.foto.karta.org.pl','waralbum.ru','www.frontmedal.com','transphoto.org','archive-n.admin-smolensk.ru','static.tildacdn.pub','static.tildacdn.info'].includes(u.hostname))
+        assert.ok(['img.pastvu.com','upload.wikimedia.org','photo.rgakfd.ru','smolbattle.ru','img-fotki.yandex.ru','sobory.ru','sgus.ru','www.smolensk-museum.ru','railwayz.info','www.freundeskreis-hagen-smolensk.de','www.foto.karta.org.pl','waralbum.ru','www.frontmedal.com','transphoto.org','archive-n.admin-smolensk.ru','static.tildacdn.pub','static.tildacdn.info'].includes(u.hostname))
       }
     }
   }
@@ -357,4 +357,31 @@ test('Karlshorst sources stay with the photographed view and preserve conflictin
   assert.match(panel(points.get('P1440765'),[],notes.P1440765),/Орша/)
   assert.match(panel(points.get('P1440766'),[],notes.P1440766),/противоречат/)
   assert.match(panel(points.get('P792484'),[],notes.P792484),/зеркальны/)
+})
+
+test('Forum provenance distinguishes album items, source posts and quoted PastVu pictures',()=>{
+  const cited=parse(readFileSync('../base/methods/amelin-albums/citations.csv','utf8'),{columns:true})
+  const memberships=new Map()
+  for(const item of cited){
+    const id='P'+item.cid
+    const ref=notes[id][0].find(x=>x[1]===item.forum_url)
+    assert.ok(ref && ref[2].includes(item.post),id)
+    const members=memberships.get(item.post)||[]
+    members.push(id)
+    memberships.set(item.post,members)
+  }
+  for(const [post,ids] of memberships){
+    const hits=new Set(byQuery(post).map(x=>x.id))
+    for(const id of ids)assert.ok(hits.has(id),id)
+  }
+  assert.ok(notes.P670572[0].some(x=>x[2].includes('альбом целиком')))
+  assert.ok(notes.P411322[0].some(x=>x[0].includes('1945–1970')))
+  assert.equal(points.get('P411322').from,1934)
+  assert.ok(notes.P213107[0].some(x=>x[2].includes('вставил')))
+  for(const key of ['ARC-WS-8176476-03','ARC-WS-8177139-01']){
+    const entry=points.get(key)
+    assert.equal(entry.origin,'r')
+    assert.equal(new URL(linkTo(entry,'view')).hostname,'img-fotki.yandex.ru')
+  }
+  assert.ok(!points.get('ARC-WS-8175463-09').picture)
 })
