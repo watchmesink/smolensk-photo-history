@@ -96,10 +96,12 @@ export function panel(p,rows,meta,stack) {
     '<p class="bookLine"><a href="?q='+encodeURIComponent('Берлин-Карлсхорст')+'&amp;view=gallery">Кадры из коллекции музея</a></p>':''
   const museumLine=p.credits.map(([code,reg,inventory,reason])=>'<p class="bookLine">'+esc(reason)+' · '+
     external('https://goskatalog.ru/portal/#/collections?id='+code,esc(inventory||'Госкаталог '+(reg||code))+' '+icon('out',12))+'</p>').join('')
-  const series=new Set([...(p.inventory?[p.inventory[0]]:p.origin==='m'?[p.locator]:[]),...p.credits.map(c=>c[2])].map(v=>/^(СОМ \d+|СМЗ КП \d+|ГНИМА ОФ-\d+)\//.exec(v)?.[1]).filter(Boolean))
+  const series=new Set([...(p.inventory?[p.inventory[0]]:p.origin==='m'?[p.locator]:[]),...p.credits.map(c=>c[2])].map(v=>/^(СОМ \d+|СМЗ КП \d+|ГНИМА ОФ-\d+|ММГ К-\d+)\//.exec(v)?.[1]).filter(Boolean))
   const fileLine=p.inventory?'<p class="bookLine"><a href="?q='+encodeURIComponent(p.inventory[0])+'&amp;view=gallery">Открыть дело · '+esc(p.inventory[0])+'</a></p>'+
     '<p class="bookLine">'+external('https://github.com/watchmesink/smolensk-photo-history/tree/main/base/methods/shchusev-5755','Указатель листов и сверка '+icon('out',12))+'</p>':''
-  const seriesLine=[...series].filter(v=>rows.some(r=>r.id!==p.id&&(r.locator.startsWith(v+'/')||r.credits.some(c=>c[2].startsWith(v+'/'))))).map(v=>'<p class="bookLine"><a href="?q='+encodeURIComponent(v)+'&amp;view=gallery">Открыть серию · '+esc(v)+'</a></p>').join('')
+  const xii=p.shelf.some(v=>v.includes('гми спб инв xii '))?
+      '<p class="bookLine"><a href="?q=XII&amp;view=gallery">ГМИ Санкт-Петербурга · раздел XII</a></p>':''
+  const seriesLine=xii+[...series].filter(v=>rows.some(r=>r.id!==p.id&&(r.locator.startsWith(v+'/')||r.credits.some(c=>c[2].startsWith(v+'/'))))).map(v=>'<p class="bookLine"><a href="?q='+encodeURIComponent(v)+'&amp;view=gallery">Открыть серию · '+esc(v)+'</a></p>').join('')
   const bookLine=p.editions.map(k=>'<p class="bookLine">В источниках PastVu · <a href="?book='+k+'&amp;view=gallery">«'+esc(books[k][0])+'», '+books[k][2]+'</a></p>').join('')
   const uncertain=p.inventory?'<p class="notice">Дата относится к делу. На листах могут быть более ранние снимки и повторные отпечатки. До сверки они не входят в число дополнительных фотографий.</p>':['r','m'].includes(p.origin)?'<p class="notice">'+(p.origin==='m'?'Место и дата по музейной описи. Дата может относиться к отпечатку.':'Место определено по архивной подписи.')+' Сверка на повторы ещё не завершена.</p>':''
   const more=neighbors.length?'<section class="near"><div class="nearTop"><h3>Снимки рядом</h3>'+

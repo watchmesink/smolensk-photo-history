@@ -1323,6 +1323,10 @@ class TestCatalog(unittest.TestCase):
         self.assertIn(("10257953", "T1216607", "1068083"), keys)
         self.assertIn(("10257953", "T1216607", "2374188"), keys)
         self.assertIn(("5996837", "T1669803", "1664028"), keys)
+        self.assertIn(("11217855", "C87083372", "1102868"), keys)
+        self.assertFalse(items["11217855"]["cited_by_pastvu"])
+        self.assertIn("carriages", items["22021987"]["topic"])
+        self.assertIn("dog", items["22021969"]["topic"])
         for link in links:
             obj = items[link["catalog_id"]]
             self.assertEqual(link["url"], obj["url"])

@@ -81,7 +81,8 @@ export function filter(rows,f) {
     p.inventory && (id===p.inventory[1]||id===p.inventory[2]||id==='gk'+p.inventory[1]) ||
     p.credits.some(([code,reg])=>code===id || reg===id || 'gk'+code===id)
   const byYear = /^(?:18|19)\d\d$/.test(q) && +q>=MIN && +q<=MAX
-  const shelf=/^(?:сом|смз кп|гнима оф|гим|гцмсир гик|гми спб) \d+(?: \d+[а-я]?)?$/.test(q)
+  const shelf=/^(?:сом|смз кп|гнима оф|гим|гцмсир гик|гми спб|ммг к|ммкп|виэм кп) \d+(?: \d+[а-я]?)?$/.test(q)
+  const petersburg=/^(?:гми спб (?:инв )?)?xii(?: (\d+)(?: ф)?)?$/.exec(q)
   const leaf = /^(гнима оф \d+ \d+) (?:л|лист) (\d+)$/.exec(q)
   const query = names.find(arr=>arr.includes(q))?.[0] || q
   const words = stems(query).filter(w=>w && !['ул','д','дом','г','пл','улицы','улица','на'].includes(w))
@@ -89,6 +90,7 @@ export function filter(rows,f) {
     if(p.to<f.start||p.from>f.end||f.book && !p.editions.includes(f.book)||f.source && f.source!==p.origin||f.onlyDir && p.deg===null||f.onlyImage&&!p.picture)return false
     if(!q)return true
     if(byYear)return p.from<=+q && p.to>=+q
+    if(petersburg)return p.shelf.some(s=>s.includes('гми спб инв xii '+(petersburg[1]?petersburg[1]+' ф':'')))
     if(leaf)return p.shelf.includes(leaf[1]) && p.inventory?.[3].includes(+leaf[2])
     if(/^208427 \d+$/.test(q))return p.shelf.includes(q)
     if(shelf)return p.shelf.some(s=>s===q||s.startsWith(q+' '))

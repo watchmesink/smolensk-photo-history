@@ -43,6 +43,12 @@ const rgakfd = by(await csv(base + 'rgakfd-index'), 'url')
 const museum = by(await csv(base + 'museum-index'), 'url')
 const places = by(await csv('data/places'),'id')
 const descriptions = by(await csv(base + 'documented'),'catalog_id')
+function accession(row) {
+  if (!row) return ''
+  if (row.series!=='XII') return row.inventory
+  if (!row.inventory_code.includes('XII-'+row.item)) throw new Error('Review St Petersburg inventory '+row.catalog_id)
+  return row.inventory+' · '+row.inventory_code
+}
 function museumCredit(row){
   if (!row) return ''
   // The text field also names the person who sent the prints.
@@ -181,7 +187,7 @@ function recordCredit(id,object,kind){
   const pro = objectsById.get(object)
   if (!/^[1-9][0-9]+$/.test(object)) throw new Error('Review credit '+object)
   const group=creditsBySource.get(id)||new Map()
-  if (!group.has(object) || kind==='source') group.set(object,[object,pro?.register_id||'',pro?.inventory||'',reason[kind]])
+  if (!group.has(object) || kind==='source') group.set(object,[object,pro?.register_id||'',accession(pro),reason[kind]])
   creditsBySource.set(id,group)
 }
 for (const row of await csv(base+'museum-citations'))
@@ -279,7 +285,7 @@ for (const r of av) {
     places.delete(r.id)
   }
   const place = local?.place || (archive ? archive.place_original : isDoc ? museum.get(r.url)?.place_original : other?.place_original || other?.place || placed?.place)
-  const label = isPast ? '' : location(r.locator)
+  const label = isPast ? '' : location(obj?.series==='XII'?accession(obj):r.locator)
   const scan = isDoc && scans.get(r.id)
   if (scan) {
     if (museum.get(r.url)?.catalog_id!==r.id.slice(2)) throw new Error('Unmatched museum item '+r.id)
