@@ -78,6 +78,16 @@ function showZoom(n,at){
   area.scrollLeft=n===1?0:x*image.width-area.clientWidth/2
   area.scrollTop=n===1?0:y*image.height-area.clientHeight/2
 }
+function printList(p){
+  if(!p.prints.length)return ''
+  return '<section class="printList"><h3>Другие версии кадра</h3>'+
+    p.prints.map(([id,crop,flipped])=>{
+      const next=catalog.byId.get(id)
+      const type=flipped?'Зеркальная копия':crop>0?'Деталь':crop<0?'Общий вид':'Другой отпечаток'
+      return '<a data-select="'+id+'" href="'+esc(url(id))+'">'+thumb(next)+
+        '<span>'+label(id)+' · '+type+'<small>'+next.w+' × '+next.h+'</small></span>'+icon('right',16)+'</a>'
+    }).join('')+'</section>'
+}
 function renderPhoto(p){
   const parent=catalog.byId.get(p.file)
   const pos=position()
@@ -98,14 +108,15 @@ function renderPhoto(p){
     p.kind==='photo'?'<p>Место съёмки пока не установлено.</p>':''
   const cross=p.link==='related'?'<p>Для сравнения показан тот же объект или участок. Совпадение кадра не установлено.</p>':''
   const sizeInfo=p.available?p.w+' × '+p.h+' · '+fmt(Math.round(p.size/1024))+' КБ':'Только описание'
+  const alternatives=p.prints.length?' <button class="morePrints" data-prints>Ещё '+p.prints.length+' '+word(p.prints.length,'версия','версии','версий')+'</button>':''
   el('albumDescription').innerHTML=
     '<div class="fileCaption">'+esc(kind[p.kind])+' · '+p.id+'</div>'+
     '<h2>'+esc(heading(p))+'</h2>'+
     (p.place?'<p>'+esc(p.place)+'</p>':'')+
-    '<p class="albumFacts">'+sizeInfo+'</p>'+where+cross+
+    '<p class="albumFacts">'+sizeInfo+alternatives+'</p>'+where+cross+
     (p.available?external(asset(p.id),(p.file===p.id?'Исходный файл':'Открыть фрагмент')+' '+icon('out',15),'fileLink'):'')+
     (urlset?'<p>'+urlset+'</p>':'')+
-    (p.also?'<p>Другой отпечаток · <a href="'+esc(url(p.also,'','all',1))+'" data-select="'+p.also+'">'+label(p.also)+'</a></p>':'')+
+    printList(p)+
     '<p class="albumSource">'+external(forum,'Источник · Aml на Смоленском форуме')+'</p>'
   const family=parent.children.length?[parent,...parent.children]:[]
   const strip=el('filmstrip')
@@ -188,6 +199,11 @@ function events(){
     if(!target)return
     const a=target.dataset
     if(a.select){e.preventDefault();open(catalog.byId.get(a.select))}
+    if('prints'in a){
+      const section=el('albumDescription').querySelector('.printList')
+      section?.scrollIntoView({block:'start'})
+      section?.querySelector('a')?.focus({preventScroll:true})
+    }
     if(a.turn)turn(Number(a.turn))
     if(a.page){page=+a.page;refresh(true,true)}
     if(a.category){view=a.category;page=1;refresh(true,true)}

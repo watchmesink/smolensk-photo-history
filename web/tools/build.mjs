@@ -35,7 +35,7 @@ function location(v) {
 
 const base = '../base/'
 const av = await csv('../dist/atlas')
-const aml=groupAlbum(await csv('../base/methods/aml-1941/album'),by(av,'id'))
+const aml=groupAlbum(await csv('../base/methods/aml-1941/album'),by(av,'id'),await csv('../base/methods/aml-1941/prints'))
 const entries = by(await csv('../dist/records'), 'id')
 const pv = by(await csv('data/pastvu'), 'cid')
 const allPv = by(await csv(base + 'pastvu'), 'cid')

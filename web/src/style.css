@@ -499,6 +499,14 @@ legend{font-weight:600;font-size:14px;padding:0}
 #albumDescription .fileLink{font-weight:500}
 #albumDescription .albumFacts,#albumDescription .albumSource{font-size:13px;color:var(--muted)}
 #albumDescription .action{margin:20px 0 5px}
+.morePrints{display:inline-block;color:var(--green);font-weight:550;margin-inline-start:5px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;line-height:2}
+.printList{border-top:1px solid var(--line);margin:18px 0;padding-top:14px}
+.printList h3{margin:0 0 7px;font-size:14px;font-weight:600}
+.printList a{display:flex;align-items:center;gap:12px;padding:8px 0;font-size:13px;color:var(--green)}
+.printList a:hover{text-decoration:underline}
+.printList a span{flex:1}
+.printList small{display:block;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;margin-top:3px}
+.printList a img{width:62px;height:46px;object-fit:contain;background:#e8e4da;border-radius:4px}
 #filmstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px;gap:13px 8px;padding:20px 3px;border-top:1px solid var(--line)}
 #filmstrip button{display:flex;flex-direction:column;align-items:center;gap:6px;color:#5d6964;font-size:11px}
 #filmstrip img{object-fit:contain;width:100%;aspect-ratio:1.34;background:#e7e5df;border-radius:5px}

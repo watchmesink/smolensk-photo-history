@@ -76,6 +76,30 @@ test('Published prints replace forum thumbnails, preserving the original citatio
     assert.ok([p.url,...details[id][0].map(r=>r[1])].some(url=>url.includes('smolbattle.ru/')))
   }
 })
+test('Other print links go both ways and distinguish crops, mirrors and separate views',()=>{
+  const pairs=parse(readFileSync('../base/methods/aml-1941/prints.csv'),{columns:true})
+  const linked=selected(index,'prints')
+  assert.equal(linked.reduce((n,r)=>n+r.prints.length,0),2*pairs.length)
+  for(const p of linked){
+    assert.ok(p.available)
+    let size=Infinity
+    for(const [id,part,flip] of p.prints){
+      const other=index.byId.get(id)
+      assert.ok(other.available&&other.point===p.point)
+      assert.ok(other.prints.some(([k,v,x])=>k===p.id&&v===-part&&x===flip))
+      assert.ok(other.w*other.h<=size)
+      size=other.w*other.h
+    }
+  }
+  const rel=(a,b)=>index.byId.get(a).prints.find(([key])=>key===b)
+  assert.deepEqual(rel('A0469','A0738'),['A0738',1,false])
+  assert.deepEqual(rel('A0570','A0049'),['A0049',-1,false])
+  assert.equal(rel('A0501','A0502')[2],true)
+  assert.equal(rel('A0040','A0041'),undefined)
+  assert.equal(index.byId.get('A0947').prints.length,4)
+  assert.ok(index.byId.get('UA0047f').point)
+  assert.deepEqual(selected(index,'prints','A1491').map(p=>p.id),['A1491'])
+})
 test('References without permission have no hosted media URL or payload, even in the preview grid',()=>{
   for(const id of [...referenceOnly,'invalid','../A0001','A0001?','A0001.jpg']){
     assert.equal(asset(id),'')

@@ -1,7 +1,39 @@
 import {asset,forum,referenceOnly} from '../src/album-model.js'
 
 // Files, constituent frames and atlas groups have different counts.
-export function groupAlbum(raw,atlas){
+function printIndex(rows,pairs){
+  const known=new Map(rows.map(r=>[r.id,r]))
+  const links=new Map()
+  function add(id,other,part,mirror){
+    if(!links.has(id))links.set(id,[])
+    const entries=links.get(id)
+    if(entries.some(([key])=>key===other))throw Error('Repeated print link '+id)
+    entries.push([other,part,mirror])
+  }
+  for(const p of pairs){
+    const a=known.get(p.first_id),b=known.get(p.second_id)
+    if(!a||!b||a.id>=b.id||a.atlas_id!==b.atlas_id||
+      [a,b].some(r=>r.status!=='public'||r.kind==='sheet')||
+      !['similarity','mirrored','projective'].includes(p.geometry)||
+      !['same_view','first_detail','second_detail','sheet_detail'].includes(p.relation)||
+      ![p.inliers,p.mutual].every(n=>Number.isSafeInteger(+n))||
+      !(+p.inliers>0&&+p.inliers<=+p.mutual&&+p.rmse_px>=0)||
+      ![p.first_area,p.second_area].every(n=>n>0&&n<=1))
+      throw Error('Review print comparison '+p.first_id+' '+p.second_id)
+    const mirror=p.geometry==='mirrored'
+    const detail=p.relation==='first_detail'?-1:p.relation==='same_view'?0:1
+    add(a.id,b.id,detail,mirror)
+    add(b.id,a.id,-detail,mirror)
+  }
+  for(const r of rows){
+    if(r.also_as&&!links.get(r.id)?.some(([id])=>id===r.also_as))
+      throw Error('Unverified print alias '+r.id)
+  }
+  return links
+}
+
+export function groupAlbum(raw,atlas,pairs){
+  const prints=printIndex(raw,pairs)
   const files=new Map(),groups=new Map(),data=[],seen=new Set()
   for(const r of raw){
     const id=r.id,parent=files.get(r.parent)
@@ -32,7 +64,7 @@ export function groupAlbum(raw,atlas){
       groups.get(p.id).push(r)
     }
     data.push([id,r.title_original,r.kind,r.atlas_id,r.relation,r.pastvu_ids,
-      +r.width,+r.height,+r.size_bytes,r.also_as,p?.title===r.title_original?'':p?.title||''])
+      +r.width,+r.height,+r.size_bytes,r.also_as,p?.title===r.title_original?'':p?.title||'',prints.get(id)||[]])
   }
   if(files.size!==1548||[...files.values()].some(p=>p.sheet!==!!p.count)||raw.some(r=>r.also_as&&!seen.has(r.also_as)))
     throw Error('Incomplete album')
