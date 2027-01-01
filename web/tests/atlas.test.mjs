@@ -41,7 +41,7 @@ test('A direct source reference is available for every mapped PastVu group, with
     if(p.picture){
       for(const size of ['thumb','view','full']){
         const u=new URL(linkTo(p,size))
-        assert.ok(['img.pastvu.com','upload.wikimedia.org','photo.rgakfd.ru','smolbattle.ru','sobory.ru','sgus.ru','www.smolensk-museum.ru'].includes(u.hostname))
+        assert.ok(['img.pastvu.com','upload.wikimedia.org','photo.rgakfd.ru','smolbattle.ru','sobory.ru','sgus.ru','www.smolensk-museum.ru','railwayz.info','www.freundeskreis-hagen-smolensk.de','www.foto.karta.org.pl','waralbum.ru','www.frontmedal.com','transphoto.org'].includes(u.hostname))
       }
     }
   }
@@ -58,6 +58,10 @@ test('Separate exposures published on one page retain their own display referenc
   assert.match(linkTo(points.get('S541301')), /\/541301-/)
   assert.match(linkTo(points.get('H010')), /7_1552304555\.jpg/)
   assert.match(linkTo(points.get('SBY296169')), /05779_20160905_001239t\.jpg/)
+  assert.match(linkTo(points.get('RWZ26855')), /1331287785\.jpg/)
+  assert.match(linkTo(points.get('RWZ26857')), /1331288130\.jpg/)
+  assert.equal(notes.RWZ26855[0].some(ref=>ref[2].includes('1049')),true)
+  assert.equal(notes.RWZ26857[0].some(ref=>ref[2].includes('1050')),true)
   const csp=readFileSync('dist/index.html','utf8').match(/img-src [^;]+/)[0].split(' ')
   for(const p of rows.filter(p=>p.picture)){
     for (const kind of ['view','thumb','full']) assert.ok(csp.includes(new URL(linkTo(p,kind)).origin),p.id)
