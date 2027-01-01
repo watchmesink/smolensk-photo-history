@@ -1,0 +1,122 @@
+import test from 'node:test'
+import {parse} from 'csv-parse/sync'
+import assert from 'node:assert/strict'
+import {readFileSync,readdirSync} from 'node:fs'
+import {initial,unpack,filter,distribution,encodeState,decodeState,date,linkTo,nearby,direction,count} from '../src/model.js'
+import {groupPoints} from '../src/group.js'
+import {panel,smallCard} from '../src/cards.js'
+const read=name=>JSON.parse(readFileSync('dist/'+name))
+const version=read('version.json')
+const data=read(version.assets.atlas),notes=read(version.assets.details)
+const rows=data.records.map(unpack),points=new Map(rows.map(p=>[p.id,p]))
+const byQuery=q=>filter(rows,{...initial(),q})
+test('Every group is available and within the period and city bounds',()=>{
+  assert.equal(points.size,rows.length)
+  assert.equal(data.summary.groups,rows.length)
+  assert.equal(rows.length,parse(readFileSync('../dist/atlas.csv','utf8'),{columns:true}).length)
+  for(const p of rows){
+    assert.ok(p.from>=1850&&p.from<=p.to&&p.to<=1979,p.id)
+    assert.ok(p.lat>54.718&&p.lat<54.844&&p.lon>31.803&&p.lon<32.161,p.id)
+    assert.match(p.url,/^https?:\/\//)
+    if(p.grade==='C')assert.ok(p.deg===null&&p.radius===null,p.id)
+  }
+})
+test('The site reflects validated contributor reports and independently located PastVu cards',()=>{
+  const all=parse(readFileSync('../dist/records.csv','utf8'),{columns:true})
+  for(const entry of all.filter(e=>e.status==='placed'||e.status==='documented'||e.status==='additional')){
+    const p=points.get(entry.group_id)
+    assert.ok(p,entry.id)
+    if(entry.status==='placed' && p.id!==entry.id)continue
+    assert.ok(p.place,entry.id)
+    assert.ok(notes[p.id]?.[1],entry.id)
+  }
+})
+test('A direct source reference is available for every mapped PastVu group, with no external file in the release',()=>{
+  for(const p of rows){
+    if(p.origin==='p'){
+      assert.match(linkTo(p,'thumb'),/^https:\/\/img\.pastvu\.com\/h\//)
+      assert.match(linkTo(p),/^https:\/\/img\.pastvu\.com\/d\//)
+      assert.match(linkTo(p,'full'),/^https:\/\/img\.pastvu\.com\/a\//)
+    }
+    if(p.picture){
+      for(const size of ['thumb','view','full']){
+        const u=new URL(linkTo(p,size))
+        assert.ok(['img.pastvu.com','upload.wikimedia.org','photo.rgakfd.ru'].includes(u.hostname))
+      }
+    }
+  }
+  assert.equal(data.summary.photos,rows.filter(p=>p.picture).length)
+  assert.equal(readdirSync('dist').filter(f=>/\.(jpe?g|png|pdf|zip|webp|gif|sqlite|tiff?)$/i.test(f)).length,0)
+  assert.doesNotMatch(JSON.stringify([data,notes]),/AF1Qip|(?:[?&])(?:key|api_key|token)=|\/Users\/|okcdn\.|googleusercontent/i)
+})
+test('Sites based on descriptions remain distinct from additions',()=>{
+  const counts=['a','p','m'].map(source=>filter(rows,{...initial(),source}).length)
+  assert.deepEqual(counts,[data.summary.additions,data.summary.pastvu,data.summary.museum])
+  const p=points.get('GK9645089')
+  assert.match(p.place,/Карпилова/)
+  assert.equal(p.grade,'C')
+  assert.equal(p.origin,'m')
+})
+test('A zero bearing points north. The unknown bearing never enters the directional layer',()=>{
+  const list=filter(rows,{...initial(),onlyDir:true})
+  assert.equal(list.length,data.summary.bearings)
+  assert.equal(direction(list.find(p=>p.deg===0)),'север')
+  assert.equal(direction(points.get('P1102867')),'северо-восток')
+  assert.ok(!list.includes(points.get('C96147107')))
+})
+test('Dates are inclusive, and the histogram does not multiply long exposure intervals',()=>{
+  const p=points.get('P1102867')
+  for(const value of [1868,1869,1870])assert.equal(filter([p],{...initial(),start:value,end:value}).length,1)
+  assert.equal(filter([p],{...initial(),start:1871}).length,0)
+  assert.equal(date(p),'1868–1870')
+  const sum=distribution(rows).reduce((a,b)=>a+b,0)
+  assert.ok(Math.abs(sum-rows.length)<.001)
+})
+test('Search handles the historic square, house, author, year, accession and card numbers',()=>{
+  assert.ok(byQuery('площадь Победы').some(p=>p.title.includes('Смирнова')))
+  assert.ok(byQuery('Карпилова').some(p=>p.id==='GK9645089'))
+  assert.ok(byQuery('СМЗ КП 38050/20').some(p=>p.id==='GK9645089'))
+  assert.ok(byQuery('1942').length>300)
+  assert.equal(byQuery('1592317')[0].id,'P1592317')
+  assert.equal(byQuery('p1102867')[0].id,'P1102867')
+  assert.ok(byQuery('Прокудин-Горский').length>0)
+  assert.equal(byQuery('unspecified-character-sequence-no-exposure').length,0)
+  assert.ok(byQuery('Тенишевой').some(p=>p.id==='R42174'))
+})
+test('Every visible record belongs to exactly one group at each map scale',()=>{
+  for(const z of [11,14,17,20]){
+    const groups=groupPoints(rows,p=>({x:p.lon*2**z,y:p.lat*2**z*1.72}),40)
+    const ids=groups.flatMap(g=>g.items.map(p=>p.id))
+    assert.equal(new Set(ids).size,rows.length)
+    assert.equal(ids.length,rows.length)
+    assert.ok(groups.every(g=>g.items.length>0&&Number.isFinite(g.x+g.y)))
+  }
+})
+test('Share links round-trip coordinates, periods, filters and Cyrillic',()=>{
+  const f={...initial(),source:'a',q:'Крепость & башни',onlyImage:true,onlyDir:true,start:1901,end:1945}
+  const map=[54.789846,32.065041,17]
+  assert.deepEqual(decodeState(encodeState(f,'P170827','map',map)),{f,id:'P170827',view:'map',center:map})
+  assert.deepEqual(decodeState('?map=NaN,0,1').center,null)
+  assert.equal(decodeState('?from=2001&to=1911').f.start,1979)
+})
+test('Selected-source text is escaped and fallback links are usable',()=>{
+  const row=points.get('A0003')
+  assert.match(panel(row,[row],notes[row.id],null),/Открыть источник/)
+  const bad={...row,title:'<script>bad</script>',author:'<img onerror=alert(0)>'}
+  assert.doesNotMatch(panel(bad,[bad],null,null)+smallCard(bad),/<script|<img onerror/i)
+  assert.equal(linkTo(row),'')
+  assert.equal(count(21),'21 снимок')
+  assert.equal(count(11),'11 снимков')
+  assert.equal(count(24),'24 снимка')
+})
+test('Nearby groups are ordered by distance without excluding a shared camera position',()=>{
+  const f=points.get('P1102867'),copy={...f,id:'other'}
+  const close=nearby([...rows,copy],f,20)
+  assert.ok(close.some(([p,m])=>m===0 && p===copy))
+  assert.ok(!close.some(([p])=>p===f))
+  assert.ok(close.every(([,m],i)=>i===0||m>=close[i-1][1]))
+})
+test('Every replacement identifies a canonical group, including P1336306',()=>{
+  assert.equal(data.alternate.P1336306,'P263786')
+  for(const id of Object.values(data.alternate))assert.ok(points.has(id),id)
+})

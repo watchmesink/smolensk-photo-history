@@ -1,0 +1,38 @@
+# Interactive photo atlas
+
+[Open Smolensk on Railway](https://smolensk-production.up.railway.app/) · [Wartime gallery](https://smolensk-production.up.railway.app/?view=gallery&from=1941&to=1945&photo=1) · [An example record](https://smolensk-production.up.railway.app/?id=P1102867)
+
+The map and gallery share a single catalog and use Russian labels. The period is inclusive through December 1979. Select a year to include every record whose date range overlaps that year. The small histogram spreads one unit across each record's possible years and uses a logarithmic height scale. Totals for overlapping date filters must not be added together.
+
+- Click a group to zoom in. A list opens for coincident viewpoints. Click a camera to see its direction, the source, other publications and nearby records. On a phone, expand the bottom card for details.
+- A sector marks an approximate bearing clockwise from north. Its width is illustrative. A scene marker identifies a visible subject when the camera is unknown. A scene never receives a bearing. [More on location evidence](../base/README.md#combined-map).
+- PastVu groups retain their source links. Independently placed cards, conflicting locations and uncertain dates have separate notes. The other layers distinguish additional exposures from museum descriptions awaiting comparison.
+- Use the share button to copy an individual link. The address bar also preserves map position, filters and search. Press `/` to search or use the arrow keys to step between photographs outside map focus. Press Escape to dismiss a dialog.
+
+## Reproduce the release
+
+Use Python 3, Node.js 22 or later and npm. From this folder, run the following.
+
+```sh
+npm ci
+npm run check
+npm start
+```
+
+Open [the local preview](http://127.0.0.1:4189/). The preview server binds only to localhost. The build runs [the validated catalog exporter](../tools/atlas.py), including accepted contribution reports, and writes hashed assets and a `version.json` manifest to `web/dist/`. It requires no network after package installation. `npm test` checks the current build. It never requests a photograph. A page opened by a visitor requests images from their hosting sites. For automated UI checks, intercept those requests in the browser **before** navigation and use a local placeholder or a failed response.
+
+Only maintainers publish the static files. Review the files in `dist/`, confirm the intended Railway project, then run the following from `web/` with the maintainer's project ID. The production service is named `smolensk`.
+
+```sh
+railway up ./dist --path-as-root --no-gitignore --website --project "$PROJECT_ID" --environment production --service smolensk --ci
+```
+
+Compare [the public release manifest](https://smolensk-production.up.railway.app/version.json) with the local one. Verify the HTML, named assets, a deep link and the no-image fallback. There is no separate database, upload endpoint, server-side image proxy or photo storage on Railway. A Git commit alone does not publish the site.
+
+## Data and credits
+
+- The [catalog](../base/) supplies the observations and source URLs. The [source guide](../SOURCES.md) describes the collections. This project carries no blanket license for their photographs. Check the original record before reuse.
+- [PastVu](https://pastvu.com/) file keys and optional photographer credits in [pastvu.csv](data/pastvu.csv) correspond to the public photo records by numeric ID. [references.csv](data/references.csv) joins public display URLs to the exact publication page. The build can display a different publication of an already matched frame and retains both references. Keep credentials, temporary signed links, album access tokens and media out of the repository.
+- The browser requests individual images from PastVu, Wikimedia Commons and the Russian State Film and Photo Archive with the referrer suppressed. Hosting sites receive visitors' network requests. Direct references can expire. A failed image leaves the source link available. Albums and publications without a verified direct reference use the original record and a locator.
+- Modern street, land, river and building geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The local vector extracts [city.json](data/city.json) and [houses.json](data/houses.json) are available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). They are independent of the historical catalog. The map uses no remote tile requests. For an optional refresh, install Python Requests and run `python3 tools/fetch_osm.py .cache/osm`, then `python3 tools/geography.py .cache/osm`. Reuse cached queries and respect the Overpass instance limits. The compiler stores delta-encoded Mercator coordinates. The renderer decodes them in the browser.
+- Leaflet, Golos Text and Lora are bundled locally. Their license notices ship in [notices.txt](https://smolensk-production.up.railway.app/notices.txt).

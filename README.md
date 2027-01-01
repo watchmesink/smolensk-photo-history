@@ -1,5 +1,9 @@
 # Smolensk in historical photographs
 
+**[Open the interactive map](https://smolensk-production.up.railway.app/) · [Browse 1941–1945](https://smolensk-production.up.railway.app/?from=1941&to=1945&photo=1) · [See additions beyond PastVu](https://smolensk-production.up.railway.app/?view=gallery&source=a&photo=1)**
+
+The [map and gallery](web/README.md) are in Russian. Filter by year, collection or camera direction. Click a cluster to zoom in or choose among views from the same place. Each card links to its source. Some records can be viewed only in the original album or catalog.
+
 Explore **Smolensk through 1979** on a single map layer combining [PastVu](https://pastvu.com/) with photographs from other collections. We prioritize prewar and World War II views and welcome photographs of reconstruction and everyday life through the 1970s. We keep links and metadata only.
 
 **[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 6,643 map groups](base/atlas.csv) · [See additions](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
