@@ -343,6 +343,11 @@ test('Publication codes, alternate album numbers and church spellings lead to th
 })
 
 test('Survey pins retain their evidence in Russian and keep comparison links separate from reprints',()=>{
+  const hospital=points.get('P2102347')
+  assert.equal(hospital.origin,'p')
+  assert.equal(hospital.grade,'C')
+  assert.match(hospital.place,/Красного Креста/)
+  assert.equal(hospital.deg,null)
   const house=points.get('P1914606')
   assert.equal(house.grade,'C')
   assert.match(house.place,/Тюремный переулок/)

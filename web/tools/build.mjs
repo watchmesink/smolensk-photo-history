@@ -74,8 +74,9 @@ function checkedLinks(raw){
       'gaso-smolensk.ru':'ГАСО','gaso.admin-smolensk.ru':'ГАСО','goskatalog.ru':'Госкаталог',
       'smoladmin.ru':'Администрация Смоленска','smolensk-museum.ru':'Смоленский музей-заповедник',
       'sobory.ru':'Соборы.ру','muttp.ru':'Трамвайно-троллейбусное предприятие','culture.ru':'Культура.РФ','arheologija.ru':'Археология','github.com':'Материалы исследования',
+      'docs.historyrussia.org':'ЭБИД','smolgazeta.ru':'Смоленская газета','audiovis.nac.gov.pl':'NAC','commons.wikimedia.org':'Викисклад',
       'ok.ru':'Одноклассники','web.archive.org':'Интернет-архив','vk.com':'ВКонтакте'}
-    const id=site==='goskatalog.ru'?url.hash.match(/id=(\d+)/)?.[1]:
+    const id=site==='docs.historyrussia.org'?url.pathname.split('/')[3]:site==='goskatalog.ru'?url.hash.match(/id=(\d+)/)?.[1]:
       ['pastvu.com','openstreetmap.org','photo.rgakfd.ru'].includes(site)?url.pathname.split('/').filter(Boolean).pop():''
     out.push([(names[site]||site)+(id?' · '+id:''),s])
   }
@@ -317,14 +318,16 @@ for (const r of av) {
     earlyLabels.delete(r.id)
   }
   const sourceCard=earlyCredits.get(r.id)
-  const longerTitle=survey?r.title:sourceCard?objectsById.get(sourceCard.catalog_id)?.title_original:''
+  const wartime=aml.groups.get(r.id)||[]
+  const sign=record?.status==='placed'&&r.title==='Где это?'&&wartime.find(v=>v.relation==='comparison')
+  const longerTitle=survey||sign?r.title:sourceCard?objectsById.get(sourceCard.catalog_id)?.title_original:''
   if(sourceCard){
     if(!longerTitle || !r.member_ids.split(' ').includes(sourceCard.pastvu))throw new Error('Review credit '+r.id)
     earlyCredits.delete(r.id)
   }
   const album=presentationAlbum.get(r.id)
   const review=researchNotes.get(r.id)
-  const title = survey?.label_ru || r.title.replace(/^Фото из подборки "Фотографии с видом дореволюционного Смоленска\."\s*/i, '').replace(/^Фото\.\s*/i, '').trim()
+  const title = survey?.label_ru || sign?.title_original || r.title.replace(/^Фото из подборки "Фотографии с видом дореволюционного Смоленска\."\s*/i, '').replace(/^Фото\.\s*/i, '').trim()
   const origin = isPast ? 'p' : archive ? 'r' : isDoc ? 'm' : 'a'
   const cid = r.locator.slice(1)
   const ids = r.member_ids.split(' ')
@@ -332,7 +335,6 @@ for (const r of av) {
   const source = isPast ? 'PastVu' : archive ? archive.source_original : isDoc ? 'Госкаталог' : other?.source_original || r.source
   if (isPast && (!item || !/^(?:[a-z0-9]\/){3}[a-z0-9]+\.(?:png|jpe?g)$/i.test(item.file)))
     throw new Error('Missing file key for '+r.id)
-  const wartime=aml.groups.get(r.id)||[]
   const choices=printChoices(wartime)
   // These two KARTA pages and forum attachments expose thumbnail-sized files.
   // Prefer an independently indexed print, keeping both citations.
@@ -439,7 +441,7 @@ for (const r of av) {
     +r.radius_band_m || null, safeLink(r.url), source, label, author, place || '', photoLink,
     r.flags, r.direction === 'AERO' || other?.aerial === 'true' || view==='aerial' ? 'air' : other?.interior === 'true' || view==='interior' ? 'inside' : '', ...extra])
   if (references.length || other || isDoc || placed || bk || review || longerTitle)
-    details[r.id] = [references, [local?.note || other?.evidence || placed?.evidence || (isDoc && record?.evidence),longerTitle?'Название в описи «'+longerTitle+'»':'',provenance(obj)].filter(Boolean).join(' '),
+    details[r.id] = [references, [local?.note || other?.evidence || placed?.evidence || (isDoc && record?.evidence),longerTitle?(sign?'Название на PastVu «':'Название в описи «')+longerTitle+'»':'',provenance(obj)].filter(Boolean).join(' '),
                     other?.dating || archive?.date_original || (isDoc && museum.get(r.url)?.date_original) || '',
                     ...(placed||isDoc||review ? [checkedLinks([review||record?.controls,survey?.sources].filter(Boolean).join(' '))] : [])]
 }

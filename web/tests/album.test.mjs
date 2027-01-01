@@ -131,6 +131,17 @@ test('The map opens the wider print and offers details and negatives for the sam
   assert.match(viewerPrints(points.get('A0369')).find(o=>o.id==='UA1073a').text,/Негатив/)
   assert.equal(viewerPrints(points.get('P457133')).length,0)
 })
+test('The bilingual market sign retains the original PastVu question and a tentative scene marker',()=>{
+  const p=points.get('P921785')
+  assert.equal(p.grade,'C')
+  assert.equal(p.deg,null)
+  assert.equal(p.origin,'p')
+  assert.match(p.title,/Markt-Platz/)
+  assert.match(p.place,/Базарная/)
+  assert.match(read(v.assets.details)[p.id][1],/Где это\?/)
+  assert.equal(index.byId.get('A0460').point,p.id)
+  assert.equal(viewerPrints(p).length,0)
+})
 test('References without permission have no hosted media URL or payload, even in the preview grid',()=>{
   for(const id of [...referenceOnly,'invalid','../A0001','A0001?','A0001.jpg']){
     assert.equal(asset(id),'')
