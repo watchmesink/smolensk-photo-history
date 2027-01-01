@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru" class="albumPage">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://smolensk-aml-production.up.railway.app; object-src 'none'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Смоленск в 1941–1945 годах · Альбом Aml</title>
+  <meta name="description" content="Альбом Aml со Смоленского форума. Смотрите файлы в исходном размере и находите знакомые места на карте.">
+  <meta property="og:title" content="Смоленск в 1941–1945 годах · Альбом Aml">
+  <meta property="og:image" content="https://smolensk-aml-production.up.railway.app/original/A0002.jpg">
+  <link rel="icon" href="emblem.svg">
+  <link rel="stylesheet" href="__CSS__">
+  <link rel="preload" href="__ALBUM__" as="fetch" crossorigin>
+  <script type="module" src="__APP__"></script>
+</head>
+<body>
+  <header id="head">
+    <a class="brand" href="./" aria-label="В начало фотоатласа"><img src="emblem.svg" width="48" height="48" alt=""><span><b>Смоленск</b><small>Фотоатлас · 1850–1979</small></span></a>
+    <div id="findArea"><div id="searchBox" role="search">
+      <label data-icon="search" for="query" aria-label="Поиск"></label>
+      <input id="query" placeholder="Номер, место или описание" aria-label="Поиск в альбоме" maxlength="100" type="search" autocomplete="off">
+      <kbd>/</kbd><button id="clear" class="plain" data-icon="close" aria-label="Очистить поиск" hidden></button>
+    </div></div>
+    <nav id="viewSwitch" aria-label="Вид фотоатласа">
+      <a class="plain albumLink" href="./" data-icon="map" data-size="18" aria-label="Карта"><span>Карта</span></a>
+      <a class="plain albumLink" href="./?view=gallery" data-icon="grid" data-size="18" aria-label="Галерея"><span>Галерея</span></a>
+      <a class="plain albumLink" href="album.html" data-icon="book" data-size="18" aria-current="page" aria-label="Альбом Aml"><span>Альбом Aml</span></a>
+    </nav>
+    <button id="aboutButton" class="plain" data-icon="info" data-size="22" aria-label="Об альбоме"></button>
+  </header>
+  <main id="collection">
+    <section class="albumIntro">
+      <div>
+        <a href="https://forum.smolensk.ws/viewtopic.php?p=10094095#p10094095" target="_blank" rel="noopener noreferrer" class="imprint" data-icon="book" data-size="16">Альбом Aml · Смоленский форум</a>
+        <h1>Смоленск в 1941–1945 годах</h1>
+        <p id="albumSummary" aria-live="polite">Загружаем опись альбома…</p>
+        <noscript>Для поиска и просмотра альбома нужен JavaScript.</noscript>
+      </div>
+      <a href="./?q=Военный+альбом+Aml" class="action" data-icon="map" data-size="18">Альбом на карте</a>
+    </section>
+    <div class="albumBar"><nav id="categories" aria-label="Раздел альбома"></nav><span id="showing" role="status"></span></div>
+    <section id="albumGrid" aria-label="Снимки и листы"></section>
+    <nav id="pages" aria-label="Страницы альбома"></nav>
+    <footer><span>Нумерация по описи альбома Aml</span><button class="subtle" data-info>Об источнике и правах</button></footer>
+  </main>
+  <dialog id="albumInfo" aria-labelledby="infoTitle">
+    <div><h2 id="infoTitle">Альбом Aml</h2><button class="plain" data-icon="close" data-dismiss aria-label="Закрыть"></button></div>
+    <p>Подборку «Фото Смоленска 1941–1945» собрал участник <a href="https://forum.smolensk.ws/viewtopic.php?p=10094095#p10094095" target="_blank" rel="noopener">Смоленского форума Aml</a>. Номера файлов закреплены по порядку в описи. Среди фотографий есть повторные публикации, рисунки, кадры кинохроники и виды за пределами Смоленска. Встречаются тяжёлые сцены военного времени.</p>
+    <p>Чтобы увидеть снимки с составного листа по отдельности, выберите «Фрагменты». Если удалось установить место хотя бы на одном кадре, у листа есть отметка о привязке.</p>
+    <p>Годы в названии относятся ко всей подборке. Уточнённые даты и основания привязки приведены на карте. Похожие ракурсы и фрагменты могут вести к одной точке.</p>
+    <p>В проекте хранятся копии файлов из этой подборки. Три публикации доступны только по описанию. Права сохраняются за правообладателями. Для повторного использования уточните условия у источника.</p>
+    <a class="subtle" href="https://github.com/watchmesink/smolensk-photo-history/tree/main/base/methods/aml-1941" target="_blank" rel="noopener">Опись и методика на GitHub</a>
+  </dialog>
+  <dialog id="enlarge" aria-label="Просмотр файла">
+    <div class="albumViewer">
+      <header>
+        <button id="back" class="plain" data-icon="close" aria-label="Закрыть просмотр" autofocus></button>
+        <strong id="sequence"></strong>
+        <div class="albumTools"><button id="copy" class="plain" data-icon="link" aria-label="Скопировать ссылку" title="Скопировать ссылку"></button>
+        <button id="zoom" class="plain" data-icon="plus" aria-label="Увеличить фотографию" title="Увеличить фотографию"></button></div>
+      </header>
+      <section id="mediaPane" aria-label="Изображение">
+        <div id="mediaArea"></div>
+        <button class="plain navArrow prevImage" data-turn="-1" data-icon="left" aria-label="Предыдущий кадр"></button>
+        <button class="plain navArrow nextImage" data-turn="1" data-icon="right" aria-label="Следующий кадр"></button>
+      </section>
+      <aside class="albumNotes">
+        <div id="albumDescription" aria-live="polite"></div>
+        <nav id="filmstrip" aria-label="Кадры на листе"></nav>
+        <p id="albumFeedback" role="status"></p>
+      </aside>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,43 @@
+// Public IDs only. Never pass through Google sharing keys or expiring preview URLs.
+export const media='https://smolensk-aml-production.up.railway.app'
+export const forum='https://forum.smolensk.ws/viewtopic.php?p=10094095#p10094095'
+export const referenceOnly=new Set(['A0798','A0800','A0801'])
+export function asset(id,small=false){
+  if(!/^(?:A\d{4}|UA\d{4}[a-z])$/.test(id)||referenceOnly.has(id))return ''
+  const dir=small?'small':id.startsWith('U')?'panel':'original'
+  return media+'/'+dir+'/'+id+(small?'.webp':'.jpg')
+}
+export const number=id=>Number(id.match(/\d+/)?.[0])
+export const label=id=>'№ '+number(id)+(id.startsWith('U')?' · '+(id.charCodeAt(6)-96):'')
+export const part=id=>'album.html?id='+encodeURIComponent(id)
+export function indexAlbum(raw) {
+  const all=raw.map(([id,title,kind,point,link,pv,w,h,size,also,place])=>({
+    id,title,kind,point,link,pv,w,h,size,also,place,children:[],
+    file:id.startsWith('U')?id.slice(1,6):id,available:!!size,
+  }))
+  const byId=new Map(all.map(p=>[p.id,p]))
+  const files=all.filter(p=>p.file===p.id)
+  for(const p of all){
+    if(p.file!==p.id)byId.get(p.file).children.push(p)
+  }
+  for(const p of all){
+    p.mapped=!!p.point||p.children.some(c=>c.point)
+    p.text=normalize([p.id,p.title,p.place,p.point,p.pv,p.also,
+      ...p.children.flatMap(c=>[c.title,c.id,c.point,c.pv,c.place])].join(' '))
+  }
+  return {all,files,byId}
+}
+const normalize=t=>String(t||'').toLowerCase().replaceAll('ё','е').replace(/[^a-zа-я0-9]+/gu,' ').trim()
+export const filters={all:'Все',map:'На карте',open:'Без места',sheets:'Листы',frames:'Фрагменты'}
+export function selected(index,mode,q=''){
+  const str=normalize(q),match=/^(?:[aа])?0*(\d{1,4})$/.exec(str)
+  const frame=/^u[aа]\d{4}[a-z]$/.test(str)
+  const parts=str.split(' ').filter(Boolean)
+  const pool=mode==='frames'||frame?index.all.filter(p=>p.id!==p.file):index.files
+  return pool.filter(p=>{
+    if(mode==='map'&&!p.mapped||mode==='open'&&p.mapped||mode==='sheets'&&!p.children.length)return false
+    if(match)return number(p.id)===Number(match[1])
+    if(frame)return p.id.toLowerCase()===str.replace('а','a')
+    return parts.every(v=>p.text.includes(v))
+  })
+}

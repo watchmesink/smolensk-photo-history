@@ -429,3 +429,138 @@ legend{font-weight:600;font-size:14px;padding:0}
 @media(prefers-reduced-motion:reduce){
   *{scroll-behavior:auto!important;transition:none!important;animation-duration:0s!important}
 }
+
+/* Aml collection */
+#viewSwitch .albumLink{font-size:13.5px;font-weight:500;line-height:1;height:35px;padding:0 14px;width:auto;text-decoration:none}
+#viewSwitch .albumLink[aria-current]{background:var(--green);color:white}
+#viewSwitch .albumLink[aria-current]:hover{background:#193e40}
+.albumPage,.albumPage body{display:block;height:auto;min-height:100%;overflow:visible}
+.albumPage:has(dialog[open]){overflow:hidden}
+.albumPage #head{position:sticky;top:0}
+.albumPage #head #clear{width:26px;height:26px}
+#collection{display:block;padding:0 clamp(20px,4vw,82px);max-width:1860px;margin:auto}
+.albumIntro{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:clamp(28px,4vw,64px) 0 30px}
+.albumIntro .imprint{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.55px;font-weight:550;text-transform:uppercase;text-decoration:none;color:var(--accent)}
+.albumIntro .imprint:hover{text-decoration:underline}
+.albumIntro h1{font:550 clamp(30px,3.8vw,56px)/1.16 var(--serif);letter-spacing:-.04em;margin:10px 0}
+#albumSummary,#showing{color:#5d6964;font-variant-numeric:tabular-nums}
+.albumBar{border-block:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;padding:11px 0;gap:10px}
+#categories{display:flex;gap:4px;overflow:auto;scrollbar-width:none}
+#categories button{padding:9px 16px;flex-shrink:0;border-radius:22px;font-size:14px;font-weight:500}
+#categories button:hover,#pages button:hover{background:var(--soft)}
+#categories [aria-pressed=true],#pages [aria-current=page]{background:var(--green);color:white}
+#showing{font-size:13px;white-space:nowrap}
+#albumGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(255px,100%),1fr));gap:33px 21px}
+.albumCard{display:block;text-decoration:none;min-width:0;border-radius:7px;align-self:start}
+.albumThumb{aspect-ratio:4/3;width:100%;position:relative;display:grid;place-items:center;overflow:hidden;background:#ece9e1;color:#837e70;border-radius:8px}
+.albumThumb img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;transition:opacity .23s}
+.albumCard:hover img{opacity:.9}
+.albumCard:hover h2,.albumPage .imprint:hover{color:var(--accent)}
+.albumFrames{position:absolute;background:#152727d9;color:white;font-size:12px;font-weight:500;display:flex;align-items:center;gap:5px;bottom:9px;right:9px;border-radius:6px;padding:5px 8px}
+.albumCaption{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:11px 0 5px;color:#686e62;font-size:12px;flex-wrap:wrap}
+.albumCaption b{font-weight:550;font-variant-numeric:tabular-nums;color:var(--accent)}
+.albumCaption span{display:inline-flex;align-items:center;gap:3px}
+.albumCaption .withPoint{color:var(--green)}
+.albumCard h2{font-size:15px;font-weight:500;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+#pages{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px;margin:38px 0;font-variant-numeric:tabular-nums}
+.albumEmpty{grid-column:1/-1;padding:80px 0;text-align:center}
+.albumEmpty button{margin:18px auto}
+#collection footer{font-size:13px;color:var(--muted);padding:22px 0 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#albumInfo{width:540px;padding:26px;border-radius:17px}
+#albumInfo div{display:flex;justify-content:space-between;align-items:center}
+#albumInfo h2{font:550 26px/1.2 var(--serif)}
+#albumInfo p{margin:16px 0}
+#enlarge{width:100vw;max-width:none;height:100dvh;max-height:none;overflow:hidden;background:#131d1e;margin:0}
+#enlarge::backdrop{background:#131d1e}
+.albumViewer{display:grid;height:100%;grid-template-columns:minmax(0,1fr) clamp(315px,26vw,435px);grid-template-rows:63px minmax(0,1fr);color:white}
+.albumViewer header{display:flex;grid-area:1/1;align-items:center;gap:15px;padding:5px 15px}
+.albumViewer header strong{font-weight:500;font-size:15px}
+.albumTools{display:flex;gap:6px;margin-left:auto}
+.albumViewer .plain{background:#ffffff14;color:white}
+.albumViewer .plain:hover:not(:disabled){background:#ffffff36}
+#mediaPane{grid-area:2/1;position:relative;min-width:0;min-height:0}
+#mediaArea{position:absolute;inset:0 0 24px;overflow:auto;display:flex;overscroll-behavior:contain}
+#mediaArea img{display:block;width:auto;height:auto;max-width:calc(100% - 88px);max-height:100%;margin:auto;cursor:zoom-in;user-select:none;flex:none}
+#mediaArea.zoomed img{max-width:none;max-height:none;width:190%;cursor:zoom-out}
+.textOnly{max-width:346px;padding:20px;margin:auto;color:#f7f6f1;text-align:center;line-height:1.55}
+.textOnly button,.textOnly .icon{margin:14px auto}
+.albumViewer .navArrow{position:absolute;top:calc(50% - 28px);width:38px;height:45px;padding:0;border-radius:20px;background:#1a2c2dba;box-shadow:0 0 0 1px #ffffff38}
+.albumViewer .navArrow:hover:not(:disabled){background:var(--green)}
+.prevImage{left:10px}
+.nextImage{right:10px}
+.albumNotes{grid-area:1/2/3/3;min-width:0;min-height:0;overflow:auto;padding:35px 26px 26px;background:var(--paper);color:var(--ink)}
+.fileCaption{font-weight:540;letter-spacing:1.4px;font-size:11.5px;color:var(--accent);text-transform:uppercase}
+#albumDescription h2{font:540 clamp(21px,1.8vw,30px)/1.25 var(--serif);letter-spacing:-.5px;margin:14px 0}
+#albumDescription .fileLink,#albumDescription p{display:block;line-height:1.5;margin:13px 0}
+#albumDescription .fileLink,#albumDescription p a{display:inline-flex;align-items:center;color:var(--green);gap:5px}
+#albumDescription .fileLink{font-weight:500}
+#albumDescription .albumFacts,#albumDescription .albumSource{font-size:13px;color:var(--muted)}
+#albumDescription .action{margin:20px 0 5px}
+#filmstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px;gap:13px 8px;padding:20px 3px;border-top:1px solid var(--line)}
+#filmstrip button{display:flex;flex-direction:column;align-items:center;gap:6px;color:#5d6964;font-size:11px}
+#filmstrip img{object-fit:contain;width:100%;aspect-ratio:1.34;background:#e7e5df;border-radius:5px}
+#filmstrip button[aria-current] img{outline:2px solid var(--accent);outline-offset:2px}
+#filmstrip button[aria-current]{color:var(--accent)}
+#albumFeedback:not(:empty){position:absolute;z-index:5;bottom:24px;left:50%;transform:translateX(-50%);max-width:85vw;width:max-content;background:var(--green);color:white;font-size:13px;padding:12px 18px;border-radius:10px;overflow-wrap:anywhere}
+@media(min-width:761px) and (max-width:1250px){
+  #viewSwitch .albumLink{padding:0 10px}
+  #head .brand{margin-right:5px}
+  #viewSwitch button{padding:0 9px}
+}
+@media(min-width:761px) and (max-width:1050px){
+  #viewSwitch span{display:none}
+}
+@media(max-width:980px){
+  #albumGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .albumNotes{padding:28px 20px}
+  .albumIntro .action{font-size:13px;padding:10px 14px}
+}
+@media(max-width:760px){
+  #viewSwitch .albumLink{height:31px;padding:0 9px;border-radius:7px;gap:5px;font-size:12px}
+  .albumPage #findArea{grid-column:1/-1}
+  #collection{padding:0 14px}
+  .albumIntro{align-items:flex-start;flex-wrap:wrap;gap:11px;margin:22px 0 17px}
+  .albumIntro h1{margin:6px 0 9px;font-size:clamp(27px,6.6vw,35px)}
+  .albumIntro .imprint{font-size:10px;letter-spacing:1.15px}
+  #albumSummary{font-size:13px}
+  #showing{font-size:11px}
+  .albumIntro .action{padding:8px 12px}
+  .albumBar{display:block;margin:0 0 13px;padding:9px 0 5px}
+  #categories{gap:2px;margin:0 -14px;padding:0 12px}
+  #categories button{font-size:12px;padding:8px 10px}
+  #showing{display:block;padding:7px 0 3px}
+  #albumGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+  .albumCard h2{font-size:13px}
+  .albumCaption{margin:7px 0 4px;gap:4px;font-size:10.8px}
+  .albumFrames{bottom:5px;right:5px;padding:3px 6px}
+  #pages{margin:28px 0;gap:2px}
+  #pages .plain{width:33px}
+  .albumViewer{grid-template-columns:100%;grid-template-rows:50px minmax(0,1fr) min(39dvh,375px)}
+  .albumViewer header{gap:10px;padding:5px 9px}
+  .albumViewer header strong{font-size:13px}
+  .albumViewer .navArrow{width:30px;height:38px;top:calc(50% - 19px)}
+  .prevImage{left:5px}
+  .nextImage{right:5px}
+  #mediaArea{bottom:10px}
+  #mediaArea img{max-width:100%}
+  .albumNotes{grid-area:3/1;padding:17px 18px calc(21px + env(safe-area-inset-bottom))}
+  #albumDescription h2{font-size:20px;margin:7px 0}
+  #albumDescription .fileLink,#albumDescription p{margin:8px 0}
+  #albumDescription .action{margin:10px 15px 4px 0;padding:10px 12px;display:inline-flex;font-size:13px}
+  #albumDescription .fileLink{font-size:13px}
+  #filmstrip{margin-top:10px;padding:14px 3px;display:flex;overflow:auto}
+  #filmstrip button{flex:none;width:90px}
+}
+@media(max-width:430px){
+  #viewSwitch .albumLink,#viewSwitch button{width:35px;padding:0}
+}
+@media(max-width:365px){
+  #viewSwitch .albumLink,#viewSwitch button{width:31px}
+  #head .brand img{width:27px}
+  #head .brand b{font-size:19px}
+  #head .brand small{font-size:6.7px;letter-spacing:1.15px}
+}
+@media(max-height:495px) and (max-width:760px) and (orientation:landscape){
+ .albumViewer{grid-template-columns:minmax(0,1fr) 248px;grid-template-rows:46px minmax(0,1fr)}
+ .albumNotes{grid-area:1/2/3/3}
+}

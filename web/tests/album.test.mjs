@@ -1,0 +1,68 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {parse} from 'csv-parse/sync'
+import {asset,indexAlbum,selected,referenceOnly,media} from '../src/album-model.js'
+import {filter,initial,unpack,linkTo} from '../src/model.js'
+
+const read=f=>JSON.parse(readFileSync('dist/'+f))
+const v=read('version.json')
+const index=indexAlbum(read(v.assets.album))
+const rows=read(v.assets.atlas).records.map(unpack)
+const points=new Map(rows.map(r=>[r.id,r]))
+const csv=parse(readFileSync('../base/methods/aml-1941/album.csv'),{columns:true})
+
+test('All files remain browsable in source order. Frames stay under their original sheets',()=>{
+  assert.equal(index.files.length,1548)
+  assert.equal(index.files.filter(r=>r.available).length,1545)
+  assert.equal(index.all.length,csv.length)
+  assert.equal(new Set(index.all.map(p=>p.id)).size,csv.length)
+  assert.deepEqual(index.files.map(r=>r.id),Array.from({length:1548},(_,i)=>'A'+String(i+1).padStart(4,'0')))
+  assert.equal(selected(index,'frames').length,199)
+  assert.equal(selected(index,'sheets').length,55)
+  assert.equal(selected(index,'open').length+selected(index,'map').length,1548)
+  for(const p of index.all){
+    assert.equal(p.available,!!asset(p.id))
+    assert.ok(p.title)
+    if(p.file!==p.id)assert.ok(index.byId.get(p.file).children.includes(p))
+    if(p.point)assert.ok(points.get(p.point).wartime.includes(p.id))
+  }
+})
+test('Album search supports file numbers, panels, headings and PastVu IDs',()=>{
+  for(const q of ['A0562','562','а0562','№ 562'])
+    assert.deepEqual(selected(index,'all',q).map(p=>p.id),['A0562'])
+  assert.deepEqual(selected(index,'all','UA0907a').map(p=>p.id),['UA0907a'])
+  assert.ok(selected(index,'all','библиотек').length)
+  assert.ok(selected(index,'all','P2102358').find(p=>p.id==='A0001'))
+  assert.equal(index.byId.get('A0001').point,'P249169')
+  assert.equal(index.byId.get('UA0907a').point,index.byId.get('UA0741a').point)
+  assert.equal(index.byId.get('A0907').children.length,3)
+  assert.ok(index.byId.get('A0907').mapped)
+  assert.equal(index.byId.get('A0968').point,'')
+})
+test('Map and album link both ways. A related picture never replaces an existing PastVu image',()=>{
+  const withAlbum=filter(rows,{...initial(),q:'Военный альбом Aml'})
+  assert.deepEqual(new Set(withAlbum.map(p=>p.id)),new Set(index.all.map(p=>p.point).filter(Boolean)))
+  for(const p of withAlbum){
+    assert.ok(p.picture)
+    if(p.origin==='p')assert.equal(new URL(linkTo(p)).hostname,'img.pastvu.com')
+    for(const id of p.wartime)assert.equal(index.byId.get(id).point,p.id)
+  }
+  assert.equal(linkTo(points.get('A0562')),asset('A0562'))
+  assert.equal(linkTo(points.get('A0562'),'thumb'),asset('A0562',true))
+  assert.equal(linkTo(points.get('A0562'),'full'),asset('A0562'))
+  assert.equal(index.byId.get('A1138').link,'related')
+})
+test('References without permission have no hosted media URL or payload, even in the preview grid',()=>{
+  for(const id of [...referenceOnly,'invalid','../A0001','A0001?','A0001.jpg']){
+    assert.equal(asset(id),'')
+    assert.equal(asset(id,true),'')
+  }
+  for(const id of referenceOnly){
+    assert.equal(index.byId.get(id).available,false)
+    const row=csv.find(c=>c.id===id)
+    assert.equal([row.sha256,row.thumb_sha256,row.width,row.height,row.size_bytes,row.crop].join(''),'')
+  }
+  assert.match(readFileSync('dist/album.html','utf8'),new RegExp(media))
+  assert.doesNotMatch(JSON.stringify(index.all),/AF1Qip|googleusercontent|photos\.google\.com|[?&](?:access_token|key|token)=/i)
+})

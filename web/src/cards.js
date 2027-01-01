@@ -1,5 +1,6 @@
 import {linkTo, books, date, prettySource, nearby, meters, direction, count} from './model.js'
 import {icon} from './icons.js'
+import {label,part} from './album-model.js'
 
 const entities={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>entities[c])
@@ -82,7 +83,7 @@ export function panel(p,rows,meta,stack) {
   const name=esc(prettySource(p))
   const badge=p.origin==='r'?'По архивной подписи':p.origin==='m'?'По описанию музея':p.origin==='a'?'Сверх PastVu':'PastVu'
   const by=p.author?'<div class="author">'+esc(p.author)+'</div>':''
-  const info=(p.locator&&!p.picture || p.origin==='p')?'':'<p class="locator">'+esc(p.locator)+'</p>'
+  const info=(p.locator&&!p.picture || p.origin==='p'||p.wartime?.length&&p.locator.startsWith('Альбом Aml · №'))?'':'<p class="locator">'+esc(p.locator)+'</p>'
   const top='<div class="panelNav"><div class="shortSteps">'+
     button('Предыдущий кадр','left','data-step="-1"')+button('Следующий кадр','right','data-step="1"')+
     '</div><span class="stamp">'+(stack?count(stack.length)+' здесь':'Карточка снимка')+'</span>'+
@@ -102,6 +103,7 @@ export function panel(p,rows,meta,stack) {
   const xii=p.shelf.some(v=>v.includes('гми спб инв xii '))?
       '<p class="bookLine"><a href="?q=XII&amp;view=gallery">ГМИ Санкт-Петербурга · раздел XII</a></p>':''
   const seriesLine=xii+[...series].filter(v=>rows.some(r=>r.id!==p.id&&(r.locator.startsWith(v+'/')||r.credits.some(c=>c[2].startsWith(v+'/'))))).map(v=>'<p class="bookLine"><a href="?q='+encodeURIComponent(v)+'&amp;view=gallery">Открыть серию · '+esc(v)+'</a></p>').join('')
+  const wartimeLine=p.wartime?.length?'<p class="bookLine">Альбом Aml · '+p.wartime.map(id=>'<a href="'+part(id)+'">'+label(id)+'</a>').join(' · ')+'</p>':''
   const albumLine=p.album?'<p class="bookLine">По описанию PastVu · <a href="?q='+encodeURIComponent('РНБ '+p.album)+'&amp;view=gallery">Подарочный альбом '+esc(p.album)+' года</a></p>':''
   const bookLine=p.editions.map(k=>'<p class="bookLine">В источниках PastVu · <a href="?book='+k+'&amp;view=gallery">«'+esc(books[k][0])+'», '+books[k][2]+'</a></p>').join('')
   const uncertain=p.inventory?'<p class="notice">Дата относится к делу. На листах могут быть более ранние снимки и повторные отпечатки. До сверки они не входят в число дополнительных фотографий.</p>':['r','m'].includes(p.origin)?'<p class="notice">'+(p.origin==='m'?'Место и дата по музейной описи. Дата может относиться к отпечатку.':'Место определено по архивной подписи.')+' Сверка на повторы ещё не завершена.</p>':''
@@ -110,7 +112,7 @@ export function panel(p,rows,meta,stack) {
     neighbors.map(([r,d])=>smallCard(r,'nearCard',meters(d))).join('')+'</div></section>':''
   return stub+top+preview(p)+'<div class="description">'+
     '<div class="date">'+date(p)+'</div><h1>'+esc(p.title)+'</h1>'+by+
-    facts(p)+source+info+bookLine+albumLine+berlinLine+museumLine+fileLine+seriesLine+credit(p)+uncertain+
+    facts(p)+source+wartimeLine+info+bookLine+albumLine+berlinLine+museumLine+fileLine+seriesLine+credit(p)+uncertain+
     '<div id="moreInfo">'+moreInfo(p,meta)+'</div>'+ more +
     '<div id="allNear" hidden></div></div>'
 }

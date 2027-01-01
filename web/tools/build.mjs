@@ -1,4 +1,5 @@
-// The site contains metadata only. Visitor browsers request individual files at their sources.
+// The map and album index contain metadata only. A separate service hosts approved Aml files.
+import {groupAlbum,albumPicture} from './album.mjs'
 import { readFile, mkdir, writeFile, copyFile, readdir } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -34,6 +35,7 @@ function location(v) {
 
 const base = '../base/'
 const av = await csv('../dist/atlas')
+const aml=groupAlbum(await csv('../base/methods/aml-1941/album'),by(av,'id'))
 const entries = by(await csv('../dist/records'), 'id')
 const pv = by(await csv('data/pastvu'), 'cid')
 const allPv = by(await csv(base + 'pastvu'), 'cid')
@@ -330,7 +332,8 @@ for (const r of av) {
   const source = isPast ? 'PastVu' : archive ? archive.source_original : isDoc ? 'Госкаталог' : other?.source_original || r.source
   if (isPast && (!item || !/^(?:[a-z0-9]\/){3}[a-z0-9]+\.(?:png|jpe?g)$/i.test(item.file)))
     throw new Error('Missing file key for '+r.id)
-  const photoLink = !item ? null : isPast ? item.file : [safeLink(item.view),safeLink(item.thumb),safeLink(item.url),item.license||'',item.license_url ? safeLink(item.license_url) : '',item.credit||'']
+  const wartime=aml.groups.get(r.id)||[]
+  const photoLink = !item ? albumPicture(wartime) : isPast ? item.file : [safeLink(item.view),safeLink(item.thumb),safeLink(item.url),item.license||'',item.license_url ? safeLink(item.license_url) : '',item.credit||'']
   const arch = item && rgakfd.get(item.url)
   const bk=berlin.get(r.id)
   if (bk)berlin.delete(r.id)
@@ -361,6 +364,7 @@ for (const r of av) {
   const inventory=groups.get(r.id)
   if(r.id.startsWith('ARC-MUAR-5755-') && !inventory)throw new Error('Missing file '+r.id)
   let search = longerTitle||provenance(obj)
+  if(wartime.length)search+=' Военный альбом Aml 10094095 Смоленский форум'
   if(album){
     if(!isPast || !ids.includes(album.pastvu) || album.year_reported!=='1888')
       throw new Error('Review presentation album '+r.id)
@@ -422,7 +426,7 @@ for (const r of av) {
     if(alias!==key)alternate[alias]=r.id
   }
   const extra=[scan||null,refs,editions,search,credits,inventory||null,
-    bk?[bk.berlin_id,bk.inventory,bk.note]:null,album?.year_reported]
+    bk?[bk.berlin_id,bk.inventory,bk.note]:null,album?.year_reported,wartime.map(v=>v.id)]
   while(extra.length && (!extra.at(-1) || !extra.at(-1).length))extra.pop()
   output.push([r.id,origin,title,+r.year_from,+r.year_to,round(r.lat),round(r.lon),
     r.azimuth === '' ? null : +r.azimuth, r.location_class || 'P',
@@ -457,6 +461,7 @@ async function asset(key, value) {
   await writeFile('dist/'+name,value)
   assets[key] = name
 }
+await asset('album',aml.json)
 await asset('atlas',atlas)
 await asset('details',notes)
 for (const k of ['city','houses']) await asset(k,await utf('data/'+k+'.json'))
@@ -487,12 +492,19 @@ const html = (await utf('src/index.html')).replace('__APP__',appName).replace('_
    .replaceAll('__HOUSES__',assets.houses)
 await writeFile('dist/index.html',html)
 await copyFile('src/emblem.svg','dist/emblem.svg')
-const release = sha(html)
+const albumBundle=await build({entryPoints:['src/album.js'],target:['es2020'],bundle:true,format:'esm',
+  write:false,minify:true,define:{__ALBUM__:JSON.stringify(assets.album)}})
+const albumCode=albumBundle.outputFiles[0].contents
+const albumName='album-'+sha(albumCode)+'.js'
+await writeFile('dist/'+albumName,albumCode)
+const gallery=(await utf('src/album.html')).replace('__APP__',albumName).replace('__CSS__',cssName).replace('__ALBUM__',assets.album)
+await writeFile('dist/album.html',gallery)
+const release = sha(html+gallery)
 await writeFile('dist/version.json',JSON.stringify({release,...summary,assets})+'\n')
 // Remove only obsolete bundles emitted by this build tool.
 for (const f of await readdir('dist')) {
-  if (/^(?:app|style|atlas|details|city|houses)-[a-f0-9]{12}\.(js|css|json)$/.test(f) &&
-      ![...Object.values(assets),appName,cssName].includes(f))
+  if (/^(?:app|style|atlas|album|details|city|houses)-[a-f0-9]{12}\.(js|css|json)$/.test(f) &&
+      ![...Object.values(assets),appName,cssName,albumName].includes(f))
     await (await import('node:fs/promises')).unlink('dist/'+f)
 }
 console.log({release,...summary})

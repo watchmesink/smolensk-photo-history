@@ -41,7 +41,7 @@ test('A direct source reference is available for every mapped PastVu group, with
     if(p.picture){
       for(const size of ['thumb','view','full']){
         const u=new URL(linkTo(p,size))
-        assert.ok(['img.pastvu.com','upload.wikimedia.org','photo.rgakfd.ru','smolbattle.ru','img-fotki.yandex.ru','sobory.ru','sgus.ru','www.smolensk-museum.ru','railwayz.info','www.freundeskreis-hagen-smolensk.de','www.foto.karta.org.pl','waralbum.ru','www.frontmedal.com','transphoto.org','archive-n.admin-smolensk.ru','static.tildacdn.pub','static.tildacdn.info'].includes(u.hostname))
+        assert.ok(['img.pastvu.com','upload.wikimedia.org','photo.rgakfd.ru','smolbattle.ru','img-fotki.yandex.ru','sobory.ru','sgus.ru','www.smolensk-museum.ru','railwayz.info','www.freundeskreis-hagen-smolensk.de','www.foto.karta.org.pl','waralbum.ru','www.frontmedal.com','transphoto.org','archive-n.admin-smolensk.ru','static.tildacdn.pub','static.tildacdn.info','smolensk-aml-production.up.railway.app'].includes(u.hostname))
       }
     }
   }
@@ -57,7 +57,14 @@ test('Separate exposures published on one page retain their own display referenc
   assert.notEqual(linkTo(a),linkTo(b))
   assert.match(linkTo(points.get('S541301')), /\/541301-/)
   assert.match(linkTo(points.get('H010')), /7_1552304555\.jpg/)
-  assert.match(linkTo(points.get('SBY296169')), /05779_20160905_001239t\.jpg/)
+  const church=points.get('SBY296169')
+  assert.match(linkTo(church,'thumb'), /05779_20160905_001239t\.jpg$/)
+  assert.match(linkTo(church,'view'), /05779_20160905_001239\.jpg$/)
+  assert.equal(linkTo(church,'view'),linkTo(church,'full'))
+  for(const p of rows.filter(p=>linkTo(p).startsWith('https://sobory.ru/pic/'))){
+    assert.notEqual(linkTo(p,'thumb'),linkTo(p,'full'))
+    assert.equal(linkTo(p,'thumb'),linkTo(p,'full').replace(/\.jpg$/,'t.jpg'))
+  }
   assert.match(linkTo(points.get('RWZ26855')), /1331287785\.jpg/)
   assert.match(linkTo(points.get('RWZ26857')), /1331288130\.jpg/)
   assert.equal(notes.RWZ26855[0].some(ref=>ref[2].includes('1049')),true)
@@ -259,7 +266,10 @@ test('Selected-source text is escaped and fallback links are usable',()=>{
   assert.match(panel(row,[row],notes[row.id],null),/Открыть источник/)
   const bad={...row,title:'<script>bad</script>',author:'<img onerror=alert(0)>'}
   assert.doesNotMatch(panel(bad,[bad],null,null)+smallCard(bad),/<script|<img onerror/i)
-  assert.equal(linkTo(row),'')
+  assert.match(linkTo(row),/\/original\/A0003\.jpg$/)
+  const missing={...row,picture:null}
+  assert.equal(linkTo(missing),'')
+  assert.match(preview(missing),/Открыть источник/)
   assert.equal(count(21),'21 снимок')
   assert.equal(count(11),'11 снимков')
   assert.equal(count(24),'24 снимка')
