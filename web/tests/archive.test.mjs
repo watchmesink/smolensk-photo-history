@@ -1,0 +1,91 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {parse} from 'csv-parse/sync'
+import {archiveAsset,indexArchive,archiveSelected,archivePage,codePattern} from '../src/archive-model.js'
+import {indexAlbum,viewerPrints} from '../src/album-model.js'
+import {initial,unpack,filter,linkTo} from '../src/model.js'
+import {groupArchive} from '../tools/archive.mjs'
+
+const read=f=>JSON.parse(readFileSync('dist/'+f))
+const csv=f=>parse(readFileSync('../base/methods/'+f+'.csv'),{columns:true})
+const {assets}=read('version.json')
+const index=indexArchive(read(assets.archive)),aml=indexAlbum(read(assets.album))
+const atlas=read(assets.atlas)
+const rows=atlas.records.map(unpack),points=new Map(rows.map(r=>[r.id,r]))
+
+test('All image inventory entries are individually addressable. Shared bytes have one public path',()=>{
+  const text=archiveSelected(index,'text')
+  assert.equal(index.files.length,1026)
+  assert.equal(Object.keys(index.sections).length,57)
+  assert.equal(text.length,50)
+  assert.equal(new Set(index.files.filter(r=>r.available).map(r=>r.filename)).size,945)
+  assert.equal(archiveSelected(index,'bridges').length,293)
+  assert.equal(archiveSelected(index,'city').length,39)
+  assert.equal(archiveSelected(index,'tanks').length,694)
+  assert.equal(archiveSelected(index,'all','','T18').length,98)
+  assert.ok(archiveSelected(index,'all','','U04').every(p=>!p.point))
+  assert.ok(archiveSelected(index,'open').every(p=>!p.mapped))
+  assert.equal(archiveSelected(index,'all','B06-002')[0].point,'A1070')
+  assert.equal(archiveSelected(index,'all','A1070')[0].id,'B06-002')
+  assert.ok(archiveSelected(index,'all','Никольские ворота').length>=2)
+  for(const p of text)assert.equal(archiveAsset(p.filename),'')
+  for(const id of ['D00-009','D00-002','D00-025','T04-024','U08-014','U08-018','U08-012','T27-040']){
+    assert.ok(text.some(p=>p.id===id))
+  }
+  assert.equal(archiveAsset('../full/A0001.jpg'),'')
+  assert.equal(archiveAsset('B07-001.svg'),'')
+  assert.match(archiveAsset(index.byId.get('T07-014').filename),/\.png$/)
+  assert.equal(index.byId.get('B07-027').filename,'B00-010.jpg')
+})
+test('Map, archive and Aml links agree in both directions. PastVu remains the default for its own photos',()=>{
+  const linked=new Set(archiveSelected(index,'map').map(p=>p.point))
+  const result=filter(rows,{...initial(),q:'Собрание Smolensk'})
+  assert.deepEqual(new Set(result.map(p=>p.id)),linked)
+  assert.ok(linked.size>=450)
+  for(const p of index.files){
+    if(p.aml)assert.ok(aml.byId.get(p.aml).archive.includes(p.id))
+    if(p.mapped){
+      const target=points.get(p.point)
+      assert.ok(target.archiveIds.includes(p.id))
+      assert.equal(atlas.alternate[p.id],p.point)
+      if(target.origin==='p')assert.match(linkTo(target,'full'),/^https:\/\/img\.pastvu\.com\//)
+    }else assert.ok(!atlas.alternate[p.id])
+    for(const [id,crop] of p.prints){
+      const other=index.byId.get(id)
+      assert.equal(other.point,p.point)
+      assert.ok(other.prints.some(([k,c])=>k===p.id&&c===-crop))
+    }
+  }
+  assert.ok(!index.byId.get('T33-004').prints.some(([id])=>id==='T33-005'))
+  for(const p of rows){
+    const choices=viewerPrints(p)
+    if(!choices.length)continue
+    assert.deepEqual(choices[0].picture,p.picture)
+    for(const v of choices)if(v.id&&codePattern.test(v.id)){
+      const r=index.byId.get(v.id)
+      assert.equal(r.point,p.id)
+      assert.equal(archiveAsset(r.filename),v.picture[0])
+      assert.equal(archivePage(v.id),v.picture[2])
+      assert.equal(r.kind,'photo')
+    }
+  }
+  assert.deepEqual(filter(rows,{...initial(),q:'T18-006'}).map(r=>r.id),['P1539955'])
+})
+test('No provider access key, external photo, unsupported format or unverified link in the release',()=>{
+  const data=csv('smolensk-collection/items'),folders=csv('smolensk-collection/sections')
+  const copies=csv('smolensk-collection/prints'),album=csv('aml-1941/album')
+  const av=new Map(parse(readFileSync('../base/atlas.csv'),{columns:true}).map(r=>[r.id,r]))
+  const build=r=>groupArchive(r,folders,copies,av,album)
+  assert.deepEqual(JSON.parse(build(data).json),read(assets.archive))
+  for(const diff of [{full:'https://example.org/a.jpg'},{small:'small/invalid.webp'},{comment:'?resourcekey=test'},
+    {atlas_id:'missing'},{kind:'document'},{filename_original:'drive.google.com/path'}]){
+    assert.throws(()=>build([{...data[0],...diff},...data.slice(1)]))
+  }
+  for(const page of ['archive','album']){
+    const html=readFileSync('dist/'+page+'.html','utf8')
+    assert.ok(html.includes('aria-current="page" href="'+page+'.html"'))
+    assert.equal(html.match(/<title>/g).length,1)
+    assert.doesNotMatch(html,/__ALBUM__|__APP__|__CSS__|<!-- (?:archive|album) -->|resourcekey|googleusercontent/i)
+  }
+})

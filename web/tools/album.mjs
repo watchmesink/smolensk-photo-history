@@ -33,7 +33,12 @@ function printIndex(rows,pairs){
   return links
 }
 
-export function groupAlbum(raw,atlas,pairs){
+export function groupAlbum(raw,atlas,pairs,collection=[]){
+  const archive=new Map()
+  for(const r of collection)if(r.aml_id){
+    if(!archive.has(r.aml_id))archive.set(r.aml_id,[])
+    archive.get(r.aml_id).push(r.id)
+  }
   const prints=printIndex(raw,pairs)
   const files=new Map(),groups=new Map(),data=[],seen=new Set()
   for(const r of raw){
@@ -69,7 +74,7 @@ export function groupAlbum(raw,atlas,pairs){
       groups.get(p.id).push({...r,type})
     }
     data.push([id,r.title_original,r.kind,r.atlas_id,r.relation,r.pastvu_ids,
-      +r.width,+r.height,+r.size_bytes,r.also_as,p?.title===r.title_original?'':p?.title||'',prints.get(id)||[]])
+      +r.width,+r.height,+r.size_bytes,r.also_as,p?.title===r.title_original?'':p?.title||'',prints.get(id)||[],archive.get(id)||[]])
   }
   if(files.size!==1548||[...files.values()].some(p=>p.sheet!==!!p.count)||raw.some(r=>r.also_as&&!seen.has(r.also_as)))
     throw Error('Incomplete album')

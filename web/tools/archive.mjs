@@ -1,0 +1,93 @@
+import {codePattern,archiveAsset,archivePicture} from '../src/archive-model.js'
+
+// Inventory rows and distinct photos have different units. Only resolved files
+// go into the atlas. Non-photographic records retain their own visible IDs.
+const sha=/^[a-f0-9]{64}$/
+const types=new Set(['photo','sheet','restricted','reverse','plan','document','modern','art'])
+const forbidden=/AF1Qip|googleusercontent|photos\.google|drive\.google|resourcekey|[?&](?:access_token|key|token)=/i
+function checkEvidence(r,id){
+  if(!(+r.inliers>=9 && +r.mutual>=+r.inliers && +r.coverage_a>0 && +r.coverage_b>0 &&
+      +r.coverage_a<=1 && +r.coverage_b<=1 && +r.residual>=0 && +r.residual<=1.55 && /^[01]$/.test(r.mirrored)))
+    throw Error('Review geometric evidence '+id)
+}
+export function groupArchive(rows,folders,copies,atlas,aml){
+  const groups=new Map(),index=new Map(),paths=new Map(),prints=new Map(),entries=[],sections={}
+  const lookup=new Map(aml.map(r=>[r.id,r]))
+  for(const s of folders){
+    if(!/^[BDTU]\d\d$/.test(s.section)||sections[s.section]||!s.name_original||
+       !['bridges','city','tanks'].includes(s.category))throw Error('Invalid collection folder')
+    sections[s.section]=[s.category,s.name_original,+s.entries]
+  }
+  for(const r of rows){
+    const id=r.id,other=index.get(r.same_file_as),target=atlas.get(r.atlas_id)
+    if(!codePattern.test(id)||index.has(id)||r.section!==id.slice(0,3)||!sections[r.section]||
+       !types.has(r.kind)||!r.title_original||!['context','sheet','open','mapped'].includes(r.status))
+      throw Error('Invalid collection item '+id)
+    const present=['photo','sheet','reverse'].includes(r.kind)
+    if(!!r.full!==present||!!r.small!==present)throw Error('Publication status '+id)
+    if(present){
+      const base=r.same_file_as||id
+      if(!archiveAsset(r.full.slice(5))||!r.full.startsWith('full/'+base+'.')||
+         r.small!=='small/'+base+'.webp'||!sha.test(r.sha256)||!sha.test(r.thumb_sha256)||
+         !sha.test(r.input_sha256)||!(+r.size_bytes>0&&+r.width>0&&+r.height>0))
+        throw Error('Invalid collection file '+id)
+      if(r.same_file_as){
+        if(!other||other.full!==r.full||other.sha256!==r.sha256||other.thumb_sha256!==r.thumb_sha256||
+           other.atlas_id!==r.atlas_id||other.input_sha256!==r.input_sha256)throw Error('Invalid file alias '+id)
+      }else if(paths.has(r.sha256))throw Error('Repeated bytes '+id)
+      paths.set(r.sha256,r.full)
+    }else if(r.width||r.height||r.size_bytes||r.sha256||r.thumb_sha256||r.same_file_as)throw Error('Metadata only '+id)
+    if(r.comparison_id)checkEvidence(r,id)
+    if(r.aml_id){
+      const a=lookup.get(r.aml_id)
+      if(!a||a.relation==='related'||a.atlas_id&&a.atlas_id!==r.atlas_id)throw Error('Review Aml link '+id)
+    }
+    if(!!target!==(r.status==='mapped')||!!target!==!!r.atlas_id)
+      throw Error('Unknown archive point '+id)
+    if(target){
+      if(!['photo','restricted'].includes(r.kind)||['U04','B02','T13'].includes(r.section)||!r.comparison_id&&!r.via)
+        throw Error('Review linked archive item '+id)
+      if(!groups.has(target.id))groups.set(target.id,[])
+      groups.get(target.id).push(r)
+    }
+    index.set(id,r)
+    prints.set(id,[])
+  }
+  for(const r of copies){
+    const a=index.get(r.first),b=index.get(r.second)
+    if(!a?.full||!b?.full||a.id>=b.id||a.atlas_id!==b.atlas_id||!['identical','print'].includes(r.relation)||
+       (r.relation==='identical')!==(a.sha256===b.sha256)||!['0','1','-1'].includes(r.crop)||
+       prints.get(a.id).some(([id])=>id===b.id))throw Error('Review archive prints '+r.first+' '+r.second)
+    if(r.relation!=='identical')checkEvidence(r,r.first)
+    prints.get(a.id).push([b.id,+r.crop,+r.mirrored,0,r.relation==='identical'])
+    prints.get(b.id).push([a.id,-r.crop,+r.mirrored,0,r.relation==='identical'])
+  }
+  for(const r of rows){
+    const id=r.id,point=atlas.get(r.atlas_id)
+    if(r.via&&(!prints.get(id).some(([k])=>k===r.via)||index.get(r.via).via))throw Error('Invalid intermediary '+id)
+    const pv=point?.origin==='pastvu'?point.member_ids.split(' ').filter(k=>/^P\d+$/.test(k)).join(' '):''
+    entries.push([id,r.title_original,r.kind,r.status,r.atlas_id,pv,
+      +r.width,+r.height,+r.size_bytes,r.full.slice(5),r.aml_id,r.filename_original.replace(/^'(?=[=+@-])/,''),
+      r.comment,r.credit,r.same_file_as,prints.get(id)])
+  }
+  for(const s of folders){
+    const items=rows.filter(r=>r.section===s.section)
+    if(items.length!==+s.entries||items.filter(r=>r.full).length!==+s.available||items.filter(r=>r.atlas_id).length!==+s.linked)
+      throw Error('Review counts for '+s.section)
+  }
+  if(index.size!==1026||folders.length!==57||paths.size!==945||rows.filter(r=>r.full).length!==976)
+    throw Error('Incomplete collection release')
+  const json=JSON.stringify({sections,entries})
+  if(forbidden.test(json))throw Error('Private collection URL')
+  return {groups,json}
+}
+
+export function archiveChoices(rows){
+  return rows.filter(r=>r.full&&!r.same_file_as&&r.kind==='photo')
+    .sort((a,b)=>b.width*b.height-a.width*a.height)
+    .map(r=>[r.id,+r.width,+r.height,'archive',r.full.slice(5)])
+}
+export function collectionPicture(choices){
+  const best=choices[0]
+  return best?archivePicture(best[0],best[4]):null
+}

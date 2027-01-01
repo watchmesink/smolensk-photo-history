@@ -2,6 +2,8 @@
 
 **[Open the interactive map](https://smolensk-production.up.railway.app/) · [Browse 1941–1945](https://smolensk-production.up.railway.app/?from=1941&to=1945&photo=1) · [See additions beyond PastVu](https://smolensk-production.up.railway.app/?view=gallery&source=a&photo=1)**
 
+[Browse Aml’s wartime album](https://smolensk-production.up.railway.app/album.html) · [Explore the Smolensk collection](https://smolensk-production.up.railway.app/archive.html) · [Help identify a place](https://smolensk-production.up.railway.app/archive.html?show=open)
+
 The [map and gallery](web/README.md) are in Russian. Filter by year, collection or camera direction. Click a cluster to zoom in or choose among views from the same place. Each card links to its source. Some records can be viewed only in the original album or catalog.
 
 Explore **Smolensk through 1979** on a single map layer combining [PastVu](https://pastvu.com/) with photographs from other collections. We prioritize prewar and World War II views and welcome photographs of reconstruction and everyday life through the 1970s. The repository stores links and metadata. The [Aml gallery](https://smolensk-production.up.railway.app/album.html) includes a separate record for every file, with [frame references and location links](base/methods/aml-1941/).

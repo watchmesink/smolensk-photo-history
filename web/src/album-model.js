@@ -1,3 +1,4 @@
+import {archivePicture} from './archive-model.js'
 // Public IDs only. Never pass through Google sharing keys or expiring preview URLs.
 export const media='https://smolensk-aml-production.up.railway.app'
 export const forum='https://forum.smolensk.ws/viewtopic.php?p=10094095#p10094095'
@@ -13,7 +14,9 @@ export const part=id=>'album.html?id='+encodeURIComponent(id)
 export function viewerPrints(p){
   if(!p?.variants?.length)return []
   const types={wide:'Общий вид',print:'Отпечаток',detail:'Деталь',negative:'Негатив'}
-  const options=p.variants.map(([id,w,h,type])=>({
+  const options=p.variants.map(([id,w,h,type,file])=>type==='archive'?{
+    id,text:'Архив '+id+' · '+w+' × '+h,picture:archivePicture(id,file)
+  }:({
     id,text:types[type]+' '+label(id)+' · '+w+' × '+h,
     picture:[asset(id),asset(id,true),forum,'','','Альбом Aml']
   }))
@@ -21,8 +24,8 @@ export function viewerPrints(p){
   return options
 }
 export function indexAlbum(raw) {
-  const all=raw.map(([id,title,kind,point,link,pv,w,h,size,also,place,prints=[]])=>({
-    id,title,kind,point,link,pv,w,h,size,also,place,prints,children:[],
+  const all=raw.map(([id,title,kind,point,link,pv,w,h,size,also,place,prints=[],archive=[]])=>({
+    id,title,kind,point,link,pv,w,h,size,also,place,prints,archive,children:[],
     file:id.startsWith('U')?id.slice(1,6):id,available:!!size,
   }))
   const byId=new Map(all.map(p=>[p.id,p]))
@@ -36,7 +39,7 @@ export function indexAlbum(raw) {
       return y.w*y.h-x.w*x.h || a.localeCompare(b)
     })
     p.mapped=!!p.point||p.children.some(c=>c.point)
-    p.text=normalize([p.id,p.title,p.place,p.point,p.pv,p.also,
+    p.text=normalize([p.id,p.title,p.place,p.point,p.pv,p.also,p.archive.join(' '),
       ...p.children.flatMap(c=>[c.title,c.id,c.point,c.pv,c.place])].join(' '))
   }
   return {all,files,byId}

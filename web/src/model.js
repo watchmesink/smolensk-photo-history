@@ -45,13 +45,13 @@ const names = [
 const stems = s=>s.split(' ').map(w=>w.length>5?w.replace(/(ского|скими|скому|ая|ой|ою|ую|ые|ий|ый|ого|ым|ом|ов|ах|ые|ие|ам|ая|ея|а|е|у|ы|я|и)$/u,''):w)
 
 export function unpack(raw) {
-  const [id,origin,title,from,to,y,x,deg,grade,radius,url,source,locator,author,place,picture,flags,kind,scan,refs=[],editions=[],search='',credits=[],inventory,berlin,album,wartime=[],variants=[]]=raw
-  const p={id,origin,title,from,to,lat:y/1e6,lon:x/1e6,deg,grade,radius,url,source,locator,author,place,picture,flags,kind,scan,refs,editions,credits,inventory,berlin,album,wartime,variants}
+  const [id,origin,title,from,to,y,x,deg,grade,radius,url,source,locator,author,place,picture,flags,kind,scan,refs=[],editions=[],search='',credits=[],inventory,berlin,album,wartime=[],variants=[],archiveIds=[]]=raw
+  const p={id,origin,title,from,to,lat:y/1e6,lon:x/1e6,deg,grade,radius,url,source,locator,author,place,picture,flags,kind,scan,refs,editions,credits,inventory,berlin,album,wartime,variants,archiveIds}
   const bookNames=editions.map(k=>books[k].slice(0,2).join(' ')).join(' ')
   const name=norm([title,place,search].join(' '))
   const aliases=names.filter(xs=>xs.some(x=>name.includes(x))).map(a=>a[0]).join(' ')
   p.shelf=[...(berlin?[berlin[1]]:[]),...(inventory?[inventory[0]]:origin==='m'?[locator]:[]),...credits.map(c=>c[2])].filter(Boolean).flatMap(s=>s.split(' · ')).map(norm)
-  p.text=norm([title,place,search,p.shelf.join(' '),source,author,locator,aliases,id,bookNames,refs.join(' '),wartime.join(' '),id.replace(/^(P|GK)/,''),scan?.[0]].join(' '))
+  p.text=norm([title,place,search,p.shelf.join(' '),source,author,locator,aliases,id,bookNames,refs.join(' '),wartime.join(' '),archiveIds.join(' '),id.replace(/^(P|GK)/,''),scan?.[0]].join(' '))
   p.name=name
   return p
 }
@@ -70,9 +70,9 @@ export const meters = n => n<1000 ? n+' м' : (n/1000).toFixed(1).replace('.',',
 
 export function filter(rows,f) {
   const q = norm(f.q)
-  const id = /^(?:[a-z]{0,6}\d{4,}[a-z]?|arc [a-z0-9]+(?: [a-z0-9]+)+)$/i.test(q) ? q : ''
+  const id = /^(?:[bdtu]\d{2} \d{3}|[a-z]{0,6}\d{4,}[a-z]?|arc [a-z0-9]+(?: [a-z0-9]+)+)$/i.test(q) ? q : ''
   const idMatch = p => p.id.toLowerCase().replaceAll('-',' ')===id || 'p'+id===p.id.toLowerCase() ||
-    p.wartime?.some(v=>v.toLowerCase()===id) || p.refs.some(ref=>ref.toLowerCase()===id||/^\d+$/.test(id)&&['P','O','C'].includes(ref[0])&&ref.slice(1)===id) ||
+    p.archiveIds?.some(v=>norm(v)===id) || p.wartime?.some(v=>v.toLowerCase()===id) || p.refs.some(ref=>ref.toLowerCase()===id||/^\d+$/.test(id)&&['P','O','C'].includes(ref[0])&&ref.slice(1)===id) ||
     ['O','C'].includes(p.id[0])&&p.id.slice(1)===id ||
     /^\d{5,}$/.test(id) && (p.id.startsWith('ARC-') && p.id.split('-').includes(id) ||
       p.text.includes('сообщение '+id+' ')) ||
@@ -89,6 +89,7 @@ export function filter(rows,f) {
   const visible = rows.filter(p=>{
     if(p.to<f.start||p.from>f.end||f.book && !p.editions.includes(f.book)||f.source && f.source!==p.origin||f.onlyDir && p.deg===null||f.onlyImage&&!p.picture)return false
     if(!q)return true
+    if(q==='собрание smolensk')return !!p.archiveIds?.length
     if(q==='военный альбом aml')return !!p.wartime?.length
     if(byYear)return p.from<=+q && p.to>=+q
     if(petersburg)return p.shelf.some(s=>s.includes('гми спб инв xii '+(petersburg[1]?petersburg[1]+' ф':'')))

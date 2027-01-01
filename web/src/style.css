@@ -581,3 +581,30 @@ legend{font-weight:600;font-size:14px;padding:0}
  .albumViewer{grid-template-columns:minmax(0,1fr) 248px;grid-template-rows:46px minmax(0,1fr)}
  .albumNotes{grid-area:1/2/3/3}
 }
+
+.archiveTools{display:flex;align-items:center;margin:0 0 14px;gap:12px;flex-wrap:wrap;font-size:14px}
+.archiveTools select{width:min(525px,100%);min-width:0;padding:9px 12px;color:var(--ink);background:var(--paper);font:inherit;border:1px solid var(--line);border-radius:8px}
+.archiveTools label{color:#5d6964}
+.archiveTools + .albumBar #categories{flex-wrap:wrap}
+.archiveTools + .albumBar #categories button{padding:8px 11px;font-size:13px}
+#albumDescription .archiveMeta{font-size:13px;overflow-wrap:anywhere}
+#albumDescription .archiveMeta a{color:var(--accent)}
+@media (min-width:761px) and (max-width:1180px){
+  #viewSwitch span{display:none}
+}
+@media (max-width:760px){
+  .archiveTools{gap:7px;display:grid;grid-template-columns:1fr auto}
+  .archiveTools label{display:none}
+  .archiveTools select{font-size:13px}
+  .archiveTools + .albumBar #categories{flex-wrap:nowrap}
+}
+@media(max-width:405px){
+  #head{column-gap:5px;padding-inline:8px}
+  #viewSwitch .albumLink,#viewSwitch button{width:31px}
+  #head .brand img{width:27px}
+  #head .brand b{font-size:19px}
+  #head .brand small{font-size:6.7px;letter-spacing:1.15px}
+}
+@media(max-width:345px){
+  #head .brand img{display:none}
+}

@@ -1,4 +1,5 @@
-// The map and album index contain metadata only. A separate service hosts approved Aml files.
+// Only indexed metadata lives in the map bundle. Separate services host approved scans.
+import {groupArchive,archiveChoices,collectionPicture} from './archive.mjs'
 import {groupAlbum,albumPicture,printChoices} from './album.mjs'
 import { readFile, mkdir, writeFile, copyFile, readdir } from 'node:fs/promises'
 import path from 'node:path'
@@ -35,7 +36,12 @@ function location(v) {
 
 const base = '../base/'
 const av = await csv('../dist/atlas')
-const aml=groupAlbum(await csv('../base/methods/aml-1941/album'),by(av,'id'),await csv('../base/methods/aml-1941/prints'))
+const sheets = '../base/methods/smolensk-collection/'
+const byPoint=by(av,'id')
+const amlRows=await csv(base+'methods/aml-1941/album')
+const archiveRows=await csv(sheets+'items')
+const archiveIndex=groupArchive(archiveRows,await csv(sheets+'sections'),await csv(sheets+'prints'),byPoint,amlRows)
+const aml=groupAlbum(amlRows,byPoint,await csv(base+'methods/aml-1941/prints'),archiveRows)
 const entries = by(await csv('../dist/records'), 'id')
 const pv = by(await csv('data/pastvu'), 'cid')
 const allPv = by(await csv(base + 'pastvu'), 'cid')
@@ -319,6 +325,8 @@ for (const r of av) {
   }
   const sourceCard=earlyCredits.get(r.id)
   const wartime=aml.groups.get(r.id)||[]
+  const collection=archiveIndex.groups.get(r.id)||[]
+  const archiveIds=collection.map(r=>r.id)
   const sign=record?.status==='placed'&&r.title==='Где это?'&&wartime.find(v=>v.relation==='comparison')
   const longerTitle=survey||sign?r.title:sourceCard?objectsById.get(sourceCard.catalog_id)?.title_original:''
   if(sourceCard){
@@ -336,11 +344,13 @@ for (const r of av) {
   if (isPast && (!item || !/^(?:[a-z0-9]\/){3}[a-z0-9]+\.(?:png|jpe?g)$/i.test(item.file)))
     throw new Error('Missing file key for '+r.id)
   const choices=printChoices(wartime)
+  const localScans=archiveChoices(collection)
   // These two KARTA pages and forum attachments expose thumbnail-sized files.
   // Prefer an independently indexed print, keeping both citations.
   const previewOnly=item?.credit==='SmolBattle'||['F140143','F140204'].includes(r.id)
-  const scanFromAlbum = !item || previewOnly ? albumPicture(choices) : null
-  const variants=choices.length>(scanFromAlbum?1:0)?choices:[]
+  const scanFromAlbum = !item || previewOnly ? albumPicture(choices)||collectionPicture(localScans) : null
+  const allScans=[...choices,...localScans]
+  const variants=allScans.length>(scanFromAlbum?1:0)?allScans:[]
   const photoLink = scanFromAlbum || (!item ? null : isPast ? item.file : [safeLink(item.view),safeLink(item.thumb),safeLink(item.url),item.license||'',item.license_url ? safeLink(item.license_url) : '',item.credit||''])
   const arch = item && rgakfd.get(item.url)
   const bk=berlin.get(r.id)
@@ -372,6 +382,7 @@ for (const r of av) {
   const inventory=groups.get(r.id)
   if(r.id.startsWith('ARC-MUAR-5755-') && !inventory)throw new Error('Missing file '+r.id)
   let search = longerTitle||provenance(obj)
+  if(collection.length)search+=' Собрание Smolensk '+archiveIds.join(' ')
   if(wartime.length)search+=' Военный альбом Aml 10094095 Смоленский форум'
   if(album){
     if(!isPast || !ids.includes(album.pastvu) || album.year_reported!=='1888')
@@ -426,7 +437,7 @@ for (const r of av) {
       references.push(['museum-digital Deutschland',safeLink(bk.national_url),bk.inventory])
     }
   }
-  for(const alias of refs){
+  for(const alias of [...refs,...archiveIds]){
     const key=alias.toUpperCase()
     if(!/^[A-Z0-9._-]+$/.test(key)||Object.hasOwn(alternate,key)&&alternate[key]!==r.id)
       throw new Error('Review publication alias '+key)
@@ -434,7 +445,7 @@ for (const r of av) {
     if(alias!==key)alternate[alias]=r.id
   }
   const extra=[scan||null,refs,editions,search,credits,inventory||null,
-    bk?[bk.berlin_id,bk.inventory,bk.note]:null,album?.year_reported,wartime.map(v=>v.id),variants]
+    bk?[bk.berlin_id,bk.inventory,bk.note]:null,album?.year_reported,wartime.map(v=>v.id),variants,archiveIds]
   while(extra.length && (!extra.at(-1) || !extra.at(-1).length))extra.pop()
   output.push([r.id,origin,title,+r.year_from,+r.year_to,round(r.lat),round(r.lon),
     r.azimuth === '' ? null : +r.azimuth, r.location_class || 'P',
@@ -470,6 +481,7 @@ async function asset(key, value) {
   assets[key] = name
 }
 await asset('album',aml.json)
+await asset('archive',archiveIndex.json)
 await asset('atlas',atlas)
 await asset('details',notes)
 for (const k of ['city','houses']) await asset(k,await utf('data/'+k+'.json'))
@@ -500,19 +512,29 @@ const html = (await utf('src/index.html')).replace('__APP__',appName).replace('_
    .replaceAll('__HOUSES__',assets.houses)
 await writeFile('dist/index.html',html)
 await copyFile('src/emblem.svg','dist/emblem.svg')
-const albumBundle=await build({entryPoints:['src/album.js'],target:['es2020'],bundle:true,format:'esm',
-  write:false,minify:true,define:{__ALBUM__:JSON.stringify(assets.album)}})
-const albumCode=albumBundle.outputFiles[0].contents
-const albumName='album-'+sha(albumCode)+'.js'
-await writeFile('dist/'+albumName,albumCode)
-const gallery=(await utf('src/album.html')).replace('__APP__',albumName).replace('__CSS__',cssName).replace('__ALBUM__',assets.album)
-await writeFile('dist/album.html',gallery)
-const release = sha(html+gallery)
+const template=await utf('src/album.html')
+const galleryBundles=[]
+let pages=''
+for(const key of ['album','archive']){
+  const archive=key==='archive'
+  const result=await build({entryPoints:['src/album.js'],target:['es2020'],bundle:true,format:'esm',
+    write:false,minify:true,define:{__ALBUM__:JSON.stringify(assets[key]),__ARCHIVE__:String(archive)}})
+  const code=result.outputFiles[0].contents
+  const name=key+'-'+sha(code)+'.js'
+  galleryBundles.push(name)
+  await writeFile('dist/'+name,code)
+  const gallery=template.replace('__APP__',name).replace('__CSS__',cssName).replace('__ALBUM__',assets[key])
+    .replace(/<!-- (album|archive) -->([\s\S]*?)<!-- end -->/g,(_,section,content)=>section===key?content:'')
+    .replace('href="'+key+'.html"','aria-current="page" href="'+key+'.html"')
+  await writeFile('dist/'+key+'.html',gallery)
+  pages+=gallery
+}
+const release=sha(html+pages)
 await writeFile('dist/version.json',JSON.stringify({release,...summary,assets})+'\n')
 // Remove only obsolete bundles emitted by this build tool.
 for (const f of await readdir('dist')) {
-  if (/^(?:app|style|atlas|album|details|city|houses)-[a-f0-9]{12}\.(js|css|json)$/.test(f) &&
-      ![...Object.values(assets),appName,cssName,albumName].includes(f))
+  if (/^(?:app|style|atlas|album|archive|details|city|houses)-[a-f0-9]{12}\.(js|css|json)$/.test(f) &&
+      ![...Object.values(assets),appName,cssName,...galleryBundles].includes(f))
     await (await import('node:fs/promises')).unlink('dist/'+f)
 }
 console.log({release,...summary})

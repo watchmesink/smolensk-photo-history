@@ -1,3 +1,4 @@
+import {archivePage} from './archive-model.js'
 import {linkTo, books, date, prettySource, nearby, meters, direction, count} from './model.js'
 import {icon} from './icons.js'
 import {label,part} from './album-model.js'
@@ -103,6 +104,7 @@ export function panel(p,rows,meta,stack) {
   const xii=p.shelf.some(v=>v.includes('гми спб инв xii '))?
       '<p class="bookLine"><a href="?q=XII&amp;view=gallery">ГМИ Санкт-Петербурга · раздел XII</a></p>':''
   const seriesLine=xii+[...series].filter(v=>rows.some(r=>r.id!==p.id&&(r.locator.startsWith(v+'/')||r.credits.some(c=>c[2].startsWith(v+'/'))))).map(v=>'<p class="bookLine"><a href="?q='+encodeURIComponent(v)+'&amp;view=gallery">Открыть серию · '+esc(v)+'</a></p>').join('')
+  const collectionLine=p.archiveIds?.length?'<p class="bookLine">Собрание Smolensk · '+p.archiveIds.map(id=>'<a href="'+archivePage(id)+'">'+id+'</a>').join(' · ')+'</p>':''
   const wartimeLine=p.wartime?.length?'<p class="bookLine">Альбом Aml · '+p.wartime.map(id=>'<a href="'+part(id)+'">'+label(id)+'</a>').join(' · ')+'</p>':''
   const albumLine=p.album?'<p class="bookLine">По описанию PastVu · <a href="?q='+encodeURIComponent('РНБ '+p.album)+'&amp;view=gallery">Подарочный альбом '+esc(p.album)+' года</a></p>':''
   const bookLine=p.editions.map(k=>'<p class="bookLine">В источниках PastVu · <a href="?book='+k+'&amp;view=gallery">«'+esc(books[k][0])+'», '+books[k][2]+'</a></p>').join('')
@@ -112,7 +114,7 @@ export function panel(p,rows,meta,stack) {
     neighbors.map(([r,d])=>smallCard(r,'nearCard',meters(d))).join('')+'</div></section>':''
   return stub+top+preview(p)+'<div class="description">'+
     '<div class="date">'+date(p)+'</div><h1>'+esc(p.title)+'</h1>'+by+
-    facts(p)+source+wartimeLine+info+bookLine+albumLine+berlinLine+museumLine+fileLine+seriesLine+credit(p)+uncertain+
+    facts(p)+source+wartimeLine+collectionLine+info+bookLine+albumLine+berlinLine+museumLine+fileLine+seriesLine+credit(p)+uncertain+
     '<div id="moreInfo">'+moreInfo(p,meta)+'</div>'+ more +
     '<div id="allNear" hidden></div></div>'
 }

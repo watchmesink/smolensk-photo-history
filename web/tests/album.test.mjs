@@ -110,11 +110,13 @@ test('The map opens the wider print and offers details and negatives for the sam
   for(const p of rows){
     const choices=viewerPrints(p)
     if(!choices.length)continue
+    const albumOptions=choices.filter(v=>index.byId.has(v.id))
+    if(!albumOptions.length)continue
     switches++
     assert.ok(choices.length>1)
     assert.equal(p.origin,'a')
     assert.deepEqual(choices[0].picture,p.picture)
-    for(const {id,picture} of choices)if(id){
+    for(const {id,picture} of albumOptions){
       const other=index.byId.get(id)
       assert.equal(other.link,'publication')
       assert.equal(other.point,p.id)

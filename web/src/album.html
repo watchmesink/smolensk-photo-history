@@ -4,11 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
+<!-- album -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://smolensk-aml-production.up.railway.app; object-src 'none'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Смоленск в 1941–1945 годах · Альбом Aml</title>
   <meta name="description" content="Альбом Aml со Смоленского форума. Смотрите файлы в исходном размере и находите знакомые места на карте.">
   <meta property="og:title" content="Смоленск в 1941–1945 годах · Альбом Aml">
   <meta property="og:image" content="https://smolensk-aml-production.up.railway.app/original/A0002.jpg">
+<!-- end --><!-- archive -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://smolensk-archive-production.up.railway.app; object-src 'none'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Смоленск · Мосты, улицы и военная техника</title>
+  <meta name="description" content="Архивные снимки Смоленска. Сопоставьте виды городских улиц и мостов, найдите другие отпечатки и откройте место на карте.">
+  <meta property="og:title" content="Смоленск · Мосты, улицы и военная техника">
+  <meta property="og:image" content="https://smolensk-archive-production.up.railway.app/full/B06-002.jpg">
+<!-- end -->
   <link rel="icon" href="emblem.svg">
   <link rel="stylesheet" href="__CSS__">
   <link rel="preload" href="__ALBUM__" as="fetch" crossorigin>
@@ -25,26 +33,44 @@
     <nav id="viewSwitch" aria-label="Вид фотоатласа">
       <a class="plain albumLink" href="./" data-icon="map" data-size="18" aria-label="Карта"><span>Карта</span></a>
       <a class="plain albumLink" href="./?view=gallery" data-icon="grid" data-size="18" aria-label="Галерея"><span>Галерея</span></a>
-      <a class="plain albumLink" href="album.html" data-icon="book" data-size="18" aria-current="page" aria-label="Альбом Aml"><span>Альбом Aml</span></a>
+      <a class="plain albumLink" href="album.html" data-icon="book" data-size="18" aria-label="Альбом Aml"><span>Альбом Aml</span></a>
+      <a class="plain albumLink" href="archive.html" data-icon="layers" data-size="18" aria-label="Собрание Smolensk" title="Собрание Smolensk"><span>Архив</span></a>
     </nav>
     <button id="aboutButton" class="plain" data-icon="info" data-size="22" aria-label="Об альбоме"></button>
   </header>
   <main id="collection">
     <section class="albumIntro">
       <div>
+<!-- album -->
         <a href="https://forum.smolensk.ws/viewtopic.php?p=10094095#p10094095" target="_blank" rel="noopener noreferrer" class="imprint" data-icon="book" data-size="16">Альбом Aml · Смоленский форум</a>
         <h1>Смоленск в 1941–1945 годах</h1>
+<!-- end --><!-- archive -->
+        <a href="https://github.com/watchmesink/smolensk-photo-history/tree/main/base/methods/smolensk-collection" target="_blank" rel="noopener noreferrer" class="imprint" data-icon="layers" data-size="16">Собрание Smolensk</a>
+        <h1>Мосты, улицы и военная техника</h1>
+<!-- end -->
         <p id="albumSummary" aria-live="polite">Загружаем опись альбома…</p>
         <noscript>Для поиска и просмотра альбома нужен JavaScript.</noscript>
       </div>
+<!-- album -->
       <a href="./?q=Военный+альбом+Aml" class="action" data-icon="map" data-size="18">Альбом на карте</a>
+<!-- end --><!-- archive -->
+      <a href="./?q=Собрание+Smolensk" class="action" data-icon="map" data-size="18">Собрание на карте</a>
+<!-- end -->
     </section>
+<!-- archive -->
+    <div class="archiveTools"><label for="section">Папка</label><select id="section" aria-label="Папка собрания"></select><button class="subtle" data-reset>Сбросить всё</button></div>
+<!-- end -->
     <div class="albumBar"><nav id="categories" aria-label="Раздел альбома"></nav><span id="showing" role="status"></span></div>
     <section id="albumGrid" aria-label="Снимки и листы"></section>
     <nav id="pages" aria-label="Страницы альбома"></nav>
-    <footer><span>Нумерация по описи альбома Aml</span><button class="subtle" data-info>Об источнике и правах</button></footer>
+    <footer><span><!-- album -->
+Нумерация по описи альбома Aml
+<!-- end --><!-- archive -->
+Коды по описи собрания Smolensk
+<!-- end --></span><button class="subtle" data-info>Об источнике и правах</button></footer>
   </main>
   <dialog id="albumInfo" aria-labelledby="infoTitle">
+<!-- album -->
     <div><h2 id="infoTitle">Альбом Aml</h2><button class="plain" data-icon="close" data-dismiss aria-label="Закрыть"></button></div>
     <p>Подборку «Фото Смоленска 1941–1945» собрал участник <a href="https://forum.smolensk.ws/viewtopic.php?p=10094095#p10094095" target="_blank" rel="noopener">Смоленского форума Aml</a>. Номера файлов закреплены по порядку в описи. Среди фотографий есть повторные публикации, рисунки, кадры кинохроники и виды за пределами Смоленска. Встречаются тяжёлые сцены военного времени.</p>
     <p>Чтобы увидеть снимки с составного листа по отдельности, выберите «Фрагменты». Если удалось установить место хотя бы на одном кадре, у листа есть отметка о привязке.</p>
@@ -52,6 +78,15 @@
     <p>Раздел «Копии и детали» связывает отпечатки одного кадра, включая зеркальные копии и вырезанные фрагменты. В карточке нажмите «Ещё версии» рядом с размерами файла, чтобы выбрать другой вариант.</p>
     <p>В проекте хранятся копии файлов из этой подборки. Три публикации доступны только по описанию. Права сохраняются за правообладателями. Для повторного использования уточните условия у источника.</p>
     <a class="subtle" href="https://github.com/watchmesink/smolensk-photo-history/tree/main/base/methods/aml-1941" target="_blank" rel="noopener">Опись и методика на GitHub</a>
+<!-- end --><!-- archive -->
+    <div><h2 id="infoTitle">Собрание Smolensk</h2><button class="plain" data-icon="close" data-dismiss aria-label="Закрыть"></button></div>
+    <p>В описи 57 папок из подборки Smolensk. В ней есть фотографии мостов через Днепр, городские виды и снимки военной техники. Встречаются тяжёлые сцены военного времени.</p>
+    <p>Каждый файл получил свой код. У одного кадра бывает несколько отпечатков, а на одном листе может быть сразу несколько фотографий. Раздел «Копии и детали» помогает найти другие варианты изображения.</p>
+    <p>Папки отражают группировку составителя. На карту ведут проверенные привязки. В разделе «Ищем место» можно найти снимки, которым ещё нужна проверка. Виды за пределами города и вспомогательные материалы сохранены для сравнения.</p>
+    <p>Поиск работает по коду, названию файла, месту и номеру связанного кадра в альбоме Aml. На карте можно посмотреть датировку, направление съёмки и другие источники.</p>
+    <p>Часть материалов доступна только по описанию, в том числе файлы с особыми условиями публикации. Права сохраняются за правообладателями. Условия дальнейшего использования уточняйте у источника.</p>
+    <a class="subtle" href="https://github.com/watchmesink/smolensk-photo-history/tree/main/base/methods/smolensk-collection" target="_blank" rel="noopener">Опись и методика на GitHub</a>
+<!-- end -->
   </dialog>
   <dialog id="enlarge" aria-label="Просмотр файла">
     <div class="albumViewer">

@@ -41,7 +41,7 @@ test('A direct source reference is available for every mapped PastVu group, with
     if(p.picture){
       for(const size of ['thumb','view','full']){
         const u=new URL(linkTo(p,size))
-        assert.ok(['img.pastvu.com','upload.wikimedia.org','photo.rgakfd.ru','smolbattle.ru','img-fotki.yandex.ru','sobory.ru','sgus.ru','www.smolensk-museum.ru','railwayz.info','www.freundeskreis-hagen-smolensk.de','www.foto.karta.org.pl','waralbum.ru','www.frontmedal.com','transphoto.org','archive-n.admin-smolensk.ru','static.tildacdn.pub','static.tildacdn.info','smolensk-aml-production.up.railway.app'].includes(u.hostname))
+        assert.ok(['img.pastvu.com','upload.wikimedia.org','photo.rgakfd.ru','smolbattle.ru','img-fotki.yandex.ru','sobory.ru','sgus.ru','www.smolensk-museum.ru','railwayz.info','www.freundeskreis-hagen-smolensk.de','www.foto.karta.org.pl','waralbum.ru','www.frontmedal.com','transphoto.org','archive-n.admin-smolensk.ru','static.tildacdn.pub','static.tildacdn.info','smolensk-aml-production.up.railway.app','smolensk-archive-production.up.railway.app'].includes(u.hostname))
       }
     }
   }

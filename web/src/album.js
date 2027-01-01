@@ -1,4 +1,5 @@
-import {asset,forum,label,number,indexAlbum,filters,selected} from './album-model.js'
+import {asset as amlAsset,forum,label as amlLabel,indexAlbum,filters as amlFilters,selected as amlSelected,part} from './album-model.js'
+import {archiveAsset,archiveFilters,archiveKinds,archiveSelected,archivePage,inventory,indexArchive} from './archive-model.js'
 import {hydrateIcons,icon} from './icons.js'
 import {esc,external,button} from './cards.js'
 import {fmt,word} from './model.js'
@@ -6,16 +7,40 @@ import {load} from './load.js'
 
 const el=id=>document.getElementById(id)
 const query=el('query'),viewer=el('enlarge'),info=el('albumInfo'),area=el('mediaArea')
+const archive=__ARCHIVE__
+const section=el('section')
+const pageName=archive?'archive.html':'album.html'
+const filters=archive?archiveFilters:amlFilters
+const label=archive?id=>id:amlLabel
+const asset=archive?(id,small)=>archiveAsset(catalog.byId.get(id)?.filename,small):amlAsset
+const linkedCollection=p=>p.archive?.length?
+  '<p class="archiveMeta">Собрание Smolensk · '+p.archive.map(k=>'<a href="'+archivePage(k)+'">'+k+'</a>').join(' · ')+'</p>':''
+function description(p){
+  if(!archive)return linkedCollection(p)
+  const aml=p.aml?'<p class="archiveMeta"><a href="'+part(p.aml)+'">Альбом Aml · '+amlLabel(p.aml)+'</a></p>':''
+  const folder='archive.html?folder='+p.code
+  return '<p class="archiveMeta"><a href="'+folder+'">'+esc(p.folder)+'</a></p>'+
+    (p.note?'<p>'+esc(p.note)+'</p>':'')+aml+
+    (p.credit?'<p>'+esc(p.credit)+'</p>':'')+
+    '<p class="archiveMeta">Файл · '+esc(p.original)+'</p>'
+}
+function notice(p){
+  if(!archive)return 'Для публикации этого файла нужно отдельное разрешение. В описи сохранены номер и описание.'
+  if(p.id==='T04-024')return 'В исходном собрании для этого файла отключено скачивание.'
+  if(p.kind==='restricted')return 'Для этого снимка сохранена только запись об источнике и авторстве.'
+  return 'Вспомогательный материал. В описи сохранены номер и название.'
+}
 const baseTitle=document.title
 const size=48
 let catalog,rows,view='all',page=1,current,zoom=1,slideStart,feedbackTimer
 const frameTitle=n=>fmt(n)+' '+word(n,'кадр','кадра','кадров')
-const kind={photo:'Фотография',sheet:'Составной лист',film:'Кадр кинохроники',art:'Иллюстрация',outside:'За пределами города'}
+const kind={...archiveKinds,photo:'Фотография',sheet:'Составной лист',film:'Кадр кинохроники',art:'Иллюстрация',outside:'За пределами города'}
 const hint=p=>!p.available?'Только описание':p.children.length?frameTitle(p.children.length):
-  p.kind!=='photo'?kind[p.kind]:p.mapped?'На карте':'Без места'
+  p.status==='context'&&p.kind==='photo'?'Для сравнения':p.kind!=='photo'?kind[p.kind]:p.mapped?'На карте':'Без места'
 const heading=p=>p.children.length?'Составной лист · '+frameTitle(p.children.length):p.title
-function url(id='',q=query.value,mode=view,n=page){
-  const u=new URL('album.html',location.href)
+function url(id='',q=query.value,mode=view,n=page,folder=section?.value){
+  const u=new URL(pageName,location.href)
+  if(folder)u.searchParams.set('folder',folder)
   if(q.trim())u.searchParams.set('q',q.trim())
   if(mode!=='all')u.searchParams.set('show',mode)
   if(n>1)u.searchParams.set('page',String(n))
@@ -50,7 +75,7 @@ function pager(total){
   return result+button('Дальше','right','data-page="'+(page+1)+'"','plain',page===total?'disabled':'')
 }
 function refresh(changeUrl=false,move=false){
-  rows=selected(catalog,view,query.value)
+  rows=archive?archiveSelected(catalog,view,query.value,section.value):amlSelected(catalog,view,query.value)
   const total=Math.ceil(rows.length/size)
   page=Math.max(1,Math.min(total,page))
   el('clear').hidden=!query.value
@@ -81,9 +106,9 @@ function showZoom(n,at){
 function printList(p){
   if(!p.prints.length)return ''
   return '<section class="printList"><h3>Другие версии кадра</h3>'+
-    p.prints.map(([id,crop,flipped,inverse])=>{
+    p.prints.map(([id,crop,flipped,inverse,exact])=>{
       const next=catalog.byId.get(id)
-      const type=inverse?(next.title.startsWith('Негатив')?'Негатив':'Позитив'):flipped?'Зеркальная копия':crop>0?'Деталь':crop<0?'Общий вид':'Другой отпечаток'
+      const type=exact?'Точная копия':inverse?(next.title.startsWith('Негатив')?'Негатив':'Позитив'):flipped?'Зеркальная копия':crop>0?'Деталь':crop<0?'Общий вид':'Другой отпечаток'
       return '<a data-select="'+id+'" href="'+esc(url(id))+'">'+thumb(next)+
         '<span>'+label(id)+' · '+type+'<small>'+next.w+' × '+next.h+'</small></span>'+icon('right',16)+'</a>'
     }).join('')+'</section>'
@@ -91,7 +116,7 @@ function printList(p){
 function renderPhoto(p){
   const parent=catalog.byId.get(p.file)
   const pos=position()
-  el('sequence').textContent='Альбом Aml  ·  '+label(p.id)
+  el('sequence').textContent=(archive?'Собрание Smolensk':'Альбом Aml')+'  ·  '+label(p.id)
   document.title=label(p.id)+' · '+heading(p)+' · Смоленск'
   el('zoom').hidden=!p.available
   viewer.querySelectorAll('[data-turn]').forEach(a=>a.disabled=pos.list.length<2)
@@ -99,13 +124,13 @@ function renderPhoto(p){
   area.style.setProperty('--nativeWidth',(p.w||0)+'px')
   area.innerHTML=p.available?
     '<img src="'+asset(p.id)+'" alt="'+esc(p.title)+'" fetchpriority="high" decoding="async" draggable="false">':
-    '<div class="textOnly">'+icon('book',32)+'<p>Для публикации этого файла нужно отдельное разрешение. В описи сохранены номер и описание.</p></div>'
+    '<div class="textOnly">'+icon('book',32)+'<p>'+notice(p)+'</p></div>'
   zoom=1
   if(p.available)showZoom(1)
   const urlset=p.pv?p.pv.split(' ').map(id=>external('https://pastvu.com/p/'+id.slice(1),'PastVu '+id.slice(1)+' '+icon('out',12))).join(' · '):''
   const where=p.point?'<a class="action" href="./?id='+p.point+'">'+icon('map',18)+(p.link==='related'?'Сравнить на карте':'Открыть на карте')+'</a>':
     p.children.length?'<p>Выберите отдельный фрагмент на листе.</p>':
-    p.kind==='photo'?'<p>Место съёмки пока не установлено.</p>':''
+    p.kind==='photo'&&p.status!=='context'?'<p>Место съёмки пока не установлено.</p>':''
   const cross=p.link==='related'?'<p>Для сравнения показан тот же объект или участок. Совпадение кадра не установлено.</p>':''
   const sizeInfo=p.available?p.w+' × '+p.h+' · '+fmt(Math.round(p.size/1024))+' КБ':'Только описание'
   const alternatives=p.prints.length?' <button class="morePrints" data-prints>Ещё '+p.prints.length+' '+word(p.prints.length,'версия','версии','версий')+'</button>':''
@@ -114,10 +139,10 @@ function renderPhoto(p){
     '<h2>'+esc(heading(p))+'</h2>'+
     (p.place?'<p>'+esc(p.place)+'</p>':'')+
     '<p class="albumFacts">'+sizeInfo+alternatives+'</p>'+where+cross+
-    (p.available?external(asset(p.id),(p.file===p.id?'Исходный файл':'Открыть фрагмент')+' '+icon('out',15),'fileLink'):'')+
+    (p.available?external(asset(p.id),(p.id==='T07-014'?'Полный размер · PNG':p.file===p.id?'Исходный файл':'Открыть фрагмент')+' '+icon('out',15),'fileLink'):'')+
     (urlset?'<p>'+urlset+'</p>':'')+
-    printList(p)+
-    '<p class="albumSource">'+external(forum,'Источник · Aml на Смоленском форуме')+'</p>'
+    description(p)+printList(p)+
+    '<p class="albumSource">'+(archive?external(inventory,'Опись собрания Smolensk'):external(forum,'Источник · Aml на Смоленском форуме'))+'</p>'
   const family=parent.children.length?[parent,...parent.children]:[]
   const strip=el('filmstrip')
   strip.innerHTML=family.map(c=>'<button data-select="'+c.id+'" title="'+esc(heading(c))+'"'+(p===c?' aria-current="true"':'')+'>'+
@@ -160,7 +185,8 @@ function sync(){
   query.value=(params.get('q')||'').slice(0,100)
   view=Object.hasOwn(filters,params.get('show'))?params.get('show'):'all'
   const p=catalog.byId.get(params.get('id'))
-  page=parseInt(params.get('page'),10)||(p&&!query.value&&view==='all'?Math.ceil(number(p.id)/size):1)
+  if(section)section.value=Object.hasOwn(catalog.sections,params.get('folder'))?params.get('folder'):''
+  page=parseInt(params.get('page'),10)||(p&&!query.value&&view==='all'?Math.ceil((catalog.files.indexOf(catalog.byId.get(p.file))+1)/size):1)
   refresh()
   if(p)open(p,false)
   else{
@@ -175,7 +201,7 @@ function events(){
   el('clear').onclick=()=>{query.value='';query.oninput();query.focus()}
   el('aboutButton').onclick=()=>info.showModal()
   el('copy').onclick=async()=>{
-    const link=url(current.id,'','all',1).href
+    const link=url(current.id,'','all',1,'').href
     try{await navigator.clipboard.writeText(link);message('Ссылка скопирована')}
     catch{message(link)}
   }
@@ -207,7 +233,7 @@ function events(){
     if(a.turn)turn(Number(a.turn))
     if(a.page){page=+a.page;refresh(true,true)}
     if(a.category){view=a.category;page=1;refresh(true,true)}
-    if('reset'in a){view='all';query.value='';page=1;refresh(true,true)}
+    if('reset'in a){if(section)section.value='';view='all';query.value='';page=1;refresh(true,true)}
     if('info'in a)info.showModal()
     if('dismiss'in a)info.close()
   })
@@ -217,7 +243,8 @@ function events(){
       if(['ArrowRight','ArrowLeft'].includes(e.key)&&zoom===1){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}
       return
     }
-    if(e.target===query){if(e.key==='Enter'&&rows.length===1)open(rows[0]);return}
+    if(e.target===section)return
+    if(e.target===query){if(e.key==='Enter'&&rows.length===1){e.preventDefault();open(rows[0])}return}
     if(e.key==='/'){e.preventDefault();query.focus()}
   })
   document.addEventListener('error',e=>{
@@ -228,15 +255,24 @@ function events(){
     }else if(e.target.closest('.albumThumb'))e.target.outerHTML=icon('image',22)
   },true)
 }
+function folders(){
+  if(!section)return
+  section.innerHTML='<option value="">Все папки</option>'+Object.entries(catalog.sections)
+    .map(([id,[,folder,count]])=>'<option value="'+id+'">'+id+' · '+esc(folder)+' ('+count+')</option>').join('')
+  section.onchange=()=>{view='all';page=1;refresh(true,true)}
+}
 async function start(){
   hydrateIcons()
-  catalog=indexAlbum(await load(__ALBUM__))
+  catalog=(archive?indexArchive:indexAlbum)(await load(__ALBUM__))
+  folders()
   const files=catalog.files,frames=catalog.all.length-files.length
-  el('albumSummary').textContent=fmt(files.length)+' файлов · '+fmt(files.filter(p=>p.mapped).length)+' с привязкой к карте · '+frames+' '+word(frames,'фрагмент','фрагмента','фрагментов')+' на '+files.filter(p=>p.children.length).length+' листах'
+  el('albumSummary').textContent=archive?
+    fmt(files.length)+' записей · '+fmt(files.filter(p=>p.available).length)+' с изображением · '+fmt(files.filter(p=>p.mapped).length)+' с привязкой к карте':
+    fmt(files.length)+' файлов · '+fmt(files.filter(p=>p.mapped).length)+' с привязкой к карте · '+frames+' '+word(frames,'фрагмент','фрагмента','фрагментов')+' на '+files.filter(p=>p.children.length).length+' листах'
   events()
   sync()
 }
 start().catch(e=>{
   console.error(e)
-  el('albumSummary').innerHTML='Не удалось загрузить опись. <a href="album.html">Повторить</a>'
+  el('albumSummary').innerHTML='Не удалось загрузить опись. <a href="'+pageName+'">Повторить</a>'
 })
