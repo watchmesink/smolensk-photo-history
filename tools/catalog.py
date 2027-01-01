@@ -162,9 +162,15 @@ def museum_items(query):
     q = re.sub(r"^(?:(?:гцмсир|gtsmsir)(?:\s+(?:гик|gik))?|гим|gim)\s+(?=\d)", "", q)
     q = re.sub(r"^(?:дмц\s*кп|dmts\s*kp)\s*[-– ]\s*(?=\d)", "", q)
     q = re.sub(r"^(?:гми спб|gmi spb)\s+(?=(?:363242|312500)(?:\s*/|$))", "", q)
+    q = re.sub(r"^(?:ммг\s*к|mmg\s*k|ромк\s*кп|romk\s*kp|кхим|kkhim|вкм|vkm|гиммз\s*кп|gimmz\s*kp)\s*[-– ]\s*(?=\d)", "", q)
+    # Torzhok and Maloyaroslavets assign a separate inventory number to each card.
+    q = re.sub(r"^(?:ммкп|mmkp)(?=\s|[-–/]|$)", "MMKP", q)
+    q = re.sub(r"^(?:виэм(?:\s*кп)?|viem(?:\s*kp)?)(?=\s|[-–/]|$)", "VIEM", q)
     # St Petersburg registers each print separately. XII is the inventory section.
     q = re.sub(r"^(?:(?:гми спб|gmi spb)\s+(?:инв\.\s*№\s*[-–]?\s*)?)?xii(?=\s*[-–/]|$)", "XII", q)
     code = re.fullmatch(r"(XII)(?:\s*[-–/]\s*(\d+)(?:\s*[-–]\s*(\d+))?\s*ф?)?", q)
+    if not code:
+        code = re.fullmatch(r"(MMKP|VIEM)(?:\s*[-–/ ]\s*(\d+)(?:\s*[-–]\s*(\d+))?)?", q)
     if not code:
         code = re.fullmatch(r"(\d+)(?:\s*/\s*(\d+[а-я]?)(?:\s*[-–]\s*(\d+[а-я]?|[а-я]))?)?", q)
     rows = read_csv("museum-index.csv")

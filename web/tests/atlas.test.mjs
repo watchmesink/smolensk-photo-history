@@ -76,6 +76,17 @@ test('Sites based on descriptions remain distinct from additions',()=>{
   assert.equal(p.grade,'C')
   assert.equal(p.origin,'m')
 })
+test('Gagarin cards use separate museum descriptions and retain both issue years',()=>{
+  const series=byQuery('ММГ К-3416')
+  assert.equal(series.length,7)
+  assert.ok(series.every(p=>p.origin==='m'&&p.grade==='C'&&p.deg===null))
+  assert.equal(new Set(series.map(p=>p.title)).size,7)
+  assert.equal(points.get('GK15754959').title,'Центральная сберегательная касса')
+  assert.equal(points.get('GK15755011').from,1959)
+  assert.equal(series.filter(p=>p.from===1958).length,6)
+  assert.equal(points.has('GK15755000'),false)
+  for(const id of ['22845705','22845010','9313931'])assert.equal(points.has('GK'+id),false)
+})
 test('Two archival items share a gallery page but keep separate pictures and site pins',()=>{
   const selected=filter(rows,{...initial(),source:'r'})
   const first=points.get('ARC-GANISO-IND01'), second=points.get('ARC-GANISO-IND02')

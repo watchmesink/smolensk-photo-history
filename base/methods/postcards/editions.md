@@ -18,6 +18,8 @@ The [occupation register](README.md) compares public reproductions with individu
 
 ## Color postcard editions
 
+The [Gagarin museum set](other-sections.md) provides eight further subjects, including a hotel card dated 1959. Its descriptions preserve the subject names omitted in the short titles.
+
 [editions.csv](editions.csv) aligns **85 museum objects** under 17 subject labels, including an unresolved label for a monument to the heroes of 1812. The numbers are item suffixes within СОМ 14948. The links are possible comparisons. For a lookup run `python3 tools/catalog.py --series 14948/190-225`.
 
 | Museum year | Objects | What repeats |

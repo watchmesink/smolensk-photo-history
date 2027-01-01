@@ -11,6 +11,18 @@ LABEL = "State Catalog of the Museum Fund, Russia · metadata only"
 def entries(raw, known, additions):
     """Reuse the museum register and reject stale links and known duplicate records."""
     register = {r["catalog_id"]: r for r in read_csv("museum-index.csv")}
+    # The Gagarin museum gives all eight cards the same title. Its separate
+    # description field names the subject. Preserve the title in museum-index.csv.
+    labels = {}
+    for card in read_csv("methods/postcards/gagarin.csv"):
+        key = card["catalog_id"]
+        obj = register.get(key)
+        need(key not in labels and obj and obj["series"] == "3416" and
+             obj["item"] == card["item"] and card["subject_original"].strip(),
+             "Review the Gagarin postcard subject " + key)
+        labels[key] = card["subject_original"].strip().rstrip(".")
+    need(set(labels) == {k for k, obj in register.items() if obj["series"] == "3416"},
+         "Missing Gagarin museum description")
     blocked = {r["catalog_id"] for r in read_csv("museum-matches.csv")}
     blocked.update(r["catalog_id"] for r in read_csv("museum-citations.csv")
                    if r["relation"] in {"source", "original", "reprint", "album", "attribution"})
@@ -58,7 +70,8 @@ def entries(raw, known, additions):
             link(address)
         controls = list(dict.fromkeys([known[c] for c in refs] + geo))
         view = r["view"]
-        yield dict(id="GK" + code, title=item["title_original"], year_from=start, year_to=end,
+        heading = labels.get(code, item["title_original"])
+        yield dict(id="GK" + code, title=heading, year_from=start, year_to=end,
                    dating=item["date_original"], url=url, locator=item["inventory"], place=item["place"],
                    lat=lat, lon=lon, azimuth=angle, location_class=grade,
                    pin_type="scene" if grade == "C" else "camera", radius_m=None,
