@@ -2,7 +2,7 @@
 export const MIN = 1850, MAX = 1979
 export const startId = 'P1102867'
 export const periods = [[MIN,MAX,'Все годы'],[MIN,1940,'До войны'],[1941,1945,'1941–1945'],[1946,MAX,'После войны']]
-export const origins = {p:'PastVu',a:'Сверх PastVu',m:'Музейные описания'}
+export const origins = {p:'PastVu',a:'Сверх PastVu',m:'Музейные описания',r:'Архивные описания'}
 export const initial = () => ({start:MIN,end:MAX,source:'',onlyImage:false,onlyDir:false,q:''})
 export const fmt = n => new Intl.NumberFormat('ru-RU',{useGrouping:'always'}).format(n)
 export const date = p => p.from===p.to ? String(p.from) : p.from+'–'+p.to

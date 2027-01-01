@@ -118,3 +118,9 @@ The RMS error is 3.4 pixels. A ray through (524, 238) on the 1200 × 776 copy me
 - In [П-2969](https://photo.rgakfd.ru/photo/1209960) the portico stands uphill at left and the fence continues right. A light roof on a side road in the aerial view invites comparison. Its two chimneys and the orientation of its porch need a ground view. [П-2940](https://photo.rgakfd.ru/photo/1201306) shows a garage with a truck below houses at left. [П-2967](https://photo.rgakfd.ru/photo/1209952) has a dark opening on the left but lacks a matching truck, porch or continuous fence. Similar slopes do not establish one address.
 
 See [issue 40](https://github.com/watchmesink/smolensk-photo-history/issues/40) for the initial alternatives.
+
+## A portrait with a named square
+
+The [captioned print](https://ok.ru/smolenskgu/album/911293850904/834877019928) explicitly identifies Bazarnaya Square during the occupation. A [second copy](https://ok.ru/starysmole/album/55583830573081/863581804569) lacks the address. On the existing feature records, 126 of 166 mutual RootSIFT pairs agree with one similarity transform. The matched area covers 45.6% and 43.5% of the two prints, extending over the height of the image. At a 270 px long edge, the fit has scale 0.97, translation about (+7.8, −3.3) px and RMS residual 0.95 px. These two publications count once as O834877019928.
+
+[The street history](https://smolgazeta.ru/problem/5473-kolxoznaya-ploshhad-v-smolenske-ischeznet.html) distinguishes the two markets later incorporated into Kolkhoznaya Square. Compare the western part of the site in [PastVu 2695727](https://pastvu.com/p/2695727), [2695728](https://pastvu.com/p/2695728) and [2695731](https://pastvu.com/p/2695731). The portrait can be placed at the market. Its camera position and direction remain open.

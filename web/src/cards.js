@@ -23,7 +23,7 @@ function credit(p) {
 
 export function preview(p,large=false) {
   const attempt=!!(p.scan&&large&&!p.picture)
-  const msg=p.origin==='m'?'Описание из музейного каталога':'Снимок у источника'
+  const msg=p.origin==='r'?'Фотография в архиве':p.origin==='m'?'Описание из музейного каталога':'Снимок у источника'
   const link=external(p.url,(p.origin==='m'?'Открыть карточку':'Открыть источник')+icon('out',16),'toSource')
   const fallback='<div class="coverNote">'+icon(p.origin==='m'?'book':'image',32)+'<b>'+(attempt?'Госкаталог не ответил или ссылка изменилась':p.picture?'Источник не отдал изображение':msg)+'</b>'+
     (!p.picture && p.locator?'<span>'+esc(p.locator)+'</span>':'')+link+'</div>'
@@ -45,7 +45,7 @@ export function smallCard(p,mode='row',detail='') {
   const title=esc(p.title)
   return '<button class="card '+mode+'" data-photo="'+esc(p.id)+'" title="'+title+'" aria-label="'+esc(date(p)+' · '+p.title)+'">'+
     '<span class="cardPic">'+shot(p,'thumb')+
-    (!p.picture?'<span class="cardNotice">'+(p.origin==='m'?'Описание':'У источника')+'</span>':'')+'</span>'+
+    (!p.picture?'<span class="cardNotice">'+(['m','r'].includes(p.origin)?'Описание':'У источника')+'</span>':'')+'</span>'+
     '<span class="cardBody"><span class="cardDate">'+date(p)+(detail?'<small>'+esc(detail)+'</small>':'')+'</span>'+
     '<span class="cardTitle">'+title+'</span>'+(mode==='galleryCard'?'<span class="cardSource">'+esc(prettySource(p))+'</span>':'')+'</span></button>'
 }
@@ -79,7 +79,7 @@ export function panel(p,rows,meta,stack) {
   const pics=near.filter(([r])=>r.picture)
   const neighbors=pics.length>=3 ? pics.slice(0,3) : near.slice(0,3)
   const name=esc(prettySource(p))
-  const badge=p.origin==='m'?'По описанию музея':p.origin==='a'?'Сверх PastVu':'PastVu'
+  const badge=p.origin==='r'?'По архивной подписи':p.origin==='m'?'По описанию музея':p.origin==='a'?'Сверх PastVu':'PastVu'
   const by=p.author?'<div class="author">'+esc(p.author)+'</div>':''
   const info=(p.locator&&!p.picture || p.origin==='p')?'':'<p class="locator">'+esc(p.locator)+'</p>'
   const top='<div class="panelNav"><div class="shortSteps">'+
@@ -89,7 +89,7 @@ export function panel(p,rows,meta,stack) {
   const stub='<button class="mobileSummary" data-open-drawer>'+ '<span class="stubPic">'+shot(p,'thumb')+'</span>'+
     '<span><b>'+date(p)+'</b><strong>'+esc(p.title)+'</strong></span>'+icon('down',17)+'</button>'
   const source='<div class="sourceLine">'+external(p.url,name+icon('out',15),'sourceName')+ (p.origin==='p'?'':'<span>'+badge+'</span>')+'</div>'
-  const uncertain=p.origin==='m'?'<p class="notice">Место определено по музейной описи. Сверка на повторы ещё не завершена.</p>':''
+  const uncertain=['r','m'].includes(p.origin)?'<p class="notice">Место определено по '+(p.origin==='m'?'музейной описи':'архивной подписи')+'. Сверка на повторы ещё не завершена.</p>':''
   const more=neighbors.length?'<section class="near"><div class="nearTop"><h3>Снимки рядом</h3>'+
     (near.length>3?'<button class="subtle" data-near>Ещё '+icon('arrow',15)+'</button>':'')+'</div><div class="neighbors">'+
     neighbors.map(([r,d])=>smallCard(r,'nearCard',meters(d))).join('')+'</div></section>':''

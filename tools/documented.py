@@ -1,4 +1,5 @@
-"""Named photographs known through museum records. Keep comparison status explicit."""
+"""Museum and archive records waiting for a comparison of the prints."""
+import re
 from check import inside, link, need, read_csv, wording
 
 
@@ -67,3 +68,50 @@ def entries(raw, known, additions):
                    comparison="Museum description only. Visual match pending.",
                    issue=int(item["issue"]), owner=None, origin="documented", source=LABEL,
                    status="documented")
+
+
+ARCHIVE_FIELDS = ("id issue source source_original url locator title_original date_original "
+                  "year_from year_to view place place_original lat lon location_sources "
+                  "checked_pastvu evidence comparison").split()
+
+
+def archive_entries(raw, known, mapped):
+    """Scene pins identified from archive captions awaiting print comparison."""
+    seen_ids = {row["id"] for row in mapped}
+    published = {(row["url"], row["locator"]) for row in read_csv("publications.csv")}
+    published.update((row["url"], row.get("locator", "")) for row in mapped)
+    for row in raw:
+        need(set(row) == set(ARCHIVE_FIELDS), "Check the columns in archival-scenes.csv")
+        for value in row.values():
+            wording(value)
+        code, address, locator = row["id"], row["url"], row["locator"]
+        need(re.fullmatch(r"ARC-[A-Z0-9]+(?:-[A-Z0-9]+)+", code) and code not in seen_ids,
+             "Invalid or repeated archive ID " + code)
+        link(address)
+        need(address not in known.values() and (address, locator) not in published,
+             "Check for an existing publication of " + code)
+        seen_ids.add(code)
+        published.add((address, locator))
+        start, end = int(row["year_from"]), int(row["year_to"])
+        need(1800 <= start <= end <= 1979 and int(row["issue"]) > 0, "Review archive date or issue " + code)
+        lat, lon = float(row["lat"]), float(row["lon"])
+        need(inside(lon, lat), "Archive scene outside the city " + code)
+        view = row["view"]
+        need(view in {"aerial", "interior", "ground", "unknown"}, "Check archive view " + code)
+        refs = row["checked_pastvu"].split()
+        need(refs and len(refs) == len(set(refs)) and all(key in known for key in refs),
+             "Use distinct PastVu comparison IDs for " + code)
+        sites = row["location_sources"].split()
+        for url in sites:
+            link(url)
+        need(set(sites) - {address} - set(known.values()), "Missing independent location source for " + code)
+        controls = list(dict.fromkeys([known[key] for key in refs] + sites))
+        yield dict(id=code, title=row["title_original"], year_from=start, year_to=end,
+                   dating=row["date_original"], url=address, locator=locator, place=row["place"],
+                   lat=lat, lon=lon, azimuth=None, location_class="C", pin_type="scene", radius_m=None,
+                   radius_band_m=None, interior=None if view == "unknown" else view == "interior",
+                   aerial=None if view == "unknown" else view == "aerial",
+                   evidence=row["evidence"] + " " + row["comparison"], controls=controls,
+                   comparison="Archive description only. Visual match pending.",
+                   issue=int(row["issue"]), owner=None, origin="documented",
+                   source=row["source"] + " · metadata only", status="documented")

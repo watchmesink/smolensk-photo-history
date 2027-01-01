@@ -383,7 +383,7 @@ def main():
     parser.add_argument("--period", choices=("prewar", "wartime", "postwar", "mixed"),
                         help="before 1941, 1941–1945, 1946–1979, or crossing those periods")
     parser.add_argument("--source", choices=("all", "additional", "pastvu", "documented"),
-                        help="filter by source, including museum descriptions awaiting print comparison")
+                        help="filter by source, including museum and archive descriptions awaiting print comparison")
     status = parser.add_mutually_exclusive_group()
     status.add_argument("--placed", action="store_true", help="only PastVu cards first mapped by this project")
     status.add_argument("--pending", action="store_true", help="only unplaced cards or dates extending past 1979")

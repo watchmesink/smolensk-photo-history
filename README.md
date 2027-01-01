@@ -6,11 +6,11 @@ The [map and gallery](web/README.md) are in Russian. Filter by year, collection 
 
 Explore **Smolensk through 1979** on a single map layer combining [PastVu](https://pastvu.com/) with photographs from other collections. We prioritize prewar and World War II views and welcome photographs of reconstruction and everyday life through the 1970s. We keep links and metadata only.
 
-**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 6,673 map groups](base/atlas.csv) · [See additions](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
+**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 6,683 map groups](base/atlas.csv) · [See additions](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
 
-The [combined catalog](base/README.md#combined-map) has **6,868 mapped records in 6,673 groups** after grouping known copies. **6,092 groups have a bearing**. The [PastVu index](base/pastvu.csv) keeps every source page, including cards with missing coordinates or dates that may be too late. We mapped [32 originally unplaced PastVu cards](base/pastvu-placements.csv). These are included in the map and tracked separately from new photographs.
+The [combined catalog](base/README.md#combined-map) has **6,878 mapped records in 6,683 groups** after grouping known copies. **6,093 groups have a bearing**. The [PastVu index](base/pastvu.csv) keeps every source page, including cards with missing coordinates or dates that may be too late. We mapped [32 originally unplaced PastVu cards](base/pastvu-placements.csv). These are included in the map and tracked separately from new photographs.
 
-The map includes **136 mapped museum descriptions** with a separate [comparison record](base/documented.csv). These pins identify a place from an inventory entry. They remain outside the additional photograph totals until the prints can be compared.
+The map includes **136 mapped museum descriptions** in the [museum comparison table](base/documented.csv) and **2 archival descriptions** in the [archive table](base/archival-scenes.csv). These pins identify a place from a catalog record or a caption. They remain outside the additional photograph totals until the prints can be compared.
 
 Run `python3 tools/atlas.py` to create a **SQLite database**, a GeoJSON layer and CSV files in `dist/`. The [data guide](base/README.md#combined-map) explains how to inspect groups with conflicting pins or dates.
 
@@ -85,15 +85,15 @@ The street lookup searches the [1941 street index](base/streets-1941.csv) by old
 
 ## What is in the catalog?
 
-Our current estimate is **1,593 distinct exposures** with no identified PastVu match in the [seed catalog](base/photos.csv). The count may change when fuller prints surface, as the [freight yard comparison](base/methods/viaduct/#two-views-of-the-freight-yard) illustrates. Its [2,646 publication records](base/publications.csv) include reprints. One album page can also hold multiple exposures.
+Our current estimate is **1,601 distinct exposures** with no identified PastVu match in the [seed catalog](base/photos.csv). The count may change when fuller prints surface, as the [freight yard comparison](base/methods/viaduct/#two-views-of-the-freight-yard) illustrates. Its [2,659 publication records](base/publications.csv) include reprints. One album page can also hold multiple exposures.
 
 | Period | PastVu map records | Additional photographs |
 |---|---:|---:|
 | Through 1940 | 1,537 | 256 |
-| 1941–1945 | 1,577 | 1,137 |
-| 1946–1979 | 1,969 | 153 |
+| 1941–1945 | 1,577 | 1,143 |
+| 1946–1979 | 1,969 | 155 |
 | Spanning those periods | 24 | 47 |
-| **Total** | **5,107** | **1,593** |
+| **Total** | **5,107** | **1,601** |
 
 See [periods](base/periods.csv) and [decades](base/decades.csv) for the full breakdown. An uncertain date counts once. PastVu lists [5,160 mapped photographs](https://pastvu.com/ps?f=r!380_geo!1_s!5_t!1_y!1826!1979) whose dates overlap this range. The table excludes 53 records whose latest possible year is 1980 or later. We also check unplaced records for duplicates.
 

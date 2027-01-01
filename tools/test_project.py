@@ -32,7 +32,7 @@ class TestAtlas(unittest.TestCase):
         raw = read_csv("pastvu.csv")
         self.assertEqual(len(raw), 5238)
         self.assertEqual(set(raw[0]), set("cid title year_from year_to lat lon direction district url".split()))
-        self.assertEqual(len(self.by_id), len(self.seed) + len(raw) + len(read_csv("documented.csv")))
+        self.assertEqual(len(self.by_id), len(self.seed) + len(raw) + len(read_csv("documented.csv")) + len(read_csv("archival-scenes.csv")))
         statuses = Counter(p["status"] for p in self.rows)
         self.assertEqual(statuses["additional"], len(self.seed))
         self.assertEqual(statuses["mapped"], BASELINE)
@@ -71,10 +71,37 @@ class TestAtlas(unittest.TestCase):
             with self.assertRaises(ValueError):
                 list(atlas.documented.entries([dict(shifted[0], **change)], known, []))
 
+    def test_archival_scenes(self):
+        rows = read_csv("archival-scenes.csv")
+        keys = {p["id"] for p in rows}
+        self.assertEqual(len(keys), len(rows))
+        self.assertEqual(keys, {p["id"] for p in self.rows if p["origin"] == "documented"
+                                and not p["id"].startswith("GK")})
+        for row in rows:
+            key = row["id"]
+            self.assertEqual(self.by_group[key]["origin"], "documented")
+            self.assertEqual(self.by_id[key]["location_class"], "C")
+            self.assertEqual(self.by_id[key]["locator"], row["locator"])
+            self.assertIsNone(self.by_id[key]["azimuth"])
+            self.assertIsNone(self.by_id[key]["radius_band_m"])
+            self.assertIn("metadata only", self.by_id[key]["source"])
+        known = {"P" + p["cid"]: p["url"] for p in read_csv("pastvu.csv")}
+        for change in (dict(id="P1"), dict(url="file:///tmp/a"), dict(year_to="1980"), dict(lat="50"),
+                       dict(checked_pastvu="P0"), dict(view="film"), dict(issue="0"),
+                       dict(location_sources=rows[0]["url"]), dict(locator="")):
+            with self.assertRaises(ValueError):
+                list(atlas.documented.archive_entries([dict(rows[0], **change)], known, []))
+        with self.assertRaises(ValueError):
+            list(atlas.documented.archive_entries([rows[0], rows[0]], known, []))
+        with self.assertRaises(ValueError):
+            dup = dict(rows[0], id="ARC-ANOTHER-ITEM")
+            list(atlas.documented.archive_entries([rows[0], dup], known, []))
+
     def test_documented_records(self):
         rows = read_csv("documented.csv")
         keys = {"GK" + r["catalog_id"] for r in rows}
-        self.assertEqual(keys, {p["id"] for p in self.rows if p["origin"] == "documented"})
+        self.assertEqual(keys, {p["id"] for p in self.rows if p["origin"] == "documented"
+                                and p["id"].startswith("GK")})
         self.assertEqual(len(keys), len(rows))
         for key in keys:
             p = self.by_id[key]
@@ -343,7 +370,7 @@ class TestAtlas(unittest.TestCase):
         try:
             atlas.install(db, self.rows, self.groups, atlas.publications(self.rows, links))
             self.assertEqual(db.execute("SELECT COUNT(*) FROM atlas_documented").fetchone()[0],
-                             len(read_csv("documented.csv")))
+                             len(read_csv("documented.csv")) + len(read_csv("archival-scenes.csv")))
             n = db.execute("SELECT COUNT(*) FROM rgakfd_mapped WHERE archive_id='R267398'").fetchone()[0]
             self.assertEqual(n, 2)
             self.assertEqual(db.execute("SELECT DISTINCT author_original FROM rgakfd_mapped "
@@ -361,7 +388,7 @@ class TestAtlas(unittest.TestCase):
                     self.assertIsNone(s["properties"]["record_ids"])
             self.assertEqual(db.execute("PRAGMA integrity_check").fetchone(), ("ok",))
             self.assertEqual(db.execute("SELECT COUNT(*) FROM atlas_publications").fetchone()[0],
-                             len(links) + 5238 + len(read_csv("documented.csv")))
+                             len(links) + 5238 + len(read_csv("documented.csv")) + len(read_csv("archival-scenes.csv")))
             self.assertEqual(db.execute("SELECT COUNT(DISTINCT group_id) FROM atlas_mapped").fetchone()[0],
                              len(self.groups))
             self.assertEqual(db.execute("SELECT COUNT(*) FROM atlas_notes").fetchone()[0], len(atlas.reviews()))

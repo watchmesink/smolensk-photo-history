@@ -16,6 +16,7 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 | [overlap.csv](overlap.csv) | [Possible reprints](#pair-checks) indexed by publication and PastVu ID. |
 | [pastvu-pairs.csv](pastvu-pairs.csv) | [Reviewed pairs of PastVu records](#repeated-pastvu-records) with differing editions, dates or locations. |
 | [museum-matches.csv](museum-matches.csv) | Reviewed PastVu copies traced through a publication that credits a museum item. |
+| [archival-scenes.csv](archival-scenes.csv) | [Scene pins from archival descriptions](#archival-descriptions-on-the-map) with public locators, date and duplicate checks. |
 | [documented.csv](documented.csv) | [Selected museum photographs on the map](#museum-descriptions-on-the-map) with date range, location evidence and comparison notes. |
 | [museum-index.csv](museum-index.csv) | Provisional sites and publication checks for [museum series](#museum-series). |
 | [museum-citations.csv](museum-citations.csv) | Links in [PastVu sources and descriptions](#reading-pastvu-links-to-museum-records), including items outside the museum index. |
@@ -50,13 +51,21 @@ The seed is a research snapshot. Submit new work as [reports](../contributions/)
 
 ## Museum descriptions on the map
 
-The map includes a separate group of photographs identified from museum records. Use `origin=documented` in [atlas.csv](atlas.csv), the SQLite view `atlas_documented` or `python3 tools/catalog.py --source documented`. The ID joins the prefix `GK` to the State Catalog ID. The original title, inventory number and museum link travel with the pin. Use [documented.csv](documented.csv) for the date interpretation, pin type and comparison notes. Reproduce the site lookup by joining `catalog_id` to [museum-index.csv](museum-index.csv). For views with an estimated camera away from that site, add `offset_east_m` and `offset_north_m` to the site in local metres. The map uses 64,327.92596 m per degree of longitude and 111,319.6577 m per degree of latitude. The uncertainty band describes the camera estimate. Both offsets stay blank for a scene pin.
+The map includes a separate group of photographs identified from museum records. Use `origin=documented` in [atlas.csv](atlas.csv), the SQLite view `atlas_documented` or `python3 tools/catalog.py --source documented`. For museum records, the ID joins the prefix `GK` to the State Catalog ID. The original title, inventory number and museum link travel with the pin. Use [documented.csv](documented.csv) for the date interpretation, pin type and comparison notes. Reproduce the site lookup by joining `catalog_id` to [museum-index.csv](museum-index.csv). For views with an estimated camera away from that site, add `offset_east_m` and `offset_north_m` to the site in local metres. The map uses 64,327.92596 m per degree of longitude and 111,319.6577 m per degree of latitude. The uncertainty band describes the camera estimate. Both offsets stay blank for a scene pin.
 
 Each selected record describes an individual photograph with a usable date range and a specific location. Catalog evidence identifies the subject or the photographer’s position. Only records that name or constrain the camera get a camera pin. The check covers inventory credits, known publications, place, event, dates and comparison photographs. No new image files were requested. The original print still needs comparison. Copies may exist on PastVu or elsewhere in the catalog.
 
 The museum review queue still includes these records for print comparison. Exclude `origin=documented` for the map of PastVu and additional photographs alone. The [totals by decade](decades.csv) and [period](periods.csv) exclude this category. If a reviewed record turns out to be a copy, remove it from this list and cross-reference the existing exposure. A confirmed separate photograph can move into the main catalog.
 
 For instance, the [three Gorky camp records](methods/sports/#check-the-records) distinguish two, four and five rows of people. The location is only known to the woodland. The [1969 football record](https://goskatalog.ru/portal/#/collections?id=9070830) names the opposing teams and goalkeeper. The [1970–72 view](https://pastvu.com/p/1574145) has a different attribution. Both remain searchable.
+
+## Archival descriptions on the map
+
+Rows in [archival-scenes.csv](archival-scenes.csv) are another part of `origin=documented`. Their identifiers start with `ARC-`. Select them separately with `SELECT * FROM atlas_documented WHERE id LIKE 'ARC-%'` or [the archive filter](https://smolensk-production.up.railway.app/?source=r&view=gallery).
+
+Each entry requires an individual photograph, a public page and a locator on that page, a date within scope, a specific site, independent evidence of the location and an explicit comparison with PastVu. Use the site as a scene marker. Keep camera position, radius and bearing empty. Leave out plans, portraits without an identified setting and views whose only connection to the city is the owner, the workplace of the sitter or the title of the exhibition.
+
+The first two [GANISO entries](methods/ganiso/) share a page. The archive position and file identifier distinguish their subjects. A subject match with a different print is a comparison lead. Remove confirmed copies from this layer, retain a reference to the publication and count the underlying photograph once. The additional exposure totals exclude these records.
 
 ## Combined map
 
@@ -70,7 +79,7 @@ For instance, the [three Gorky camp records](methods/sports/#check-the-records) 
 | `rgakfd-review.geojson` | [Proposed sites from archive captions](methods/rgakfd/) for review only. The SQLite view `rgakfd_mapped` links published archive records to the map. |
 | `smolensk.sqlite` | Tables `atlas`, `atlas_records`, `atlas_publications`, `atlas_notes`, `atlas_pastvu` and `atlas_info`. The views `atlas_mapped`, `atlas_review` and `atlas_conflicts` separate all accepted pins, excluded cards and flagged groups. |
 
-Use `origin=additional` for photographs with no identified PastVu match. `origin=pastvu` identifies PastVu cards. `origin=documented` marks [museum descriptions](#museum-descriptions-on-the-map). A `P` followed by a number is a PastVu ID. The first step in an audit is to inspect every underlying record and publication.
+Use `origin=additional` for photographs with no identified PastVu match. `origin=pastvu` identifies PastVu cards. `origin=documented` marks [museum descriptions](#museum-descriptions-on-the-map) and [archive captions](#archival-descriptions-on-the-map). A `P` followed by a number is a PastVu ID. The first step in an audit is to inspect every underlying record and publication.
 
 ```sql
 SELECT r.id, r.title, r.year_from, r.year_to, r.lat, r.lon, r.direction, p.url, p.locator

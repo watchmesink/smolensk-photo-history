@@ -125,6 +125,7 @@ def collect(additions, seed):
     raw = read_csv("pastvu.csv")
     known = {"P" + r["cid"]: r["url"] for r in raw}
     prepared.extend(documented.entries(read_csv("documented.csv"), known, prepared))
+    prepared.extend(documented.archive_entries(read_csv("archival-scenes.csv"), known, prepared))
     for p in prepared:
         d = p["azimuth"]
         p["direction"] = COMPASS[int(d / 22.5 + 0.5) % 16] if d is not None else None
@@ -286,7 +287,7 @@ def install(db, records, groups, links):
     """)
     db.executemany("INSERT INTO atlas_info VALUES (?,?)",
                    [("attribution", ATTRIBUTION), ("pastvu_snapshot", SNAPSHOT),
-                    ("documented", "Museum descriptions only. Count separately until the prints are compared."),
+                    ("documented", "Museum and archive descriptions only. Count separately until the prints are compared."),
                     ("bearing", "Clockwise from north. PastVu compass sectors use their centers."),
                     ("groups", "Stable group key. PastVu locator gives the display card. See atlas_notes for conflicts.")])
     for name, rows, fields in [("atlas", groups, GROUP), ("atlas_records", records, RECORD)]:
@@ -311,7 +312,7 @@ def install(db, records, groups, links):
 def describe(records, groups):
     counts = Counter(p["status"] for p in records)
     print(f"{len(groups):,} map groups · {sum(counts[k] for k in MAPPED):,} mapped records · "
-          f"{counts['additional']:,} additional photographs · {counts['documented']} museum descriptions · "
+          f"{counts['additional']:,} additional photographs · {counts['documented']} museum and archive descriptions · "
           f"{counts['placed']} new PastVu placements")
     print(f"Review separately · {counts['unplaced']} unplaced · {counts['crosses_1979']} crossing 1979")
 

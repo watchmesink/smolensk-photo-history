@@ -41,7 +41,7 @@ test('A direct source reference is available for every mapped PastVu group, with
     if(p.picture){
       for(const size of ['thumb','view','full']){
         const u=new URL(linkTo(p,size))
-        assert.ok(['img.pastvu.com','upload.wikimedia.org','photo.rgakfd.ru','smolbattle.ru','sobory.ru','sgus.ru','www.smolensk-museum.ru','railwayz.info','www.freundeskreis-hagen-smolensk.de','www.foto.karta.org.pl','waralbum.ru','www.frontmedal.com','transphoto.org'].includes(u.hostname))
+        assert.ok(['img.pastvu.com','upload.wikimedia.org','photo.rgakfd.ru','smolbattle.ru','sobory.ru','sgus.ru','www.smolensk-museum.ru','railwayz.info','www.freundeskreis-hagen-smolensk.de','www.foto.karta.org.pl','waralbum.ru','www.frontmedal.com','transphoto.org','archive-n.admin-smolensk.ru'].includes(u.hostname))
       }
     }
   }
@@ -68,12 +68,30 @@ test('Separate exposures published on one page retain their own display referenc
   }
 })
 test('Sites based on descriptions remain distinct from additions',()=>{
-  const counts=['a','p','m'].map(source=>filter(rows,{...initial(),source}).length)
-  assert.deepEqual(counts,[data.summary.additions,data.summary.pastvu,data.summary.museum])
+  const counts=['a','p','m','r'].map(source=>filter(rows,{...initial(),source}).length)
+  assert.deepEqual(counts,[data.summary.additions,data.summary.pastvu,data.summary.museum,data.summary.archive])
+  assert.equal(counts.reduce((x,y)=>x+y),data.summary.groups)
   const p=points.get('GK9645089')
   assert.match(p.place,/Карпилова/)
   assert.equal(p.grade,'C')
   assert.equal(p.origin,'m')
+})
+test('Two archival items share a gallery page but keep separate pictures and site pins',()=>{
+  const selected=filter(rows,{...initial(),source:'r'})
+  const first=points.get('ARC-GANISO-IND01'), second=points.get('ARC-GANISO-IND02')
+  assert.ok(selected.includes(first) && selected.includes(second))
+  assert.equal(first.url,second.url)
+  assert.notEqual(first.locator,second.locator)
+  assert.notEqual(first.lat,second.lat)
+  assert.match(linkTo(first),/\/1_1758192799\.jpg$/)
+  assert.match(linkTo(second),/\/2_1758192794\.jpg$/)
+  assert.ok(byQuery('ГАНИСО').includes(second))
+  assert.equal(decodeState('?source=r').f.source,'r')
+  for(const p of selected){
+    assert.equal(p.grade,'C')
+    assert.equal(p.deg,null)
+    assert.match(panel(p,rows,notes[p.id]),/По архивной подписи/)
+  }
 })
 test('Museum requests are opt-in. The catalog ID, registration and image number differ',()=>{
   const refs=parse(readFileSync('data/museum.csv','utf8'),{columns:true})

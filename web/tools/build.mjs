@@ -40,6 +40,18 @@ const alt = by(await csv(base + 'photos'), 'id')
 const pictures = by(await csv('data/references'), 'url')
 const rgakfd = by(await csv(base + 'rgakfd-index'), 'url')
 const museum = by(await csv(base + 'museum-index'), 'url')
+const archives = by(await csv(base + 'archival-scenes'),'id')
+const archiveViews = new Map()
+for(const item of await csv('data/archival-displays')){
+  const row=archives.get(item.id)
+  if(archiveViews.has(item.id)||!row||row.url!==item.url) throw new Error('Review archive item '+item.id)
+  for(const src of [item.view,item.thumb]){
+    const target=new URL(safeLink(src))
+    if(target.protocol!=='https:'||target.hostname!==new URL(row.url).hostname)
+      throw new Error('Review archive display '+item.id)
+  }
+  archiveViews.set(item.id,{...item,credit:row.source_original})
+}
 const scans = new Map(), imageIds = new Set()
 for (const {catalog_id:id,register_id:reg,image_id:image} of await csv('data/museum')) {
   const row = museum.get('https://goskatalog.ru/portal/#/collections?id=' + id)
@@ -77,22 +89,24 @@ for (const r of av) {
   checked.add(r.id)
   const isPast = r.origin === 'pastvu'
   const isDoc = r.origin === 'documented'
+  const archive = isDoc && archives.get(r.id)
+  if(isDoc && !archive && !museum.has(r.url))throw new Error('Unlinked description '+r.id)
   const record = entries.get(r.id)
   const other = alt.get(r.id) || (!isPast && !isDoc ? record : null)
   const pub = publications.get(r.id) || []
   const title = r.title.replace(/^Фото\.\s*/i, '').trim()
-  const origin = isPast ? 'p' : isDoc ? 'm' : 'a'
+  const origin = isPast ? 'p' : archive ? 'r' : isDoc ? 'm' : 'a'
   const cid = r.locator.slice(1)
   const ids = r.member_ids.split(' ')
-  const item = isPast ? pv.get(cid) : pictures.get(r.url) || pub.map(p=>pictures.get(p[1])).find(Boolean) || matches.get(r.id)
-  const source = isPast ? 'PastVu' : isDoc ? 'Госкаталог' : other?.source_original || r.source
+  const item = isPast ? pv.get(cid) : archive ? archiveViews.get(r.id) : pictures.get(r.url) || pub.map(p=>pictures.get(p[1])).find(Boolean) || matches.get(r.id)
+  const source = isPast ? 'PastVu' : archive ? archive.source_original : isDoc ? 'Госкаталог' : other?.source_original || r.source
   if (isPast && (!item || !/^(?:[a-z0-9]\/){3}[a-z0-9]+\.(?:png|jpe?g)$/i.test(item.file)))
     throw new Error('Missing file key for '+r.id)
   const photoLink = !item ? null : isPast ? item.file : [safeLink(item.view),safeLink(item.thumb),safeLink(item.url),item.license||'',item.license_url ? safeLink(item.license_url) : '',item.credit||'']
   const arch = item && rgakfd.get(item.url)
   const author = item?.author || arch?.author_original || (isDoc && museum.get(r.url)?.author_original) || ''
   const placed = isPast && record?.status === 'placed' ? record : null
-  const place = isDoc ? museum.get(r.url)?.place_original : other?.place_original || other?.place || placed?.place
+  const place = archive ? archive.place_original : isDoc ? museum.get(r.url)?.place_original : other?.place_original || other?.place || placed?.place
   const label = isPast ? '' : location(r.locator)
   const scan = isDoc && scans.get(r.id)
   if (scan) {
@@ -115,12 +129,12 @@ for (const r of av) {
     r.flags, r.direction === 'AERO' || other?.aerial === 'true' ? 'air' : other?.interior === 'true' ? 'inside' : '', ...(scan?[scan]:[])])
   if (references.length || other || isDoc || placed)
     details[r.id] = [references, other?.evidence || placed?.evidence || (isDoc && record?.evidence) || '',
-                    other?.dating || (isDoc && museum.get(r.url)?.date_original) || '']
+                    other?.dating || archive?.date_original || (isDoc && museum.get(r.url)?.date_original) || '']
 }
 if (scans.size) throw new Error('Unmapped museum references '+[...scans.keys()].slice(0,5))
 const summary = {groups:output.length, photos:output.filter(p=>p[15]).length,
   additions:output.filter(p=>p[1]==='a').length, museum:output.filter(p=>p[1]==='m').length,
-  pastvu:output.filter(p=>p[1]==='p').length, bearings:output.filter(p=>p[7]!==null).length}
+  archive:output.filter(p=>p[1]==='r').length, pastvu:output.filter(p=>p[1]==='p').length, bearings:output.filter(p=>p[7]!==null).length}
 const atlas = JSON.stringify({summary,records:output,alternate})
 const notes = JSON.stringify(details)
 if (/AF1Qip|googleusercontent|data:image|okcdn\.ru|[?&](?:access_token|key|token)=/i.test(atlas+notes)) throw new Error('Review private locators')

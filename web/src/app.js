@@ -10,7 +10,7 @@ const all=s=>[...document.querySelectorAll(s)]
 const mobile=()=>window.matchMedia('(max-width:760px)').matches
 const files=__FILES__
 const selectedIds=['P1102867','P165658','P162092','P1148142','P1200047','C96147107','P170827','P1090839','R42174','P938675','P1532756','P1490973','P250254']
-const keyPhoto=p=>selectedIds.includes(p.id)?selectedIds.indexOf(p.id):selectedIds.length+(!p.picture?4:p.origin==='m'?3:p.origin==='p'?1:0)
+const keyPhoto=p=>selectedIds.includes(p.id)?selectedIds.indexOf(p.id):selectedIds.length+(!p.picture?4:['m','r'].includes(p.origin)?3:p.origin==='p'?1:0)
 async function load(url) {
   const r=await fetch(url)
   if(!r.ok)throw new Error('Cannot load '+url)
@@ -535,7 +535,7 @@ async function start(){
   el('loading').hidden=true
   drawTimeline()
   const s=book.summary
-  el('totals').textContent=fmt(s.groups)+' записей после группировки известных повторов. Из них '+fmt(s.pastvu)+' с PastVu, '+fmt(s.additions)+' из других коллекций и '+fmt(s.museum)+' по музейным описаниям. '+fmt(s.photos)+' записей со ссылками для просмотра. Музейные описания ждут сверки и могут повторять известные кадры.'
+  el('totals').textContent=fmt(s.groups)+' записей после группировки известных повторов. Из них '+fmt(s.pastvu)+' с PastVu, '+fmt(s.additions)+' сверх PastVu, '+fmt(s.museum)+' по музейным и '+fmt(s.archive)+' по архивным описаниям. У '+fmt(s.photos)+' записей есть ссылки для просмотра. Снимки, определённые по описаниям, могут повторять известные кадры.'
   initEvents()
   if(f.q&&!explicit)active=null
   if(mobile()&&explicit)drawer=true
