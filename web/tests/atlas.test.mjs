@@ -480,3 +480,33 @@ test('The library album has 15 credited groups and no change of exposure year',(
   assert.deepEqual([gate.from,gate.to],[1871,1876])
   assert.match(notes[gate.id][1],/128 совпадениям/)
 })
+
+test('Architectural surveys link the individual negatives, camera notes and accession numbers',()=>{
+  const review = parse(readFileSync('../base/methods/shchusev-restoration/review.csv','utf8'),{columns:true})
+  const linked = review.filter(row=>row.map_id)
+  assert.equal(new Set(linked.map(r=>r.map_id)).size,82)
+  for(const row of linked){
+    const p = points.get(row.map_id)
+    assert.ok(p)
+    assert.ok(byQuery('GK'+row.catalog_id).includes(p),row.item)
+    if(row.status==='mapped'){
+      assert.equal(p.title,row.label_ru)
+      assert.ok(notes[p.id][1].includes('Название в описи'))
+    }
+  }
+  for(const [query,id] of [
+    ['XI-17053','P1532759'],['XI-17054','GK29008527'],['XI-17055','GK29008429'],
+    ['XI-4942','P499533'],['ГНИМА НФ-ОФ-79/45','GK19056762'],['ГУОП-8623','GK27172279'],
+    ['ИН-1444','GK25401433'],['Ф/ 5267','GK12534080']
+  ])assert.deepEqual(byQuery(query).map(p=>p.id),[id])
+  const s = byQuery('ГНИМА НФ-ОФ-875')
+  assert.equal(s.length,13)
+  assert.equal(s.filter(p=>p.picture).length,6)
+  assert.equal(byQuery('Р XI-7166').length,4)
+  for(const q of ['ГНИМА НФ-ОФ-875/12','XI-1705','ГУОП-862','Р XI-7166/3'])assert.equal(byQuery(q).length,0)
+  assert.match(panel(points.get('P1532759'),rows,notes.P1532759),/Открыть серию · ГНИМА НФ-ОФ-875/)
+  assert.match(panel(points.get('GK19056762'),rows,notes.GK19056762),/web\.archive\.org\/web\/20260412061339/)
+  assert.match(notes.P1525433[1],/восточнее/)
+  assert.equal(points.get('GK19056762').grade,'C')
+  assert.equal(points.get('GK25401433').deg,108)
+})

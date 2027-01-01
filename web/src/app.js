@@ -1,6 +1,7 @@
 import {unpack,filter,distribution,date,startId,periods,origins,books,initial,MIN,MAX,
         linkTo,count,nearby,meters,encodeState,decodeState,fmt,placeCount,word} from './model.js'
 import {startMap} from './map.js'
+import {load} from './load.js'
 import {icon,hydrateIcons} from './icons.js'
 import {esc,smallCard,panel,moreInfo,preview,viewSource} from './cards.js'
 
@@ -11,11 +12,6 @@ const mobile=()=>window.matchMedia('(max-width:760px)').matches
 const files=__FILES__
 const selectedIds=['P1102867','P165658','P162092','P1148142','P1200047','C96147107','P170827','P1090839','R42174','P938675','P1532756','P1490973','P250254']
 const keyPhoto=p=>selectedIds.includes(p.id)?selectedIds.indexOf(p.id):selectedIds.length+(!p.picture?4:['m','r'].includes(p.origin)?3:p.origin==='p'?1:0)
-async function load(url) {
-  const r=await fetch(url)
-  if(!r.ok)throw new Error('Cannot load '+url)
-  return r.json()
-}
 let atlas, rows=[], found=[], active, list, camera, meta={}, points, extra, sorted
 let {f,id:requested,view,center}=decodeState(location.search)
 let stack=null, drawer=false, hidden=false, sequence=[], toastTimer, pending, page=0, searchIndex=-1, filterDraft

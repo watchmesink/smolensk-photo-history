@@ -45,9 +45,8 @@ const places = by(await csv('data/places'),'id')
 const descriptions = by(await csv(base + 'documented'),'catalog_id')
 function accession(row) {
   if (!row) return ''
-  if (row.series!=='XII') return row.inventory
-  if (!row.inventory_code.includes('XII-'+row.item)) throw new Error('Review St Petersburg inventory '+row.catalog_id)
-  return row.inventory+' · '+row.inventory_code
+  if (row.series==='XII' && !row.inventory_code.includes('XII-'+row.item)) throw new Error('Review St Petersburg inventory '+row.catalog_id)
+  return [row.inventory,row.inventory_code].filter(Boolean).join(' · ')
 }
 function museumCredit(row){
   if (!row) return ''
@@ -122,11 +121,15 @@ for(const item of await csv(base+'methods/reserve/press')){
   press.set(id,item)
 }
 const earlySurvey=base+'methods/shchusev-early/'
-const surveyReview=await csv(earlySurvey+'review')
+const surveyReview=[...await csv(earlySurvey+'review'), ...await csv(base+'methods/shchusev-restoration/review')]
 const earlyLabels=by(surveyReview.filter(x=>x.label_ru),'map_id')
 const earlyCredits=by(surveyReview.filter(x=>x.pastvu),'map_id')
 const presentationAlbum=by(await csv(earlySurvey+'album'),'map_id')
 const researchNotes=new Map(Object.entries({
+  P499533:'https://goskatalog.ru/portal/#/collections?id=19056689 https://transphoto.org/photo/946813/',
+  P1525433:'https://goskatalog.ru/portal/#/collections?id=29008530 https://pastvu.com/p/1485928 https://pastvu.com/p/410935 https://www.smolensk-museum.ru/novosti/muzeynaya_zhizn/k-30-letiyu-muzeya-kvartiry-a-t-tvardovskij-v-smolenske-onlajn-meropriyatie/',
+  P783630:'https://goskatalog.ru/portal/#/collections?id=10993067 https://goskatalog.ru/portal/#/collections?id=19058123 https://goskatalog.ru/portal/#/collections?id=27168178',
+  P1532759:'https://goskatalog.ru/portal/#/collections?id=29008487 https://goskatalog.ru/portal/#/collections?id=9536546 https://goskatalog.ru/portal/#/collections?id=29008527 https://goskatalog.ru/portal/#/collections?id=29008429',
   P785359:'https://www.smoladmin.ru/o-smolenske/turizm/dostoprimechatelnosti/arhitektura/bashnya-nikolskie-vorota/',
   P783755:'https://muttp.ru/o-predpriyatii/istoriya-predpriyatiya/',
   P783754:'https://www.sobory.ru/article/?object=05782',
@@ -345,7 +348,7 @@ for (const r of av) {
     places.delete(r.id)
   }
   const place = local?.place || (archive ? archive.place_original : isDoc ? museum.get(r.url)?.place_original : other?.place_original || other?.place || placed?.place)
-  const label = isPast ? '' : location(obj?.series==='XII'?accession(obj):r.locator)
+  const label = isPast ? '' : location(obj?accession(obj):r.locator)
   const scan = isDoc && scans.get(r.id)
   if (scan) {
     if (museum.get(r.url)?.catalog_id!==r.id.slice(2)) throw new Error('Unmatched museum item '+r.id)
@@ -428,7 +431,7 @@ for (const r of av) {
   if (references.length || other || isDoc || placed || bk || review || longerTitle)
     details[r.id] = [references, [local?.note || other?.evidence || placed?.evidence || (isDoc && record?.evidence),longerTitle?'Название в описи «'+longerTitle+'»':'',provenance(obj)].filter(Boolean).join(' '),
                     other?.dating || archive?.date_original || (isDoc && museum.get(r.url)?.date_original) || '',
-                    ...(placed||isDoc||review ? [checkedLinks(review||record?.controls)] : [])]
+                    ...(placed||isDoc||review ? [checkedLinks([review||record?.controls,survey?.sources].filter(Boolean).join(' '))] : [])]
 }
 if(earlyCredits.size || earlyLabels.size || presentationAlbum.size || researchNotes.size)throw new Error('Unlinked survey or album entry')
 if(forumCitations.size)throw new Error('Unlinked forum citation '+forumCitations.keys().next().value)

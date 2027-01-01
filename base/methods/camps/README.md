@@ -49,12 +49,14 @@ The match extends to moving details. This supports a single exposure even though
 
 | Record | Original caption or extract | Date | Decision |
 |---|---|---|---|
-| [Tent](https://ok.ru/smolenskgu/album/55796759199768/5381755117848) | бывший Дулаг-240 – «Северный» | occupation | No permanent feature identifies the place in the city. |
-| [Entrance area](https://ok.ru/smolenskgu/album/55796759199768/5381755117080) | бывший Дулаг-240 – «Северный» | occupation | Fencing and a roofline do not establish which site. |
+| [Tent](https://ok.ru/smolenskgu/album/55796759199768/5381755117848) | бывший Дулаг-240 – «Северный» | 1942 | No permanent feature identifies the place in the city. |
+| [Entrance area](https://ok.ru/smolenskgu/album/55796759199768/5381755117080) | бывший Дулаг-240 – «Северный» | 1942 | Fencing and a roofline do not establish which site. |
 | [Along the wire](https://ok.ru/smolenskgu/album/55796759199768/5381794589208) | Лагерь военнопленных «Северный» | 1942 | Tents fit the later account. No independent location for this layout. |
 | [Album 32, item 24](https://ok.ru/smolenskgu/album/55751034601496/876730473240) | Лагерь Север в Смоленске | occupation | The album itself questions Pechersk. Retain off map, as for panel 2 on sheet 130. |
 
 The [commandant's report](https://www.sgvavia.ru/_fr/8/_240.pdf#page=1), [commentary, p. 63](https://imwerden.de/pdf/menshagin_vospominaniya_pisma_dokumenty_2019__ocr.pdf#page=63) and [Amelin account](https://ok.ru/group/57096162705457/topic/159242220182321) place the first camp of 1941 south of the Moscow–Minsk road near the turn to Smolensk. Amelin mentions Lipuny, Pechersk and a former NKVD site. He also distinguishes another, largely tented site in summer 1942. The later administration of the northern camp is uncertain. Transferring the southern site's chronology to both northern sites would be unsafe.
+
+The alternative text on the first two individual photo pages dates both to 1942 and places them near the motorway junction. Amelin quotes the reverse of a 1988 archival photograph identifying that junction as the original camp site through December 1941. A caption for the earlier site may have been used for the later photographs. Retain the dates as published and leave the site open.
 
 [boundary.py](boundary.py) checks the present crossing of [way 36371071](https://www.openstreetmap.org/way/36371071) and [way 36375840](https://www.openstreetmap.org/way/36375840) at 54.871559, 32.027522. It is about **2.73 km outside** the current city polygon. The [Lipuny](https://www.openstreetmap.org/node/1741071019) and [two](https://www.openstreetmap.org/node/691735773) [Pechersk](https://www.openstreetmap.org/node/2650329364) controls are 3.06, 1.00 and 1.70 km outside. These are modern comparison points. The exact wartime alignment, gates and extent remain unknown. There is no positive evidence to place any of the four photographs inside the boundary.
 

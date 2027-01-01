@@ -50,7 +50,7 @@ export function unpack(raw) {
   const bookNames=editions.map(k=>books[k].slice(0,2).join(' ')).join(' ')
   const name=norm([title,place,search].join(' '))
   const aliases=names.filter(xs=>xs.some(x=>name.includes(x))).map(a=>a[0]).join(' ')
-  p.shelf=[...(berlin?[berlin[1]]:[]),...(inventory?[inventory[0]]:origin==='m'?[locator]:[]),...credits.map(c=>c[2])].filter(Boolean).map(norm)
+  p.shelf=[...(berlin?[berlin[1]]:[]),...(inventory?[inventory[0]]:origin==='m'?[locator]:[]),...credits.map(c=>c[2])].filter(Boolean).flatMap(s=>s.split(' · ')).map(norm)
   p.text=norm([title,place,search,p.shelf.join(' '),source,author,locator,aliases,id,bookNames,refs.join(' '),id.replace(/^(P|GK)/,''),scan?.[0]].join(' '))
   p.name=name
   return p
@@ -81,7 +81,7 @@ export function filter(rows,f) {
     p.inventory && (id===p.inventory[1]||id===p.inventory[2]||id==='gk'+p.inventory[1]) ||
     p.credits.some(([code,reg])=>code===id || reg===id || 'gk'+code===id)
   const byYear = /^(?:18|19)\d\d$/.test(q) && +q>=MIN && +q<=MAX
-  const shelf=/^(?:сом|смз кп|гнима оф|гим|гцмсир гик|гми спб|ммг к|ммкп|виэм кп) \d+(?: \d+[а-я]?)?$/.test(q)
+  const shelf=/^(?:сом|смз кп|гнима (?:нф )?оф|гим|гцмсир гик|гми спб|ммг к|ммкп|виэм кп) \d+(?: \d+[а-я]?)?$/.test(q)
   const petersburg=/^(?:гми спб (?:инв )?)?xii(?: (\d+)(?: ф)?)?$/.exec(q)
   const leaf = /^(гнима оф \d+ \d+) (?:л|лист) (\d+)$/.exec(q)
   const query = names.find(arr=>arr.includes(q))?.[0] || q

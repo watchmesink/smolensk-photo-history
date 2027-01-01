@@ -96,7 +96,7 @@ export function panel(p,rows,meta,stack) {
     '<p class="bookLine"><a href="?q='+encodeURIComponent('Берлин-Карлсхорст')+'&amp;view=gallery">Кадры из коллекции музея</a></p>':''
   const museumLine=p.credits.map(([code,reg,inventory,reason])=>'<p class="bookLine">'+esc(reason)+' · '+
     external('https://goskatalog.ru/portal/#/collections?id='+code,esc(inventory||'Госкаталог '+(reg||code))+' '+icon('out',12))+'</p>').join('')
-  const series=new Set([...(p.inventory?[p.inventory[0]]:p.origin==='m'?[p.locator]:[]),...p.credits.map(c=>c[2])].map(v=>/^(СОМ \d+|СМЗ КП \d+|ГНИМА ОФ-\d+|ММГ К-\d+)\//.exec(v)?.[1]).filter(Boolean))
+  const series=new Set([...(p.inventory?[p.inventory[0]]:p.origin==='m'?[p.locator]:[]),...p.credits.map(c=>c[2])].map(v=>/^(СОМ \d+|СМЗ КП \d+|ГНИМА (?:НФ-)?ОФ-\d+|ММГ К-\d+)\//.exec(v)?.[1]).filter(Boolean))
   const fileLine=p.inventory?'<p class="bookLine"><a href="?q='+encodeURIComponent(p.inventory[0])+'&amp;view=gallery">Открыть дело · '+esc(p.inventory[0])+'</a></p>'+
     '<p class="bookLine">'+external('https://github.com/watchmesink/smolensk-photo-history/tree/main/base/methods/shchusev-5755','Указатель листов и сверка '+icon('out',12))+'</p>':''
   const xii=p.shelf.some(v=>v.includes('гми спб инв xii '))?
