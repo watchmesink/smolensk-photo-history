@@ -88,7 +88,9 @@
     <form method="dialog" novalidate>
       <div class="sheetHead"><h2>Фильтры</h2><button type="button" class="plain" data-close data-icon="close" aria-label="Закрыть фильтры"></button></div>
       <fieldset><legend>Годы съёмки</legend><div class="dates"><label>С <input type="number" id="dateA" inputmode="numeric" min="1850" max="1979" required></label><label>По <input type="number" id="dateB" inputmode="numeric" min="1850" max="1979" required></label></div><p class="hint">Включены снимки, диапазон дат которых пересекается с выбранным периодом.</p></fieldset>
-      <fieldset><legend>Источник</legend><div id="sources"></div></fieldset>
+      <fieldset><legend>Источник</legend><div id="sources"></div>
+        <label class="bookFilter">Издание в источниках PastVu<select id="book"><option value="">Все издания</option></select></label>
+      </fieldset>
       <fieldset><legend>Показывать только</legend>
         <label class="choice"><input type="checkbox" id="withImage"> С просмотром на карте</label>
         <label class="choice"><input type="checkbox" id="withDir"> С направлением съёмки</label>
@@ -99,6 +101,7 @@
   </dialog>
   <dialog id="about" class="sheet">
     <div class="sheetHead"><h2>О фотоатласе</h2><button class="plain" data-close data-icon="close" aria-label="Закрыть справку"></button></div>
+    <p>Чтобы увидеть снимки из одной книги, откройте фильтры и выберите издание. Например, <a href="?book=occupation&amp;view=gallery">«Смоленск в оккупации»</a>. Подборки составлены по ссылкам на книги в карточках PastVu и могут быть неполными.</p>
     <p>Смоленск до конца 1979 года. Выберите точку на карте или найдите знакомую улицу. Число в кружке показывает, сколько записей собралось рядом. Нажмите, чтобы приблизить карту или открыть подборку.</p>
     <div class="legend"><span><i class="legendSpot"></i> Кадр и направление съёмки</span><span><i class="legendScene"></i> Известно место, где находится объект</span></div>
     <p>Оранжевый сектор показывает примерное направление выбранного кадра. Ширина сектора условна. Границы и улицы соответствуют современной карте.</p>

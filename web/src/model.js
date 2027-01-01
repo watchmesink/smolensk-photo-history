@@ -3,7 +3,17 @@ export const MIN = 1850, MAX = 1979
 export const startId = 'P1102867'
 export const periods = [[MIN,MAX,'Все годы'],[MIN,1940,'До войны'],[1941,1945,'1941–1945'],[1946,MAX,'После войны']]
 export const origins = {p:'PastVu',a:'Сверх PastVu',m:'Музейные описания',r:'Архивные описания'}
-export const initial = () => ({start:MIN,end:MAX,source:'',onlyImage:false,onlyDir:false,q:''})
+export const books = {
+  occupation:['Смоленск в оккупации','Амелин Ивочкин Трапезников','2015'],
+  liberation:['В Смоленске освобождённом…','Смоленский музей заповедник','2008'],
+  greetings:['Привет из Смоленска','Ивочкин Трапезников','2013'],
+  return:['Возвращение в Смоленск','Ивочкин Трапезников','2015'],
+  ethnography:['Смоленский этнографический альбом','Модестов','2000'],
+  provincial:['Губернский город Смоленск','','2008–2009'],
+  anniversary:['Смоленск 1100. Виды города','','1963'],
+  photographers:['Фотографы Смоленщины 1858–1918 гг.','Балбышкин Степченков','2012']
+}
+export const initial = () => ({start:MIN,end:MAX,source:'',book:'',onlyImage:false,onlyDir:false,q:''})
 export const fmt = n => new Intl.NumberFormat('ru-RU',{useGrouping:'always'}).format(n)
 export const date = p => p.from===p.to ? String(p.from) : p.from+'–'+p.to
 export const word = (n,one,two,many) => n%100>=11 && n%100<=14 ? many : n%10===1 ? one : n%10>=2 && n%10<=4 ? two : many
@@ -26,15 +36,21 @@ const names = [
   ['громовая башня','громовой башн','башня громовая'],
   ['блонье','блоньи','парк глинки'],
   ['днепр','днепра','днепром'],
+  ['всех святых','всехсвятская','всехсвятск','всесвятская','всесвятск'],
+  ['лопатинский сад','лопатинском саду','лопатинского сада','лопатинский парк'],
+  ['смоленск восточный','smolensk ost','смоленск сортировочный'],
+  ['дом специалистов','дома специалистов','домом специалистов'],
+  ['ис20 113','ис 20 113','is20 113','is 20 113'],
 ]
 const stems = s=>s.split(' ').map(w=>w.length>5?w.replace(/(ского|скими|скому|ая|ой|ою|ую|ые|ий|ый|ого|ым|ом|ов|ах|ые|ие|ам|ая|ея|а|е|у|ы|я|и)$/u,''):w)
 
 export function unpack(raw) {
-  const [id,origin,title,from,to,y,x,deg,grade,radius,url,source,locator,author,place,picture,flags,kind,scan]=raw
-  const p={id,origin,title,from,to,lat:y/1e6,lon:x/1e6,deg,grade,radius,url,source,locator,author,place,picture,flags,kind,scan}
-  const name=norm([title,place].join(' '))
+  const [id,origin,title,from,to,y,x,deg,grade,radius,url,source,locator,author,place,picture,flags,kind,scan,refs=[],editions=[],search='']=raw
+  const p={id,origin,title,from,to,lat:y/1e6,lon:x/1e6,deg,grade,radius,url,source,locator,author,place,picture,flags,kind,scan,refs,editions}
+  const bookNames=editions.map(k=>books[k].slice(0,2).join(' ')).join(' ')
+  const name=norm([title,place,search].join(' '))
   const aliases=names.filter(xs=>xs.some(x=>name.includes(x))).map(a=>a[0]).join(' ')
-  p.text=norm([title,place,source,author,locator,aliases,id,id.replace(/^(P|GK)/,''),scan?.[0]].join(' '))
+  p.text=norm([title,place,search,source,author,locator,aliases,id,bookNames,refs.join(' '),id.replace(/^(P|GK)/,''),scan?.[0]].join(' '))
   p.name=name
   return p
 }
@@ -53,14 +69,16 @@ export const meters = n => n<1000 ? n+' м' : (n/1000).toFixed(1).replace('.',',
 
 export function filter(rows,f) {
   const q = norm(f.q)
-  const id = /^(?:p|a|o|r|c|gk)?\d{4,}$/i.test(q) ? q : ''
-  const idMatch = p => p.id.toLowerCase()===id || 'p'+id===p.id.toLowerCase() ||
+  const id = /^(?:[a-z]{0,6}\d{4,}[a-z]?|arc [a-z0-9]+ [a-z0-9]+)$/i.test(q) ? q : ''
+  const idMatch = p => p.id.toLowerCase().replaceAll('-',' ')===id || 'p'+id===p.id.toLowerCase() ||
+    p.refs.some(ref=>ref.toLowerCase()===id||/^\d+$/.test(id)&&['P','O'].includes(ref[0])&&ref.slice(1)===id) ||
+    p.id[0]==='O'&&p.id.slice(1)===id ||
     p.origin==='m'&&('gk'+id===p.id.toLowerCase() || p.scan?.[0]===id)
   const byYear = /^(?:18|19)\d\d$/.test(q) && +q>=MIN && +q<=MAX
   const query = names.find(arr=>arr.includes(q))?.[0] || q
   const words = stems(query).filter(w=>w && !['ул','д','дом','г','пл','улицы','улица','на'].includes(w))
   const visible = rows.filter(p=>{
-    if(p.to<f.start||p.from>f.end||f.source && f.source!==p.origin||f.onlyDir && p.deg===null||f.onlyImage&&!p.picture)return false
+    if(p.to<f.start||p.from>f.end||f.book && !p.editions.includes(f.book)||f.source && f.source!==p.origin||f.onlyDir && p.deg===null||f.onlyImage&&!p.picture)return false
     if(!q)return true
     if(byYear)return p.from<=+q && p.to>=+q
     if(id)return idMatch(p)
@@ -95,6 +113,7 @@ export function decodeState(q) {
   f.start=Math.round(clamp(u.get('from'),MIN,MAX,MIN))
   f.end=Math.round(clamp(u.get('to'),f.start,MAX,MAX))
   if(Object.hasOwn(origins,u.get('source')))f.source=u.get('source')
+  if(Object.hasOwn(books,u.get('book'))){f.book=u.get('book');f.source='p'}
   f.onlyImage=u.get('photo')==='1'
   f.onlyDir=u.get('dir')==='1'
   f.q=(u.get('q')||'').trim().slice(0,100)
@@ -111,7 +130,8 @@ export function encodeState(f,id,view,center) {
   if(id)u.set('id',id)
   if(f.start!==MIN)u.set('from',f.start)
   if(f.end!==MAX)u.set('to',f.end)
-  if(f.source)u.set('source',f.source)
+  if(f.book)u.set('book',f.book)
+  else if(f.source)u.set('source',f.source)
   if(f.onlyDir)u.set('dir','1')
   if(f.onlyImage)u.set('photo','1')
   if(f.q)u.set('q',f.q)

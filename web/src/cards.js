@@ -1,4 +1,4 @@
-import {linkTo, date, prettySource, nearby, meters, direction, count} from './model.js'
+import {linkTo, books, date, prettySource, nearby, meters, direction, count} from './model.js'
 import {icon} from './icons.js'
 
 const entities={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}
@@ -89,13 +89,14 @@ export function panel(p,rows,meta,stack) {
   const stub='<button class="mobileSummary" data-open-drawer>'+ '<span class="stubPic">'+shot(p,'thumb')+'</span>'+
     '<span><b>'+date(p)+'</b><strong>'+esc(p.title)+'</strong></span>'+icon('down',17)+'</button>'
   const source='<div class="sourceLine">'+external(p.url,name+icon('out',15),'sourceName')+ (p.origin==='p'?'':'<span>'+badge+'</span>')+'</div>'
+  const bookLine=p.editions.map(k=>'<p class="bookLine">В источниках PastVu · <a href="?book='+k+'&amp;view=gallery">«'+esc(books[k][0])+'», '+books[k][2]+'</a></p>').join('')
   const uncertain=['r','m'].includes(p.origin)?'<p class="notice">Место определено по '+(p.origin==='m'?'музейной описи':'архивной подписи')+'. Сверка на повторы ещё не завершена.</p>':''
   const more=neighbors.length?'<section class="near"><div class="nearTop"><h3>Снимки рядом</h3>'+
     (near.length>3?'<button class="subtle" data-near>Ещё '+icon('arrow',15)+'</button>':'')+'</div><div class="neighbors">'+
     neighbors.map(([r,d])=>smallCard(r,'nearCard',meters(d))).join('')+'</div></section>':''
   return stub+top+preview(p)+'<div class="description">'+
     '<div class="date">'+date(p)+'</div><h1>'+esc(p.title)+'</h1>'+by+
-    facts(p)+source+info+credit(p)+uncertain+
+    facts(p)+source+info+bookLine+credit(p)+uncertain+
     '<div id="moreInfo">'+moreInfo(p,meta)+'</div>'+ more +
     '<div id="allNear" hidden></div></div>'
 }

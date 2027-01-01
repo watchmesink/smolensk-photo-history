@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
 import { parse } from 'csv-parse/sync'
 import { build } from 'esbuild'
+import { books } from '../src/model.js'
 
 const dir = path.dirname(fileURLToPath(import.meta.url))
 process.chdir(path.join(dir, '..'))
@@ -65,9 +66,30 @@ for (const {catalog_id:id,register_id:reg,image_id:image} of await csv('data/mus
 // a verified publication ID and parent exposure, never just the album URL.
 const displays=by(await csv('data/displays'), 'publication_id')
 const matches=new Map()
+const editionMap=new Map()
+for(const record of await csv(base+'book-index')){
+  if(!Object.hasOwn(books,record.book)) throw new Error('Review publication '+record.book)
+  const id='P'+record.pastvu.split('/').pop()
+  if(!allPv.has(id.slice(1))) throw new Error('Unknown PastVu book credit '+id)
+  const s=editionMap.get(id)||new Set()
+  s.add(record.book)
+  editionMap.set(id,s)
+}
+const churchItems=new Map()
+for(const row of await csv(base+'methods/soldatskaya/album')){
+  if(row.status!=='PastVu'||row.position==='31')continue
+  if(!row.inliers||+row.inliers<60)throw new Error('Review album position '+row.position)
+  churchItems.set(row.reference_or_candidate, [safeLink(row.url),row.position])
+}
+const secondary=new Map()
 const publications = new Map()
 const alternate = {}
 for (const p of await csv(base + 'publications')) {
+  if(p.publication_id!==p.photo_id){
+    const refs=secondary.get(p.photo_id)||[]
+    refs.push(p.publication_id)
+    secondary.set(p.photo_id,refs)
+  }
   const items = publications.get(p.photo_id) || []
   items.push([p.source_original, safeLink(p.url), location(p.locator)])
   publications.set(p.photo_id,items)
@@ -114,23 +136,39 @@ for (const r of av) {
     scans.delete(r.id)
   }
   let references = []
+  const refs = isPast ? ids.filter(k=>k!==r.id) : [...(secondary.get(r.id)||[])]
+  const editions = isPast ? [...new Set(ids.flatMap(i=>[...(editionMap.get(i)||[])]))] : []
+  let search = ''
   if (isPast) {
     for (const id of ids) {
-      if (id !== r.id) alternate[id] = r.id
+      if(churchItems.has(id)){
+        const [link,pos]=churchItems.get(id)
+        references.push(['Альбом «Всесвятская церковь»',link,'Фото № '+pos])
+        refs.push('O'+link.split('/').pop())
+      }
+      if(churchItems.has(id) || id==='P2602884')search='Церковь Всех Святых в Солдатской слободе'
       const info = allPv.get(id.slice(1))
       if (id !== r.locator && info) references.push(['PastVu',safeLink(info.url),id + ' · ' + info.title])
     }
   } else {
     references = pub.filter(([s,u,l])=>u!==r.url || (l && l!==label))
   }
+  for(const alias of refs){
+    const key=alias.toUpperCase()
+    if(!/^[A-Z0-9._-]+$/.test(key)||Object.hasOwn(alternate,key)&&alternate[key]!==r.id)
+      throw new Error('Review publication alias '+key)
+    alternate[key]=r.id
+    if(alias!==key)alternate[alias]=r.id
+  }
   output.push([r.id,origin,title,+r.year_from,+r.year_to,round(r.lat),round(r.lon),
     r.azimuth === '' ? null : +r.azimuth, r.location_class || 'P',
     +r.radius_band_m || null, safeLink(r.url), source, label, author, place || '', photoLink,
-    r.flags, r.direction === 'AERO' || other?.aerial === 'true' ? 'air' : other?.interior === 'true' ? 'inside' : '', ...(scan?[scan]:[])])
+    r.flags, r.direction === 'AERO' || other?.aerial === 'true' ? 'air' : other?.interior === 'true' ? 'inside' : '', ...(refs.length||editions.length||search?[scan||null,refs,editions,search]:scan?[scan]:[])])
   if (references.length || other || isDoc || placed)
     details[r.id] = [references, other?.evidence || placed?.evidence || (isDoc && record?.evidence) || '',
                     other?.dating || archive?.date_original || (isDoc && museum.get(r.url)?.date_original) || '']
 }
+for(const {id} of av)if(Object.hasOwn(alternate,id.toUpperCase()))throw new Error('Alias shadows photo '+id)
 if (scans.size) throw new Error('Unmapped museum references '+[...scans.keys()].slice(0,5))
 const summary = {groups:output.length, photos:output.filter(p=>p[15]).length,
   additions:output.filter(p=>p[1]==='a').length, museum:output.filter(p=>p[1]==='m').length,

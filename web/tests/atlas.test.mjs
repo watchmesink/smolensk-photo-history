@@ -176,3 +176,43 @@ test('Every replacement identifies a canonical group, including P1336306',()=>{
   assert.equal(data.alternate.P1336306,'P263786')
   for(const id of Object.values(data.alternate))assert.ok(points.has(id),id)
 })
+
+test('Book filters use source credits, deduplicate prints and retain the whole date range',()=>{
+  const index=parse(readFileSync('../base/book-index.csv','utf8'),{columns:true})
+  const cited=new Map()
+  for (const {book,pastvu} of index){
+    const id='P'+pastvu.split('/').pop()
+    const p=points.get(data.alternate[id]||id)
+    if(!p)continue
+    if(!cited.has(book))cited.set(book,new Set())
+    cited.get(book).add(p.id)
+  }
+  assert.equal(cited.size,8)
+  for(const [book,ids] of cited){
+    const f=decodeState('?source=a&book='+book).f
+    assert.deepEqual(new Set(filter(rows,f).map(p=>p.id)),ids,book)
+    assert.equal(f.source,'p')
+    assert.deepEqual(decodeState(encodeState(f,null,'map')).f,f)
+  }
+  assert.equal(decodeState('?book=constructor').f.book,'')
+  const occupation=filter(rows,decodeState('?book=occupation').f)
+  assert.ok(occupation.length>=122)
+  const prewar=points.get('P945309')
+  assert.ok(occupation.includes(prewar))
+  assert.ok(byQuery('Амелин').includes(prewar))
+  assert.ok(!filter(rows,decodeState('?book=occupation&from=1941&to=1945').f).includes(prewar))
+  assert.match(panel(prewar,[],notes[prewar.id]),/Смоленск в оккупации/)
+})
+test('Publication codes, alternate album numbers and church spellings lead to the same entry',()=>{
+  for (const [q,k] of [['W319303','O861986731289'],['O916905395224','P502401'],['O916861401880','P250126'],['P1336306','P263786']]){
+    assert.equal(data.alternate[q],k)
+    assert.equal(byQuery(q.toLowerCase())[0].id,k)
+  }
+  assert.ok(byQuery('916861401880').includes(points.get('P250126')))
+  assert.ok(byQuery('ИС 20-113').includes(points.get('O861986731289')))
+  assert.ok(byQuery('Всесвятская').includes(points.get('P2602884')))
+  assert.ok(byQuery('Всехсвятская').includes(points.get('P502401')))
+  assert.ok(byQuery('Всех Святых').includes(points.get('O916874711320')))
+  assert.ok(notes.P250126[0].some(([,url])=>url.endsWith('916861401880')))
+  assert.equal(byQuery('ARC-EBS-49565')[0].id,'ARC-EBS-49565')
+})

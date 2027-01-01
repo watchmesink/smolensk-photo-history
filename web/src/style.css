@@ -250,6 +250,11 @@ legend{font-weight:600;font-size:14px;padding:0}
 .dates input{flex:1;min-width:65px;padding:9px;border:1px solid #cdd7cd;border-radius:7px;outline-color:var(--green);font-size:15px;color:var(--ink)}
 .hint,.invalid{font-size:12px;margin-top:9px}
 .invalid{color:#a83010}
+.bookFilter{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:10px;font-size:13px;font-weight:500;min-width:0}
+.bookFilter select{appearance:auto;min-width:0;max-width:100%;font:inherit;background:var(--paper);color:var(--ink);border:1px solid #cdd7cd;border-radius:8px;padding:8px;cursor:pointer;text-overflow:ellipsis}
+#filters fieldset{min-width:0}
+.bookLine{margin:9px 0;font-size:12px;color:var(--muted)}
+.bookLine a{color:var(--green);font-weight:500;text-decoration:underline;text-underline-offset:2px}
 .choice{cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px}
 .choice span{margin-left:auto;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .choice input{appearance:auto;width:17px;height:17px;accent-color:var(--green);cursor:pointer;margin:0}
@@ -373,7 +378,7 @@ legend{font-weight:600;font-size:14px;padding:0}
   .facts{margin-top:11px}
   .sheet{padding:18px 19px 22px}
   .sheetHead h2{font-size:22px}
-  .dates input{font-size:16px}
+  .dates input,.bookFilter select{font-size:16px}
   #gallery{padding:20px 14px calc(38px + env(safe-area-inset-bottom))}
   #galleryGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
   .galleryCard{gap:8px}

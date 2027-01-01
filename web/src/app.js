@@ -1,4 +1,4 @@
-import {unpack,filter,distribution,date,startId,periods,origins,initial,MIN,MAX,
+import {unpack,filter,distribution,date,startId,periods,origins,books,initial,MIN,MAX,
         linkTo,count,nearby,meters,encodeState,decodeState,fmt,placeCount,word} from './model.js'
 import {startMap} from './map.js'
 import {icon,hydrateIcons} from './icons.js'
@@ -53,7 +53,7 @@ async function copy(text,note) {
 }
 
 function updateTitle() {
-  document.title=active?active.title+' · '+date(active)+' · Смоленск':'Смоленск · Фотоатлас 1850–1979'
+  document.title=view==='gallery'&&f.book?books[f.book][0]+' · Фотоатлас Смоленска':active?active.title+' · '+date(active)+' · Смоленск':'Смоленск · Фотоатлас 1850–1979'
 }
 function select(p,options={}) {
   if(!p)return
@@ -217,7 +217,8 @@ function resetGallery() {
   if(el('sort').value==='old')sorted.sort((a,b)=>a.from-b.from||a.to-b.to)
   else if(el('sort').value==='new')sorted.sort((a,b)=>b.to-a.to||b.from-a.from)
   else if(!f.q)sorted.sort((a,b)=>keyPhoto(a)-keyPhoto(b))
-  el('galleryCount').textContent=count(found.length)+' · '+f.start+'–'+f.end
+  one('.galleryHead h1').textContent=f.book?books[f.book][0]:'Галерея'
+  el('galleryCount').textContent=count(found.length)+(f.book?' · Издание указано на PastVu':'')+(f.start!==MIN||f.end!==MAX||!f.book?' · '+f.start+'–'+f.end:'')
   showMore()
 }
 function showMore() {
@@ -313,19 +314,27 @@ function filterForm() {
     const k=v?rows.filter(p=>p.origin===v).length:rows.length
     return '<label class="choice"><input type="radio" name="source" value="'+v+'" '+(f.source===v?'checked':'')+'>'+n+'<span>'+fmt(k)+'</span></label>'
   }).join('')
+  el('book').innerHTML='<option value="">Все издания</option>'+Object.entries(books).map(([k,[title]])=>{
+    const n=rows.filter(p=>p.editions.includes(k)).length
+    return '<option value="'+k+'">'+esc(title)+' · '+fmt(n)+'</option>'
+  }).join('')
+  el('book').value=f.book
   el('dateA').value=f.start;el('dateB').value=f.end
   el('withImage').checked=f.onlyImage;el('withDir').checked=f.onlyDir
   updateFilters()
   el('filters').showModal()
 }
-function updateFilters() {
+function updateFilters(e) {
+  if(e?.target?.id==='book'){
+    one('[name=source][value="'+(el('book').value?'p':'')+'"]').checked=true
+  }else if(e?.target?.name==='source' && e.target.value!=='p')el('book').value=''
   const start=el('dateA').valueAsNumber,end=el('dateB').valueAsNumber
   const valid=Number.isInteger(start)&&Number.isInteger(end)&&start>=MIN&&end<=MAX&&start<=end
   one('.invalid').hidden=valid
   one('.invalid').textContent='Укажите годы от 1850 до 1979 в хронологическом порядке.'
   el('apply').disabled=!valid
   if(!valid){el('apply').textContent='Указать годы';return}
-  filterDraft={q:f.q,start,end,source:one('[name=source]:checked').value,onlyDir:el('withDir').checked,onlyImage:el('withImage').checked}
+  filterDraft={q:f.q,start,end,book:el('book').value,source:one('[name=source]:checked').value,onlyDir:el('withDir').checked,onlyImage:el('withImage').checked}
   const n=filter(rows,filterDraft).length
   el('apply').textContent=n?'Показать · '+fmt(n):'Показать результат'
 }
@@ -399,6 +408,7 @@ function initEvents() {
   el('resetFilter').onclick=()=>{
     el('dateA').value=MIN;el('dateB').value=MAX
     one('[name=source][value=""]').checked=true
+    el('book').value=''
     el('withDir').checked=el('withImage').checked=false
     updateFilters()
   }
