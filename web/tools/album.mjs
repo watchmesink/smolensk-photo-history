@@ -4,17 +4,17 @@ import {asset,forum,referenceOnly} from '../src/album-model.js'
 function printIndex(rows,pairs){
   const known=new Map(rows.map(r=>[r.id,r]))
   const links=new Map()
-  function add(id,other,part,mirror){
+  function add(id,other,part,mirror,inverse){
     if(!links.has(id))links.set(id,[])
     const entries=links.get(id)
     if(entries.some(([key])=>key===other))throw Error('Repeated print link '+id)
-    entries.push([other,part,mirror])
+    entries.push(inverse?[other,part,mirror,true]:[other,part,mirror])
   }
   for(const p of pairs){
     const a=known.get(p.first_id),b=known.get(p.second_id)
     if(!a||!b||a.id>=b.id||a.atlas_id!==b.atlas_id||
       [a,b].some(r=>r.status!=='public'||r.kind==='sheet')||
-      !['similarity','mirrored','projective'].includes(p.geometry)||
+      !['similarity','mirrored','projective','negative'].includes(p.geometry)||
       !['same_view','first_detail','second_detail','sheet_detail'].includes(p.relation)||
       ![p.inliers,p.mutual].every(n=>Number.isSafeInteger(+n))||
       !(+p.inliers>0&&+p.inliers<=+p.mutual&&+p.rmse_px>=0)||
@@ -22,8 +22,9 @@ function printIndex(rows,pairs){
       throw Error('Review print comparison '+p.first_id+' '+p.second_id)
     const mirror=p.geometry==='mirrored'
     const detail=p.relation==='first_detail'?-1:p.relation==='same_view'?0:1
-    add(a.id,b.id,detail,mirror)
-    add(b.id,a.id,-detail,mirror)
+    const inverse=p.geometry==='negative'
+    add(a.id,b.id,detail,mirror,inverse)
+    add(b.id,a.id,-detail,mirror,inverse)
   }
   for(const r of rows){
     if(r.also_as&&!links.get(r.id)?.some(([id])=>id===r.also_as))
@@ -61,7 +62,11 @@ export function groupAlbum(raw,atlas,pairs){
       if(!p||!['comparison','publication','related'].includes(r.relation)||
         (r.relation==='publication')!==(p.origin==='additional'))throw Error('Review album link '+id)
       if(!groups.has(p.id))groups.set(p.id,[])
-      groups.get(p.id).push(r)
+      const copies=prints.get(r.id)||[]
+      const type=r.title_original.startsWith('Негатив.')?'negative':
+        copies.some(([,detail])=>detail<0)?'detail':
+        copies.some(([,detail])=>detail>0)?'wide':'print'
+      groups.get(p.id).push({...r,type})
     }
     data.push([id,r.title_original,r.kind,r.atlas_id,r.relation,r.pastvu_ids,
       +r.width,+r.height,+r.size_bytes,r.also_as,p?.title===r.title_original?'':p?.title||'',prints.get(id)||[]])
@@ -73,9 +78,16 @@ export function groupAlbum(raw,atlas,pairs){
   return {groups,json}
 }
 
-export function albumPicture(rows){
-  const best=rows.filter(r=>r.relation==='publication'&&r.status==='public')
-    .sort((a,b)=>b.width*b.height-a.width*a.height)[0]
+// Only reviewed publications of the exposure are interchangeable in the map.
+export function printChoices(rows){
+  const order={wide:0,print:1,detail:2,negative:3}
+  return rows.filter(r=>r.relation==='publication'&&r.status==='public')
+    .sort((a,b)=>order[a.type]-order[b.type]||b.width*b.height-a.width*a.height)
+    .map(r=>[r.id,+r.width,+r.height,r.type])
+}
+
+export function albumPicture(choices){
+  const best=choices[0]
   if(!best)return null
-  return [asset(best.id),asset(best.id,true),forum,'','','Альбом Aml']
+  return [asset(best[0]),asset(best[0],true),forum,'','','Альбом Aml']
 }

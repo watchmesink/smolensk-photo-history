@@ -45,8 +45,8 @@ const names = [
 const stems = s=>s.split(' ').map(w=>w.length>5?w.replace(/(ского|скими|скому|ая|ой|ою|ую|ые|ий|ый|ого|ым|ом|ов|ах|ые|ие|ам|ая|ея|а|е|у|ы|я|и)$/u,''):w)
 
 export function unpack(raw) {
-  const [id,origin,title,from,to,y,x,deg,grade,radius,url,source,locator,author,place,picture,flags,kind,scan,refs=[],editions=[],search='',credits=[],inventory,berlin,album,wartime=[]]=raw
-  const p={id,origin,title,from,to,lat:y/1e6,lon:x/1e6,deg,grade,radius,url,source,locator,author,place,picture,flags,kind,scan,refs,editions,credits,inventory,berlin,album,wartime}
+  const [id,origin,title,from,to,y,x,deg,grade,radius,url,source,locator,author,place,picture,flags,kind,scan,refs=[],editions=[],search='',credits=[],inventory,berlin,album,wartime=[],variants=[]]=raw
+  const p={id,origin,title,from,to,lat:y/1e6,lon:x/1e6,deg,grade,radius,url,source,locator,author,place,picture,flags,kind,scan,refs,editions,credits,inventory,berlin,album,wartime,variants}
   const bookNames=editions.map(k=>books[k].slice(0,2).join(' ')).join(' ')
   const name=norm([title,place,search].join(' '))
   const aliases=names.filter(xs=>xs.some(x=>name.includes(x))).map(a=>a[0]).join(' ')

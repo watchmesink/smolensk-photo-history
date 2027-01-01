@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {parse} from 'csv-parse/sync'
-import {asset,indexAlbum,selected,referenceOnly,media} from '../src/album-model.js'
+import {asset,indexAlbum,selected,referenceOnly,media,viewerPrints} from '../src/album-model.js'
 import {filter,initial,unpack,linkTo} from '../src/model.js'
 
 const read=f=>JSON.parse(readFileSync('dist/'+f))
@@ -96,9 +96,40 @@ test('Other print links go both ways and distinguish crops, mirrors and separate
   assert.deepEqual(rel('A0570','A0049'),['A0049',-1,false])
   assert.equal(rel('A0501','A0502')[2],true)
   assert.equal(rel('A0040','A0041'),undefined)
+  assert.deepEqual(rel('A0369','UA1073a'),['UA1073a',0,false,true])
+  assert.deepEqual(rel('UA1073a','UA1073b'),['UA1073b',0,false,true])
+  assert.equal(index.byId.get('UA1073a').point,'A0369')
+  assert.equal(index.byId.get('A0890').link,'related')
+  assert.equal(index.byId.get('A0650').link,'related')
   assert.equal(index.byId.get('A0947').prints.length,4)
   assert.ok(index.byId.get('UA0047f').point)
   assert.deepEqual(selected(index,'prints','A1491').map(p=>p.id),['A1491'])
+})
+test('The map opens the wider print and offers details and negatives for the same exposure',()=>{
+  let switches=0
+  for(const p of rows){
+    const choices=viewerPrints(p)
+    if(!choices.length)continue
+    switches++
+    assert.ok(choices.length>1)
+    assert.equal(p.origin,'a')
+    assert.deepEqual(choices[0].picture,p.picture)
+    for(const {id,picture} of choices)if(id){
+      const other=index.byId.get(id)
+      assert.equal(other.link,'publication')
+      assert.equal(other.point,p.id)
+      assert.equal(asset(id),picture[0])
+    }
+  }
+  assert.ok(switches>=50)
+  for(const [id,wide,detail] of [['F140143','A1450','A1114'],['A1187','A1187','A1349'],['A1258','UA1270a','A1258']]){
+    const prints=viewerPrints(points.get(id))
+    assert.equal(prints[0].id,wide)
+    assert.match(prints.find(o=>o.id===detail).text,/Деталь/)
+  }
+  assert.equal(linkTo(points.get('F140204')),asset('UA0316c'))
+  assert.match(viewerPrints(points.get('A0369')).find(o=>o.id==='UA1073a').text,/Негатив/)
+  assert.equal(viewerPrints(points.get('P457133')).length,0)
 })
 test('References without permission have no hosted media URL or payload, even in the preview grid',()=>{
   for(const id of [...referenceOnly,'invalid','../A0001','A0001?','A0001.jpg']){

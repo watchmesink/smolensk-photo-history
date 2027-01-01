@@ -1,5 +1,6 @@
 import {unpack,filter,distribution,date,startId,periods,origins,books,initial,MIN,MAX,
         linkTo,count,nearby,meters,encodeState,decodeState,fmt,placeCount,word} from './model.js'
+import {viewerPrints} from './album-model.js'
 import {startMap} from './map.js'
 import {load} from './load.js'
 import {icon,hydrateIcons} from './icons.js'
@@ -141,9 +142,18 @@ function lightbox() {
   if(!active?.picture&&!active?.scan)return
   const box=el('viewer')
   el('viewerLabel').textContent=date(active)+' · '+active.title
-  el('viewerSource').innerHTML=viewSource(active)
+  const options=viewerPrints(active)
+  const select=el('choosePrint')
+  el('viewPrints').hidden=!options.length
+  select.replaceChildren(...options.map((v,i)=>new Option(v.text,String(i))))
+  select.onchange=()=>showPrint({...active,picture:options[select.selectedIndex].picture})
+  showPrint(active)
+  if(!box.open)box.showModal()
+}
+function showPrint(p){
+  el('viewerSource').innerHTML=viewSource(p)
   const stage=el('viewStage')
-  stage.innerHTML=preview(active,true)
+  stage.innerHTML=preview(p,true)
   const pic=stage.querySelector('img')
   const file=el('openSourceImage')
   file.hidden=true
@@ -176,7 +186,8 @@ function lightbox() {
     if(pic.complete)stop()
   }
   setZoom(false)
-  if(!box.open)box.showModal()
+  stage.scrollLeft=0
+  stage.scrollTop=0
 }
 function setZoom(zoom,px=0.5,py=0.5) {
   const stage=el('viewStage')

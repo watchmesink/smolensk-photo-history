@@ -1,5 +1,5 @@
 // The map and album index contain metadata only. A separate service hosts approved Aml files.
-import {groupAlbum,albumPicture} from './album.mjs'
+import {groupAlbum,albumPicture,printChoices} from './album.mjs'
 import { readFile, mkdir, writeFile, copyFile, readdir } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -333,9 +333,12 @@ for (const r of av) {
   if (isPast && (!item || !/^(?:[a-z0-9]\/){3}[a-z0-9]+\.(?:png|jpe?g)$/i.test(item.file)))
     throw new Error('Missing file key for '+r.id)
   const wartime=aml.groups.get(r.id)||[]
-  // SmolBattle's public attachment URLs point to forum thumbnails.
-  // Prefer a separately indexed print of this exposure, keeping both citations.
-  const scanFromAlbum = !item || item.credit==='SmolBattle' ? albumPicture(wartime) : null
+  const choices=printChoices(wartime)
+  // These two KARTA pages and forum attachments expose thumbnail-sized files.
+  // Prefer an independently indexed print, keeping both citations.
+  const previewOnly=item?.credit==='SmolBattle'||['F140143','F140204'].includes(r.id)
+  const scanFromAlbum = !item || previewOnly ? albumPicture(choices) : null
+  const variants=choices.length>(scanFromAlbum?1:0)?choices:[]
   const photoLink = scanFromAlbum || (!item ? null : isPast ? item.file : [safeLink(item.view),safeLink(item.thumb),safeLink(item.url),item.license||'',item.license_url ? safeLink(item.license_url) : '',item.credit||''])
   const arch = item && rgakfd.get(item.url)
   const bk=berlin.get(r.id)
@@ -429,7 +432,7 @@ for (const r of av) {
     if(alias!==key)alternate[alias]=r.id
   }
   const extra=[scan||null,refs,editions,search,credits,inventory||null,
-    bk?[bk.berlin_id,bk.inventory,bk.note]:null,album?.year_reported,wartime.map(v=>v.id)]
+    bk?[bk.berlin_id,bk.inventory,bk.note]:null,album?.year_reported,wartime.map(v=>v.id),variants]
   while(extra.length && (!extra.at(-1) || !extra.at(-1).length))extra.pop()
   output.push([r.id,origin,title,+r.year_from,+r.year_to,round(r.lat),round(r.lon),
     r.azimuth === '' ? null : +r.azimuth, r.location_class || 'P',

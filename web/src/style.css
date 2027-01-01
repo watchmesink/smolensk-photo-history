@@ -290,6 +290,12 @@ legend{font-weight:600;font-size:14px;padding:0}
 .slide{top:50%;width:42px;height:42px;margin-top:-21px;border-radius:50%}
 .slide.back{left:18px}
 .slide.forward{right:18px}
+#viewPrints{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 12px 0;color:#d9dedb;font-size:13px}
+#choosePrint{min-width:0;background:#23302d;color:#fffefa;border:1px solid #596663;border-radius:8px;padding:7px 8px;max-width:100%}
+@media(max-width:560px){
+  #viewPrints{font-size:0;gap:0}
+  #choosePrint{font-size:16px}
+}
 #viewerSource{padding:15px 20px calc(15px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:13px}
 #viewerSource .rights{color:#f1efe6;margin:0}
 #viewerSource a{display:inline-flex;align-items:center;gap:6px}

@@ -10,6 +10,16 @@ export function asset(id,small=false){
 export const number=id=>Number(id.match(/\d+/)?.[0])
 export const label=id=>'№ '+number(id)+(id.startsWith('U')?' · '+(id.charCodeAt(6)-96):'')
 export const part=id=>'album.html?id='+encodeURIComponent(id)
+export function viewerPrints(p){
+  if(!p?.variants?.length)return []
+  const types={wide:'Общий вид',print:'Отпечаток',detail:'Деталь',negative:'Негатив'}
+  const options=p.variants.map(([id,w,h,type])=>({
+    id,text:types[type]+' '+label(id)+' · '+w+' × '+h,
+    picture:[asset(id),asset(id,true),forum,'','','Альбом Aml']
+  }))
+  if(p.picture[0]!==options[0].picture[0])options.unshift({id:'',text:'Снимок у источника',picture:p.picture})
+  return options
+}
 export function indexAlbum(raw) {
   const all=raw.map(([id,title,kind,point,link,pv,w,h,size,also,place,prints=[]])=>({
     id,title,kind,point,link,pv,w,h,size,also,place,prints,children:[],

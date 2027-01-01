@@ -81,9 +81,9 @@ function showZoom(n,at){
 function printList(p){
   if(!p.prints.length)return ''
   return '<section class="printList"><h3>Другие версии кадра</h3>'+
-    p.prints.map(([id,crop,flipped])=>{
+    p.prints.map(([id,crop,flipped,inverse])=>{
       const next=catalog.byId.get(id)
-      const type=flipped?'Зеркальная копия':crop>0?'Деталь':crop<0?'Общий вид':'Другой отпечаток'
+      const type=inverse?(next.title.startsWith('Негатив')?'Негатив':'Позитив'):flipped?'Зеркальная копия':crop>0?'Деталь':crop<0?'Общий вид':'Другой отпечаток'
       return '<a data-select="'+id+'" href="'+esc(url(id))+'">'+thumb(next)+
         '<span>'+label(id)+' · '+type+'<small>'+next.w+' × '+next.h+'</small></span>'+icon('right',16)+'</a>'
     }).join('')+'</section>'
