@@ -10,8 +10,8 @@ export function archiveAsset(file,small=false){
 export const archivePicture=(id,file)=>[archiveAsset(file),archiveAsset(file,true),
   archivePage(id),'','','Собрание Smolensk · '+id]
 
-export const archiveFilters={all:'Все',map:'На карте',open:'Ищем место',bridges:'Мосты',tanks:'Техника',city:'Город',prints:'Копии и детали',sheets:'Листы',reverse:'Обороты',context:'Для сравнения',text:'Только описание'}
-export const archiveKinds={reverse:'Оборот снимка',restricted:'Только описание',document:'Документ',plan:'План или схема',modern:'Современный вид'}
+export const archiveFilters={all:'Все',map:'На карте',open:'Ищем место',bridges:'Мосты',tanks:'Техника',city:'Город',prints:'Копии и детали',sheets:'Листы',reverse:'С оборотом',context:'Для сравнения',text:'Только описание'}
+export const archiveKinds={reverse:'Снимок с оборотом',restricted:'Только описание',document:'Документ',plan:'План или схема',modern:'Современный вид'}
 const normalize=t=>String(t||'').toLowerCase().replaceAll('ё','е').replace(/[^a-zа-я0-9]+/gu,' ').trim()
 export function indexArchive({sections,entries}){
   const files=entries.map(([id,title,kind,status,point,pv,w,h,size,filename,aml,original,note,credit,alias,prints])=>{

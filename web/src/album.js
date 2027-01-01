@@ -130,7 +130,7 @@ function renderPhoto(p){
   const urlset=p.pv?p.pv.split(' ').map(id=>external('https://pastvu.com/p/'+id.slice(1),'PastVu '+id.slice(1)+' '+icon('out',12))).join(' · '):''
   const where=p.point?'<a class="action" href="./?id='+p.point+'">'+icon('map',18)+(p.link==='related'?'Сравнить на карте':'Открыть на карте')+'</a>':
     p.children.length?'<p>Выберите отдельный фрагмент на листе.</p>':
-    p.kind==='photo'&&p.status!=='context'?'<p>Место съёмки пока не установлено.</p>':''
+    ['photo','reverse'].includes(p.kind)&&p.status!=='context'?'<p>Место съёмки пока не установлено.</p>':''
   const cross=p.link==='related'?'<p>Для сравнения показан тот же объект или участок. Совпадение кадра не установлено.</p>':''
   const sizeInfo=p.available?p.w+' × '+p.h+' · '+fmt(Math.round(p.size/1024))+' КБ':'Только описание'
   const alternatives=p.prints.length?' <button class="morePrints" data-prints>Ещё '+p.prints.length+' '+word(p.prints.length,'версия','версии','версий')+'</button>':''

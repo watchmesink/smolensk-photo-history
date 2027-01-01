@@ -45,7 +45,7 @@ export function groupArchive(rows,folders,copies,atlas,aml,decisions=[]){
     if(!!target!==(r.status==='mapped')||!!target!==!!r.atlas_id)
       throw Error('Unknown archive point '+id)
     if(target){
-      if(!['photo','restricted'].includes(r.kind)||['U04','B02','T13'].includes(r.section)||!r.comparison_id&&!r.via&&r.review!=='placement')
+      if(!['photo','reverse','restricted'].includes(r.kind)||['U04','B02','T13'].includes(r.section)||!r.comparison_id&&!r.via&&r.review!=='placement')
         throw Error('Review linked archive item '+id)
       if(!groups.has(target.id))groups.set(target.id,[])
       groups.get(target.id).push(r)
@@ -66,7 +66,7 @@ export function groupArchive(rows,folders,copies,atlas,aml,decisions=[]){
     if(d){
       const p=atlas.get(r.atlas_id)
       if(!p||p.origin!=='additional'||p.id!==d.atlas_id||r.review!=='placement'||
-         !['photo','restricted'].includes(r.kind)||r.via||r.comparison_id||r.aml_id||
+         !['photo','reverse','restricted'].includes(r.kind)||r.via||r.comparison_id||r.aml_id||
          (d.relation==='primary')!==(p.id==='DS'+r.id.replace('-','')))
         throw Error('Invalid collection placement '+r.id)
       if(d.relation==='primary'&&p.url!=='https://smolensk-production.up.railway.app/archive.html?id='+r.id)
@@ -104,8 +104,8 @@ export function groupArchive(rows,folders,copies,atlas,aml,decisions=[]){
 }
 
 export function archiveChoices(rows){
-  return rows.filter(r=>r.full&&!r.same_file_as&&r.kind==='photo')
-    .sort((a,b)=>b.width*b.height-a.width*a.height)
+  return rows.filter(r=>r.full&&!r.same_file_as&&['photo','reverse'].includes(r.kind))
+    .sort((a,b)=>Number(a.kind==='reverse')-Number(b.kind==='reverse') || b.width*b.height-a.width*a.height)
     .map(r=>[r.id,+r.width,+r.height,'archive',r.full.slice(5)])
 }
 export function collectionPicture(choices){

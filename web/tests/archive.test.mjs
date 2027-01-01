@@ -38,6 +38,22 @@ test('All image inventory entries are individually addressable. Shared bytes hav
   assert.match(archiveAsset(index.byId.get('T07-014').filename),/\.png$/)
   assert.equal(index.byId.get('B07-027').filename,'B00-010.jpg')
 })
+test('Scans with both sides keep their inscription and can link to the original exposure',()=>{
+  const both=archiveSelected(index,'reverse')
+  assert.equal(both.length,26)
+  for(const id of ['B06-055','T04-008','T04-011','T16-009','T21-014','U08-002']){
+    const r=both.find(v=>v.id===id)
+    assert.ok(r.mapped&&r.available&&r.note)
+    assert.ok(points.get(r.point).archiveIds.includes(id))
+  }
+  assert.equal(index.byId.get('T04-008').point,'A1434')
+  assert.equal(index.byId.get('T04-011').point,'DST04011')
+  assert.equal(index.byId.get('B06-079').point,'P432666')
+  assert.equal(index.byId.get('T05-001').point,'A0944')
+  assert.equal(index.byId.get('T05-006').point,'A0944')
+  assert.ok(index.byId.get('B06-055').prints.some(([id])=>id==='B06-010'))
+  assert.ok(!index.byId.get('T05-005').mapped)
+})
 test('Map, archive and Aml links agree in both directions. PastVu remains the default for its own photos',()=>{
   const linked=new Set(archiveSelected(index,'map').map(p=>p.point))
   const result=filter(rows,{...initial(),q:'Собрание Smolensk'})
@@ -67,7 +83,7 @@ test('Map, archive and Aml links agree in both directions. PastVu remains the de
       assert.equal(r.point,p.id)
       assert.equal(archiveAsset(r.filename),v.picture[0])
       assert.equal(archivePage(v.id),v.picture[2])
-      assert.equal(r.kind,'photo')
+      assert.ok(['photo','reverse'].includes(r.kind))
     }
   }
   assert.deepEqual(filter(rows,{...initial(),q:'T18-006'}).map(r=>r.id),['P1539955'])
