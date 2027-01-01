@@ -72,18 +72,19 @@ def entries(raw, known, additions):
 
 ARCHIVE_FIELDS = ("id issue source source_original url locator title_original date_original "
                   "year_from year_to view place place_original lat lon location_sources "
-                  "checked_pastvu evidence comparison").split()
+                  "checked_pastvu evidence comparison location_class radius_m azimuth").split()
 
 
 def archive_entries(raw, known, mapped):
-    """Scene pins identified from archive captions awaiting print comparison."""
+    """Archive captions with a named site or viewpoint, pending print comparison."""
     seen_ids = {row["id"] for row in mapped}
     published = {(row["url"], row["locator"]) for row in read_csv("publications.csv")}
     published.update((row["url"], row.get("locator", "")) for row in mapped)
     for row in raw:
         need(set(row) == set(ARCHIVE_FIELDS), "Check the columns in archival-scenes.csv")
-        for value in row.values():
-            wording(value)
+        for name, value in row.items():
+            if name not in ("radius_m", "azimuth"):
+                wording(value)
         code, address, locator = row["id"], row["url"], row["locator"]
         need(re.fullmatch(r"ARC-[A-Z0-9]+(?:-[A-Z0-9]+)+", code) and code not in seen_ids,
              "Invalid or repeated archive ID " + code)
@@ -96,6 +97,15 @@ def archive_entries(raw, known, mapped):
         need(1800 <= start <= end <= 1979 and int(row["issue"]) > 0, "Review archive date or issue " + code)
         lat, lon = float(row["lat"]), float(row["lon"])
         need(inside(lon, lat), "Archive scene outside the city " + code)
+        grade = row["location_class"]
+        angle = int(row["azimuth"]) if row["azimuth"] else None
+        radius = int(row["radius_m"]) if row["radius_m"] else None
+        need(grade in {"A", "B", "C"} and (angle is None or 0 <= angle < 360),
+             "Check archive camera parameters " + code)
+        if grade == "C":
+            need(radius is None and angle is None, "A scene has no camera fields " + code)
+        else:
+            need(radius and radius > 0, "A camera needs a search radius " + code)
         view = row["view"]
         need(view in {"aerial", "interior", "ground", "unknown"}, "Check archive view " + code)
         refs = row["checked_pastvu"].split()
@@ -108,8 +118,9 @@ def archive_entries(raw, known, mapped):
         controls = list(dict.fromkeys([known[key] for key in refs] + sites))
         yield dict(id=code, title=row["title_original"], year_from=start, year_to=end,
                    dating=row["date_original"], url=address, locator=locator, place=row["place"],
-                   lat=lat, lon=lon, azimuth=None, location_class="C", pin_type="scene", radius_m=None,
-                   radius_band_m=None, interior=None if view == "unknown" else view == "interior",
+                   lat=lat, lon=lon, azimuth=angle, location_class=grade,
+                   pin_type="scene" if grade == "C" else "camera", radius_m=None,
+                   radius_band_m=radius, interior=None if view == "unknown" else view == "interior",
                    aerial=None if view == "unknown" else view == "aerial",
                    evidence=row["evidence"] + " " + row["comparison"], controls=controls,
                    comparison="Archive description only. Visual match pending.",

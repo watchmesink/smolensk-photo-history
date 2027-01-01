@@ -62,7 +62,7 @@ function facts(p) {
 }
 
 export function moreInfo(p,meta) {
-  const [refs,ev,dt]=meta || [[],'','']
+  const [refs,ev,dt,checks=[]]=meta || [[],'','']
   const coordinates=p.lat.toFixed(6)+', '+p.lon.toFixed(6)
   const guide=p.grade==='C'?'Точка обозначает объект или участок, который виден на снимке. Место фотографа неизвестно.':
     p.grade==='P'?'Координаты перенесены из карточки PastVu. '+(p.deg!==null?'Азимут показывает середину сектора, указанного на PastVu.':''):
@@ -71,6 +71,7 @@ export function moreInfo(p,meta) {
     '<p>'+esc(guide)+'</p><button class="coords" data-coords="'+coordinates+'" title="Копировать координаты">'+coordinates+icon('link',14)+'</button>'+
     (dt?'<p>'+esc(dt)+'</p>':'')+(ev?'<p>'+esc(ev)+'</p>':'')+
     (refs.length?'<h4>Другие публикации</h4>'+refs.map(([s,u,name])=>external(u,esc(s)+(name?' · '+esc(name):'')+' '+icon('out',13))).join(''):'')+
+    (checks.length?'<h4>Сверка места</h4><div class="sourcesChecked">'+checks.map(([name,url])=>external(url,esc(name)+' '+icon('out',12))).join('')+'</div>':'')+
     '<small>Код в базе · '+esc(p.id)+'</small></details>'
 }
 

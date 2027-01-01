@@ -6,11 +6,11 @@ The [map and gallery](web/README.md) are in Russian. Filter by year, collection 
 
 Explore **Smolensk through 1979** on a single map layer combining [PastVu](https://pastvu.com/) with photographs from other collections. We prioritize prewar and World War II views and welcome photographs of reconstruction and everyday life through the 1970s. We keep links and metadata only.
 
-**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 6,689 map groups](base/atlas.csv) · [See additions](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
+**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 6,692 map groups](base/atlas.csv) · [See additions](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
 
-The [combined catalog](base/README.md#combined-map) has **6,884 mapped records in 6,689 groups** after grouping known copies. **6,093 groups have a bearing**. The [PastVu index](base/pastvu.csv) keeps every source page, including cards with missing coordinates or dates that may be too late. We mapped [32 originally unplaced PastVu cards](base/pastvu-placements.csv). These are included in the map and tracked separately from new photographs.
+The [combined catalog](base/README.md#combined-map) has **6,887 mapped records in 6,692 groups** after grouping known copies. **6,094 groups have a bearing**. The [PastVu index](base/pastvu.csv) keeps every source page, including cards with missing coordinates or dates that may be too late. We mapped [34 originally unplaced PastVu cards](base/pastvu-placements.csv). These are included in the map and tracked separately from new photographs.
 
-The map includes **137 mapped museum descriptions** in the [museum comparison table](base/documented.csv) and **6 archival descriptions** in the [archive table](base/archival-scenes.csv). These pins identify a place from a catalog record or a caption. They remain outside the additional photograph totals until the prints can be compared.
+The map includes **137 mapped museum descriptions** in the [museum comparison table](base/documented.csv) and **7 archival descriptions** in the [archive table](base/archival-scenes.csv). These pins identify a place from a catalog record or a caption. They remain outside the additional photograph totals until the prints can be compared.
 
 Run `python3 tools/atlas.py` to create a **SQLite database**, a GeoJSON layer and CSV files in `dist/`. The [data guide](base/README.md#combined-map) explains how to inspect groups with conflicting pins or dates.
 

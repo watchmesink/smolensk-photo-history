@@ -41,6 +41,23 @@ const alt = by(await csv(base + 'photos'), 'id')
 const pictures = by(await csv('data/references'), 'url')
 const rgakfd = by(await csv(base + 'rgakfd-index'), 'url')
 const museum = by(await csv(base + 'museum-index'), 'url')
+const places = by(await csv('data/places'),'id')
+function checkedLinks(raw){
+  const out=[]
+  for(const s of new Set((raw||'').split(' ').filter(Boolean))) {
+    const url=new URL(safeLink(s))
+    if(url.protocol!=='https:' || /(^|\.)old-smolensk\.ru$/i.test(url.hostname)) continue
+    const site=url.hostname.replace(/^www\./,'')
+    const names={'pastvu.com':'PastVu','openstreetmap.org':'OpenStreetMap','photo.rgakfd.ru':'РГАКФД',
+      'gaso-smolensk.ru':'ГАСО','gaso.admin-smolensk.ru':'ГАСО','goskatalog.ru':'Госкаталог',
+      'smoladmin.ru':'Администрация Смоленска','smolensk-museum.ru':'Смоленский музей-заповедник',
+      'ok.ru':'Одноклассники','web.archive.org':'Интернет-архив','vk.com':'ВКонтакте'}
+    const id=site==='goskatalog.ru'?url.hash.match(/id=(\d+)/)?.[1]:
+      ['pastvu.com','openstreetmap.org','photo.rgakfd.ru'].includes(site)?url.pathname.split('/').filter(Boolean).pop():''
+    out.push([(names[site]||site)+(id?' · '+id:''),s])
+  }
+  return out
+}
 const archives = by(await csv(base + 'archival-scenes'),'id')
 const archiveViews = new Map()
 for(const item of await csv('data/archival-displays')){
@@ -128,7 +145,12 @@ for (const r of av) {
   const arch = item && rgakfd.get(item.url)
   const author = item?.author || arch?.author_original || (isDoc && museum.get(r.url)?.author_original) || ''
   const placed = isPast && record?.status === 'placed' ? record : null
-  const place = archive ? archive.place_original : isDoc ? museum.get(r.url)?.place_original : other?.place_original || other?.place || placed?.place
+  const local=places.get(r.id)
+  if(local){
+    if(!(placed||isDoc)||!local.note||placed&&!local.place)throw new Error('Review local note '+r.id)
+    places.delete(r.id)
+  }
+  const place = local?.place || (archive ? archive.place_original : isDoc ? museum.get(r.url)?.place_original : other?.place_original || other?.place || placed?.place)
   const label = isPast ? '' : location(r.locator)
   const scan = isDoc && scans.get(r.id)
   if (scan) {
@@ -165,10 +187,12 @@ for (const r of av) {
     +r.radius_band_m || null, safeLink(r.url), source, label, author, place || '', photoLink,
     r.flags, r.direction === 'AERO' || other?.aerial === 'true' ? 'air' : other?.interior === 'true' ? 'inside' : '', ...(refs.length||editions.length||search?[scan||null,refs,editions,search]:scan?[scan]:[])])
   if (references.length || other || isDoc || placed)
-    details[r.id] = [references, other?.evidence || placed?.evidence || (isDoc && record?.evidence) || '',
-                    other?.dating || archive?.date_original || (isDoc && museum.get(r.url)?.date_original) || '']
+    details[r.id] = [references, local?.note || other?.evidence || placed?.evidence || (isDoc && record?.evidence) || '',
+                    other?.dating || archive?.date_original || (isDoc && museum.get(r.url)?.date_original) || '',
+                    ...(placed||isDoc ? [checkedLinks(record?.controls)] : [])]
 }
 for(const {id} of av)if(Object.hasOwn(alternate,id.toUpperCase()))throw new Error('Alias shadows photo '+id)
+if(places.size)throw new Error('Unknown local note '+places.keys().next().value)
 if (scans.size) throw new Error('Unmapped museum references '+[...scans.keys()].slice(0,5))
 const summary = {groups:output.length, photos:output.filter(p=>p[15]).length,
   additions:output.filter(p=>p[1]==='a').length, museum:output.filter(p=>p[1]==='m').length,

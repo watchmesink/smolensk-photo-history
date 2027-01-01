@@ -88,8 +88,8 @@ test('Two archival items share a gallery page but keep separate pictures and sit
   assert.ok(byQuery('ГАНИСО').includes(second))
   assert.equal(decodeState('?source=r').f.source,'r')
   for(const p of selected){
-    assert.equal(p.grade,'C')
-    assert.equal(p.deg,null)
+    if(p.grade==='C')assert.equal(p.deg,null)
+    else assert.ok(p.radius>0)
     assert.match(panel(p,rows,notes[p.id]),/По архивной подписи/)
   }
 })
@@ -215,4 +215,22 @@ test('Publication codes, alternate album numbers and church spellings lead to th
   assert.ok(byQuery('Всех Святых').includes(points.get('O916874711320')))
   assert.ok(notes.P250126[0].some(([,url])=>url.endsWith('916861401880')))
   assert.equal(byQuery('ARC-EBS-49565')[0].id,'ARC-EBS-49565')
+})
+
+test('Survey pins retain their evidence in Russian and keep comparison links separate from reprints',()=>{
+  const house=points.get('P1914606')
+  assert.equal(house.grade,'C')
+  assert.match(house.place,/Тюремный переулок/)
+  assert.match(notes[house.id][1],/Офицерское собрание/)
+  assert.ok(notes[house.id][3].some(([,url])=>url==='https://pastvu.com/p/1914605'))
+  assert.match(panel(house,[],notes[house.id]),/Сверка места/)
+  const flood=points.get('ARC-SGMZ-PAR07')
+  assert.deepEqual([flood.grade,flood.radius,flood.deg],['B',50,45])
+  assert.match(linkTo(flood),/1809\/big\/7_1647417826.jpg$/)
+  for(const [, , , checks=[]] of Object.values(notes)){
+    for(const [name,url] of checks){
+      assert.ok(name.length>2)
+      assert.equal(new URL(url).protocol,'https:')
+    }
+  }
 })

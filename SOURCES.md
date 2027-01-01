@@ -84,6 +84,8 @@ The [three German forum discussions](base/methods/german-forum/) have 170 attach
 
 ## Russian state archives
 
+[Issue #68](https://github.com/watchmesink/smolensk-photo-history/issues/68) traces [eight Rachevka photographs and the Parfenov papers](base/methods/rachevka/). For the 1929 essay, compare the catalogue entries for Р-916 and 916.
+
 [Issue #67](https://github.com/watchmesink/smolensk-photo-history/issues/67) covers [16 GANISO exhibitions](base/methods/ganiso/) and the first two sites checked against their captions. The photographic collection and the similarly numbered printing office file are held by different archives.
 
 - The [Central Archive of the Russian Ministry of Defense](base/methods/okh/) has two related wartime photograph files. The [viewer register](base/methods/okh/pages.csv) lists 175 page positions. In ЦАМО РФ ф. 500 оп. 12451 the description of file 560 identifies its photographs as prints from file 558.

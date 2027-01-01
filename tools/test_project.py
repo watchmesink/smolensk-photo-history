@@ -80,15 +80,22 @@ class TestAtlas(unittest.TestCase):
         for row in rows:
             key = row["id"]
             self.assertEqual(self.by_group[key]["origin"], "documented")
-            self.assertEqual(self.by_id[key]["location_class"], "C")
-            self.assertEqual(self.by_id[key]["locator"], row["locator"])
-            self.assertIsNone(self.by_id[key]["azimuth"])
-            self.assertIsNone(self.by_id[key]["radius_band_m"])
+            p = self.by_id[key]
+            self.assertEqual(p["location_class"], row["location_class"])
+            self.assertEqual(p["locator"], row["locator"])
+            if row["location_class"] == "C":
+                self.assertEqual((p["pin_type"], p["azimuth"], p["radius_band_m"]), ("scene", None, None))
+            else:
+                self.assertEqual((p["pin_type"], p["radius_band_m"]), ("camera", int(row["radius_m"])))
+                self.assertEqual(p["azimuth"], int(row["azimuth"]) if row["azimuth"] else None)
             self.assertIn("metadata only", self.by_id[key]["source"])
         known = {"P" + p["cid"]: p["url"] for p in read_csv("pastvu.csv")}
         for change in (dict(id="P1"), dict(url="file:///tmp/a"), dict(year_to="1980"), dict(lat="50"),
                        dict(checked_pastvu="P0"), dict(view="film"), dict(issue="0"),
-                       dict(location_sources=rows[0]["url"]), dict(locator="")):
+                       dict(location_sources=rows[0]["url"]), dict(locator=""),
+                       dict(location_class="C", azimuth="10"), dict(location_class="C", radius_m="10"),
+                       dict(location_class="B", radius_m=""), dict(location_class="A", radius_m="-1"),
+                       dict(location_class="B", radius_m="50", azimuth="360")):
             with self.assertRaises(ValueError):
                 list(atlas.documented.archive_entries([dict(rows[0], **change)], known, []))
         with self.assertRaises(ValueError):

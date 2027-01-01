@@ -183,6 +183,8 @@ button[data-period][aria-pressed=true]{color:#1e5250;background:#e1ece6;font-wei
 .evidence[open] summary svg{transform:rotate(180deg)}
 .evidence p{margin:10px 0}
 .evidence h4{margin:13px 0 7px}
+.sourcesChecked{display:flex;flex-wrap:wrap;gap:6px}
+.evidence .sourcesChecked a{margin:0;border:1px solid var(--line);border-radius:8px;padding:4px 8px;line-height:1.5;max-width:100%}
 .evidence small{display:block;margin-top:12px}
 .coords{font-size:12.5px;color:#245655;letter-spacing:.025em;font-variant-numeric:tabular-nums}
 .evidence a{display:block;color:var(--green);margin:7px 0;font-size:12px;overflow-wrap:anywhere}
