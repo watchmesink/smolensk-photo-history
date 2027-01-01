@@ -1,0 +1,82 @@
+item,catalog_id,status,map_id,pastvu,compare_item,catalog_years,label_ru,assessment
+5073/1,9541493,credit,P783755,P783755,,1901-1910,,PastVu proposes bridge work in 1922–23. The tram operator dates a resumption to May 1922. Its history alone does not identify this event. The pin is northwest of the cathedral despite the catalogue's northeast wording.
+5073/2,9541511,description,GK9541511,,,1901-1910,Успенский собор с юго-запада,The west portal and the distant approach from Bolshaya Sovetskaya both fit the wording. The short and long positions are far apart.
+5073/3,9541491,description,GK9541491,,,1901-1910,Апсиды Успенского собора,Petrov recorded the altar end in 1919. Compare the curves of the apses and their windows before distinguishing prints.
+5073/4,9541513,description,GK9541513,,,1901-1910,Иконостас Успенского собора,Compare the side bays visible in the wide Iserson view and the 1919 interior. This print is wider than tall.
+5073/5,9541560,description,GK9541560,,,1901-1910,Успенский собор. Центр иконостаса,Compare the central tier and the framing with 5073/6 and 5073/10 before treating any as a different exposure.
+5073/6,9541501,compare,,,5073/5,1901-1910,,Another portrait-format study of the central iconostasis. Compare the outer rays of the upper carving with /5.
+5073/7,9541568,description,GK9541568,,,1901-1910,Успенский собор. Нижний ярус иконостаса,Check the receding lower tier against the overall views and the central vertical studies.
+5073/8,9541569,description,GK9541569,,,1901-1910,Успенский собор. Южная часть иконостаса,Compare the south end of the screen and mounting with the corresponding north view in 5073/9.
+5073/9,9541497,description,GK9541497,,,1901-1910,Успенский собор. Северная часть иконостаса,Verify how much of the central tier appears here and in the southern study 5073/8.
+5073/10,9541519,compare,,,5073/5,1901-1910,,The label for the centre of the iconostasis is incomplete. Check the boundaries against /5 and /6.
+5073/11,9541583,description,GK9541583,,,1920-1929,Успенский собор. Царские врата,The nearby icon and full interior give different framing controls. Check the undifferentiated detail 5073/12 before counting another plate.
+5073/12,9541567,compare,,,5073/11,1920-1929,,The detail could be a crop of the Royal Doors or another part of the screen. The text does not specify which.
+5073/13,9541527,description,GK9541527,,,1920-1929,Архиерейское место в Успенском соборе,Compare the surrounding carving and location of the seat with the overall interior and the separate pulpit record.
+5073/14,9541580,description,GK9541580,,,1920-1929,Кафедра проповедника в Успенском соборе,A 1919 photograph attributed to Lalenkov is a direct competing view. Check the stair rail and canopy before accepting a new angle.
+5073/15,9541596,description,GK9541596,,,1920-1929,Успенский собор. Верхняя часть стены,Wartime interiors show the upper tiers. The wording alone does not identify a bay or establish a position.
+5073/16,9541562,hold,,,5073/17,1901-1910,,A movable object or group of objects. A church holding does not establish a photographic location.
+5073/17,9541520,hold,,,5073/16,1901-1910,,Silver mug. Check whether there is identifiable in-situ architecture.
+5073/18,9541585,description,GK9541585,,,1920-1929,Соборная колокольня с юга,The 1919 view approaches from the southeast. Inspect the base and upper openings to distinguish the more oblique 5073/19.
+5073/19,9541565,description,GK9541565,,,1920-1929,Соборная колокольня с юго-запада,The cathedral and tower should separate differently than in the due south view 5073/18. The adjacent 1919 photographs are controls for position only.
+5073/20,9541537,compare,,,5073/21,1920-1929,,Compare the fields around the seventeenth-century ornament with the exposed wall in /21.
+5073/21,9541509,credit,P786316,P786316,,1920-1929,,The citation names the wall clearing. Check how much of the opening and column remain in /20 and /22.
+5073/22,9541496,compare,,,5073/21,1920-1929,,The single column could be a crop of the revealed masonry. Test mortar joints beside it in /21.
+5073/23,9541584,hold,,,5073/24,1880-1900,,Silver dish from the episcopal house. The place of photography is unknown.
+5073/24,9541533,hold,,,5073/23,1880-1900,,Verify which side of the dish is shown. Neither record establishes an in-situ exposure.
+5073/25,9541552,credit,P752157,P783736,,1920-1929,,Direct source for the Rachevka Church of the Holy Spirit. The map uses the group containing this card.
+5073/26,9541588,credit,P783735,P783735,,1929,,Separate 1929 interior of the same church. Keep the two catalogue IDs distinct.
+5073/27,9541534,description,GK9541534,,,1920-1929,Свирская церковь с северо-востока,"Test the roof of the porch, window fillings and tree cover against Kletnova’s view 5073/29 and the 1931 record 19/9913."
+5073/28,9541555,description,GK9541555,,,1920-1929,Свирская церковь. Западный фасад,The 1952 survey and the earlier cemetery views locate the same end of the church. A wall detail cannot set the camera distance.
+5073/29,9541575,description,GK9541575,,,1901-1910,Свирская церковь с северо-востока. Снимок Клетновой,Distinguish the close northeast perspective from 5073/53 across the valley. The date of the print cannot settle identity with 5073/27.
+5073/30,9541517,description,GK9541517,,,1920-1929,Надвратная Одигитриевская церковь с юга,Compare the angle between gate and turrets against Petrov in 1919. The view from across the Dnieper faces the other way.
+5073/31,9541594,description,GK9541594,,,1925,Петропавловская церковь. Северо-западная часть интерьера,The lower church and the chapel above must be distinguished. The 1919 views provide controls for the previous arrangement.
+5073/32,9541508,credit,P420553,P784417,,1920-1929,,The belfry view in /32 is credited in P784417 and also published as P420553.
+5073/33,9541532,description,GK9541532,,,1920-1929,Петропавловская и Варваринская церкви. Декор стены,Compare the surviving seventeenth-century decoration with the shared belfry and west front. The record leaves the exact wall face open.
+5073/34,9541523,description,GK9541523,,,1920-1929,Петропавловская и Варваринская церкви. Раскрытие окна,Check the edge of the opening and the probe in the masonry. The next print 5073/35 may be a closer detail of this opening.
+5073/35,9541515,compare,,,5073/34,1920-1929,,Compare the edge of the opening with the probe in /34. The record omits the probe.
+5073/36,9541512,description,GK9541512,,,1920-1929,Преображенский собор Авраамиева монастыря с юго-запада,Compare the open foreground and west elevation against Petrov. The 1952 northeast and north views show the opposite side.
+5073/37,9541548,description,GK9541548,,,1920-1929,Ворота Авраамиева монастыря с северо-запада,The 1919 entrance and later northwest views locate the complex. The gate itself needs a period plan before inferring the camera.
+5073/38,9541514,description,GK9541514,,,1920-1929,Вознесенский собор с юго-запада,Check the belfry in relation to the drum. Keep this cathedral apart from the disputed convent credit in 5073/39.
+5073/39,9541586,credit,P783754,P783754,,1929,,The name and date of the Church of the Conception of St Anne support Trinity. The catalogue assigns it to Ascension.
+5073/53,9541503,description,GK9541503,,,1909,Вид на Свирскую церковь со Смядыни,The catalogue says around 1909. The direction is from the valley toward the church. Pokryshkin’s survey is a position control. Check the skyline before equating the prints.
+5071/1,9541390,description,GK9541390,,,1920-1929,Громовая башня в 1920-е годы,Compare the earlier tower and archive photograph with the later city-side view in 5071/3. Check the wall opening and building edges.
+5071/2,9541374,description,GK9541374,,,1870-1899,Громовая башня и стена с юго-запада,Both control cards refer to one exposure. Treat the position as a hypothesis and compare the edge of the former archive building before identifying the print.
+5071/3,9541373,credit,P783739,P783739,,1946,,The 1946 view from inside the city is explicitly credited. Distinguish the southwest survey in /2.
+5071/4,9541383,description,GK9541383,,,1920-1939,Стена у Копытенских ворот с северо-запада,A closer position by the moat remains possible. The city-side view in 458027 points the other way.
+5071/5,9541387,description,GK9541387,,,1920-1929,Заложенный проезд Копытенских ворот,Compare the infill and arch against the wide views before attributing the detail to either side.
+5071/6,9541377,description,GK9541377,,,1870-1899,Молоховские ворота с северо-запада,The known frontal city views stand east of that axis and the album print faces north. The place is secure but the oblique station is uncertain.
+5071/7,9541375,credit,P785359,P785359,,1920-1929,,A second publication in the album reported as 1888 supports the nineteenth-century dating over the 1920s. Verify the imprint and author initials.
+5071/8,9541388,description,GK9541388,,,1920-1929,Орёл и башня Позднякова. Вид сверху,The two early copies show a compatible order from the north. Compare 6172/94 before distinguishing a second print or narrowing the date.
+5071/9,9541370,hold,,,5071/7,1922,,Water tank said to have been installed in 1922. A reservoir already served Evstafyevskaya in the 1890s. Check whether there was another installation.
+5071/10,9541392,description,GK9541392,,,1920-1939,Внешняя сторона стены на подъёме к Казанской горе,The Sokolov prints are variants. Compare the slope and wall profile before placing the camera.
+5071/11,9541395,description,GK9541395,,,1920-1939,Разрушение стены у Костыревской башни,The earlier views include the adjacent curtain. Its reported partial demolition in the 1930s cannot date this print without confirming the segment.
+5071/12,9541371,hold,,,5071/11,1920-1939,,Generic damaged masonry. Sequence alone does not establish proximity to Kostyrevskaya.
+5071/13,9541380,hold,,,5071/12,1920-1939,,Identify the pattern of fallen bricks against a located wide view of the curtain.
+5071/14,9541391,description,GK9541391,,,1920-1939,Два ряда зубцов у Волковой башни,Compare the alignment of the upper wall with the earlier riverbank views. The close detail alone leaves the camera open.
+5071/15,9541382,description,GK9541382,,,1920-1939,Полоса вдоль стены у Никольских ворот,The older image of the embankment appears twice on PastVu. It is a control for the same site before alteration. Do not copy its date to this case.
+5071/16,9541389,hold,,,5071/15,1920-1939,,A breach is tentatively tied to bathhouse no. 2. Establish the address in a prewar directory before assigning a site.
+5071/17,9541385,hold,,,5071/18,1920-1939,,The blocked gunports are too common to pick an individual bay.
+5071/18,9541378,hold,,,5071/17,1920-1939,,A single blocked gunport. Compare the jambs with the preceding wider detail.
+5071/19,9541376,hold,,,5071/18,1920-1939,,A gunport widened for a window could help identify a reused wall. Find an exterior view including the converted bay.
+5071/20,9541393,hold,,,5071/16,1920-1939,,Check the grating against the arch at Pyatnitsky Stream before treating this as a pedestrian passage.
+5071/21,9541372,hold,,,5071/13,1920-1939,,Roots damaging the wall do not identify a particular section.
+19/3861,18244473,hold,,,19/3863,1920-1929,,"The record names only the fortress wall. A tower, slope or opening is needed."
+19/3863,18244591,hold,,,19/3864,1920-1929,,Compare both sides of the curtain with adjacent frames. The inventory order cannot place the view.
+19/3864,18244661,hold,,,19/3861,1920-1929,,Architectural name only. The attribution to Kon refers to the architect.
+19/6610,15580286,hold,,,,1932,,The house with two gables needs an address. The political use in the caption has not been linked to an independently located building.
+19/7403,17031840,description,GK17031840,,,1920-1929,Петропавловская церковь. Роспись придела на хорах,The 1919 photographs concern iconostases. Compare the upper chapel and gallery. Treat the movable carving listed under 19/9576 separately.
+19/7407,17031855,description,GK17031855,,,1920-1929,Петропавловская церковь. Лестница на хоры,The chapel in 19/7403 and the adjacent St Barbara Church require different checks. Neither altar record establishes a stair view.
+19/9492,25915553,hold,,,19/3861,1920-1929,,A city view including a wall and tower. Determine which tower before placing this print.
+19/9574,25916633,hold,,,19/9575,1920-1929,,The cathedral credit for the carved cabinet is tentative. It may have been photographed elsewhere.
+19/9575,25916636,hold,,,19/9574,1920-1929,,The cabinet alone does not suffice to locate a photograph. Test for a second angle or crop.
+19/9576,25916612,hold,,,19/7403,1920-1929,,A carved object from the choir chapel. Look for an in-situ background using the view of its wall painting.
+19/9913,25917782,mentioned,P1205665,P1205665,,1931,,P1205665 calls the 1931 negative the same exposure and cites a 1953 book as its immediate source. Neither the closing of the church nor the publication year dates this view.
+94/1743,29014268,description,GK29014268,,,1901-1910,Успенский собор издали,Compare the skyline against 5073/2 and the views from other hills before moving the pin away from the cathedral.
+94/1825,29014242,description,GK29014242,,,1901-1910,Свирская церковь. Восточный фасад,Compare the disposition of the apses with the northeast views 5073/27 and 5073/29. The catalogue gives no distance or specific camera side beyond the facade.
+94/1828,29014472,description,GK29014472,,,1901-1910,Свирская церковь. Фрагмент сводов,Kaverznev’s 1952 study of the vaults gives the closest subject control. Compare the junctions of the arches before identifying the bay.
+6172/94,7793978,compare,,,5071/8,,,Both records place Oryol to the left of Pozdnyakova. Check the shared roof edges and compare P1023924 and P1103013.
+6172/95,7793928,description,GK7793928,,,,Башни Веселуха и Позднякова с юго-запада,At two historic pins east of the near tower the order reverses. Compare the 1952 and 1955 southwest approaches. See the angular check in the survey notes.
+6172/96,7793917,description,GK7793917,,,,Авраамиевская и Заалтарная башни,The northeast field view of the tower sequence reverses this order. A closer interior view might omit the far tower. Keep a scene point.
+6172/97,7793930,description,GK7793930,,,,Успенский собор с юго-востока,Near and distant southeast views fit the general description. Check the relation of the apses to the bishop’s house.
+6172/98,7793916,description,GK7793916,,,,Восточный фасад Успенского собора,Compare the window and apse framing against the 1919 view and 5073/3 before calling this a new exposure.
+6172/99,7793933,description,GK7793933,,,,Варваринская и Петропавловская церкви с юго-востока,The northwest bearings of the two churches reproduce the stated order. Compare the 1912 and 1949 copies before accepting an exposure date.

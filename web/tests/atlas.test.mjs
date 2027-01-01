@@ -447,3 +447,36 @@ test('Keep redirect titles off the map and leave unresolved directions blank',()
   assert.equal(marker.flags,'dates bearings')
   assert.equal(marker.url,'https://pastvu.com/p/1097309')
 })
+
+test('The Shchusev survey distinguishes scene names, credited prints and unplaced comparisons',()=>{
+  const review=parse(readFileSync('../base/methods/shchusev-early/review.csv','utf8'),{columns:true})
+  const catalog=new Map(parse(readFileSync('../base/museum-index.csv','utf8'),{columns:true}).map(r=>[r.catalog_id,r]))
+  for(const entry of review){
+    const raw=catalog.get(entry.catalog_id), q=byQuery(raw.inventory)
+    if(!entry.map_id){
+      assert.ok(!points.has('GK'+entry.catalog_id))
+      continue
+    }
+    const p=points.get(entry.map_id)
+    assert.ok(q.includes(p),entry.item)
+    if(entry.label_ru) assert.equal(p.title,entry.label_ru)
+    assert.ok(notes[p.id][1].includes(raw.title_original),entry.item)
+  }
+  assert.equal(byQuery('ГНИМА ОФ-5073/53')[0].deg,86)
+  assert.equal(byQuery('ГНИМА ОФ-5073/32')[0].id,'P420553')
+  assert.ok(notes.P783754[1].includes('Троицком'))
+  assert.ok(notes.P786316[3].some(([,url])=>url.endsWith('9541537')))
+})
+test('The library album has 15 credited groups and no change of exposure year',()=>{
+  const album=byQuery('РНБ 1888')
+  assert.equal(album.length,15)
+  for(const p of album){
+    assert.equal(p.album,'1888')
+    assert.ok(notes[p.id][0].some(([,url])=>url.endsWith('016316633/')))
+    assert.match(panel(p,rows,notes[p.id]),/Подарочный альбом 1888 года/)
+  }
+  const gate=points.get('P785359')
+  assert.ok(album.includes(gate))
+  assert.deepEqual([gate.from,gate.to],[1871,1876])
+  assert.match(notes[gate.id][1],/128 совпадениям/)
+})

@@ -72,7 +72,7 @@ function checkedLinks(raw){
     const names={'pastvu.com':'PastVu','openstreetmap.org':'OpenStreetMap','photo.rgakfd.ru':'РГАКФД',
       'gaso-smolensk.ru':'ГАСО','gaso.admin-smolensk.ru':'ГАСО','goskatalog.ru':'Госкаталог',
       'smoladmin.ru':'Администрация Смоленска','smolensk-museum.ru':'Смоленский музей-заповедник',
-      'sobory.ru':'Соборы.ру','culture.ru':'Культура.РФ','arheologija.ru':'Археология','github.com':'Материалы исследования',
+      'sobory.ru':'Соборы.ру','muttp.ru':'Трамвайно-троллейбусное предприятие','culture.ru':'Культура.РФ','arheologija.ru':'Археология','github.com':'Материалы исследования',
       'ok.ru':'Одноклассники','web.archive.org':'Интернет-архив','vk.com':'ВКонтакте'}
     const id=site==='goskatalog.ru'?url.hash.match(/id=(\d+)/)?.[1]:
       ['pastvu.com','openstreetmap.org','photo.rgakfd.ru'].includes(site)?url.pathname.split('/').filter(Boolean).pop():''
@@ -121,6 +121,19 @@ for(const item of await csv(base+'methods/reserve/press')){
     throw new Error('Review newspaper match '+key)
   press.set(id,item)
 }
+const earlySurvey=base+'methods/shchusev-early/'
+const surveyReview=await csv(earlySurvey+'review')
+const earlyLabels=by(surveyReview.filter(x=>x.label_ru),'map_id')
+const earlyCredits=by(surveyReview.filter(x=>x.pastvu),'map_id')
+const presentationAlbum=by(await csv(earlySurvey+'album'),'map_id')
+const researchNotes=new Map(Object.entries({
+  P785359:'https://www.smoladmin.ru/o-smolenske/turizm/dostoprimechatelnosti/arhitektura/bashnya-nikolskie-vorota/',
+  P783755:'https://muttp.ru/o-predpriyatii/istoriya-predpriyatiya/',
+  P783754:'https://www.sobory.ru/article/?object=05782',
+  P786316:'https://goskatalog.ru/portal/#/collections?id=9541537 https://goskatalog.ru/portal/#/collections?id=9541496',
+  P1205665:'https://goskatalog.ru/portal/#/collections?id=25917782',
+  P355066:'https://www.openstreetmap.org/node/10636707519 https://www.smoladmin.ru/o-smolenske/turizm/dostoprimechatelnosti/pamyatniki/pamyatnyj-znak-v-chest-osvoboditelej-smolenska-ot-nemecko-fashistskih-zahvatchikov/'
+}))
 const findingAid = base+'methods/shchusev-5755/'
 const files = by(await csv(findingAid+'files'),'file')
 const groups = new Map()
@@ -293,7 +306,20 @@ for (const r of av) {
   const pub = publications.get(r.id) || []
   const obj = isDoc && !archive ? museum.get(r.url) : null
   const view = archive?.view || (obj && descriptions.get(obj.catalog_id)?.view)
-  const title = r.title.replace(/^Фото из подборки "Фотографии с видом дореволюционного Смоленска\."\s*/i, '').replace(/^Фото\.\s*/i, '').trim()
+  const survey=earlyLabels.get(r.id)
+  if(survey){
+    if(!isDoc || survey.catalog_id!==obj?.catalog_id)throw new Error('Review label '+r.id)
+    earlyLabels.delete(r.id)
+  }
+  const sourceCard=earlyCredits.get(r.id)
+  const longerTitle=survey?r.title:sourceCard?objectsById.get(sourceCard.catalog_id)?.title_original:''
+  if(sourceCard){
+    if(!longerTitle || !r.member_ids.split(' ').includes(sourceCard.pastvu))throw new Error('Review credit '+r.id)
+    earlyCredits.delete(r.id)
+  }
+  const album=presentationAlbum.get(r.id)
+  const review=researchNotes.get(r.id)
+  const title = survey?.label_ru || r.title.replace(/^Фото из подборки "Фотографии с видом дореволюционного Смоленска\."\s*/i, '').replace(/^Фото\.\s*/i, '').trim()
   const origin = isPast ? 'p' : archive ? 'r' : isDoc ? 'm' : 'a'
   const cid = r.locator.slice(1)
   const ids = r.member_ids.split(' ')
@@ -309,9 +335,11 @@ for (const r of av) {
     (bk?.author==='Albert Dieckmann'?'Альберт Дикман':bk?'Михаил Савин':'')
   const placed = isPast && record?.status === 'placed' ? record : null
   const local=places.get(r.id)
+  if(review && !local?.note)throw new Error('Missing comparison '+r.id)
+  if(review)researchNotes.delete(r.id)
   if(local){
     const caption = forumCitations.get(r.id)?.evidence === 'post_and_caption'
-    if(!(placed||isDoc||press.has(r.id)||caption) || !local.note ||
+    if(!(placed||isDoc||review||press.has(r.id)||caption) || !local.note ||
        (placed && !local.place) || (press.has(r.id) && local.place))
       throw new Error('Review local note '+r.id)
     places.delete(r.id)
@@ -329,7 +357,14 @@ for (const r of av) {
   const credits = isDoc ? [] : creditsFor(r.id,[r.id,...refs])
   const inventory=groups.get(r.id)
   if(r.id.startsWith('ARC-MUAR-5755-') && !inventory)throw new Error('Missing file '+r.id)
-  let search = provenance(obj)
+  let search = longerTitle||provenance(obj)
+  if(album){
+    if(!isPast || !ids.includes(album.pastvu) || album.year_reported!=='1888')
+      throw new Error('Review presentation album '+r.id)
+    references.push(['НЭБ · запись РНБ по ссылке PastVu',safeLink(album.source_url),album.pastvu])
+    search+=' РНБ Подарочный альбом 1888 '+album.title_original
+    presentationAlbum.delete(r.id)
+  }
   if (isPast) {
     for (const id of ids) {
       if(forumCitations.has(id)){
@@ -383,15 +418,19 @@ for (const r of av) {
     alternate[key]=r.id
     if(alias!==key)alternate[alias]=r.id
   }
+  const extra=[scan||null,refs,editions,search,credits,inventory||null,
+    bk?[bk.berlin_id,bk.inventory,bk.note]:null,album?.year_reported]
+  while(extra.length && (!extra.at(-1) || !extra.at(-1).length))extra.pop()
   output.push([r.id,origin,title,+r.year_from,+r.year_to,round(r.lat),round(r.lon),
     r.azimuth === '' ? null : +r.azimuth, r.location_class || 'P',
     +r.radius_band_m || null, safeLink(r.url), source, label, author, place || '', photoLink,
-    r.flags, r.direction === 'AERO' || other?.aerial === 'true' || view==='aerial' ? 'air' : other?.interior === 'true' || view==='interior' ? 'inside' : '', ...(bk?[scan||null,refs,editions,search,credits,null,[bk.berlin_id,bk.inventory,bk.note]]:inventory?[null,refs,editions,search,credits,inventory]:credits.length?[scan||null,refs,editions,search,credits]:refs.length||editions.length||search?[scan||null,refs,editions,search]:scan?[scan]:[])])
-  if (references.length || other || isDoc || placed || bk)
-    details[r.id] = [references, [local?.note || other?.evidence || placed?.evidence || (isDoc && record?.evidence),provenance(obj)].filter(Boolean).join(' '),
+    r.flags, r.direction === 'AERO' || other?.aerial === 'true' || view==='aerial' ? 'air' : other?.interior === 'true' || view==='interior' ? 'inside' : '', ...extra])
+  if (references.length || other || isDoc || placed || bk || review || longerTitle)
+    details[r.id] = [references, [local?.note || other?.evidence || placed?.evidence || (isDoc && record?.evidence),longerTitle?'Название в описи «'+longerTitle+'»':'',provenance(obj)].filter(Boolean).join(' '),
                     other?.dating || archive?.date_original || (isDoc && museum.get(r.url)?.date_original) || '',
-                    ...(placed||isDoc ? [checkedLinks(record?.controls)] : [])]
+                    ...(placed||isDoc||review ? [checkedLinks(review||record?.controls)] : [])]
 }
+if(earlyCredits.size || earlyLabels.size || presentationAlbum.size || researchNotes.size)throw new Error('Unlinked survey or album entry')
 if(forumCitations.size)throw new Error('Unlinked forum citation '+forumCitations.keys().next().value)
 if(press.size)throw new Error('Unlinked newspaper record')
 for(const [code,targets] of creditTargets){

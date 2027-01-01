@@ -1,0 +1,38 @@
+# Early photographic surveys at the Shchusev Museum
+
+[Issue 46](https://github.com/watchmesink/smolensk-photo-history/issues/46) · [81-item review](review.csv) · [15 album references](album.csv) · [Open the church series](https://smolensk-production.up.railway.app/?q=%D0%93%D0%9D%D0%98%D0%9C%D0%90+%D0%9E%D0%A4-5073&view=gallery)
+
+The review covers ГНИМА ОФ-5073/1–39 and /53, ОФ-5071/1–21, eleven entries from ОФ-19, three from ОФ-94 and six from ОФ-6172. For the other Smyadyn views see [the excavation review](../smyadyn/). Join `catalog_id` to [the museum index](../../museum-index.csv) for the original titles, dates, source links and dimensions. Each row has an assessment.
+
+| Decision | Records | Map treatment |
+|---|---:|---|
+| description | 44 | 12 approximate camera positions and 32 named scenes. Separate layer until comparisons establish identity. |
+| credit | 8 | The PastVu source link names this museum item. |
+| mentioned | 1 | The caption identifies a negative and disputes the date. |
+| compare | 7 | Closely related detail, possible alternative print or crop. Check the named item first. |
+| hold | 21 | A movable object or an inadequately identified place. |
+
+**No new confirmed exposures** follow from the descriptions alone. `catalog_years` records year fields of the State Catalog snapshot. For the early-twentieth-century studies they read 1901–1910. One year can still be approximate. The six ОФ-6172 records have only the wording “first half of the twentieth century”, represented on the map by 1901–1950. Keep all original time qualifiers. The short Russian titles on the map expand to the full names in the notes.
+
+## Nikolsky Gate and the album
+
+The [museum entry](https://goskatalog.ru/portal/#/collections?id=9541375) calls the work a 1920s photograph and names Фон-Минден М. Р. [785359](https://pastvu.com/p/785359) credits И. Р. фон Минден and assigns 1871–1876. [2353244](https://pastvu.com/p/2353244) gives the same exposure as part of a presentation album dated 1888. The two descriptions refer to one another. A perspective fit supports 128 of 135 reciprocal matches, with support over about half of each frame. See [measurements](gate.json), [registration method](../pastvu/second-pass.md) and [the map entry](https://smolensk-production.up.railway.app/?id=P785359).
+
+The [city account](https://www.smoladmin.ru/o-smolenske/turizm/dostoprimechatelnosti/arhitektura/bashnya-nikolskie-vorota/) and [local history](https://journal.smolensk-i.ru/102/09/) date the new opening beside the tower to 1898–1900 and the tram crossing to 1901. The account of the old rampart in the PastVu caption fits an earlier view. Prefer the nineteenth century for the exposure. The exact year, inconsistent initials and date of this particular mounted print remain open.
+
+All [15 PastVu cards](https://smolensk-production.up.railway.app/?q=%D0%A0%D0%9D%D0%91+1888&view=gallery) from 2353236 through 2353250 identify the same [National Library of Russia record](https://rusneb.ru/catalog/000200_000018_RU_NLR_BIBL_A_016316633/) and give 1888 in the descriptions. Access to the library entry returned HTTP 403 during verification. The consecutive cards are one attribution chain. They cannot establish that the binding survives, that its order follows these IDs or that 1888 is independently verified. The album search leaves the exposure dates intact.
+
+## Church and wall identifications
+
+- **Cathedral Hill.** [ОФ-5073/1](https://goskatalog.ru/portal/#/collections?id=9541493) is a proposed 1901–1910 view from the northeast. [783755](https://pastvu.com/p/783755) places a possible 1922–23 bridge repair northwest of the cathedral. The [tram operator](https://muttp.ru/o-predpriyatii/istoriya-predpriyatiya/) records a resumption on 23 May 1922 and double tracking toward the station. This supports a period of work but cannot identify this particular repair or its bank. Keep the two interpretations visible.
+- **Bell tower.** [786316](https://pastvu.com/p/786316) links [ОФ-5073/21](https://goskatalog.ru/portal/#/collections?id=9541509). Its 17.0 × 12.4 cm print describes masonry exposed at the lower tier. [The decorated wall](https://goskatalog.ru/portal/#/collections?id=9541537) measures 16.8 × 11.8 cm and [the column](https://goskatalog.ru/portal/#/collections?id=9541496) 14.5 × 10.9 cm. Size and subject do not establish three negatives. Check mortar joints and the edge of the opening before adding the other two.
+- **Conception of St Anne.** [ОФ-5073/39](https://goskatalog.ru/portal/#/collections?id=9541586) names the Ascension convent. The church name, construction period and north facade point instead to the building at [Trinity Monastery](https://www.sobory.ru/article/?object=05782) pictured in [783754](https://pastvu.com/p/783754). The original convent assignment remains searchable.
+- **St Michael.** The date [1931 in ОФ-19/9913](https://goskatalog.ru/portal/#/collections?id=25917782) is disputed in [1205665](https://pastvu.com/p/1205665). The photographer could still have seen the exterior after the church closed. Keep the negative linked to that record. For [Kletnova’s view from Smyadyn](https://smolensk-production.up.railway.app/?id=GK9541503) the valley site by the [1908 excavations](https://smolensk-production.up.railway.app/?id=O861055850008) gives 86° over 734 m. [Pokryshkin’s survey](https://pastvu.com/p/367395) supplies a position check. The estimated 250 m band covers alternative positions within the valley.
+- **Water tank.** [ОФ-5071/9](https://goskatalog.ru/portal/#/collections?id=9541370) refers to an installation on the wall from 1922. The [city history](https://www.smoladmin.ru/o-smolenske/turizm/dostoprimechatelnosti/arhitektura/bashnya-evstafevskaya-utrachennaya/) places a reservoir at Evstafyevskaya in 1896. The tower is visible in [two earlier](https://pastvu.com/p/168392) [photographs](https://pastvu.com/p/345000). A replacement or second site remains possible. Leave the 1922 view off the map.
+- **Bathhouse.** The tentative number in [ОФ-5071/16](https://goskatalog.ru/portal/#/collections?id=9541389) cannot support a pin. A [study of local place names](https://www.sgii-smol.ru/assets/files/university/kafedry/virtual_lab/gumanitar_science/Velikaya-Otechestvennaya-vojna-v-neoficialnoj-toponimike-g.-Smolenska.pdf#page=6) puts a later bathhouse no. 2 at 8 Uritskogo. Its competing accounts place construction during or after the occupation, later than this 1920s–30s record. Look for an earlier address.
+
+## Reproduction
+
+Run `python3 base/methods/shchusev-early/check.py` from the repository root. The check uses only numeric coordinates, the published catalogs and the correspondence positions for the gate. It checks all decisions, original record links, year conventions, album membership, projection errors and bearings. The map shows directions toward named subjects. The uncertainty bands are estimates. Equal sectors alone cannot establish duplicate identity.
+
+Compare [Veselukha](https://www.openstreetmap.org/way/99413191), [Pozdnyakova](https://www.openstreetmap.org/way/78392602) and [Oryol](https://www.openstreetmap.org/way/99413083). At the position proposed for [ОФ-6172/95](https://smolensk-production.up.railway.app/?id=GK7793928) the first two are at 19° and 34°. At [531253](https://pastvu.com/p/531253) and [370600](https://pastvu.com/p/370600) their order reverses. For ОФ-6172/96 the northeast field view in [1367053](https://pastvu.com/p/1367053) puts Zaaltarnaya on the wrong side of Avraamievskaya. The order favours the city side. The two visible towers do not determine the range or rule out an elevated position.

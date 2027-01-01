@@ -500,6 +500,10 @@ class TestCatalog(unittest.TestCase):
         validate(self.photo, 99999, set(), set())
         validate(self.report, 99998, set(), set())
 
+    def test_early_shchusev_survey(self):
+        module = runpy.run_path(str(ROOT / "base/methods/shchusev-early/check.py"))
+        self.assertEqual(module["check_survey"]()[:3], (12, 86, 734))
+
     def test_second_pass(self):
         module = runpy.run_path(str(ROOT / "base/methods/pastvu/registration.py"))
         self.assertEqual(module["verify"](), {"same": 15, "open": 12})
