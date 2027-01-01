@@ -56,8 +56,8 @@ function facts(p) {
   const az=p.deg!==null?'<span class="azimuth" title="По часовой стрелке от севера"><i style="transform:rotate('+p.deg+'deg)">'+icon('direction',18)+'</i>'+p.deg+'° · '+direction(p)+'</span>':''
   const detail=p.place?'<p class="place">'+icon('pin',17)+'<span>'+esc(p.place)+'</span></p>':''
   const flags=p.flags?'<span class="warning">В публикациях расходятся '+p.flags.split(' ').map(w=>({dates:'даты',pins:'координаты',bearings:'направления'})[w]).filter(Boolean).join(', ')+'.</span>':''
-  const accuracy=p.radius?' · до '+meters(p.radius):''
-  return '<div class="facts">'+(az||'<span>'+icon('pin',16)+(scene?'Объект в кадре':'Направление неизвестно')+'</span>')+
+  const accuracy=p.radius?' · ≈ '+meters(p.radius):''
+  return '<div class="facts">'+(az||'<span>'+icon('pin',16)+(p.kind==='inside'?'Интерьер':scene?'Объект в кадре':'Направление неизвестно')+'</span>')+
     (scene?'':'<span>'+label+accuracy+'</span>')+'</div>'+detail+flags
 }
 
@@ -90,14 +90,18 @@ export function panel(p,rows,meta,stack) {
   const stub='<button class="mobileSummary" data-open-drawer>'+ '<span class="stubPic">'+shot(p,'thumb')+'</span>'+
     '<span><b>'+date(p)+'</b><strong>'+esc(p.title)+'</strong></span>'+icon('down',17)+'</button>'
   const source='<div class="sourceLine">'+external(p.url,name+icon('out',15),'sourceName')+ (p.origin==='p'?'':'<span>'+badge+'</span>')+'</div>'
+  const museumLine=p.credits.map(([code,reg,inventory,reason])=>'<p class="bookLine">'+esc(reason)+' · '+
+    external('https://goskatalog.ru/portal/#/collections?id='+code,esc(inventory||'Госкаталог '+(reg||code))+' '+icon('out',12))+'</p>').join('')
+  const series=new Set([...(p.origin==='m'?[p.locator]:[]),...p.credits.map(c=>c[2])].map(v=>/^(СОМ \d+|СМЗ КП \d+|ГНИМА ОФ-\d+)\//.exec(v)?.[1]).filter(Boolean))
+  const seriesLine=[...series].filter(v=>rows.some(r=>r.id!==p.id&&(r.locator.startsWith(v+'/')||r.credits.some(c=>c[2].startsWith(v+'/'))))).map(v=>'<p class="bookLine"><a href="?q='+encodeURIComponent(v)+'&amp;view=gallery">Открыть серию · '+esc(v)+'</a></p>').join('')
   const bookLine=p.editions.map(k=>'<p class="bookLine">В источниках PastVu · <a href="?book='+k+'&amp;view=gallery">«'+esc(books[k][0])+'», '+books[k][2]+'</a></p>').join('')
-  const uncertain=['r','m'].includes(p.origin)?'<p class="notice">Место определено по '+(p.origin==='m'?'музейной описи':'архивной подписи')+'. Сверка на повторы ещё не завершена.</p>':''
+  const uncertain=['r','m'].includes(p.origin)?'<p class="notice">'+(p.origin==='m'?'Место и дата по музейной описи. Дата может относиться к отпечатку.':'Место определено по архивной подписи.')+' Сверка на повторы ещё не завершена.</p>':''
   const more=neighbors.length?'<section class="near"><div class="nearTop"><h3>Снимки рядом</h3>'+
     (near.length>3?'<button class="subtle" data-near>Ещё '+icon('arrow',15)+'</button>':'')+'</div><div class="neighbors">'+
     neighbors.map(([r,d])=>smallCard(r,'nearCard',meters(d))).join('')+'</div></section>':''
   return stub+top+preview(p)+'<div class="description">'+
     '<div class="date">'+date(p)+'</div><h1>'+esc(p.title)+'</h1>'+by+
-    facts(p)+source+info+bookLine+credit(p)+uncertain+
+    facts(p)+source+info+bookLine+museumLine+seriesLine+credit(p)+uncertain+
     '<div id="moreInfo">'+moreInfo(p,meta)+'</div>'+ more +
     '<div id="allNear" hidden></div></div>'
 }

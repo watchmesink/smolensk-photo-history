@@ -42,6 +42,21 @@ const pictures = by(await csv('data/references'), 'url')
 const rgakfd = by(await csv(base + 'rgakfd-index'), 'url')
 const museum = by(await csv(base + 'museum-index'), 'url')
 const places = by(await csv('data/places'),'id')
+const descriptions = by(await csv(base + 'documented'),'catalog_id')
+function museumCredit(row){
+  if (!row) return ''
+  // The text field also names the person who sent the prints.
+  if (row.series==='21425') return row.author_original.includes('Фото А.Поссе.')?'А. Поссе':''
+  if (row.series==='20809' && row.author_original.includes('Поссе Д.')) return 'Д. Поссе (по описи)'
+  return row.author_original
+}
+function provenance(row){
+  if (!row) return ''
+  if (row.series==='21425') return 'Подборку дореволюционных видов Смоленска прислал В. И. Щеголев.'
+  if (row.series==='9938') return 'Поступило от В. К. Ефременкова 19 сентября 1952 года.'
+  if (row.series==='20809' && row.item!=='11') return 'Поступило от Т. М. Гирш 3 марта 1976 года.'
+  return ''
+}
 function checkedLinks(raw){
   const out=[]
   for(const s of new Set((raw||'').split(' ').filter(Boolean))) {
@@ -82,6 +97,37 @@ for (const {catalog_id:id,register_id:reg,image_id:image} of await csv('data/mus
 // A single page can contain dozens of unrelated frames. Bind those displays to
 // a verified publication ID and parent exposure, never just the album URL.
 const displays=by(await csv('data/displays'), 'publication_id')
+// A museum credit is a route back to the source, not a second exposure.
+// Other views, album-level mentions and guessed matches stay out of this join.
+const objectsById = by([...museum.values()],'catalog_id')
+const creditsBySource = new Map(), creditTargets = new Map()
+const reason = {source:'В источниках PastVu',original:'Оригинал по описанию PastVu',reprint:'Репродукция по описанию PastVu',item:'В публикациях снимка',cross:'Другая публикация'}
+function recordCredit(id,object,kind){
+  if (!Object.hasOwn(reason,kind)) return
+  const pro = objectsById.get(object)
+  if (!/^[1-9][0-9]+$/.test(object)) throw new Error('Review credit '+object)
+  const group=creditsBySource.get(id)||new Map()
+  if (!group.has(object) || kind==='source') group.set(object,[object,pro?.register_id||'',pro?.inventory||'',reason[kind]])
+  creditsBySource.set(id,group)
+}
+for (const row of await csv(base+'museum-citations'))
+  recordCredit('P'+row.pastvu_id,row.catalog_id,row.relation)
+for (const row of museum.values()){
+  for(const id of row.catalog_ids.split(' ').filter(Boolean)) recordCredit(id,row.catalog_id,'item')
+  for(const url of row.cited_by_pastvu.split(' ').filter(Boolean)) recordCredit('P'+url.split('/').pop(),row.catalog_id,'source')
+}
+for(const row of await csv(base+'museum-matches'))
+  recordCredit('P'+row.pastvu_id,row.catalog_id,'cross')
+function creditsFor(id,ids){
+  const found=new Map()
+  for (const key of ids) for(const [code,c] of creditsBySource.get(key)||[]){
+    if(!found.has(code)||c[3]===reason.source) found.set(code,c)
+    const targets=creditTargets.get(code)||new Set()
+    targets.add(id)
+    creditTargets.set(code,targets)
+  }
+  return [...found.values()]
+}
 const matches=new Map()
 const editionMap=new Map()
 for(const record of await csv(base+'book-index')){
@@ -133,7 +179,9 @@ for (const r of av) {
   const record = entries.get(r.id)
   const other = alt.get(r.id) || (!isPast && !isDoc ? record : null)
   const pub = publications.get(r.id) || []
-  const title = r.title.replace(/^Фото\.\s*/i, '').trim()
+  const obj = isDoc && !archive ? museum.get(r.url) : null
+  const view = archive?.view || (obj && descriptions.get(obj.catalog_id)?.view)
+  const title = r.title.replace(/^Фото из подборки "Фотографии с видом дореволюционного Смоленска\."\s*/i, '').replace(/^Фото\.\s*/i, '').trim()
   const origin = isPast ? 'p' : archive ? 'r' : isDoc ? 'm' : 'a'
   const cid = r.locator.slice(1)
   const ids = r.member_ids.split(' ')
@@ -143,7 +191,7 @@ for (const r of av) {
     throw new Error('Missing file key for '+r.id)
   const photoLink = !item ? null : isPast ? item.file : [safeLink(item.view),safeLink(item.thumb),safeLink(item.url),item.license||'',item.license_url ? safeLink(item.license_url) : '',item.credit||'']
   const arch = item && rgakfd.get(item.url)
-  const author = item?.author || arch?.author_original || (isDoc && museum.get(r.url)?.author_original) || ''
+  const author = item?.author || arch?.author_original || museumCredit(obj) || ''
   const placed = isPast && record?.status === 'placed' ? record : null
   const local=places.get(r.id)
   if(local){
@@ -160,7 +208,8 @@ for (const r of av) {
   let references = []
   const refs = isPast ? ids.filter(k=>k!==r.id) : [...(secondary.get(r.id)||[])]
   const editions = isPast ? [...new Set(ids.flatMap(i=>[...(editionMap.get(i)||[])]))] : []
-  let search = ''
+  const credits = isDoc ? [] : creditsFor(r.id,[r.id,...refs])
+  let search = provenance(obj)
   if (isPast) {
     for (const id of ids) {
       if(churchItems.has(id)){
@@ -185,11 +234,14 @@ for (const r of av) {
   output.push([r.id,origin,title,+r.year_from,+r.year_to,round(r.lat),round(r.lon),
     r.azimuth === '' ? null : +r.azimuth, r.location_class || 'P',
     +r.radius_band_m || null, safeLink(r.url), source, label, author, place || '', photoLink,
-    r.flags, r.direction === 'AERO' || other?.aerial === 'true' ? 'air' : other?.interior === 'true' ? 'inside' : '', ...(refs.length||editions.length||search?[scan||null,refs,editions,search]:scan?[scan]:[])])
+    r.flags, r.direction === 'AERO' || other?.aerial === 'true' || view==='aerial' ? 'air' : other?.interior === 'true' || view==='interior' ? 'inside' : '', ...(credits.length?[scan||null,refs,editions,search,credits]:refs.length||editions.length||search?[scan||null,refs,editions,search]:scan?[scan]:[])])
   if (references.length || other || isDoc || placed)
-    details[r.id] = [references, local?.note || other?.evidence || placed?.evidence || (isDoc && record?.evidence) || '',
+    details[r.id] = [references, [local?.note || other?.evidence || placed?.evidence || (isDoc && record?.evidence),provenance(obj)].filter(Boolean).join(' '),
                     other?.dating || archive?.date_original || (isDoc && museum.get(r.url)?.date_original) || '',
                     ...(placed||isDoc ? [checkedLinks(record?.controls)] : [])]
+}
+for(const [code,targets] of creditTargets){
+  if(targets.size===1&&!checked.has('GK'+code)&&!Object.hasOwn(alternate,'GK'+code))alternate['GK'+code]=[...targets][0]
 }
 for(const {id} of av)if(Object.hasOwn(alternate,id.toUpperCase()))throw new Error('Alias shadows photo '+id)
 if(places.size)throw new Error('Unknown local note '+places.keys().next().value)

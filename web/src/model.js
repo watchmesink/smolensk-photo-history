@@ -45,12 +45,13 @@ const names = [
 const stems = s=>s.split(' ').map(w=>w.length>5?w.replace(/(ского|скими|скому|ая|ой|ою|ую|ые|ий|ый|ого|ым|ом|ов|ах|ые|ие|ам|ая|ея|а|е|у|ы|я|и)$/u,''):w)
 
 export function unpack(raw) {
-  const [id,origin,title,from,to,y,x,deg,grade,radius,url,source,locator,author,place,picture,flags,kind,scan,refs=[],editions=[],search='']=raw
-  const p={id,origin,title,from,to,lat:y/1e6,lon:x/1e6,deg,grade,radius,url,source,locator,author,place,picture,flags,kind,scan,refs,editions}
+  const [id,origin,title,from,to,y,x,deg,grade,radius,url,source,locator,author,place,picture,flags,kind,scan,refs=[],editions=[],search='',credits=[]]=raw
+  const p={id,origin,title,from,to,lat:y/1e6,lon:x/1e6,deg,grade,radius,url,source,locator,author,place,picture,flags,kind,scan,refs,editions,credits}
   const bookNames=editions.map(k=>books[k].slice(0,2).join(' ')).join(' ')
   const name=norm([title,place,search].join(' '))
   const aliases=names.filter(xs=>xs.some(x=>name.includes(x))).map(a=>a[0]).join(' ')
-  p.text=norm([title,place,search,source,author,locator,aliases,id,bookNames,refs.join(' '),id.replace(/^(P|GK)/,''),scan?.[0]].join(' '))
+  p.shelf=[...(origin==='m'?[locator]:[]),...credits.map(c=>c[2])].filter(Boolean).map(norm)
+  p.text=norm([title,place,search,p.shelf.join(' '),source,author,locator,aliases,id,bookNames,refs.join(' '),id.replace(/^(P|GK)/,''),scan?.[0]].join(' '))
   p.name=name
   return p
 }
@@ -73,15 +74,18 @@ export function filter(rows,f) {
   const idMatch = p => p.id.toLowerCase().replaceAll('-',' ')===id || 'p'+id===p.id.toLowerCase() ||
     p.refs.some(ref=>ref.toLowerCase()===id||/^\d+$/.test(id)&&['P','O'].includes(ref[0])&&ref.slice(1)===id) ||
     p.id[0]==='O'&&p.id.slice(1)===id ||
-    p.origin==='m'&&('gk'+id===p.id.toLowerCase() || p.scan?.[0]===id)
+    p.origin==='m'&&('gk'+id===p.id.toLowerCase() || p.scan?.[0]===id) ||
+    p.credits.some(([code,reg])=>code===id || reg===id || 'gk'+code===id)
   const byYear = /^(?:18|19)\d\d$/.test(q) && +q>=MIN && +q<=MAX
+  const shelf=/^(?:сом|смз кп|гнима оф|гим|гцмсир гик|гми спб) \d+(?: \d+[а-я]?)?$/.test(q)
   const query = names.find(arr=>arr.includes(q))?.[0] || q
   const words = stems(query).filter(w=>w && !['ул','д','дом','г','пл','улицы','улица','на'].includes(w))
   const visible = rows.filter(p=>{
     if(p.to<f.start||p.from>f.end||f.book && !p.editions.includes(f.book)||f.source && f.source!==p.origin||f.onlyDir && p.deg===null||f.onlyImage&&!p.picture)return false
     if(!q)return true
     if(byYear)return p.from<=+q && p.to>=+q
-    if(id)return idMatch(p)
+    if(shelf)return p.shelf.some(s=>s===q||s.startsWith(q+' '))
+    if(id)return idMatch(p)||(/^\d{5,}$/.test(q)&&p.shelf.some(s=>s.split(' ').at(-2)===q))
     return (words.length?words:[q]).every(w=>/^\d+$/.test(w)?p.text.split(' ').includes(w):p.text.includes(w))
   })
   if(q) {

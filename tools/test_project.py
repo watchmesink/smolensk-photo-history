@@ -847,27 +847,27 @@ class TestCatalog(unittest.TestCase):
                               ("5020", 18), ("5067", 7), ("5071", 21), ("5073", 53),
                               ("5214", 6), ("5661", 89), ("5871", 13), ("5914", 1),
                               ("6031", 21), ("6163", 13), ("6172", 6), ("7626", 5),
-                              ("9243", 70), ("9244", 34), ("9725", 5), ("10206", 1),
-                              ("10486", 1), ("11960", 8), ("13021", 7), ("13226", 1),
-                              ("13282", 23), ("13765", 49), ("13810", 7), ("14392", 84),
-                              ("14484", 14), ("14533", 74), ("14538", 220), ("14620", 5),
-                              ("14923", 12), ("14947", 475), ("14948", 293), ("15494", 86),
-                              ("15744", 10), ("16799", 13), ("16871", 4), ("17082", 27),
-                              ("18514", 11), ("18619", 5), ("18690", 13), ("18696", 42),
-                              ("19089", 1), ("19117", 2), ("19210", 8), ("19262", 3),
-                              ("19530", 10), ("19904", 4), ("20280", 34), ("20362", 23),
-                              ("20406", 1), ("21089", 19), ("21425", 40), ("21903", 1),
-                              ("22378", 3), ("22564", 45), ("22932", 3), ("25848", 16),
-                              ("26853", 5), ("27141", 2), ("27334", 1), ("30089", 115),
-                              ("30116", 1), ("30732", 1), ("31299", 1), ("31652", 3),
-                              ("34554", 1), ("34681", 12), ("35259", 2), ("35579", 1),
-                              ("35589", 1), ("35776", 18), ("35799", 2), ("36357", 367),
-                              ("36519", 31), ("36644", 16), ("36792", 82), ("36887", 90),
-                              ("37179", 42), ("37196", 45), ("37926", 1), ("38050", 21),
-                              ("38106", 14), ("38109", 11), ("38953", 8), ("41496", 3),
-                              ("43812", 1), ("45094", 16), ("47961", 9), ("74154", 2),
-                              ("80787", 2), ("81292", 115), ("89430", 10), ("96309", 1),
-                              ("XII", 33)]:
+                              ("9243", 70), ("9244", 34), ("9725", 5), ("9938", 8),
+                              ("10206", 1), ("10486", 1), ("11960", 8), ("13021", 7),
+                              ("13226", 1), ("13282", 23), ("13765", 49), ("13810", 7),
+                              ("14392", 84), ("14484", 14), ("14533", 74), ("14538", 220),
+                              ("14620", 5), ("14923", 12), ("14947", 475), ("14948", 293),
+                              ("15494", 86), ("15744", 10), ("16799", 13), ("16871", 4),
+                              ("17082", 27), ("18514", 11), ("18619", 5), ("18690", 13),
+                              ("18696", 42), ("19089", 1), ("19117", 2), ("19210", 8),
+                              ("19262", 3), ("19530", 10), ("19904", 4), ("20280", 34),
+                              ("20362", 23), ("20406", 1), ("20809", 6), ("21089", 19),
+                              ("21425", 41), ("21903", 1), ("22378", 3), ("22564", 45),
+                              ("22932", 3), ("25848", 16), ("26853", 5), ("27141", 2),
+                              ("27334", 1), ("30089", 115), ("30116", 1), ("30732", 1),
+                              ("31299", 1), ("31652", 3), ("34554", 1), ("34681", 12),
+                              ("35259", 2), ("35579", 1), ("35589", 1), ("35776", 18),
+                              ("35799", 2), ("36357", 367), ("36519", 31), ("36644", 16),
+                              ("36792", 82), ("36887", 90), ("37179", 42), ("37196", 45),
+                              ("37926", 1), ("38050", 21), ("38106", 14), ("38109", 11),
+                              ("38953", 8), ("41496", 3), ("43812", 1), ("45094", 16),
+                              ("47961", 9), ("74154", 2), ("80787", 2), ("81292", 115),
+                              ("89430", 10), ("96309", 1), ("XII", 33)]:
             self.assertEqual(len(museum_items(series)), total)
         self.assertEqual(museum_items("СОМ 14533/41")[0]["cited_by_pastvu"], "https://pastvu.com/p/787951")
         self.assertEqual(museum_items("ГНИМА ОФ-5661/175")[0]["compare_pastvu"], "https://pastvu.com/p/784271")
@@ -1028,6 +1028,17 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(museum_items("СОМ 9244/ 17")[0]["catalog_id"], "6611153")
         self.assertEqual(museum_items("9243/25-26"), [])
 
+        early = museum_items("9938/2")[0]
+        self.assertFalse(museum_review(early))
+        self.assertEqual(early["catalog_id"], "6611661")
+        self.assertEqual(early["description_role"], "original")
+        self.assertIn("21425/23", early["related_items"].split())
+        self.assertFalse(museum_items("20809/3")[0]["lat"])
+        self.assertIn("20809/11", museum_items("20809/1")[0]["related_items"].split())
+        other = museum_items("21425/41")[0]
+        self.assertEqual(other["catalog_id"], "12534260")
+        self.assertEqual(other["cited_by_pastvu"], "https://pastvu.com/p/354109")
+        self.assertIn("21425/18", other["related_items"].split())
         self.assertIn("V. I. Shchegolev", museum_items("21425/23")[0]["check_edition"])
         self.assertEqual(museum_items("21425/5")[0]["catalog_ids"], "O5382341170712")
         self.assertIn("46362830", museum_items("21425/37")[0]["bibliography"])
@@ -1043,6 +1054,7 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(museum_items("5071/9")[0]["lat"], "")
         self.assertEqual(museum_items("4995/636")[0]["location_status"], "check_medium")
         self.assertIn("1913", museum_items("1544/177")[0]["check_edition"])
+        self.assertEqual(museum_items("1544/177")[0]["location_status"],"place_pending")
 
     def test_postcard_runs(self):
         items = {int(r["item"]): r for r in read_csv("museum-index.csv") if r["series"] == "14948"}
@@ -1307,8 +1319,8 @@ class TestCatalog(unittest.TestCase):
         keys = {r["series"] + "/" + r["item"]: r for r in rows}
         self.assertEqual(len(rows), len(keys))
         self.assertEqual(len(rows), len({r["catalog_id"] for r in rows}))
-        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 131)
-        self.assertEqual(sum(bool(r["mentioned_by_pastvu"]) for r in rows), 39)
+        self.assertEqual(sum(bool(r["cited_by_pastvu"]) for r in rows), 132)
+        self.assertEqual(sum(bool(r["mentioned_by_pastvu"]) for r in rows), 40)
         for key, r in keys.items():
             self.assertTrue(r["url"].endswith("?id=" + r["catalog_id"]))
             self.assertEqual(bool(r["lat"]), r["location_status"] == "scene")
