@@ -14,9 +14,9 @@ export function shot(p,mode='thumb',lazy=true) {
 
 function credit(p) {
   if(!p.picture||p.origin==='p')return ''
-  const [, , url,license,licenseUrl]=p.picture
-  const tag=url.includes('wikimedia.org')?'Викисклад':'РГАКФД'
-  const details=[p.url!==url && external(url,'Фото · '+tag),license && (licenseUrl?external(licenseUrl,esc(license)):esc(license))]
+  const [, , url,license,licenseUrl,provider]=p.picture
+  const tag=provider || (url.includes('wikimedia.org')?'Викисклад':'РГАКФД')
+  const details=[p.url!==url && external(url,'Фото · '+esc(tag)),license && (licenseUrl?external(licenseUrl,esc(license)):esc(license))]
     .filter(Boolean)
   return details.length?'<div class="rights">'+details.join(' · ')+'</div>':''
 }

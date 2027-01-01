@@ -40,14 +40,27 @@ const alt = by(await csv(base + 'photos'), 'id')
 const pictures = by(await csv('data/references'), 'url')
 const rgakfd = by(await csv(base + 'rgakfd-index'), 'url')
 const museum = by(await csv(base + 'museum-index'), 'url')
+// A single page can contain dozens of unrelated frames. Bind those displays to
+// a verified publication ID and parent exposure, never just the album URL.
+const displays=by(await csv('data/displays'), 'publication_id')
+const matches=new Map()
 const publications = new Map()
 const alternate = {}
 for (const p of await csv(base + 'publications')) {
   const items = publications.get(p.photo_id) || []
   items.push([p.source_original, safeLink(p.url), location(p.locator)])
   publications.set(p.photo_id,items)
+  const asset=displays.get(p.publication_id)
+  if (asset) {
+    if (asset.photo_id!==p.photo_id || new URL(asset.view).hostname!==new URL(p.url).hostname ||
+        new URL(asset.thumb).hostname!==new URL(p.url).hostname)
+      throw new Error('Review publication '+p.publication_id)
+    if (!matches.has(p.photo_id) || p.primary==='true') matches.set(p.photo_id,{...asset,url:p.url})
+    displays.delete(p.publication_id)
+  }
 }
 
+if (displays.size) throw new Error('Unknown publication '+displays.keys().next().value)
 const output = [], details = {}
 const checked = new Set()
 for (const r of av) {
@@ -62,11 +75,11 @@ for (const r of av) {
   const origin = isPast ? 'p' : isDoc ? 'm' : 'a'
   const cid = r.locator.slice(1)
   const ids = r.member_ids.split(' ')
-  const item = isPast ? pv.get(cid) : pictures.get(r.url) || pub.map(p=>pictures.get(p[1])).find(Boolean)
+  const item = isPast ? pv.get(cid) : pictures.get(r.url) || pub.map(p=>pictures.get(p[1])).find(Boolean) || matches.get(r.id)
   const source = isPast ? 'PastVu' : isDoc ? 'Госкаталог' : other?.source_original || r.source
   if (isPast && (!item || !/^(?:[a-z0-9]\/){3}[a-z0-9]+\.(?:png|jpe?g)$/i.test(item.file)))
     throw new Error('Missing file key for '+r.id)
-  const photoLink = !item ? null : isPast ? item.file : [safeLink(item.view),safeLink(item.thumb),safeLink(item.url),item.license,item.license_url && safeLink(item.license_url)]
+  const photoLink = !item ? null : isPast ? item.file : [safeLink(item.view),safeLink(item.thumb),safeLink(item.url),item.license||'',item.license_url ? safeLink(item.license_url) : '',item.credit||'']
   const arch = item && rgakfd.get(item.url)
   const author = item?.author || arch?.author_original || (isDoc && museum.get(r.url)?.author_original) || ''
   const placed = isPast && record?.status === 'placed' ? record : null

@@ -41,13 +41,27 @@ test('A direct source reference is available for every mapped PastVu group, with
     if(p.picture){
       for(const size of ['thumb','view','full']){
         const u=new URL(linkTo(p,size))
-        assert.ok(['img.pastvu.com','upload.wikimedia.org','photo.rgakfd.ru'].includes(u.hostname))
+        assert.ok(['img.pastvu.com','upload.wikimedia.org','photo.rgakfd.ru','smolbattle.ru','sobory.ru','sgus.ru','www.smolensk-museum.ru'].includes(u.hostname))
       }
     }
   }
   assert.equal(data.summary.photos,rows.filter(p=>p.picture).length)
   assert.equal(readdirSync('dist').filter(f=>/\.(jpe?g|png|pdf|zip|webp|gif|sqlite|tiff?)$/i.test(f)).length,0)
   assert.doesNotMatch(JSON.stringify([data,notes]),/AF1Qip|(?:[?&])(?:key|api_key|token)=|\/Users\/|okcdn\.|googleusercontent/i)
+})
+test('Separate exposures published on one page retain their own display references',()=>{
+  const a=points.get('SP034'),b=points.get('SP031')
+  assert.equal(a.url,b.url)
+  assert.ok(linkTo(a).endsWith('012_1.jpg'))
+  assert.ok(linkTo(b))
+  assert.notEqual(linkTo(a),linkTo(b))
+  assert.match(linkTo(points.get('S541301')), /\/541301-/)
+  assert.match(linkTo(points.get('H010')), /7_1552304555\.jpg/)
+  assert.match(linkTo(points.get('SBY296169')), /05779_20160905_001239t\.jpg/)
+  const csp=readFileSync('dist/index.html','utf8').match(/img-src [^;]+/)[0].split(' ')
+  for(const p of rows.filter(p=>p.picture)){
+    for (const kind of ['view','thumb','full']) assert.ok(csp.includes(new URL(linkTo(p,kind)).origin),p.id)
+  }
 })
 test('Sites based on descriptions remain distinct from additions',()=>{
   const counts=['a','p','m'].map(source=>filter(rows,{...initial(),source}).length)
