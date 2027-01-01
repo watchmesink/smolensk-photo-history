@@ -41,7 +41,7 @@ test('A direct source reference is available for every mapped PastVu group, with
     if(p.picture){
       for(const size of ['thumb','view','full']){
         const u=new URL(linkTo(p,size))
-        assert.ok(['img.pastvu.com','upload.wikimedia.org','photo.rgakfd.ru','smolbattle.ru','sobory.ru','sgus.ru','www.smolensk-museum.ru','railwayz.info','www.freundeskreis-hagen-smolensk.de','www.foto.karta.org.pl','waralbum.ru','www.frontmedal.com','transphoto.org','archive-n.admin-smolensk.ru'].includes(u.hostname))
+        assert.ok(['img.pastvu.com','upload.wikimedia.org','photo.rgakfd.ru','smolbattle.ru','sobory.ru','sgus.ru','www.smolensk-museum.ru','railwayz.info','www.freundeskreis-hagen-smolensk.de','www.foto.karta.org.pl','waralbum.ru','www.frontmedal.com','transphoto.org','archive-n.admin-smolensk.ru','static.tildacdn.pub','static.tildacdn.info'].includes(u.hostname))
       }
     }
   }
@@ -136,7 +136,11 @@ test('Museum requests are opt-in. The catalog ID, registration and image number 
   assert.equal(indexed.length,refs.length)
   for(const q of indexed) {
     assert.equal(q.origin,'m')
-    assert.ok(!q.picture)
+    if(q.picture){
+      assert.doesNotMatch(preview(q)+smallCard(q)+preview(q,true),/muzfo-imaginator/)
+      assert.match(panel(q,rows,notes[q.id]),/Фото · Смоленский музей-заповедник/)
+      continue
+    }
     assert.equal(linkTo(q),'')
     assert.doesNotMatch(preview(q)+smallCard(q),/<img|muzfo-imaginator/)
     assert.match(preview(q),/data-open/)
@@ -145,6 +149,39 @@ test('Museum requests are opt-in. The catalog ID, registration and image number 
     assert.ok(large.includes('href="'+q.url+'"'))
     assert.ok(large.includes('referrerpolicy="no-referrer"'))
   }
+})
+test('The Reserve links two State Catalog cards to specific exhibition blocks and keeps site pins separate',()=>{
+  for(const [id,block,path] of [['GK6610265','2024741391','14947_296'],['GK6611063','2027315171','14947-213'],['ARC-SGMZ-BAR19','2028477821','651']]){
+    const q=points.get(id)
+    assert.equal(q.picture[2],'https://smolmuseum.tilda.ws/barchevski#rec'+block)
+    assert.equal(new URL(linkTo(q)).origin,'https://static.tildacdn.pub')
+    assert.ok(linkTo(q).includes(path))
+    assert.equal(q.origin,id.startsWith('GK')?'m':'r')
+    assert.equal(q.grade,'C')
+  }
+  const visits=[1,2,3].map(n=>points.get('ARC-SGMZ-LUK0'+n))
+  assert.deepEqual(visits.map(v=>v.from),[1968,1966,1968])
+  assert.equal(new Set(visits.map(v=>linkTo(v))).size,3)
+  assert.ok(visits.every(v=>v.kind==='inside' && v.grade==='C'))
+  assert.match(notes['ARC-SGMZ-LUK04'][1],/1968.*1969/)
+  const infirmary=points.get('ARC-SGMZ-TEN05')
+  assert.ok(infirmary.lat>points.get('ARC-SGMZ-BAR19').lat)
+  assert.equal(infirmary.from,1914)
+  assert.equal(infirmary.to,1915)
+  assert.match(linkTo(infirmary),/5-tenisheva-v-lazarete/)
+  assert.match(linkTo(points.get('ARC-SGMZ-TV04')),/4-voennye-korespondenty/)
+})
+test('Newspaper matches link to existing photographs and preserve conflicting dates',()=>{
+  const printed=byQuery('Смоленщина в объективе фотокоров')
+  assert.equal(printed.filter(p=>p.origin==='p').length,3)
+  for(const id of ['ARC-SGMZ-RP30','ARC-SGMZ-RP31','ARC-SGMZ-RP34']) assert.ok(printed.includes(points.get(id)))
+  for(const [code,id] of [['Z001','P230318'],['Z005','P595897'],['Z007','P595902']]){
+    assert.equal(data.alternate[code],id)
+    assert.ok(printed.includes(points.get(id)))
+    assert.ok(notes[id][0].some(([,url])=>url.endsWith('/news_1812/')))
+  }
+  assert.equal(points.get('P595897').from,1968)
+  assert.match(notes.P595897[1],/1954.*1968/)
 })
 test('A zero bearing points north. The unknown bearing never enters the directional layer',()=>{
   const list=filter(rows,{...initial(),onlyDir:true})

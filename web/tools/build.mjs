@@ -75,6 +75,14 @@ function checkedLinks(raw){
   return out
 }
 const archives = by(await csv(base + 'archival-scenes'),'id')
+const press = new Map()
+const overlaps=new Set((await csv(base+'overlap')).filter(x=>x.collection==='rp').map(x=>[x.pastvu,x.external_id,x.url].join('|')))
+for(const item of await csv(base+'methods/reserve/press')){
+  const {atlas_id:id,external_id:key,url}=item
+  if(!overlaps.has(['https://pastvu.com/p/'+id.slice(1),key,url].join('|')) || press.has(id))
+    throw new Error('Review newspaper match '+key)
+  press.set(id,item)
+}
 const findingAid = base+'methods/shchusev-5755/'
 const files = by(await csv(findingAid+'files'),'file')
 const groups = new Map()
@@ -99,16 +107,26 @@ for (const item of await csv(base+'methods/karlshorst/register')) {
   berlin.set(item.map_id,item)
 }
 if(berlinNotes.size)throw new Error('Unlinked museum note '+berlinNotes.keys().next().value)
+const reserveExhibitions=new Map([
+  ['https://smolmuseum.tilda.ws/barchevski','https://static.tildacdn.pub'],
+  ['https://the-main-defender-of-smolensk.tilda.ws/','https://static.tildacdn.info'],
+  ['https://prosecutorsoffice.tilda.ws/','https://static.tildacdn.info']
+])
 const archiveViews = new Map()
 for(const item of await csv('data/archival-displays')){
   const row=archives.get(item.id)
-  if(archiveViews.has(item.id)||!row||row.url!==item.url) throw new Error('Review archive item '+item.id)
+  const exhibit=new URL(safeLink(item.url))
+  const sourceHost=reserveExhibitions.get(exhibit.origin+exhibit.pathname)
+  const collection=sourceHost && !exhibit.search && /^#rec\d+$/.test(exhibit.hash)
+  const museumCard=collection && /^GK\d+$/.test(item.id) && descriptions.has(item.id.slice(2))
+  if(archiveViews.has(item.id)||(!museumCard&&row?.url!==item.url)) throw new Error('Review archive item '+item.id)
   for(const src of [item.view,item.thumb]){
     const target=new URL(safeLink(src))
-    if(target.protocol!=='https:'||target.hostname!==new URL(row.url).hostname)
+    const expected=collection?sourceHost:exhibit.origin
+    if(target.protocol!=='https:'||target.origin!==expected)
       throw new Error('Review archive display '+item.id)
   }
-  archiveViews.set(item.id,{...item,credit:row.source_original})
+  archiveViews.set(item.id,{...item,credit:row?.source_original||'Смоленский музей-заповедник'})
 }
 const scans = new Map(), imageIds = new Set()
 for (const {catalog_id:id,register_id:reg,image_id:image} of await csv('data/museum')) {
@@ -210,7 +228,7 @@ for (const r of av) {
   const origin = isPast ? 'p' : archive ? 'r' : isDoc ? 'm' : 'a'
   const cid = r.locator.slice(1)
   const ids = r.member_ids.split(' ')
-  const item = isPast ? pv.get(cid) : archive ? archiveViews.get(r.id) : pictures.get(r.url) || pub.map(p=>pictures.get(p[1])).find(Boolean) || matches.get(r.id)
+  const item = isPast ? pv.get(cid) : isDoc ? archiveViews.get(r.id) : pictures.get(r.url) || pub.map(p=>pictures.get(p[1])).find(Boolean) || matches.get(r.id)
   const source = isPast ? 'PastVu' : archive ? archive.source_original : isDoc ? 'Госкаталог' : other?.source_original || r.source
   if (isPast && (!item || !/^(?:[a-z0-9]\/){3}[a-z0-9]+\.(?:png|jpe?g)$/i.test(item.file)))
     throw new Error('Missing file key for '+r.id)
@@ -223,7 +241,7 @@ for (const r of av) {
   const placed = isPast && record?.status === 'placed' ? record : null
   const local=places.get(r.id)
   if(local){
-    if(!(placed||isDoc)||!local.note||placed&&!local.place)throw new Error('Review local note '+r.id)
+    if(!(placed||isDoc||press.has(r.id))||!local.note||placed&&!local.place||press.has(r.id)&&local.place)throw new Error('Review local note '+r.id)
     places.delete(r.id)
   }
   const place = local?.place || (archive ? archive.place_original : isDoc ? museum.get(r.url)?.place_original : other?.place_original || other?.place || placed?.place)
@@ -242,6 +260,13 @@ for (const r of av) {
   let search = provenance(obj)
   if (isPast) {
     for (const id of ids) {
+      if(press.has(id)){
+        const print=press.get(id)
+        press.delete(id)
+        refs.push(print.external_id)
+        search+=' Рабочий путь Смоленщина в объективе фотокоров '+print.label
+        references.push(['Смоленский музей-заповедник · Рабочий путь',safeLink(print.url),'№ '+Number(print.external_id.slice(1))+' · '+print.label])
+      }
       if(churchItems.has(id)){
         const [link,pos]=churchItems.get(id)
         references.push(['Альбом «Всесвятская церковь»',link,'Фото № '+pos])
@@ -279,6 +304,7 @@ for (const r of av) {
                     other?.dating || archive?.date_original || (isDoc && museum.get(r.url)?.date_original) || '',
                     ...(placed||isDoc ? [checkedLinks(record?.controls)] : [])]
 }
+if(press.size)throw new Error('Unlinked newspaper record')
 for(const [code,targets] of creditTargets){
   if(targets.size===1&&!checked.has('GK'+code)&&!Object.hasOwn(alternate,'GK'+code))alternate['GK'+code]=[...targets][0]
 }

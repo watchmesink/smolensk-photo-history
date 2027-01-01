@@ -82,6 +82,8 @@ Check the [issue tracker](https://github.com/watchmesink/smolensk-photo-history/
 
 The [three German forum discussions](base/methods/german-forum/) have 170 attachments across 43 posts. Start with one location in [the register](base/methods/german-forum/register.csv). The 70 comparison points include the station, Frunze Street, the sports college and hospital photographs.
 
+[The Museum Reserve’s virtual exhibitions](base/methods/reserve/) include the 1914 infirmary, two wartime correspondents in Zapolny Lane, the September 1943 liberation series and the newspaper collection. See [the dated press comparisons](base/methods/reserve/press.csv). [The Berlin register](base/methods/karlshorst/) covers the Dieckmann and Savin photographs. [The Shchusev finding aid](base/methods/shchusev-5755/) connects architectural albums with individual leaves.
+
 ## Russian state archives
 
 [Issue #68](https://github.com/watchmesink/smolensk-photo-history/issues/68) traces [eight Rachevka photographs and the Parfenov papers](base/methods/rachevka/). For the 1929 essay, compare the catalogue entries for Р-916 and 916.
