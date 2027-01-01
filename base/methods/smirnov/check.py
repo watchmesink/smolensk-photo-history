@@ -25,14 +25,17 @@ def main(paths):
     pins = {r['catalog_id']: r for r in read(BASE / 'documented.csv')}
     assert set(rows) - set(city) == {'11'} and '1980' in rows['11']['date_original']
     assert len(city) == 21 and sum(r['date_original'] == '1950-е гг.' for r in city.values()) == 17
-    assert {k for k, r in city.items() if not r['lat']} == {'6', '12', '13', '20'}
+    assert {k for k, r in city.items() if not r['lat']} == {'6', '12', '13'}
+    assert 'relation/13528214' in city['20']['location_sources']
+    assert city['20']['date_original'] == '1946 г.'
+    assert pins[city['20']['catalog_id']]['location_class'] == 'C'
     for k, m in city.items():
         row = rows[k]
         for col, field in [('site', 'place'), ('url', 'url'), ('size_cm', 'dimensions_original'),
                            ('date_original', 'date_original'), ('title_original', 'title_original')]:
             assert row[col] == m[field], (k, col)
         assert set(row['compare_pastvu'].split()) <= links
-        if k in {'3', '7', '14', '15', '18'}:
+        if k in {'3', '7', '14', '15', '18', '20'}:
             assert m['catalog_id'] in pins
     for a, b in [('4', '5'), ('12', '13'), ('21', '22')]:
         assert rows[a]['title_original'] == rows[b]['title_original']
@@ -48,7 +51,7 @@ def main(paths):
 
     assert round(angle(square)) == int(camera['azimuth']) == 323
     assert 20 < angle(hotel) - angle(square) < 25
-    print('22 objects, 21 in period, 17 located. Square and hotel bearings',
+    print('22 objects, 21 in period, 18 located. Square and hotel bearings',
           round(angle(square)), round(angle(hotel)))
     if paths:
         found = {}

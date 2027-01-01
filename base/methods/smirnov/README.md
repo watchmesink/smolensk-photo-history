@@ -1,6 +1,6 @@
 # Streets around Smirnov Square and the 38050 accession
 
-[All 22 entries](prints.csv) belong to accession act 207 of 4 October 2017. External identifiers 68503 through 68524 follow text order of inventory suffixes (1, 10, 11, …, 2, 20, …). Sequence does not imply a walk or a sequence of exposures. The exported startDate is identical for every object. The periodStr descriptions separate [the late 1980s outlier](https://goskatalog.ru/portal/#/collections?id=9645110) from 21 earlier records. Seventeen of those have a location. Seventeen also have a 1950s date, but these are different subsets.
+[All 22 entries](prints.csv) belong to accession act 207 of 4 October 2017. External identifiers 68503 through 68524 follow text order of inventory suffixes (1, 10, 11, …, 2, 20, …). Sequence does not imply a walk or a sequence of exposures. The exported startDate is identical for every object. The periodStr descriptions separate [the late 1980s outlier](https://goskatalog.ru/portal/#/collections?id=9645110) from 21 earlier records. Eighteen of those have a location. Seventeen have a 1950s date.
 
 ## The approach to the square
 
@@ -11,8 +11,12 @@
 - **/10**. The [1974 guidebook](https://pastvu.com/p/1151073) calls 4 Glinki the regional children's hospital. [The city](https://www.smoladmin.ru/o-smolenske/turizm/dostoprimechatelnosti/arhitektura/dom-engelgardtov-zags/) dates the wedding use to the 1970s. Check the signage to distinguish a later identification of a 1950s photograph from a later exposure.
 - **/17**. The print is 16.5 × 23.4 cm. The two [school album entries](../construction/prints.csv) are 16.7 × 22.5 and 16.5 × 22.5. Compare the third floor and scaffolding with [402576](https://pastvu.com/p/402576). A change in the width of the paper does not establish a new frame.
 
-The storefront number for /12–13 and the 1946 numbering for /20 still need street directories or a dated frontage. Keep those three off the map.
+## Karpilov house changed numbers
 
-The landing in /6 is the fourth unresolved location. Compare /4 and /5, /12 and /13, and /21 and /22 in pairs. Identical titles or similar paper dimensions cannot establish an exposure match. The [museum descriptions](../../documented.csv) for /3, /7, /14, /15 and /18 carry map positions pending comparison. None of these five is counted as a distinct addition.
+[Object 20](https://goskatalog.ru/portal/#/collections?id=9645089) gives 34 Bolshaya Sovetskaya and the year 1946. The current even numbers end at the hotel. [Svetlana Solodovnikova of the State Archive of Smolensk Region](https://www.rabochy-put.ru/society/155341-dom-20.html) connects that number to the present **20 Bolshaya Sovetskaya** through municipal decision 255 of 18 June 1945 and the reconstruction brief. The [city history](https://www.smoladmin.ru/o-smolenske/turizm/dostoprimechatelnosti/arhitektura/dom-kupca-nahmana-karpilova-nachalo-xx-v/) independently locates Karpilov’s house and gives the same layout. A cafeteria and a perfume shop occupied the ground floor, with two residential floors above and a boiler in the basement. Use the [building footprint](https://www.openstreetmap.org/relation/13528214) as a scene location.
+
+The premises were accepted on 3 January and 11 February 1947. A late construction view could precede formal acceptance. Keep the museum year and compare the side windows, oval opening and state of the shopfronts with [the wartime ruin](https://ok.ru/smolturizm67/album/57148845457457/1001325137713), [1592317](https://pastvu.com/p/1592317) and [the facade in 1974](https://pastvu.com/p/2268083). The cafeteria and perfume shop do not identify the Roskulttorg store in /12–13. A directory or an address on a dated advertisement could settle this.
+
+The landing in /6 and the two Roskulttorg entries lack a secure location. Compare /4 and /5, /12 and /13, and /21 and /22 in pairs. Identical titles or similar paper dimensions cannot establish an exposure match. The [museum descriptions](../../documented.csv) for /3, /7, /14, /15, /18 and /20 carry map positions pending comparison. None of these six is counted as a distinct addition.
 
 Run `python3 base/methods/smirnov/check.py` from the repository root. To check the original accession fields as well, pass the uncompressed [State Catalog extract](https://github.com/infoculture/goscatalogru/tree/b5098b2dabda9e5e81b63eed6ba8606294166e1e) JSONL files containing the 22 records as arguments. The script reads only metadata.
