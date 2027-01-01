@@ -1,0 +1,55 @@
+berlin_id,inventory,author,in_place_index,review,map_id,national_id,link_basis,note,url,national_url
+71501,100771,,1,object,,,,Commemorative medal,https://berlin.museum-digital.de/object/71501,
+73747,200635,,1,object,,,,Printed leaflet,https://berlin.museum-digital.de/object/73747,
+74209,201097,Michail Iwanowitsch Sawin,0,region,,,,"Evacuated livestock, district only",https://berlin.museum-digital.de/object/74209,
+74213,201101,Michail Iwanowitsch Sawin,0,outside,,,,Dorogobuzh,https://berlin.museum-digital.de/object/74213,
+74215,201103,Michail Iwanowitsch Sawin,0,outside,,,,Dorogobuzh,https://berlin.museum-digital.de/object/74215,
+74331,201219,Michail Iwanowitsch Sawin,0,region,,,,"Cemetery, district only",https://berlin.museum-digital.de/object/74331,
+74332,201220,Michail Iwanowitsch Sawin,0,region,,,,"Cemetery, district only",https://berlin.museum-digital.de/object/74332,
+74396,201284,Michail Iwanowitsch Sawin,0,unresolved,,,,Approach road and ruins without an identified street,https://berlin.museum-digital.de/object/74396,
+74397,201285,Michail Iwanowitsch Sawin,0,unresolved,,,,Dnieper crossing near the city on 24 September. Compare P246686 and P246687 dated 30 September,https://berlin.museum-digital.de/object/74397,
+74398,201286,Michail Iwanowitsch Sawin,0,outside,,,,Gedeonovka hospital area beyond the city boundary,https://berlin.museum-digital.de/object/74398,
+74399,201287,Michail Iwanowitsch Sawin,0,outside,,,,Gedeonovka hospital area beyond the city boundary,https://berlin.museum-digital.de/object/74399,
+74400,201288,Michail Iwanowitsch Sawin,1,outside,,K935264,,Gedeonovka. Compare the reflected lower foreground with A1192,https://berlin.museum-digital.de/object/74400,https://nat.museum-digital.de/object/935264
+74404,201292,Michail Iwanowitsch Sawin,0,unresolved,,,,Refugees near the city with no fixed landmark in the description,https://berlin.museum-digital.de/object/74404,
+74405,201293,Michail Iwanowitsch Sawin,1,outside,,K935269,,Gedeonovka and former hospital grounds,https://berlin.museum-digital.de/object/74405,https://nat.museum-digital.de/object/935269
+74408,201296,Michail Iwanowitsch Sawin,1,linked,P792484,K935272,print geometry,Returning residents. The version on PastVu is reversed relative to the national catalogue,https://berlin.museum-digital.de/object/74408,https://nat.museum-digital.de/object/935272
+74409,201297,Michail Iwanowitsch Sawin,0,outside,,,,Yelnya,https://berlin.museum-digital.de/object/74409,
+74410,201298,Michail Iwanowitsch Sawin,1,linked,K935274,K935274,same accession,Labour office on Parkovaya Street,https://berlin.museum-digital.de/object/74410,https://nat.museum-digital.de/object/935274
+74411,201299,Michail Iwanowitsch Sawin,1,linked,P2009125,K935275,print geometry,East wall. The museum dates the print to 25 September 1943. PastVu allows 1943–46,https://berlin.museum-digital.de/object/74411,https://nat.museum-digital.de/object/935275
+74412,201300,Michail Iwanowitsch Sawin,1,linked,K935276,K935276,same accession,Ruptured Iron Bridge facing the cathedral bank,https://berlin.museum-digital.de/object/74412,https://nat.museum-digital.de/object/935276
+74413,201301,Michail Iwanowitsch Sawin,1,unresolved,,K935277,,Three traffic notices. The caption puts them near the town and gives no junction,https://berlin.museum-digital.de/object/74413,https://nat.museum-digital.de/object/935277
+74414,201302,Michail Iwanowitsch Sawin,0,outside,,,,Yartsevo,https://berlin.museum-digital.de/object/74414,
+74415,201303,Michail Iwanowitsch Sawin,1,unresolved,,K935279,,"Wrecked German tanks near the city, no fixed landmark",https://berlin.museum-digital.de/object/74415,https://nat.museum-digital.de/object/935279
+74417,201305,Michail Iwanowitsch Sawin,1,linked,K935281,K935281,same accession,Dnieper bank and temporary crossing,https://berlin.museum-digital.de/object/74417,https://nat.museum-digital.de/object/935281
+74418,201306,Michail Iwanowitsch Sawin,1,linked,K935282,K935282,same accession,Anti-aircraft position. The day in the title needs review against the liberation timeline,https://berlin.museum-digital.de/object/74418,https://nat.museum-digital.de/object/935282
+77446,204336,Michail Iwanowitsch Sawin,0,outside,,,,Dorogobuzh,https://berlin.museum-digital.de/object/77446,
+81092,207983,,1,object,,,,Commemorative coin,https://berlin.museum-digital.de/object/81092,
+94281,208427-242,Albert Dieckmann,0,outside,,,,"Prisoners at Gzhatsk, now Gagarin",https://berlin.museum-digital.de/object/94281,
+96430,208427--141,Albert Dieckmann,0,unresolved,,,,Convoy title and 208427--141 conflict with Kobryn in the event field. Compare Berlin 98081,https://berlin.museum-digital.de/object/96430,
+97958,208427-136,Albert Dieckmann,0,linked,P1440765,,PastVu citation,Family. Orsha in the event field conflicts with the Smolensk title. Western Bridge pin from PastVu only,https://berlin.museum-digital.de/object/97958,
+97967,208427-137,Albert Dieckmann,0,linked,P1434094,,PastVu citation,Dormition Cathedral from the east,https://berlin.museum-digital.de/object/97967,
+97968,208427-138,Albert Dieckmann,1,linked,P1434044,K1078647,PastVu citation + print geometry,Hotel Smolensk,https://berlin.museum-digital.de/object/97968,https://nat.museum-digital.de/object/1078647
+97969,208427-139,Albert Dieckmann,1,linked,P1440766,K1078648,PastVu citation + print geometry,Grave beside the road. Berlin and PastVu give different nationalities,https://berlin.museum-digital.de/object/97969,https://nat.museum-digital.de/object/1078648
+97970,208427-140,Albert Dieckmann,1,linked,P1434046,K1078649,PastVu citation + print geometry,Nikolsky Gate,https://berlin.museum-digital.de/object/97970,https://nat.museum-digital.de/object/1078649
+98081,208427-141,Albert Dieckmann,1,linked,P1434049,K1080755,PastVu citation + print geometry,Traffic below the fortress walls,https://berlin.museum-digital.de/object/98081,https://nat.museum-digital.de/object/1080755
+98082,208427-142,Albert Dieckmann,1,linked,P1447599,K1080756,print geometry,Cathedral interior with the iconostasis,https://berlin.museum-digital.de/object/98082,https://nat.museum-digital.de/object/1080756
+98083,208427-143,Albert Dieckmann,1,linked,P1434047,K1080757,PastVu citation + print geometry,View across the Dnieper towards the cathedral,https://berlin.museum-digital.de/object/98083,https://nat.museum-digital.de/object/1080757
+98084,208427-144,Albert Dieckmann,1,linked,P1434045,K1080758,PastVu citation + print geometry,Bolshaya Sovetskaya Street,https://berlin.museum-digital.de/object/98084,https://nat.museum-digital.de/object/1080758
+98127,208427-145,Albert Dieckmann,1,linked,P1440764,K1081406,PastVu citation + print geometry,Graves near Moprovskiy Lane,https://berlin.museum-digital.de/object/98127,https://nat.museum-digital.de/object/1081406
+98128,208427-146,Albert Dieckmann,1,linked,P1434048,K1081407,PastVu citation + print geometry,Tank and German signposts on Smirnov Square,https://berlin.museum-digital.de/object/98128,https://nat.museum-digital.de/object/1081407
+98252,208427-147,Albert Dieckmann,1,linked,P1434092,K1082316,PastVu citation + print geometry,Towers along the southern wall,https://berlin.museum-digital.de/object/98252,https://nat.museum-digital.de/object/1082316
+98253,208427-148,Albert Dieckmann,1,linked,P1434091,K1082317,PastVu citation + print geometry,"Voronina, Dolgochevskaya and Zimbulka towers",https://berlin.museum-digital.de/object/98253,https://nat.museum-digital.de/object/1082317
+98254,208427-149,Albert Dieckmann,1,linked,P1434090,K1082318,PastVu citation + print geometry,"Avraamievskaya, Oryol and Veselukha towers",https://berlin.museum-digital.de/object/98254,https://nat.museum-digital.de/object/1082318
+98255,208427-150,Albert Dieckmann,1,linked,P1434089,K1082319,PastVu citation + print geometry,Pozdnyakova and Luchinskaya towers. The latter is also called Veselukha,https://berlin.museum-digital.de/object/98255,https://nat.museum-digital.de/object/1082319
+98256,208427-151,Albert Dieckmann,0,unresolved,,,,Four buildings by water. The inventory leaves the type of water body uncertain,https://berlin.museum-digital.de/object/98256,
+98257,208427-152,Albert Dieckmann,1,linked,P1434093,K1082321,PastVu citation + print geometry,Oryol Tower. PastVu reproduces part of the upright frame,https://berlin.museum-digital.de/object/98257,https://nat.museum-digital.de/object/1082321
+98258,208427-153,Albert Dieckmann,0,region,,,,Sunflower field near the city,https://berlin.museum-digital.de/object/98258,
+98260,208427-154,Albert Dieckmann,0,region,,,,Neighbouring inventory number 154. The description names the area beyond Smolensk,https://berlin.museum-digital.de/object/98260,
+98261,208427-155,Albert Dieckmann,0,region,,,,Artillery beyond the city. Compare 98260 before separating the two captions,https://berlin.museum-digital.de/object/98261,
+98267,208427-161,Albert Dieckmann,0,outside,,,,Prudki,https://berlin.museum-digital.de/object/98267,
+98786,208427-318,Albert Dieckmann,0,outside,,,,Krasny Kholm,https://berlin.museum-digital.de/object/98786,
+119761,300102-00335,,1,late,,,,Special train at the station in September 1994,https://berlin.museum-digital.de/object/119761,
+119763,300102-00336,,1,late,,,,Special train at the station in September 1994,https://berlin.museum-digital.de/object/119763,
+119764,300102-00337,,1,late,,,,Special train at the station in September 1994,https://berlin.museum-digital.de/object/119764,
+119765,300102-00338,,1,late,,,,Special train at the station in September 1994,https://berlin.museum-digital.de/object/119765,

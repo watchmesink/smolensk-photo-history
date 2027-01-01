@@ -87,6 +87,18 @@ for(const row of await csv(findingAid+'leaves')) {
   if(row.leaf)info[3].push(+row.leaf)
   groups.set(a.id,info)
 }
+const berlin = new Map(), berlinNotes = by(await csv('data/karlshorst'),'berlin_id')
+for (const item of await csv(base+'methods/karlshorst/register')) {
+  if (!item.map_id)continue
+  if (item.review!=='linked'||berlin.has(item.map_id)||!/^\d+$/.test(item.berlin_id)||
+      !/^\d+(?:-\d+)?$/.test(item.inventory)||item.url!=='https://berlin.museum-digital.de/object/'+item.berlin_id||
+      item.national_id && (item.national_url!=='https://nat.museum-digital.de/object/'+item.national_id.slice(1)||!/^K\d+$/.test(item.national_id)))
+    throw new Error('Review museum link '+item.berlin_id)
+  item.note=berlinNotes.get(item.berlin_id)?.note||''
+  berlinNotes.delete(item.berlin_id)
+  berlin.set(item.map_id,item)
+}
+if(berlinNotes.size)throw new Error('Unlinked museum note '+berlinNotes.keys().next().value)
 const archiveViews = new Map()
 for(const item of await csv('data/archival-displays')){
   const row=archives.get(item.id)
@@ -204,7 +216,10 @@ for (const r of av) {
     throw new Error('Missing file key for '+r.id)
   const photoLink = !item ? null : isPast ? item.file : [safeLink(item.view),safeLink(item.thumb),safeLink(item.url),item.license||'',item.license_url ? safeLink(item.license_url) : '',item.credit||'']
   const arch = item && rgakfd.get(item.url)
-  const author = item?.author || arch?.author_original || museumCredit(obj) || ''
+  const bk=berlin.get(r.id)
+  if (bk)berlin.delete(r.id)
+  const author = item?.author || arch?.author_original || museumCredit(obj) ||
+    (bk?.author==='Albert Dieckmann'?'Альберт Дикман':bk?'Михаил Савин':'')
   const placed = isPast && record?.status === 'placed' ? record : null
   const local=places.get(r.id)
   if(local){
@@ -239,6 +254,15 @@ for (const r of av) {
   } else {
     references = pub.filter(([s,u,l])=>u!==r.url || (l && l!==label))
   }
+  if(bk){
+    search+=' Музей Берлин-Карлсхорст Museum Berlin-Karlshorst '+bk.inventory+' '+bk.author+
+      (bk.author==='Albert Dieckmann'?' Альберт Дикман Дикманн':' Михаил Савин')
+    refs.push('BK'+bk.berlin_id)
+    if(bk.national_id && bk.national_id!==r.id){
+      refs.push(bk.national_id)
+      references.push(['museum-digital Deutschland',safeLink(bk.national_url),bk.inventory])
+    }
+  }
   for(const alias of refs){
     const key=alias.toUpperCase()
     if(!/^[A-Z0-9._-]+$/.test(key)||Object.hasOwn(alternate,key)&&alternate[key]!==r.id)
@@ -249,8 +273,8 @@ for (const r of av) {
   output.push([r.id,origin,title,+r.year_from,+r.year_to,round(r.lat),round(r.lon),
     r.azimuth === '' ? null : +r.azimuth, r.location_class || 'P',
     +r.radius_band_m || null, safeLink(r.url), source, label, author, place || '', photoLink,
-    r.flags, r.direction === 'AERO' || other?.aerial === 'true' || view==='aerial' ? 'air' : other?.interior === 'true' || view==='interior' ? 'inside' : '', ...(inventory?[null,refs,editions,search,credits,inventory]:credits.length?[scan||null,refs,editions,search,credits]:refs.length||editions.length||search?[scan||null,refs,editions,search]:scan?[scan]:[])])
-  if (references.length || other || isDoc || placed)
+    r.flags, r.direction === 'AERO' || other?.aerial === 'true' || view==='aerial' ? 'air' : other?.interior === 'true' || view==='interior' ? 'inside' : '', ...(bk?[scan||null,refs,editions,search,credits,null,[bk.berlin_id,bk.inventory,bk.note]]:inventory?[null,refs,editions,search,credits,inventory]:credits.length?[scan||null,refs,editions,search,credits]:refs.length||editions.length||search?[scan||null,refs,editions,search]:scan?[scan]:[])])
+  if (references.length || other || isDoc || placed || bk)
     details[r.id] = [references, [local?.note || other?.evidence || placed?.evidence || (isDoc && record?.evidence),provenance(obj)].filter(Boolean).join(' '),
                     other?.dating || archive?.date_original || (isDoc && museum.get(r.url)?.date_original) || '',
                     ...(placed||isDoc ? [checkedLinks(record?.controls)] : [])]
@@ -259,6 +283,7 @@ for(const [code,targets] of creditTargets){
   if(targets.size===1&&!checked.has('GK'+code)&&!Object.hasOwn(alternate,'GK'+code))alternate['GK'+code]=[...targets][0]
 }
 for(const {id} of av)if(Object.hasOwn(alternate,id.toUpperCase()))throw new Error('Alias shadows photo '+id)
+if(berlin.size)throw new Error('Unlinked Berlin item '+berlin.keys().next().value)
 if(places.size)throw new Error('Unknown local note '+places.keys().next().value)
 if (scans.size) throw new Error('Unmapped museum references '+[...scans.keys()].slice(0,5))
 const summary = {groups:output.length, photos:output.filter(p=>p[15]).length,

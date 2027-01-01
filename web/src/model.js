@@ -45,12 +45,12 @@ const names = [
 const stems = s=>s.split(' ').map(w=>w.length>5?w.replace(/(ского|скими|скому|ая|ой|ою|ую|ые|ий|ый|ого|ым|ом|ов|ах|ые|ие|ам|ая|ея|а|е|у|ы|я|и)$/u,''):w)
 
 export function unpack(raw) {
-  const [id,origin,title,from,to,y,x,deg,grade,radius,url,source,locator,author,place,picture,flags,kind,scan,refs=[],editions=[],search='',credits=[],inventory]=raw
-  const p={id,origin,title,from,to,lat:y/1e6,lon:x/1e6,deg,grade,radius,url,source,locator,author,place,picture,flags,kind,scan,refs,editions,credits,inventory}
+  const [id,origin,title,from,to,y,x,deg,grade,radius,url,source,locator,author,place,picture,flags,kind,scan,refs=[],editions=[],search='',credits=[],inventory,berlin]=raw
+  const p={id,origin,title,from,to,lat:y/1e6,lon:x/1e6,deg,grade,radius,url,source,locator,author,place,picture,flags,kind,scan,refs,editions,credits,inventory,berlin}
   const bookNames=editions.map(k=>books[k].slice(0,2).join(' ')).join(' ')
   const name=norm([title,place,search].join(' '))
   const aliases=names.filter(xs=>xs.some(x=>name.includes(x))).map(a=>a[0]).join(' ')
-  p.shelf=[...(inventory?[inventory[0]]:origin==='m'?[locator]:[]),...credits.map(c=>c[2])].filter(Boolean).map(norm)
+  p.shelf=[...(berlin?[berlin[1]]:[]),...(inventory?[inventory[0]]:origin==='m'?[locator]:[]),...credits.map(c=>c[2])].filter(Boolean).map(norm)
   p.text=norm([title,place,search,p.shelf.join(' '),source,author,locator,aliases,id,bookNames,refs.join(' '),id.replace(/^(P|GK)/,''),scan?.[0]].join(' '))
   p.name=name
   return p
@@ -75,6 +75,7 @@ export function filter(rows,f) {
     p.refs.some(ref=>ref.toLowerCase()===id||/^\d+$/.test(id)&&['P','O'].includes(ref[0])&&ref.slice(1)===id) ||
     p.id[0]==='O'&&p.id.slice(1)===id ||
     p.origin==='m'&&('gk'+id===p.id.toLowerCase() || p.scan?.[0]===id) ||
+    p.berlin && (id===p.berlin[0]||id===p.berlin[1]) ||
     p.inventory && (id===p.inventory[1]||id===p.inventory[2]||id==='gk'+p.inventory[1]) ||
     p.credits.some(([code,reg])=>code===id || reg===id || 'gk'+code===id)
   const byYear = /^(?:18|19)\d\d$/.test(q) && +q>=MIN && +q<=MAX
@@ -87,6 +88,7 @@ export function filter(rows,f) {
     if(!q)return true
     if(byYear)return p.from<=+q && p.to>=+q
     if(leaf)return p.shelf.includes(leaf[1]) && p.inventory?.[3].includes(+leaf[2])
+    if(/^208427 \d+$/.test(q))return p.shelf.includes(q)
     if(shelf)return p.shelf.some(s=>s===q||s.startsWith(q+' '))
     if(id)return idMatch(p)||(/^\d{5,}$/.test(q)&&p.shelf.some(s=>s.split(' ').at(-2)===q))
     return (words.length?words:[q]).every(w=>/^\d+$/.test(w)?p.text.split(' ').includes(w):p.text.includes(w))

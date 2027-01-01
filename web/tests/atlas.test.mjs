@@ -296,3 +296,28 @@ test('Shchusev archive searches resolve files, their leaf numbers and multiple s
   assert.match(linkTo(excavation),/382\/2-raskopki-sobora-na-prot\.jpg$/)
   assert.ok(notes[excavation.id][3].some(([,url])=>url.endsWith('pastvu.com/p/175765')))
 })
+
+test('Karlshorst sources stay with the photographed view and preserve conflicting captions',()=>{
+  const results=byQuery('Берлин-Карлсхорст')
+  assert.equal(results.length,22)
+  assert.equal(results.filter(p=>p.origin==='p').length,18)
+  assert.equal(results.filter(p=>p.origin==='a').length,4)
+  assert.equal(byQuery('208427').length,16)
+  assert.equal(byQuery('208427-151').length,0)
+  for(const p of results){
+    const [code,shelf]=p.berlin
+    assert.ok(byQuery(shelf).includes(p))
+    assert.ok(byQuery('BK'+code).includes(p))
+    assert.equal(data.alternate['BK'+code],p.id)
+    assert.ok(panel(p,[],notes[p.id]).includes('https://berlin.museum-digital.de/object/'+code))
+  }
+  assert.equal(data.alternate.K935272,'P792484')
+  assert.equal(data.alternate.K1080756,'P1447599')
+  assert.equal(byQuery('98082')[0].id,'P1447599')
+  assert.equal(byQuery('201299')[0].id,'P2009125')
+  assert.ok(byQuery('Альберт Дикман').includes(points.get('P1434089')))
+  assert.ok(notes.P792484[0].some(([,url])=>url==='https://nat.museum-digital.de/object/935272'))
+  assert.match(panel(points.get('P1440765'),[],notes.P1440765),/Орша/)
+  assert.match(panel(points.get('P1440766'),[],notes.P1440766),/противоречат/)
+  assert.match(panel(points.get('P792484'),[],notes.P792484),/зеркальны/)
+})

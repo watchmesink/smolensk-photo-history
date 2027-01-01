@@ -90,6 +90,10 @@ export function panel(p,rows,meta,stack) {
   const stub='<button class="mobileSummary" data-open-drawer>'+ '<span class="stubPic">'+shot(p,'thumb')+'</span>'+
     '<span><b>'+date(p)+'</b><strong>'+esc(p.title)+'</strong></span>'+icon('down',17)+'</button>'
   const source='<div class="sourceLine">'+external(p.url,name+icon('out',15),'sourceName')+ (p.origin==='p'?'':'<span>'+badge+'</span>')+'</div>'
+  const berlinLine=p.berlin?'<p class="bookLine">'+external('https://berlin.museum-digital.de/object/'+p.berlin[0],
+    'Музей Берлин-Карлсхорст · '+esc(p.berlin[1])+' '+icon('out',12))+'</p>'+
+    (p.berlin[2]?'<p class="notice">'+esc(p.berlin[2])+'</p>':'')+
+    '<p class="bookLine"><a href="?q='+encodeURIComponent('Берлин-Карлсхорст')+'&amp;view=gallery">Кадры из коллекции музея</a></p>':''
   const museumLine=p.credits.map(([code,reg,inventory,reason])=>'<p class="bookLine">'+esc(reason)+' · '+
     external('https://goskatalog.ru/portal/#/collections?id='+code,esc(inventory||'Госкаталог '+(reg||code))+' '+icon('out',12))+'</p>').join('')
   const series=new Set([...(p.inventory?[p.inventory[0]]:p.origin==='m'?[p.locator]:[]),...p.credits.map(c=>c[2])].map(v=>/^(СОМ \d+|СМЗ КП \d+|ГНИМА ОФ-\d+)\//.exec(v)?.[1]).filter(Boolean))
@@ -103,7 +107,7 @@ export function panel(p,rows,meta,stack) {
     neighbors.map(([r,d])=>smallCard(r,'nearCard',meters(d))).join('')+'</div></section>':''
   return stub+top+preview(p)+'<div class="description">'+
     '<div class="date">'+date(p)+'</div><h1>'+esc(p.title)+'</h1>'+by+
-    facts(p)+source+info+bookLine+museumLine+fileLine+seriesLine+credit(p)+uncertain+
+    facts(p)+source+info+bookLine+berlinLine+museumLine+fileLine+seriesLine+credit(p)+uncertain+
     '<div id="moreInfo">'+moreInfo(p,meta)+'</div>'+ more +
     '<div id="allNear" hidden></div></div>'
 }
