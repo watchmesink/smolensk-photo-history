@@ -74,6 +74,22 @@ test('Separate exposures published on one page retain their own display referenc
     for (const kind of ['view','thumb','full']) assert.ok(csp.includes(new URL(linkTo(p,kind)).origin),p.id)
   }
 })
+test('RGAKFD links each full-screen view to its own catalog preview',()=>{
+  const seen=new Set()
+  for(const p of rows.filter(p=>linkTo(p).startsWith('https://photo.rgakfd.ru/'))){
+    const small=new URL(linkTo(p,'thumb')),large=new URL(linkTo(p,'full'))
+    assert.equal(small.searchParams.get('size'),'2')
+    assert.equal(large.searchParams.get('size'),'3')
+    assert.equal(p.picture[2],'https://photo.rgakfd.ru/photo/'+large.searchParams.get('objectId'))
+    for(const k of ['objectId','attributeId','serial'])
+      assert.equal(large.searchParams.get(k),small.searchParams.get(k))
+    assert.equal(linkTo(p,'view'),large.href)
+    seen.add(large.href)
+  }
+  assert.ok(seen.size>=140)
+  assert.match(linkTo(points.get('R960024')), /ext=JPG&size=3/)
+  assert.match(linkTo(points.get('R264570')), /ext=jpg&size=3/)
+})
 test('Sites based on descriptions remain distinct from additions',()=>{
   const counts=['a','p','m','r'].map(source=>filter(rows,{...initial(),source}).length)
   assert.deepEqual(counts,[data.summary.additions,data.summary.pastvu,data.summary.museum,data.summary.archive])

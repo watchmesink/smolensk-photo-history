@@ -19,11 +19,17 @@
 | --- | --- |
 | `publication` | A source of an existing additional photograph, including reprints under another primary ID. Check [publications.csv](../../publications.csv). |
 | `comparison` | Use the linked PastVu item to compare the subject or print. Retain the original ID even if the group has a different representative or the PastVu pin is pending. |
-| `related` | Same building or aerial survey area. A match between exposures is uncertain. Check the different perspectives in A0040, A0041 and A1138. |
+| `related` | Same landmark or survey area. A match between exposures is uncertain. Check the different perspectives in A0040, A0041 and A1138. |
 | `pastvu_ids` | Comparison targets, sometimes multiple reprints or neighboring frames. [A1264](https://smolensk-production.up.railway.app/album.html?id=A1264) aligns better to [302111](https://pastvu.com/p/302111) than to [759039](https://pastvu.com/p/759039). Keep both. |
 | `inliers`, `mutual` | For the best candidate by inlier count, geometrically consistent points and mutual feature matches. The source is the project’s earlier numerical observations. Blanks include references inherited through `also_as`. |
 
 For the comparison, take up to 320 RootSIFT points on a 270 px long edge, require a two-neighbor ratio below 0.82 in both directions and fit a similarity transform with a 2 px tolerance. Compare both horizontal orientations. A1264 has 174 of 179 inliers with P302111 and 50 of 65 with P759039. Structural repetition, viewpoint changes and small crops can all mislead. A group link is a way to check a photograph and should never be used on its own to count a discovery.
+
+## Place checks
+
+- [A1491](https://smolensk-production.up.railway.app/album.html?id=A1491) and [UA1281e](https://smolensk-production.up.railway.app/album.html?id=UA1281e) show the same sleigh, gate, handwritten number and cross by the cathedral. There are 166 inliers among 167 mutual matches. Only the buildings align with [457133](https://pastvu.com/p/457133) and [787344](https://pastvu.com/p/787344). The album points to the winter view for comparison. No additional exposure was counted.
+- [UA0131f](https://smolensk-production.up.railway.app/album.html?id=UA0131f) and [A1093](https://smolensk-production.up.railway.app/album.html?id=A1093) show the [monument with the eagles](https://www.smoladmin.ru/o-smolenske/turizm/dostoprimechatelnosti/pamyatniki/pamyatnik-blagodarnaya-rossiya-geroyam-1812-goda/) from different angles. Check the narrow end of the rock, ledge, plinth and foliage. The rock distinguishes this site from the obelisk to the Sofia Regiment.
+- The printed captions on [398](https://smolensk-production.up.railway.app/album.html?id=A0398), [399](https://smolensk-production.up.railway.app/album.html?id=A0399) and [402](https://smolensk-production.up.railway.app/album.html?id=A0402) name Bazarnaya Square and give today's Kolkhoznaya Square. [400](https://pastvu.com/p/182015), [401](https://pastvu.com/p/182009) and [404](https://pastvu.com/p/182010) have similar captions but show parts of the adjoining Sennaya market. The shared scene marker covers both trading areas. The three close-ups have no camera bearings.
 
 ## Publication
 

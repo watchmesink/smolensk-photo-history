@@ -86,6 +86,7 @@ function renderPhoto(p){
   el('zoom').hidden=!p.available
   viewer.querySelectorAll('[data-turn]').forEach(a=>a.disabled=pos.list.length<2)
   area.classList.remove('zoomed')
+  area.style.setProperty('--nativeWidth',(p.w||0)+'px')
   area.innerHTML=p.available?
     '<img src="'+asset(p.id)+'" alt="'+esc(p.title)+'" fetchpriority="high" decoding="async" draggable="false">':
     '<div class="textOnly">'+icon('book',32)+'<p>Для публикации этого файла нужно отдельное разрешение. В описи сохранены номер и описание.</p></div>'

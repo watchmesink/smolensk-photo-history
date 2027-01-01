@@ -52,6 +52,29 @@ test('Map and album link both ways. A related picture never replaces an existing
   assert.equal(linkTo(points.get('A0562'),'thumb'),asset('A0562',true))
   assert.equal(linkTo(points.get('A0562'),'full'),asset('A0562'))
   assert.equal(index.byId.get('A1138').link,'related')
+  for(const id of ['A1491','UA1281e']){
+    const v=index.byId.get(id)
+    assert.equal(v.link,'related')
+    assert.equal(v.point,'P457133')
+    assert.equal(points.get(v.point).origin,'p')
+  }
+  for(const id of ['A0398','A0399','A0402']){
+    const p=points.get(index.byId.get(id).point)
+    assert.equal(p.grade,'C')
+    assert.equal(p.deg,null)
+    assert.match(p.place,/Колхозной/)
+  }
+})
+test('Published prints replace forum thumbnails, preserving the original citations',()=>{
+  const details=read(v.assets.details)
+  for(const [id,file] of [['A0050','A0050'],['A0867','A1017'],['S254419','A0992'],['S542324','A0666']]){
+    const p=points.get(id)
+    assert.equal(linkTo(p,'thumb'),asset(file,true))
+    assert.equal(linkTo(p,'view'),asset(file))
+    assert.equal(linkTo(p,'full'),asset(file))
+    assert.equal(p.picture[5],'Альбом Aml')
+    assert.ok([p.url,...details[id][0].map(r=>r[1])].some(url=>url.includes('smolbattle.ru/')))
+  }
 })
 test('References without permission have no hosted media URL or payload, even in the preview grid',()=>{
   for(const id of [...referenceOnly,'invalid','../A0001','A0001?','A0001.jpg']){

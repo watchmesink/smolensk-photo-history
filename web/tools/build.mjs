@@ -333,7 +333,10 @@ for (const r of av) {
   if (isPast && (!item || !/^(?:[a-z0-9]\/){3}[a-z0-9]+\.(?:png|jpe?g)$/i.test(item.file)))
     throw new Error('Missing file key for '+r.id)
   const wartime=aml.groups.get(r.id)||[]
-  const photoLink = !item ? albumPicture(wartime) : isPast ? item.file : [safeLink(item.view),safeLink(item.thumb),safeLink(item.url),item.license||'',item.license_url ? safeLink(item.license_url) : '',item.credit||'']
+  // SmolBattle's public attachment URLs point to forum thumbnails.
+  // Prefer a separately indexed print of this exposure, keeping both citations.
+  const scanFromAlbum = !item || item.credit==='SmolBattle' ? albumPicture(wartime) : null
+  const photoLink = scanFromAlbum || (!item ? null : isPast ? item.file : [safeLink(item.view),safeLink(item.thumb),safeLink(item.url),item.license||'',item.license_url ? safeLink(item.license_url) : '',item.credit||''])
   const arch = item && rgakfd.get(item.url)
   const bk=berlin.get(r.id)
   if (bk)berlin.delete(r.id)

@@ -144,9 +144,26 @@ function lightbox() {
   el('viewerSource').innerHTML=viewSource(active)
   const stage=el('viewStage')
   stage.innerHTML=preview(active,true)
+  const pic=stage.querySelector('img')
+  const file=el('openSourceImage')
+  file.hidden=true
+  file.removeAttribute('href')
+  const dimensions=()=>{
+    if(!pic.naturalWidth||!pic.naturalHeight||!pic.isConnected)return
+    const size=pic.naturalWidth+' × '+pic.naturalHeight
+    file.href=pic.currentSrc||pic.src
+    file.innerHTML=size+' '+icon('out',14)
+    file.setAttribute('aria-label','Открыть файл в новой вкладке, '+size+' пикселей')
+    file.hidden=false
+    stage.style.setProperty('--nativeWidth',pic.naturalWidth+'px')
+    stage.style.setProperty('--nativeHeight',pic.naturalHeight+'px')
+  }
+  stage.style.removeProperty('--nativeWidth')
+  stage.style.removeProperty('--nativeHeight')
+  pic.addEventListener('load',dimensions,{once:true})
+  if(pic.complete)dimensions()
   const progress=stage.querySelector('.waitingPhoto')
   if(progress) {
-    const pic=stage.querySelector('img')
     const timer=setTimeout(()=>{
       if(pic.isConnected && !pic.complete) {
         handleImageFailure({target:pic})
