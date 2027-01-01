@@ -150,6 +150,8 @@ button[data-period][aria-pressed=true]{color:#1e5250;background:#e1ece6;font-wei
 .enlarge{right:15px;bottom:15px;width:34px;height:34px;border-radius:8px}
 .heroButton:hover .enlarge,.slide:hover{background:#121f1ee0}
 .coverNote{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px var(--pane-pad);gap:10px;overflow-wrap:anywhere;white-space:normal;max-width:100%;background:repeating-linear-gradient(45deg,#f1eee5,#f1eee5 6px,#ece8df 6px,#ece8df 7px)}
+.museumLink{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.waitingPhoto{position:relative;font-size:14px;color:#fff4da;padding:15px;text-align:center;pointer-events:none;background:#273832;border-radius:10px}
 .coverNote b{font:600 19px var(--serif)}
 .coverNote>span{font-size:13px;color:#4f5c55;line-height:1.4}
 .coverNote>.icon{color:#6e7c70}

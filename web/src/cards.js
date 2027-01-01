@@ -22,14 +22,22 @@ function credit(p) {
 }
 
 export function preview(p,large=false) {
+  const attempt=!!(p.scan&&large&&!p.picture)
   const msg=p.origin==='m'?'Описание из музейного каталога':'Снимок у источника'
   const link=external(p.url,(p.origin==='m'?'Открыть карточку':'Открыть источник')+icon('out',16),'toSource')
-  const fallback='<div class="coverNote">'+icon(p.origin==='m'?'book':'image',32)+'<b>'+(p.picture?'Источник не отдал изображение':msg)+'</b>'+
+  const fallback='<div class="coverNote">'+icon(p.origin==='m'?'book':'image',32)+'<b>'+(attempt?'Госкаталог не ответил или ссылка изменилась':p.picture?'Источник не отдал изображение':msg)+'</b>'+
     (!p.picture && p.locator?'<span>'+esc(p.locator)+'</span>':'')+link+'</div>'
-  if(!p.picture)return '<div class="missing">'+fallback+'</div>'
+  if(p.scan&&!large&&!p.picture)return '<div class="missing"><div class="coverNote">'+icon('book',32)+
+    '<b>'+esc(p.locator)+'</b><span>Госкаталог № '+esc(p.scan[0])+'</span>'+
+    '<button data-open class="toSource">'+icon('expand',16)+' Запросить снимок</button>'+
+    '<span>По ссылке из описи 2021 года. Снимок может быть недоступен.</span>'+
+    external(p.url,'Карточка музея '+icon('out',14),'museumLink')+'</div></div>'
+  if(!p.picture&&!attempt)return '<div class="missing">'+fallback+'</div>'
   const cover=large?'full':'view'
-  const html='<img alt="'+esc(p.title)+'" src="'+esc(linkTo(p,cover))+'" class="feature" data-id="'+esc(p.id)+'" fetchpriority="high" referrerpolicy="no-referrer" decoding="async">'
-  if(large)return '<div class="viewerImage">'+html+fallback+'</div>'
+  const src=attempt?'https://goskatalog.ru/muzfo-imaginator/rest/images/original/'+p.scan[1]:linkTo(p,cover)
+  const html='<img alt="'+esc(p.title)+'" src="'+esc(src)+'" class="feature" data-id="'+esc(p.id)+'" fetchpriority="high" referrerpolicy="no-referrer" decoding="async">'
+  const progress=attempt?'<div role="status" class="waitingPhoto">Запрашиваем снимок у Госкаталога…</div>':''
+  if(large)return '<div class="viewerImage">'+html+progress+fallback+'</div>'
   return '<div class="hero"><button class="heroButton" data-open aria-label="Рассмотреть фотографию">'+html+'<span class="enlarge">'+icon('expand',18)+'</span></button>'+fallback+'</div>'
 }
 

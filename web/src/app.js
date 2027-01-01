@@ -132,7 +132,7 @@ function step(n) {
   if(!active)return
   const full=el('viewer').open
   let seq=list?.includes(active)&&list.length>1?list:found
-  if(full)seq=seq.filter(p=>p.picture)
+  if(full)seq=seq.filter(p=>p.picture||active.scan&&p.scan)
   const i=seq.indexOf(active)
   if(seq.length<2)return
   const p=seq[(i+n+seq.length)%seq.length]
@@ -142,11 +142,26 @@ function step(n) {
 }
 
 function lightbox() {
-  if(!active?.picture)return
+  if(!active?.picture&&!active?.scan)return
   const box=el('viewer')
   el('viewerLabel').textContent=date(active)+' · '+active.title
   el('viewerSource').innerHTML=viewSource(active)
-  el('viewStage').innerHTML=preview(active,true)
+  const stage=el('viewStage')
+  stage.innerHTML=preview(active,true)
+  const progress=stage.querySelector('.waitingPhoto')
+  if(progress) {
+    const pic=stage.querySelector('img')
+    const timer=setTimeout(()=>{
+      if(pic.isConnected && !pic.complete) {
+        handleImageFailure({target:pic})
+        pic.removeAttribute('src')
+      }
+    },15000)
+    const stop=()=>{clearTimeout(timer);progress.remove()}
+    pic.addEventListener('load',stop,{once:true})
+    pic.addEventListener('error',stop,{once:true})
+    if(pic.complete)stop()
+  }
   setZoom(false)
   if(!box.open)box.showModal()
 }
@@ -169,7 +184,7 @@ function handleImageFailure(e) {
   }
   if(pic.classList.contains('shot')){pic.remove();return}
   const frame=pic.closest('.hero,.viewerImage')
-  if(frame){frame.classList.add('failed');pic.remove()}
+  if(frame){frame.querySelector('.waitingPhoto')?.remove();frame.classList.add('failed');pic.remove()}
 }
 document.addEventListener('error',handleImageFailure,true)
 

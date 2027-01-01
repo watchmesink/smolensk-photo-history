@@ -40,6 +40,15 @@ const alt = by(await csv(base + 'photos'), 'id')
 const pictures = by(await csv('data/references'), 'url')
 const rgakfd = by(await csv(base + 'rgakfd-index'), 'url')
 const museum = by(await csv(base + 'museum-index'), 'url')
+const scans = new Map(), imageIds = new Set()
+for (const {catalog_id:id,register_id:reg,image_id:image} of await csv('data/museum')) {
+  const row = museum.get('https://goskatalog.ru/portal/#/collections?id=' + id)
+  if (![id,reg,image].every(v=>/^[1-9][0-9]+$/.test(v)) || row?.catalog_id!==id ||
+      row.register_id!==reg || scans.has('GK'+id) || imageIds.has(image))
+    throw new Error('Review museum reference ' + id)
+  scans.set('GK'+id,[reg,image])
+  imageIds.add(image)
+}
 // A single page can contain dozens of unrelated frames. Bind those displays to
 // a verified publication ID and parent exposure, never just the album URL.
 const displays=by(await csv('data/displays'), 'publication_id')
@@ -85,6 +94,11 @@ for (const r of av) {
   const placed = isPast && record?.status === 'placed' ? record : null
   const place = isDoc ? museum.get(r.url)?.place_original : other?.place_original || other?.place || placed?.place
   const label = isPast ? '' : location(r.locator)
+  const scan = isDoc && scans.get(r.id)
+  if (scan) {
+    if (museum.get(r.url)?.catalog_id!==r.id.slice(2)) throw new Error('Unmatched museum item '+r.id)
+    scans.delete(r.id)
+  }
   let references = []
   if (isPast) {
     for (const id of ids) {
@@ -98,11 +112,12 @@ for (const r of av) {
   output.push([r.id,origin,title,+r.year_from,+r.year_to,round(r.lat),round(r.lon),
     r.azimuth === '' ? null : +r.azimuth, r.location_class || 'P',
     +r.radius_band_m || null, safeLink(r.url), source, label, author, place || '', photoLink,
-    r.flags, r.direction === 'AERO' || other?.aerial === 'true' ? 'air' : other?.interior === 'true' ? 'inside' : ''])
+    r.flags, r.direction === 'AERO' || other?.aerial === 'true' ? 'air' : other?.interior === 'true' ? 'inside' : '', ...(scan?[scan]:[])])
   if (references.length || other || isDoc || placed)
     details[r.id] = [references, other?.evidence || placed?.evidence || (isDoc && record?.evidence) || '',
                     other?.dating || (isDoc && museum.get(r.url)?.date_original) || '']
 }
+if (scans.size) throw new Error('Unmapped museum references '+[...scans.keys()].slice(0,5))
 const summary = {groups:output.length, photos:output.filter(p=>p[15]).length,
   additions:output.filter(p=>p[1]==='a').length, museum:output.filter(p=>p[1]==='m').length,
   pastvu:output.filter(p=>p[1]==='p').length, bearings:output.filter(p=>p[7]!==null).length}

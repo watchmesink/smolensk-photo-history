@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
 import {initial,unpack,filter,distribution,encodeState,decodeState,date,linkTo,nearby,direction,count} from '../src/model.js'
 import {groupPoints} from '../src/group.js'
-import {panel,smallCard} from '../src/cards.js'
+import {panel,smallCard,preview} from '../src/cards.js'
 const read=name=>JSON.parse(readFileSync('dist/'+name))
 const version=read('version.json')
 const data=read(version.assets.atlas),notes=read(version.assets.details)
@@ -74,6 +74,26 @@ test('Sites based on descriptions remain distinct from additions',()=>{
   assert.match(p.place,/Карпилова/)
   assert.equal(p.grade,'C')
   assert.equal(p.origin,'m')
+})
+test('Museum requests are opt-in. The catalog ID, registration and image number differ',()=>{
+  const refs=parse(readFileSync('data/museum.csv','utf8'),{columns:true})
+  const p=points.get('GK24827626')
+  assert.deepEqual(p.scan,['24681978','27473452'])
+  assert.ok(byQuery('24681978').includes(p))
+  assert.ok(byQuery('24827626').includes(p))
+  const indexed=rows.filter(q=>q.scan)
+  assert.equal(indexed.length,refs.length)
+  for(const q of indexed) {
+    assert.equal(q.origin,'m')
+    assert.ok(!q.picture)
+    assert.equal(linkTo(q),'')
+    assert.doesNotMatch(preview(q)+smallCard(q),/<img|muzfo-imaginator/)
+    assert.match(preview(q),/data-open/)
+    const large=preview(q,true)
+    assert.ok(large.includes('src="https://goskatalog.ru/muzfo-imaginator/rest/images/original/'+q.scan[1]+'"'))
+    assert.ok(large.includes('href="'+q.url+'"'))
+    assert.ok(large.includes('referrerpolicy="no-referrer"'))
+  }
 })
 test('A zero bearing points north. The unknown bearing never enters the directional layer',()=>{
   const list=filter(rows,{...initial(),onlyDir:true})

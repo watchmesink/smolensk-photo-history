@@ -30,11 +30,11 @@ const names = [
 const stems = s=>s.split(' ').map(w=>w.length>5?w.replace(/(ского|скими|скому|ая|ой|ою|ую|ые|ий|ый|ого|ым|ом|ов|ах|ые|ие|ам|ая|ея|а|е|у|ы|я|и)$/u,''):w)
 
 export function unpack(raw) {
-  const [id,origin,title,from,to,y,x,deg,grade,radius,url,source,locator,author,place,picture,flags,kind]=raw
-  const p={id,origin,title,from,to,lat:y/1e6,lon:x/1e6,deg,grade,radius,url,source,locator,author,place,picture,flags,kind}
+  const [id,origin,title,from,to,y,x,deg,grade,radius,url,source,locator,author,place,picture,flags,kind,scan]=raw
+  const p={id,origin,title,from,to,lat:y/1e6,lon:x/1e6,deg,grade,radius,url,source,locator,author,place,picture,flags,kind,scan}
   const name=norm([title,place].join(' '))
   const aliases=names.filter(xs=>xs.some(x=>name.includes(x))).map(a=>a[0]).join(' ')
-  p.text=norm([title,place,source,author,locator,aliases,id,id.replace(/^P/,'')].join(' '))
+  p.text=norm([title,place,source,author,locator,aliases,id,id.replace(/^(P|GK)/,''),scan?.[0]].join(' '))
   p.name=name
   return p
 }
@@ -54,7 +54,8 @@ export const meters = n => n<1000 ? n+' м' : (n/1000).toFixed(1).replace('.',',
 export function filter(rows,f) {
   const q = norm(f.q)
   const id = /^(?:p|a|o|r|c|gk)?\d{4,}$/i.test(q) ? q : ''
-  const idMatch = p => p.id.toLowerCase()===id || 'p'+id===p.id.toLowerCase()
+  const idMatch = p => p.id.toLowerCase()===id || 'p'+id===p.id.toLowerCase() ||
+    p.origin==='m'&&('gk'+id===p.id.toLowerCase() || p.scan?.[0]===id)
   const byYear = /^(?:18|19)\d\d$/.test(q) && +q>=MIN && +q<=MAX
   const query = names.find(arr=>arr.includes(q))?.[0] || q
   const words = stems(query).filter(w=>w && !['ул','д','дом','г','пл','улицы','улица','на'].includes(w))
