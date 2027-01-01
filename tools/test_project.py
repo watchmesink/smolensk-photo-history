@@ -1,6 +1,7 @@
 """Run with python3 tools/test_project.py. No API and no image files."""
 import csv
 import json
+import runpy
 import sqlite3
 import tempfile
 
@@ -499,6 +500,10 @@ class TestCatalog(unittest.TestCase):
         validate(self.photo, 99999, set(), set())
         validate(self.report, 99998, set(), set())
 
+    def test_second_pass(self):
+        module = runpy.run_path(str(ROOT / "base/methods/pastvu/registration.py"))
+        self.assertEqual(module["verify"](), {"same": 15, "open": 12})
+
     def test_pastvu_reviews(self):
         pairs = read_pairs()
         reviewed = {}
@@ -516,10 +521,13 @@ class TestCatalog(unittest.TestCase):
         for panel in [165511, 165512]:
             self.assertEqual(reviewed[frozenset({panel, 707028})], "composite")
         groups = components(pairs)
-        self.assertEqual(Counter(map(len, groups)), {2: 184, 3: 4, 4: 1})
-        self.assertEqual(len(set().union(*groups)), 384)
-        self.assertEqual(BASELINE - sum(len(g) - 1 for g in groups), 4912)
-        self.assertEqual(sum(map(discrepancy, pairs)), 16)
+        self.assertEqual(Counter(map(len, groups)), {2: 199, 3: 4, 4: 1})
+        self.assertEqual(len(set().union(*groups)), 414)
+        self.assertEqual(BASELINE - sum(len(g) - 1 for g in groups), 4897)
+        self.assertEqual(sum(map(discrepancy, pairs)), 17)
+        self.assertIn({170824, 396568}, groups)
+        self.assertIn({1364113, 2526478}, groups)
+        self.assertEqual(reviewed[frozenset({396564, 396568})], "open")
         self.assertIn({2657654, 759038}, groups)
         self.assertNotIn({1235410, 1235411}, groups)
         for pair, relation in reviewed.items():

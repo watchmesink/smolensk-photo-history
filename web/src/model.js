@@ -72,8 +72,8 @@ export function filter(rows,f) {
   const q = norm(f.q)
   const id = /^(?:[a-z]{0,6}\d{4,}[a-z]?|arc [a-z0-9]+(?: [a-z0-9]+)+)$/i.test(q) ? q : ''
   const idMatch = p => p.id.toLowerCase().replaceAll('-',' ')===id || 'p'+id===p.id.toLowerCase() ||
-    p.refs.some(ref=>ref.toLowerCase()===id||/^\d+$/.test(id)&&['P','O'].includes(ref[0])&&ref.slice(1)===id) ||
-    p.id[0]==='O'&&p.id.slice(1)===id ||
+    p.refs.some(ref=>ref.toLowerCase()===id||/^\d+$/.test(id)&&['P','O','C'].includes(ref[0])&&ref.slice(1)===id) ||
+    ['O','C'].includes(p.id[0])&&p.id.slice(1)===id ||
     /^\d{5,}$/.test(id) && (p.id.startsWith('ARC-') && p.id.split('-').includes(id) ||
       p.text.includes('сообщение '+id+' ')) ||
     p.origin==='m'&&('gk'+id===p.id.toLowerCase() || p.scan?.[0]===id) ||

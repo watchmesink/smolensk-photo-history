@@ -6,6 +6,8 @@ The sixteen groups with flags in the initial comparison give nineteen questions.
 
 A favored interpretation has a separate control. A tentative one depends on assumptions that need another check. Open means there is no useful preference. Use the group key to retrieve all the original cards. The preferred position takes priority for display, followed by the preferred attribution. A date preference selects the publication shown. The date range still includes every year claimed. We omit arrows for disputed positions and for doubtful directions.
 
+A [second pass](second-pass.md) through 27 unconfirmed matches adds one flagged group with two questions, bringing the totals to 17 groups and 21 questions. Both new questions refer to the [liberation marker](#liberation-marker).
+
 ## Reproduction
 
 Run these commands from the repository root. The first uses only Python. The others need NumPy and SciPy. They work from numeric measurements, offline.
@@ -126,3 +128,9 @@ The bus and figures in [1575571](https://pastvu.com/p/1575571) and [1705489](htt
 ## Market
 
 In [307049](https://pastvu.com/p/307049) and [2665351](https://pastvu.com/p/2665351) the long wall is at left and the ruined gables at right. Compare their order with [2695727](https://pastvu.com/p/2695727) and [301027](https://pastvu.com/p/301027). The double opening over the doorway and the market row in [569089](https://pastvu.com/p/569089) and [502397](https://pastvu.com/p/502397) identify the south side. An eastward view fits the long street perspective. Without a sharper distant landmark the optical axis remains uncertain.
+
+## Liberation marker
+
+[1097309](https://pastvu.com/p/1097309) identifies a 1970 Sovetskaya Rossiya postcard set. [355066](https://pastvu.com/p/355066) cites a 1974 edition. A similarity fit aligns 103 of 104 correspondences across the two prints, including 84 in the bottom third of the first frame. See [the record pair](second-pass.csv). The [city history](https://www.smoladmin.ru/o-smolenske/turizm/dostoprimechatelnosti/pamyatniki/pamyatnyj-znak-v-chest-osvoboditelej-smolenska-ot-nemecko-fashistskih-zahvatchikov/) places the unveiling in 1967. If the earlier edition is correctly identified the picture already existed by 1970. Prefer that reference, keep both original ranges (1968–69 and 1972–73) and check the imprints before assigning a narrower date.
+
+The [marker](https://www.openstreetmap.org/node/10636707519) at 54.779557, 32.043458 is roughly 7–8 m from the two pins. A change of only 3 m in camera longitude can switch the nominal sector. Both N and NE remain plausible. The grouped view shows no arrow.

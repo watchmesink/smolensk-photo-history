@@ -6,9 +6,9 @@ The [map and gallery](web/README.md) are in Russian. Filter by year, collection 
 
 Explore **Smolensk through 1979** on a single map layer combining [PastVu](https://pastvu.com/) with photographs from other collections. We prioritize prewar and World War II views and welcome photographs of reconstruction and everyday life through the 1970s. We keep links and metadata only.
 
-**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 6,897 map groups](base/atlas.csv) · [See additions](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
+**[Pick an issue](https://github.com/watchmesink/smolensk-photo-history/issues) · [Browse 6,882 map groups](base/atlas.csv) · [See additions](base/photos.csv) · [Explore sources](SOURCES.md) · [See work in progress](https://github.com/watchmesink/smolensk-photo-history/pulls)**
 
-The [combined catalog](base/README.md#combined-map) has **7,092 mapped records in 6,897 groups** after grouping known copies. **6,106 groups have a bearing**. The [PastVu index](base/pastvu.csv) keeps every source page, including cards with missing coordinates or dates that may be too late. We mapped [34 originally unplaced PastVu cards](base/pastvu-placements.csv). These are included in the map and tracked separately from new photographs.
+The [combined catalog](base/README.md#combined-map) has **7,092 mapped records in 6,882 groups** after grouping known copies. **6,090 groups have a bearing**. The [PastVu index](base/pastvu.csv) keeps every source page, including cards with missing coordinates or dates that may be too late. We mapped [34 originally unplaced PastVu cards](base/pastvu-placements.csv). These are included in the map and tracked separately from new photographs.
 
 The map includes **223 mapped museum descriptions** in the [museum comparison table](base/documented.csv) and **119 archival descriptions** in the [archive table](base/archival-scenes.csv). These pins identify a place from a catalog record or a caption. They remain outside the additional photograph totals until the prints can be compared.
 
@@ -97,7 +97,7 @@ Our current estimate is **1,609 distinct exposures** with no identified PastVu m
 
 See [periods](base/periods.csv) and [decades](base/decades.csv) for the full breakdown. An uncertain date counts once. PastVu lists [5,160 mapped photographs](https://pastvu.com/ps?f=r!380_geo!1_s!5_t!1_y!1826!1979) whose dates overlap this range. The table excludes 53 records whose latest possible year is 1980 or later. We also check unplaced records for duplicates.
 
-**How many are repeats?** Our [first review of PastVu records](base/README.md#repeated-pastvu-records) links 384 mapped records to 189 exposures. Grouping those copies leaves 4,912 records. Further copies and composite panoramas make the number of unique exposures uncertain. We keep the original map counts above so they can be checked against the gallery.
+**How many are repeats?** Our [review of PastVu records](base/README.md#repeated-pastvu-records) links 414 mapped records to 204 exposures. Grouping those copies leaves 4,897 records. See the [second pass](base/methods/pastvu/second-pass.md) for the latest 15 decisions. Further copies and composite panoramas make the number of unique exposures uncertain. We keep the original map counts above so they can be checked against the gallery.
 
 **What does a pin mean?** A camera pin estimates where the photographer stood. A scene pin identifies a specific building, intersection or stretch of street when the viewpoint is uncertain. A PastVu pin preserves the original coordinates and its compass direction when known. Only show an arrow when the bearing is supported. There is no maximum radius. Estimated locations and duplicate decisions are open to correction.
 

@@ -97,7 +97,7 @@ On 30 December the gallery still listed the same totals and unplaced IDs as on 2
 
 A `pastvu` pin carries the source coordinates. We have no independent accuracy class for these pins. Compass points become the centers of eight sectors, clockwise from north. A north arrow is 0°. An empty code or `AERO` supplies no horizontal bearing. For uncertain source views, `--view ground` explicitly requires evidence that a view was outdoors and terrestrial.
 
-Only [reviewed copies](#repeated-pastvu-records) share a group. Its lowest numeric ID serves as the group key. The PastVu `locator` gives the card chosen for the title, link and display point. It defaults to the lowest number unless the [comparison notes](methods/pastvu/) favor another location or attribution. The date range spans the earliest and latest years in all copies. A `dates` flag means no year fits all records, `pins` marks a spread over 100 m, and `bearings` marks conflicting directions. The grouped map suppresses arrows for divergent pins. Where only the bearings disagree it shows a direction only if the [review](methods/pastvu/review.csv) favors a sector with independent evidence. Join SQLite `atlas_notes.group_id` to `atlas.id` for the reasoning by flag. Each section links to controls and lists uncertainties. Use the individual records to investigate disagreements. A map group may still contain a composite, and more duplicates may emerge.
+Only [reviewed copies](#repeated-pastvu-records) share a group. Its lowest numeric ID serves as the group key. The PastVu `locator` gives the card chosen for the title, link and display point. It defaults to the lowest number unless the [comparison notes](methods/pastvu/) favor another location or attribution, or the title explicitly redirects to a verified member of the group. The date range spans the earliest and latest years in all copies. A `dates` flag means no year fits all records, `pins` marks a spread over 100 m, and `bearings` marks conflicting directions. The grouped map suppresses arrows for divergent pins. Where only the bearings disagree it shows a direction only if the [review](methods/pastvu/review.csv) favors a sector with independent evidence. Join SQLite `atlas_notes.group_id` to `atlas.id` for the reasoning by flag. Each section links to controls and lists uncertainties. Use the individual records to investigate disagreements. A map group may still contain a composite, and more duplicates may emerge.
 
 ### Two addresses from unplaced cards
 
@@ -106,7 +106,7 @@ Only [reviewed copies](#repeated-pastvu-records) share a group. Its lowest numer
 
 ## Repeated PastVu records
 
-The [first review](pastvu-pairs.csv) covers 294 selected pairs, including two pairs without pins. Use it to find other editions and check conflicting captions before adopting a location. Run from the repository root.
+The [review](pastvu-pairs.csv) covers 294 selected pairs, including two pairs without pins. Use it to find other editions and check conflicting captions before adopting a location. Run from the repository root.
 
 ```sh
 python3 tools/pastvu_pairs.py
@@ -114,7 +114,9 @@ python3 tools/pastvu_pairs.py P759038
 python3 tools/pastvu_pairs.py --conflicts
 ```
 
-In the mapped subset, 202 links marked `same` connect 384 records in 189 groups. Each group represents one exposure in our current interpretation. A group of three records removes two repeated entries no matter how many links connect them. This accounts for 195 repeats among the 5,107 mapped records. The remaining 4,912 records may contain further duplicates and panoramas assembled from several exposures. The period and decade tables retain the original card counts. We never assign a preferred date or location by averaging conflicting records.
+In the mapped subset, 217 links marked `same` connect 414 records in 204 groups. Each group represents one exposure in our current interpretation. A group of three records removes two repeated entries no matter how many links connect them. This accounts for 210 repeats among the 5,107 mapped records. The remaining 4,897 records may contain further duplicates and panoramas assembled from several exposures. The period and decade tables retain the original card counts. We never assign a preferred date or location by averaging conflicting records.
+
+The [second pass](methods/pastvu/second-pass.md) found 15 further reprints among 27 unresolved pairs. The figures above include these decisions. See [measurements and remaining questions](methods/pastvu/second-pass.csv).
 
 | Decision | Treatment | Example |
 |---|---|---|
@@ -127,7 +129,7 @@ We compared previously available material using SSCD and local features to find 
 
 The numerical columns document the comparison used during review. A robust affine fit on RootSIFT correspondences uses grayscale copies with the long side scaled to 270 pixels. `flip` indicates a mirrored fit, `aligned_cells` counts occupied 5 × 5 pixel cells among inliers and `spread` gives the larger fractional area covered by their convex hull in either record. `median_error_px` is the median residual after alignment. `gray_corr` and `detail_corr` measure intensity and high-frequency agreement over the shared region. For detail we subtract a Gaussian blur with a standard deviation of three pixels. Scores help prioritize review. They do not determine the decision.
 
-Only `mapped` pairs enter the source comparison. `wider` pairs come from the wider search. The combined map groups a reviewed `same` pair once both records have eligible pins, including new placements. `years_disjoint` flags non-overlapping date intervals and `pin_gap_m` estimates distance between map markers, rounded to the nearest metre. Among mapped copies, 10 pairs have disjoint dates and 6 have pins more than 100 m apart. The distance is a review aid. The catalog accepts identifiable places at any radius.
+Only `mapped` pairs enter the source comparison. `wider` pairs come from the wider search. The combined map groups a reviewed `same` pair once both records have eligible pins, including new placements. `years_disjoint` flags non-overlapping date intervals and `pin_gap_m` estimates distance between map markers, rounded to the nearest metre. Among mapped copies, 11 pairs have disjoint dates and 6 have pins more than 100 m apart. The distance is a review aid. The catalog accepts identifiable places at any radius.
 
 ## Books and possible reprints
 

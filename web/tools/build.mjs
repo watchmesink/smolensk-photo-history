@@ -82,7 +82,39 @@ function checkedLinks(raw){
 }
 const archives = by(await csv(base + 'archival-scenes'),'id')
 const press = new Map()
-const overlaps=new Set((await csv(base+'overlap')).filter(x=>x.collection==='rp').map(x=>[x.pastvu,x.external_id,x.url].join('|')))
+const comparisons=await csv(base+'overlap')
+const reprints=new Map()
+const collectionLabels={
+  '1957':'Смоленск · издание 1957 года',aif:'АиФ Смоленск',aiftram:'АиФ · Смоленский трамвай',
+  aml:'Подборка Амелина',and110:'Смоленск · and110',andcvet:'Смоленск · andcvet',
+  batashov:'Карта Баташова · исходный снимок может быть недоступен',bookmuseum:'Смоленский музей-заповедник',
+  bridgeman:'Bridgeman Images',city1900:'Архив городского сайта',city1940:'Архив городского сайта',
+  collectibles:'MA-Shops',commons:'Викисклад',commons_other:'Викисклад',eparchy:'Смоленская епархия',
+  etoretro:'ЭтоРетро',exhibition:'Туристер · выставка',g_aniso:'ГАНИСО',gaso:'ГАСО · архивная версия',
+  gaso_pdf:'ГАСО',gdesign:'Администрация Смоленска',humus_extra:'Живой журнал · humus',
+  humus_history:'Живой журнал · humus',karta:'Архив KARTA',krepost:'Смоленская крепость',
+  leaf:'Фрагмент публикации',local_museum:'Смоленский музей-заповедник',menshagin:'Б. Г. Меньшагин',
+  muar:'Музей архитектуры им. А. В. Щусева',museumdigital:'museum-digital Deutschland',ok:'Одноклассники',
+  panels:'Подборка Амелина · фрагмент',pokryshkin:'Смоленская крепость',railwayz:'Railwayz',
+  rgakfd:'РГАКФД',rkka:'Архив сайта РККА',smolbattle:'СмолБаттл',smolbattle_more:'СмолБаттл',
+  sobory:'Соборы.ру',stoletiya:'АиФ Смоленск',strips:'РГАКФД · фрагмент',swiat:'Мазовецкая цифровая библиотека',
+  transphoto:'ТрансФото',udar:'Форвита',upper_dnieper:'Историческая библиотека',waralbum:'Военный альбом',weitze:'Weitze'
+}
+for(const t of comparisons){
+  // A direct source credit in the City Duma record does not confirm the same exposure.
+  if(t.check!=='reviewed' || t.external_id==='C117976285')continue
+  const key='P'+t.pastvu.split('/').pop()
+  const items=reprints.get(key)||[]
+  const title=collectionLabels[t.collection]
+  if(!title || !t.url.startsWith('https://') || /^(?:https?:\/\/)(?:www\.)?old-smolensk\.ru/i.test(t.url))
+    throw new Error('Review reprint '+t.external_id)
+  const code=t.external_id
+  const part=location(t.locator).replace(/\s*\/$/,'').replace(/^panel /,'Фрагмент ').replace(/ · xref .+$/,'')
+  const label=part && !code.includes(part) ? code+' · '+part : code
+  items.push([code,title,safeLink(t.url),label])
+  reprints.set(key,items)
+}
+const overlaps=new Set(comparisons.filter(x=>x.collection==='rp').map(x=>[x.pastvu,x.external_id,x.url].join('|')))
 for(const item of await csv(base+'methods/reserve/press')){
   const {atlas_id:id,external_id:key,url}=item
   if(!overlaps.has(['https://pastvu.com/p/'+id.slice(1),key,url].join('|')) || press.has(id))
@@ -320,10 +352,18 @@ for (const r of av) {
         references.push(['Альбом «Всесвятская церковь»',link,'Фото № '+pos])
         refs.push('O'+link.split('/').pop())
       }
-      if(churchItems.has(id) || id==='P2602884')search='Церковь Всех Святых в Солдатской слободе'
+      if(churchItems.has(id) || id==='P2602884')search+=' Церковь Всех Святых в Солдатской слободе'
       const info = allPv.get(id.slice(1))
       if (id !== r.locator && info) references.push(['PastVu',safeLink(info.url),id + ' · ' + info.title])
     }
+    const names=new Set()
+    for(const id of ids)for(const [code,name,url,label] of reprints.get(id)||[]){
+      if(refs.includes(code))continue
+      refs.push(code)
+      names.add(name)
+      references.push([name,url,label])
+    }
+    if(names.size)search+=' '+[...names].join(' ')
   } else {
     references = pub.filter(([s,u,l])=>u!==r.url || (l && l!==label))
   }

@@ -18,3 +18,5 @@ P307049,bearings,tentative,P307049,The north row and the sequence of south-side 
 P745994,bearings,favored,P745994,The cathedral near the middle is within eight degrees of north from both points.,trinity
 P460730,bearings,open,,The flower bed lies near the boundary between the two sectors for the competing positions.,square
 P759038,bearings,open,,Both source sectors remain possible with different crops and a disputed building identification.,vendor
+P355066,dates,tentative,P1097309,The earlier postcard edition was already in print in 1970. Its exact exposure year still needs confirmation.,liberation-marker
+P355066,bearings,open,,The source points are too close to the monument to distinguish north from northeast reliably.,liberation-marker

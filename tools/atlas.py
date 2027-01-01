@@ -188,6 +188,10 @@ def grouped(records):
             flags.append("bearings")
         display, bearing = preference(notes, key, flags, rows)
         first = next(p for p in rows if p["id"] == display)
+        # A removal label may identify the surviving card. Follow it only inside a verified group.
+        if len(rows) > 1 and first["title"].casefold().startswith("дубль "):
+            parts = first["title"].split()
+            first = next((p for p in rows if "/p/" + p["id"][1:] in parts), first)
         g = {k: first[k] for k in COLUMNS}
         g["id"] = key
         g["member_ids"] = " ".join(sorted(p["id"] for p in rows))

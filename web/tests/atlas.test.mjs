@@ -414,3 +414,36 @@ test('Forum provenance distinguishes album items, source posts and quoted PastVu
   }
   assert.ok(!points.get('ARC-WS-8175463-09').picture)
 })
+
+test('Reviewed reprints route to one group and retain their publication URLs',()=>{
+  const readTable=name=>parse(readFileSync(name,'utf8'),{columns:true})
+  const raw=new Map(readTable('../dist/records.csv').map(r=>[r.id,r.group_id]))
+  const ids=new Map()
+  for(const item of readTable('../base/overlap.csv')){
+    const code=item.external_id, id=raw.get('P'+item.pastvu.split('/').pop())
+    if(!id || item.check!=='reviewed' || code==='C117976285')continue
+    if(ids.has(code))assert.equal(ids.get(code),id)
+    ids.set(code,id)
+    assert.equal(data.alternate[code],id,code)
+    assert.ok(notes[id][0].some(([,url])=>url===item.url),code)
+  }
+  assert.ok(ids.size>=926)
+  assert.ok(new Set(ids.values()).size>=480)
+  assert.equal(data.alternate.C117976285,undefined)
+  assert.equal(data.alternate.C115495832,'P233097')
+  assert.equal(data.alternate.C17805914,'P341096')
+  assert.equal(data.alternate.P396568,'P170824')
+  assert.ok(points.has('P396564'))
+  assert.ok(byQuery('87083372').includes(points.get('P1102868')))
+  assert.ok(byQuery('A0951').includes(points.get('P2584869')))
+  assert.ok(byQuery('ТрансФото').includes(points.get('P2692095')))
+})
+test('Keep redirect titles off the map and leave unresolved directions blank',()=>{
+  const redirect=points.get('P1364113'), marker=points.get('P355066')
+  assert.match(redirect.title,/Петра и Павла/)
+  assert.equal(redirect.url,'https://pastvu.com/p/2526478')
+  assert.ok(notes.P1364113[0].some(([,url])=>url==='https://pastvu.com/p/1364113'))
+  assert.deepEqual([marker.from,marker.to,marker.deg],[1968,1973,null])
+  assert.equal(marker.flags,'dates bearings')
+  assert.equal(marker.url,'https://pastvu.com/p/1097309')
+})
