@@ -82,6 +82,14 @@ A least-squares similarity fit gives about `east = 1.207u − 1.196v − 216.379
 
 For each other image use reciprocal feature matches with a nearest-neighbor ratio below 0.82, then fit a similarity to the reference with RANSAC and a 2.4 px threshold at feature scale. The table gives support, median residual in reference pixels, and WGS84 positions for the original corners clockwise from top left and the center. T12-013 also registers to T20-002 with 48 of 56 matches. The resulting position agrees with the direct fit within two reference pixels. Image alignment precision and geographic accuracy are different quantities.
 
+## Two bridge prints
+
+Both B06 files contain a front and back and both came from the Iron Bridge folder. [B06-060](https://smolensk-production.up.railway.app/archive.html?id=B06-060) shows the ornamental metal railing, the Lower St Nicholas bell tower and a distinctive curved gable with an oculus to its right. [B06-065](https://smolensk-production.up.railway.app/archive.html?id=B06-065) shows the same pair on the northern approach in a wider view. The camera is placed on the bridge with a broad along-deck uncertainty.
+
+[B06-070](https://smolensk-production.up.railway.app/archive.html?id=B06-070) probably belongs to the **temporary Pyatnitsky crossing**, farther west. The print shows a wooden railing and a bomb in front of the fortress wall. A check using three landmarks favors this view over Iron Bridge. Compare [the temporary crossing](https://pastvu.com/p/511145), [the opening](https://pastvu.com/p/1514588) and [the flood damage](https://pastvu.com/p/875150). The latter makes the deck date uncertain. We have kept the broad occupation interval.
+
+To reproduce the test, run `python3 base/methods/smolensk-collection/bridge_check.py` from the repository root. Read the upper print from x=9, y=9 at 681 × 503 px, with horizontal coordinates normalized to 541 px. The approximate cathedral and belfry centers at 194 and 252 px set the local projection. The western lip of the presumed Troitsky opening at roughly 90–96 px is the check. The temporary bridge gives 89 px at the working point and 84–86 px for two other nearby points. The middle of Iron Bridge gives 695 px, on the wrong side of both towers. The observed opening informs the choice of viewpoint, so this is a consistency check. Landmark identity, lens geometry and the exact camera position remain uncertain.
+
 ## Files and joins
 
 - [sections.csv](sections.csv) records the 57 nonempty source sections with their original folder hierarchy. B codes denote bridges, D the parent folder, T and U the equipment folders. The number after the hyphen is the fixed inventory sequence. Documents can leave gaps.
