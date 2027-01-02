@@ -51,6 +51,14 @@ class TestAtlas(unittest.TestCase):
         summary = Counter(period_of(p) for p in self.rows if p["status"] == "mapped")
         self.assertEqual(summary, {"prewar": 1537, "wartime": 1577, "postwar": 1969, "mixed": 24})
 
+    def test_pastvu_card_numbers(self):
+        rows = [self.by_id[k] for k in ("P231104", "P2311048", "P2311049")]
+        for query in ("P231104", "https://pastvu.com/p/231104"):
+            with self.subTest(query=query):
+                self.assertEqual([p["id"] for _, p in search(rows, query)], ["P231104"])
+        # A complete link in the comparison controls must still be searchable.
+        self.assertIn("E41a", {p["id"] for _, p in search(self.rows, "https://pastvu.com/p/558083")})
+
     def test_documented_offsets(self):
         rows = read_csv("documented.csv")
         shifted = [r for r in rows if r["offset_east_m"]]
@@ -664,7 +672,9 @@ class TestCatalog(unittest.TestCase):
         self.assertTrue(any(x["reading_uncertain"] == "true" for x in streets("Rathausstrasse")))
 
     def test_albums(self):
-        for term in ("12862/1", "som 12862/1", "СОМ 12863/1", "Press House", "6609965"):
+        self.assertEqual(album_topics("https://pastvu.com/p/23031"), [])
+        for term in ("12862/1", "som 12862/1", "СОМ 12863/1", "Press House", "6609965",
+                     "https://pastvu.com/p/230318"):
             with self.subTest(term=term):
                 result = album_topics(term)
                 self.assertEqual(len(result), 1)
@@ -824,6 +834,13 @@ class TestCatalog(unittest.TestCase):
                   "https://ok.ru/smolenskgu/album/55711652970520/870670133272"]:
             self.assertIn(target, {r["pastvu"] for r in reference_rows(q)})
         self.assertEqual(reference_rows("246720", books=True)[0]["first_year"], "1948")
+
+    def test_pastvu_reference_urls(self):
+        page = "https://pastvu.com/p/231104"
+        self.assertEqual(reference_rows(page), reference_rows("P231104"))
+        self.assertEqual([r["external_id"] for r in reference_rows(page + " ok")], ["O881623562520"])
+        self.assertEqual(reference_rows("https://pastvu.com/p/17524", books=True), [])
+        self.assertEqual(reference_rows("https://pastvu.com/p/175240", books=True)[0]["book"], "ethnography")
 
     def test_reference_tables(self):
         books = read_csv("book-index.csv")
@@ -1043,6 +1060,8 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(museum_items("6031/47")[0]["mentioned_by_pastvu"], "https://pastvu.com/p/231185")
         self.assertIn("6031", {r["series"] for r in museum_items("P231185")})
         self.assertEqual(museum_items("P23118"), [])
+        self.assertEqual(museum_items("https://pastvu.com/p/166678"), [])
+        self.assertEqual(museum_items("https://pastvu.com/p/1666787"), museum_items("P1666787"))
         self.assertEqual(museum_items("Savin"), museum_items("Савин"))
         self.assertEqual(len(museum_items("Savin")), 34)
         published = {(p["photo_id"], p["url"]) for p in read_csv("publications.csv")}
