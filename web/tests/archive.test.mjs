@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {parse} from 'csv-parse/sync'
-import {archiveAsset,indexArchive,archiveSelected,archivePage,codePattern} from '../src/archive-model.js'
+import {archiveAsset,indexArchive,archiveSelected,archivePage,codePattern,panelPattern} from '../src/archive-model.js'
 import {indexAlbum,viewerPrints} from '../src/album-model.js'
 import {initial,unpack,filter,linkTo} from '../src/model.js'
 import {groupArchive} from '../tools/archive.mjs'
@@ -81,7 +81,7 @@ test('Map, archive and Aml links agree in both directions. PastVu remains the de
     const choices=viewerPrints(p)
     if(!choices.length)continue
     assert.deepEqual(choices[0].picture,p.picture)
-    for(const v of choices)if(v.id&&codePattern.test(v.id)){
+    for(const v of choices)if(v.id&&(codePattern.test(v.id)||panelPattern.test(v.id))){
       const r=index.byId.get(v.id)
       assert.equal(r.point,p.id)
       assert.equal(archiveAsset(r.filename),v.picture[0])
@@ -96,9 +96,19 @@ test('No provider access key, external photo, unsupported format or unverified l
   const copies=csv('smolensk-collection/prints'),album=csv('aml-1941/album')
   const av=new Map(parse(readFileSync('../base/atlas.csv'),{columns:true}).map(r=>[r.id,r]))
   const placements=csv('smolensk-collection/placements')
-  const build=r=>groupArchive(r,folders,copies,av,album,placements)
-  assert.throws(()=>groupArchive(data,folders,copies,av,album,placements.slice(1)))
+  const fragments=csv('smolensk-collection/panels')
+  const build=(r,parts=fragments)=>groupArchive(r,folders,copies,av,album,placements,parts)
+  assert.throws(()=>groupArchive(data,folders,copies,av,album,placements.slice(1),fragments))
   assert.deepEqual(JSON.parse(build(data).json),read(assets.archive))
+  assert.throws(()=>build(data,fragments.slice(1)))
+  assert.throws(()=>build(data,[...fragments,fragments[0]]))
+  for(const override of [{parent:'T04-024'},{height:'99999'},{left:'-1'},{compare_to:'P0'},
+                        {full:'full/../T00-001a.png'},{atlas_id:'P481021'},{relation:'match'}]){
+    assert.throws(()=>build(data,[{...fragments[0],...override},...fragments.slice(1)]))
+  }
+  for(const override of [{reference:'B07-007'},{inliers:'2'},{residual:'4'}]){
+    assert.throws(()=>build(data,fragments.map(r=>r.id==='T00-001a'?{...r,...override}:r)))
+  }
   for(const diff of [{full:'https://example.org/a.jpg'},{small:'small/invalid.webp'},{comment:'?resourcekey=test'},
     {atlas_id:'missing'},{kind:'document'},{filename_original:'drive.google.com/path'}]){
     assert.throws(()=>build([{...data[0],...diff},...data.slice(1)]))
@@ -142,4 +152,39 @@ test('New collection photographs use explicit comparisons and a stable source li
   assert.equal(index.byId.get('T18-036').point,'O918351323416')
   assert.equal(filter(rows,{...initial(),q:'T18-007'})[0]?.id,'DST18007')
   assert.equal(linkTo(points.get('DST18007'),'full'),archiveAsset('T18-007.jpg'))
+})
+
+test('The sheet viewer separates each printed view, alias, reference and comparison',()=>{
+  const parts=archiveSelected(index,'panels')
+  assert.equal(parts.length,40)
+  assert.equal(archiveSelected(index,'sheets').length,15)
+  assert.equal(new Set(parts.map(p=>p.file)).size,14)
+  assert.equal(index.files.length+parts.length,index.byId.size)
+  assert.equal(index.byId.get('T00-001').children.length,7)
+  assert.deepEqual(index.byId.get('T27-056').children,index.byId.get('T27-016').children)
+  assert.deepEqual(archiveSelected(index,'all','t00-001E').map(p=>p.id),['T00-001e'])
+  assert.deepEqual(archiveSelected(index,'panels','','T00').length,14)
+  assert.equal(archiveSelected(index,'all','T00-001').length,1)
+  assert.equal(archiveAsset('T00-001h.png'),'')
+  assert.equal(archiveAsset('T00-001a.jpg'),'')
+  for(const p of parts){
+    assert.ok(panelPattern.test(p.id))
+    assert.ok(index.byId.get(p.file).children.includes(p))
+    assert.equal(p.filename,p.id+'.png')
+    assert.ok(archiveAsset(p.filename,true).endsWith('/small/'+p.id+'.webp'))
+    if(!p.mapped){
+      assert.ok(!atlas.alternate[p.id])
+      if(p.compare)assert.ok(!points.get(p.compare).archiveIds.includes(p.id))
+      continue
+    }
+    assert.equal(atlas.alternate[p.id],p.point)
+    assert.ok(points.get(p.point).archiveIds.includes(p.id))
+    if(p.reference)assert.equal(index.byId.get(p.reference).point,p.point)
+    if(p.relation==='placement')assert.equal(linkTo(points.get(p.point),'full'),archiveAsset(p.filename))
+  }
+  assert.equal(index.byId.get('T27-016a').point,index.byId.get('T27-016b').point)
+  assert.equal(index.byId.get('T19-016b').compare,'P481021')
+  assert.equal(index.byId.get('T00-001b').point,'P261936')
+  assert.equal(index.byId.get('T00-001e').point,'DST00001e')
+  assert.equal(index.byId.get('T27-128b').point,'P1485758')
 })

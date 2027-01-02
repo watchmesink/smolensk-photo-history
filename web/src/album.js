@@ -19,7 +19,11 @@ function description(p){
   if(!archive)return linkedCollection(p)
   const aml=p.aml?'<p class="archiveMeta"><a href="'+part(p.aml)+'">Альбом Aml · '+amlLabel(p.aml)+'</a></p>':''
   const folder='archive.html?folder='+p.code
+  const internal=(k,t)=>'<p class="archiveMeta"><a data-select="'+k+'" href="'+esc(url(k))+'">'+esc(t)+' · '+k+'</a></p>'
   return '<p class="archiveMeta"><a href="'+folder+'">'+esc(p.folder)+'</a></p>'+
+    (p.file!==p.id?internal(p.file,'Весь лист'):'')+
+    (p.reference?internal(p.reference,'Снимок отдельно'):'')+
+    (p.compare?'<p class="archiveMeta"><a href="./?id='+p.compare+'">Сравнить на карте · '+p.compare+'</a></p>':'')+
     (p.note?'<p>'+esc(p.note)+'</p>':'')+aml+
     (p.credit?'<p>'+esc(p.credit)+'</p>':'')+
     '<p class="archiveMeta">Файл · '+esc(p.original)+'</p>'
@@ -33,11 +37,11 @@ function notice(p){
 const baseTitle=document.title
 const size=48
 let catalog,rows,view='all',page=1,current,zoom=1,slideStart,feedbackTimer
-const frameTitle=n=>fmt(n)+' '+word(n,'кадр','кадра','кадров')
+const frameTitle=n=>fmt(n)+' '+(archive?word(n,'фрагмент','фрагмента','фрагментов'):word(n,'кадр','кадра','кадров'))
 const kind={...archiveKinds,photo:'Фотография',sheet:'Составной лист',film:'Кадр кинохроники',art:'Иллюстрация',outside:'За пределами города'}
 const hint=p=>!p.available?'Только описание':p.children.length?frameTitle(p.children.length):
   p.status==='context'&&p.kind==='photo'?'Для сравнения':p.kind!=='photo'?kind[p.kind]:p.mapped?'На карте':'Без места'
-const heading=p=>p.children.length?'Составной лист · '+frameTitle(p.children.length):p.title
+const heading=p=>p.children.length&&!archive?'Составной лист · '+frameTitle(p.children.length):p.title
 function url(id='',q=query.value,mode=view,n=page,folder=section?.value){
   const u=new URL(pageName,location.href)
   if(folder)u.searchParams.set('folder',folder)
@@ -129,16 +133,18 @@ function renderPhoto(p){
   if(p.available)showZoom(1)
   const urlset=p.pv?p.pv.split(' ').map(id=>external('https://pastvu.com/p/'+id.slice(1),'PastVu '+id.slice(1)+' '+icon('out',12))).join(' · '):''
   const where=p.point?'<a class="action" href="./?id='+p.point+'">'+icon('map',18)+(p.link==='related'?'Сравнить на карте':'Открыть на карте')+'</a>':
-    p.children.length?'<p>Выберите отдельный фрагмент на листе.</p>':
+    p.children.length?'':
+    p.compare?'<p>Совпадение кадра пока не подтверждено.</p>':
     ['photo','reverse'].includes(p.kind)&&p.status!=='context'?'<p>Место съёмки пока не установлено.</p>':''
   const cross=p.link==='related'?'<p>Для сравнения показан тот же объект или участок. Совпадение кадра не установлено.</p>':''
   const sizeInfo=p.available?p.w+' × '+p.h+' · '+fmt(Math.round(p.size/1024))+' КБ':'Только описание'
   const alternatives=p.prints.length?' <button class="morePrints" data-prints>Ещё '+p.prints.length+' '+word(p.prints.length,'версия','версии','версий')+'</button>':''
+  const jump=parent.children.length?' <button class="morePrints" data-viewparts aria-controls="filmstrip">Кадры на листе · '+parent.children.length+'</button>':''
   el('albumDescription').innerHTML=
-    '<div class="fileCaption">'+esc(kind[p.kind])+' · '+p.id+'</div>'+
+    '<div class="fileCaption">'+esc(archive&&p.file!==p.id?'Фрагмент листа':kind[p.kind])+' · <span>'+p.id+'</span></div>'+
     '<h2>'+esc(heading(p))+'</h2>'+
     (p.place?'<p>'+esc(p.place)+'</p>':'')+
-    '<p class="albumFacts">'+sizeInfo+alternatives+'</p>'+where+cross+
+    '<p class="albumFacts">'+sizeInfo+jump+alternatives+'</p>'+where+cross+
     (p.available?external(asset(p.id),(p.id==='T07-014'?'Полный размер · PNG':p.file===p.id?'Исходный файл':'Открыть фрагмент')+' '+icon('out',15),'fileLink'):'')+
     (urlset?'<p>'+urlset+'</p>':'')+
     description(p)+printList(p)+
@@ -226,6 +232,11 @@ function events(){
     if(!target)return
     const a=target.dataset
     if(a.select){e.preventDefault();open(catalog.byId.get(a.select))}
+    if('viewparts'in a){
+      const currentButton=el('filmstrip').querySelector('[aria-current]')
+      currentButton?.scrollIntoView({block:'center',inline:'nearest'})
+      currentButton?.focus({preventScroll:true})
+    }
     if('prints'in a){
       const section=el('albumDescription').querySelector('.printList')
       section?.scrollIntoView({block:'start'})
@@ -267,8 +278,9 @@ async function start(){
   catalog=(archive?indexArchive:indexAlbum)(await load(__ALBUM__))
   folders()
   const files=catalog.files,frames=catalog.all.length-files.length
+  const mapGroups=archive?new Set(catalog.all.filter(p=>p.mapped).map(p=>p.point)).size:0
   el('albumSummary').textContent=archive?
-    fmt(files.length)+' записей · '+fmt(files.filter(p=>p.available).length)+' с изображением · '+fmt(files.filter(p=>p.mapped).length)+' с привязкой к карте':
+    fmt(files.length)+' записей · '+fmt(files.filter(p=>p.available).length)+' с изображением · '+frameTitle(frames)+' на листах · '+fmt(mapGroups)+' '+word(mapGroups,'снимок','снимка','снимков')+' на карте':
     fmt(files.length)+' файлов · '+fmt(files.filter(p=>p.mapped).length)+' с привязкой к карте · '+frames+' '+word(frames,'фрагмент','фрагмента','фрагментов')+' на '+files.filter(p=>p.children.length).length+' листах'
   events()
   sync()
