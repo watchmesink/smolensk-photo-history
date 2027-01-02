@@ -64,6 +64,15 @@ def normalized(text):
     return text.casefold().replace("ё", "е")
 
 
+def matches_term(term, text):
+    """Keep partial text matches, but require complete PastVu IDs and page URLs."""
+    if term not in text:
+        return False
+    if re.fullmatch(r"(?:p|https://pastvu\.com/p/)[0-9]+", term):
+        return re.search(r"\b" + re.escape(term) + r"\b", text) is not None
+    return True
+
+
 def street_key(text):
     """Fold German variants and provide a simple Latin lookup of Cyrillic place names."""
     text = normalized(text).replace("ä", "ae").replace("ö", "oe").replace("ü", "ue")
@@ -123,7 +132,7 @@ def album_topics(query):
         if query.removeprefix("som ").startswith(("12862/", "12863/")):
             matches = query.removeprefix("som ") in codes
         else:
-            matches = all(any(t in value for value in values) for t in query.split())
+            matches = all(any(matches_term(t, value) for value in values) for t in query.split())
         if matches:
             entries.append(row)
     return entries
@@ -225,7 +234,7 @@ def museum_items(query):
             "inventory_code", "production_place_original", "technique_original", "dimensions_original",
             "cited_by_pastvu", "mentioned_by_pastvu", "compare_pastvu", "related_items", "note",
             "catalog_ids", "bibliography", "location_basis", "description_role")]))
-        if all(t in terms for t in q.split()):
+        if all(matches_term(t, terms) for t in q.split()):
             result.append(row)
     return result
 
@@ -297,7 +306,7 @@ def search(rows, query="", near=None, years=None):
             continue
         if query:
             body = normalized(" ".join([str(val) for val in p.values()] + aliases[p["id"]]))
-            if not all(token in body for token in normalized(query).split()):
+            if not all(matches_term(token, body) for token in normalized(query).split()):
                 continue
         found.append((d, p))
     return sorted(found, key=lambda x: (x[0], x[1]["year_from"], x[1]["id"]))
@@ -356,7 +365,7 @@ def reference_rows(query, books=False):
         if not books:
             keys.add(normalized(r["locator"]))
             keys.update(re.findall(r"\b[0-9]{5,}\b", r["url"]))
-        if all((t in keys if re.fullmatch(r"p?[0-9]{5,}", t) else t in words) for t in terms):
+        if all((t in keys if re.fullmatch(r"p?[0-9]{5,}", t) else matches_term(t, words)) for t in terms):
             results.append(r)
     return results
 
