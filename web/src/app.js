@@ -1,6 +1,7 @@
 import {unpack,filter,distribution,date,startId,periods,origins,books,initial,MIN,MAX,
         linkTo,count,nearby,meters,encodeState,decodeState,fmt,placeCount,word} from './model.js'
 import {viewerPrints} from './album-model.js'
+import {asAerial} from './aerial.js'
 import {startMap} from './map.js'
 import {load} from './load.js'
 import {icon,hydrateIcons} from './icons.js'
@@ -31,7 +32,7 @@ function toast(t) {
 
 function replaceURL(push=false) {
   if(!camera)return
-  const qs=encodeState(f,active?.id,view,camera.getView())
+  const qs=encodeState(f,active?.area?.id||active?.id,view,camera.getView())
   const path=location.pathname+(qs?'?'+qs:'')
   if(path!==location.pathname+location.search) history[push?'pushState':'replaceState']({},'',path)
 }
@@ -515,7 +516,7 @@ function initEvents() {
     else if('open'in d)lightbox()
     else if('share'in d){
       const u=new URL(location.href)
-      u.search=new URLSearchParams({id:active.id})
+      u.search=new URLSearchParams({id:active.area?.id||active.id})
       copy(u.href,'Ссылка на снимок скопирована')
     }else if('coords'in d)copy(d.coords,'Координаты скопированы')
     else if('near'in d)neighborhood()
@@ -552,14 +553,14 @@ async function start(){
   hydrateIcons()
   const [book,city]=await Promise.all([load(files.atlas),load(files.city)])
   atlas=book
-  rows=atlas.records.map(unpack)
+  rows=atlas.records.map(unpack).map(p=>asAerial(p,atlas.frames,requested))
   rows.sort((a,b)=>keyPhoto(a)-keyPhoto(b)||a.from-b.from||a.id.localeCompare(b.id))
   points=new Map(rows.map(p=>[p.id,p]))
   const q=location.search
   const explicit=new URLSearchParams(q).has('id')
   active=points.get(requested)||points.get(atlas.alternate[requested])||points.get(startId)
   if(explicit&&active?.id===startId&&requested!==startId&&!atlas.alternate[requested])toast('Такой записи нет в текущей версии')
-  if(!center&&explicit&&active)center=[active.lat-.00045,active.lon,16]
+  if(!center&&explicit&&active&&!active.area)center=[active.lat-.00045,active.lon,16]
   camera=startMap(city,{
     moved:()=>replaceURL(),
     select(p){list=null;select(p,{focus:false})},
@@ -572,8 +573,9 @@ async function start(){
   el('totals').textContent=fmt(s.groups)+' записей после группировки известных повторов. Из них '+fmt(s.pastvu)+' с PastVu, '+fmt(s.additions)+' сверх PastVu, '+fmt(s.museum)+' по музейным и '+fmt(s.archive)+' по архивным описаниям. У '+fmt(s.photos)+' записей есть ссылки для просмотра. Снимки, определённые по описаниям, могут повторять известные кадры.'
   initEvents()
   if(f.q&&!explicit)active=null
-  if(mobile()&&explicit)drawer=true
+  if(mobile()&&explicit&&!active?.area)drawer=true
   refresh({look:center?'none':f.q?'fit':'keep',silent:true})
+  if(explicit&&active?.area&&!center&&view==='map')camera.locate(active,true)
   if(view==='gallery')changeView('gallery',false)
   load(files.houses).then(data=>camera.installHouses(data)).catch(()=>toast('Не удалось загрузить контуры зданий'))
   load(files.details).then(data=>{

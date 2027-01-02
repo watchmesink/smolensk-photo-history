@@ -11,6 +11,11 @@
  font-synthesis:none;-webkit-font-smoothing:antialiased
 }
 *{box-sizing:border-box}
+.frameChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:14px 0;font-size:13px}
+.frameChoices b{grid-column:1/-1;font-weight:600;margin-bottom:3px}
+.frameChoices a{display:flex;align-items:center;color:var(--green);padding:7px 10px;border:1px solid var(--line);border-radius:8px;line-height:1.28;min-height:44px;text-decoration:none}
+.frameChoices a:hover,.frameChoices a:focus-visible{background:var(--soft);border-color:var(--green)}
+.frameChoices a[aria-current]{background:#fff2e9;border-color:var(--accent);color:#923016;font-weight:600}
 [hidden]{display:none!important}
 body,h1,h2,h3,h4,p{margin:0}
 html,body{height:100%;height:100dvh;overflow:hidden}

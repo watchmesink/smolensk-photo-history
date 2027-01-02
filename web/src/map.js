@@ -25,6 +25,8 @@ export function startMap(terrain, actions, start) {
      minZoom:11,maxZoom:20,maxBounds:[[54.706,31.783],[54.855,32.18]],maxBoundsViscosity:.95,keyboard:true,
      preferCanvas:true,zoomSnap:1,zoomDelta:1,wheelPxPerZoomLevel:90,scrollWheelZoom:true})
   const surface=localMap(map,terrain), layer=L.layerGroup().addTo(map),peek=el('peek')
+  const outlines=L.svg({padding:.45})
+  let footprint
   let rows=[],focus=null,frame=0,last=null,groups=[],zoom=0,changing=false
   const getView=()=>[map.getCenter().lat,map.getCenter().lng,map.getZoom()]
   function hidePeek(){peek.hidden=true;peek.replaceChildren()}
@@ -141,6 +143,12 @@ export function startMap(terrain, actions, start) {
   }
   function locate(p,zoomIn=false){
     if(!p)return
+    if(p.area){
+      // The card can change the map width before the first ResizeObserver pass.
+      map.invalidateSize({animate:false,pan:true})
+      map.fitBounds(p.area.corners,{animate:false,paddingTopLeft:[32,offsetTop()],paddingBottomRight:[50,offsetBottom()],maxZoom:17})
+      return
+    }
     const z=zoomIn?Math.max(16,map.getZoom()):map.getZoom()
     fitted(point(p),z)
   }
@@ -169,7 +177,13 @@ export function startMap(terrain, actions, start) {
   el('mapCount').onclick=()=>fit()
   el('target').onclick=()=>{if(focus)locate(focus,true);else fit()}
   return {
-    set(next,p){rows=next;focus=p;repaint()},
+    set(next,p){
+      rows=next;focus=p
+      footprint?.remove()
+      footprint=p?.area?L.polygon(p.area.corners,{renderer:outlines,className:'photoExtent',
+        color:'#b4451e',weight:3,fillOpacity:.13,interactive:false,dashArray:'8 4'}).addTo(map):null
+      repaint()
+    },
     installHouses(doc){surface.installHouses(doc);repaint()},
     center(v){if(v)map.setView(v.slice(0,2),v[2],{animate:false})},
     locate, ensure, fit, resize, getView, hidePeek

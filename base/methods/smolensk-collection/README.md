@@ -60,6 +60,28 @@ At first publication 35 fragments linked to records. Six supplied additional vie
 - **Lower market.** [T11-003](https://smolensk-production.up.railway.app/archive.html?id=T11-003) continues the view to the right of [T11-002](https://smolensk-production.up.railway.app/archive.html?id=T11-002). The same tree, truck, gable and rubble line up. Only the second angle includes two front-facing vehicles together.
 - **Moscow Highway.** Compare [the group by the ditch](https://smolensk-production.up.railway.app/archive.html?id=T10-001) with [PastVu 608682](https://pastvu.com/p/608682) and [the opposite angle](https://smolensk-production.up.railway.app/archive.html?id=T10-002). The last file name mentions Zhytomyr and Berdychiv. The leaning tank, cart, tall flue and wreck below it make a good case for the Smolensk descent. The last identification remains provisional. We have left [the row of trees](https://smolensk-production.up.railway.app/archive.html?id=T10-004) unplaced pending an independent match.
 
+## Cathedral Hill, Upper Sadki and Kolodnya
+
+U01-001 and U01-005 show two views of the Dnieper near an anti-aircraft position. The Kostyrevskaya tower and the river bend constrain the sector. The first is also Aml 1052. T23-003 and T26-005 are byte-identical copies of the view toward school 24 and the Guryevskoye cemetery. The date spans the prewar and war periods. T32-003 carries the Kolodnya place name. T32-001 and T32-004 show a second view, provisionally linked by the arrangement of the guns beside the road. Both are tentative locality pins. No firing position, camera or bearing is inferred. U10-001 through U10-003 are retained only for comparison.
+
+## Approximate aerial coverage
+
+[Four overlapping extracts](aerial.csv) share one record, DST12012. The register keeps a ground reference at the bend in Frunze Street. The interactive map shows the footprint of the selected extract and puts the marker at its center. In particular, [Sennaya Square](https://smolensk-production.up.railway.app/?id=T25-007) lies outside the close-up of [Frunze Street](https://smolensk-production.up.railway.app/?id=T12-013). A shared underlying image is established in the overlaps. Whether it is a single frame or a mosaic remains open. The date is provisional.
+
+The reference is T12-012, 1146 × 394 px. Measure pixels right and down from the top left. The following controls use east and north in metres relative to 54.79 N, 32.05 E.
+
+| Feature | u | v | East | North |
+| --- | ---: | ---: | ---: | ---: |
+| 12 Let Oktyabrya and Vitebskoye | 127 | 283 | −406 | 976 |
+| Frunze and Vitebskoye | 276 | 94 | 14 | 1016 |
+| Linen mill tower | 634 | 132 | 397 | 558 |
+| Veselukha tower | 1110 | 131 | 970 | −16 |
+| Novo-Moskovskaya and Novo-Leningradskaya | 524 | 266 | 85 | 535 |
+
+A least-squares similarity fit gives about `east = 1.207u − 1.196v − 216.379` and `north = −1.196u − 1.207v + 1471.224`. With each control withheld in turn, the miss at that control ranges from 9 to 22 m. An affine model moves some corners by as much as 46 m. These checks do not imply survey accuracy.
+
+For each other image use reciprocal feature matches with a nearest-neighbor ratio below 0.82, then fit a similarity to the reference with RANSAC and a 2.4 px threshold at feature scale. The table gives support, median residual in reference pixels, and WGS84 positions for the original corners clockwise from top left and the center. T12-013 also registers to T20-002 with 48 of 56 matches. The resulting position agrees with the direct fit within two reference pixels. Image alignment precision and geographic accuracy are different quantities.
+
 ## Files and joins
 
 - [sections.csv](sections.csv) records the 57 nonempty source sections with their original folder hierarchy. B codes denote bridges, D the parent folder, T and U the equipment folders. The number after the hyphen is the fixed inventory sequence. Documents can leave gaps.

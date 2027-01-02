@@ -1,5 +1,6 @@
 import {asset as amlAsset,forum,label as amlLabel,indexAlbum,filters as amlFilters,selected as amlSelected,part} from './album-model.js'
 import {archiveAsset,archiveFilters,archiveKinds,archiveSelected,archivePage,inventory,indexArchive} from './archive-model.js'
+import {areaCodes} from './aerial.js'
 import {hydrateIcons,icon} from './icons.js'
 import {esc,external,button} from './cards.js'
 import {fmt,word} from './model.js'
@@ -132,7 +133,7 @@ function renderPhoto(p){
   zoom=1
   if(p.available)showZoom(1)
   const urlset=p.pv?p.pv.split(' ').map(id=>external('https://pastvu.com/p/'+id.slice(1),'PastVu '+id.slice(1)+' '+icon('out',12))).join(' · '):''
-  const where=p.point?'<a class="action" href="./?id='+p.point+'">'+icon('map',18)+(p.link==='related'?'Сравнить на карте':'Открыть на карте')+'</a>':
+  const where=p.point?'<a class="action" href="./?id='+(archive&&areaCodes.includes(p.id)?p.id:p.point)+'">'+icon('map',18)+(p.link==='related'?'Сравнить на карте':'Открыть на карте')+'</a>':
     p.children.length?'':
     p.compare?'<p>Совпадение кадра пока не подтверждено.</p>':
     ['photo','reverse'].includes(p.kind)&&p.status!=='context'?'<p>Место съёмки пока не установлено.</p>':''

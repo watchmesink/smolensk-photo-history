@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto'
 import { parse } from 'csv-parse/sync'
 import { build } from 'esbuild'
 import { books } from '../src/model.js'
+import {aerialId,readFrames} from '../src/aerial.js'
 
 const dir = path.dirname(fileURLToPath(import.meta.url))
 process.chdir(path.join(dir, '..'))
@@ -469,7 +470,8 @@ if (scans.size) throw new Error('Unmapped museum references '+[...scans.keys()].
 const summary = {groups:output.length, photos:output.filter(p=>p[15]).length,
   additions:output.filter(p=>p[1]==='a').length, museum:output.filter(p=>p[1]==='m').length,
   archive:output.filter(p=>p[1]==='r').length, pastvu:output.filter(p=>p[1]==='p').length, bearings:output.filter(p=>p[7]!==null).length}
-const atlas = JSON.stringify({summary,records:output,alternate})
+const frames=readFrames(await csv(sheets+'aerial'),archiveIndex.groups.get(aerialId)||[])
+const atlas = JSON.stringify({summary,records:output,alternate,frames})
 const notes = JSON.stringify(details)
 if (/AF1Qip|googleusercontent|data:image|okcdn\.ru|[?&](?:access_token|key|token)=/i.test(atlas+notes)) throw new Error('Review private locators')
 

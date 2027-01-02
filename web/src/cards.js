@@ -53,6 +53,12 @@ export function smallCard(p,mode='row',detail='') {
     '<span class="cardTitle">'+title+'</span>'+(mode==='galleryCard'?'<span class="cardSource">'+esc(prettySource(p))+'</span>':'')+'</span></button>'
 }
 
+function aerialLinks(p) {
+  if(!p.area)return ''
+  return '<nav class="frameChoices" aria-label="Участки аэрофотосъёмки"><b>Местность на снимке</b>'+
+    p.frames.map(a=>'<a href="./?id='+a.id+'"'+(a===p.area?' aria-current="true"':'')+'>'+esc(a.label)+'</a>').join('')+'</nav>'
+}
+
 function facts(p) {
   const scene=p.grade==='C'
   const label=scene?'Место в кадре':p.kind==='air'?'Аэросъёмка':p.grade==='P'?'По данным PastVu':p.grade==='A'?'Точка съёмки':'Примерная точка'
@@ -115,7 +121,7 @@ export function panel(p,rows,meta,stack) {
     neighbors.map(([r,d])=>smallCard(r,'nearCard',meters(d))).join('')+'</div></section>':''
   return stub+top+preview(p)+'<div class="description">'+
     '<div class="date">'+date(p)+'</div><h1>'+esc(p.title)+'</h1>'+by+
-    facts(p)+source+wartimeLine+collectionLine+info+bookLine+albumLine+berlinLine+museumLine+fileLine+seriesLine+credit(p)+uncertain+
+    aerialLinks(p)+facts(p)+source+wartimeLine+collectionLine+info+bookLine+albumLine+berlinLine+museumLine+fileLine+seriesLine+credit(p)+uncertain+
     '<div id="moreInfo">'+moreInfo(p,meta)+'</div>'+ more +
     '<div id="allNear" hidden></div></div>'
 }
