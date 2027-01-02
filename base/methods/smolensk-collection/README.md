@@ -4,6 +4,16 @@
 
 This is the public, file-level finding aid for the shared collection **Smolensk**. Each record preserves its source folder and filename. Search for the code on the website, for example [B06-002](https://smolensk-production.up.railway.app/archive.html?id=B06-002) or [T18-006](https://smolensk-production.up.railway.app/archive.html?id=T18-006). The site also accepts the corresponding album or map ID. The original sharing key and provider-specific URLs stay private.
 
+## First placement review
+
+[Open the 183 additions](first-review.csv) · [Unplaced files](https://smolensk-production.up.railway.app/archive.html?show=open) · [Sheet fragments](https://smolensk-production.up.railway.app/archive.html?show=panels)
+
+The first review added **183 mapped photographs** with no identified PastVu match. Of these, 178 fall within 1941–1945, one is postwar and four have dates spanning more than one period. The table contains 154 estimated camera locations with a bearing and 29 scene locations without one. A scene marker may describe a wider area. The two Kolodnya placements are tentative.
+
+The table is a historical snapshot. To reproduce it, take the set difference of `id` in [the reviewed atlas](https://github.com/watchmesink/smolensk-photo-history/blob/ae90ea4/base/atlas.csv) and [the initial inventory release](https://github.com/watchmesink/smolensk-photo-history/blob/ce2b215/base/atlas.csv). Join the new IDs to `atlas_id` in items and panels at the reviewed revision. The result has 225 references, including alternate prints. Some images were already known as unplaced leads in other collections. New here means newly mapped in this review. Use [the current atlas](../../atlas.csv) for subsequent corrections.
+
+At that checkpoint 875 files had a direct map link. We split 15 sheets into 40 views, 35 with a map link. Together the files and fragments refer to 650 groups, including 228 PastVu groups and 422 other photographs. The 183 new groups are part of those 422. Another 84 files were retained for context, 52 files and five sheet views still needed identification. See the [aerial comparison](https://github.com/watchmesink/smolensk-photo-history/issues/79) and [railway case](https://github.com/watchmesink/smolensk-photo-history/issues/80) for open questions.
+
 ## Scope of the first release
 
 The folder listing had 1,035 files. A second listing of large folders recovered 138 entries missing from the first pass. The nine text or office files, including six PDFs, are outside the picture inventory. The PDFs were consulted privately. No page scans or OCR transcripts are included.
